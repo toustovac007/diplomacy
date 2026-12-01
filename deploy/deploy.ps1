@@ -46,12 +46,13 @@ Apply-Manifest 'postgres.yaml'
 Invoke-Kube rollout status statefulset/diplomacy-postgres --timeout=300s
 
 # Updates pause the scheduler and web application before schema migrations.
+# YAML patches avoid embedded quotes stripped by Windows PowerShell native arguments.
 $existingCrons = @()
 foreach ($cronName in @('diplomacy-deadlines', 'diplomacy-token-refills')) {
     $existingCron = Invoke-Kube get cronjob $cronName --ignore-not-found -o name
     if ($existingCron) {
         $existingCrons += $cronName
-        Invoke-Kube patch cronjob $cronName --type merge -p '{"spec":{"suspend":true}}'
+        Invoke-Kube patch cronjob $cronName --type merge -p 'spec: {suspend: true}'
     }
 }
 if ($existingCrons.Count -gt 0) {
@@ -78,7 +79,7 @@ Invoke-Kube rollout status deployment/diplomacy --timeout=300s
 Apply-Manifest 'deadlines.yaml'
 Apply-Manifest 'token-refills.yaml'
 foreach ($cronName in $existingCrons) {
-    Invoke-Kube patch cronjob $cronName --type merge -p '{"spec":{"suspend":false}}'
+    Invoke-Kube patch cronjob $cronName --type merge -p 'spec: {suspend: false}'
 }
 Apply-Manifest 'ingress.yaml'
 Invoke-Kube get 'pods,services,ingresses,pvc,cronjobs'

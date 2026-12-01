@@ -1,4 +1,4 @@
-import coin from "../../assets/token-coin.png";
+import coin from "../../assets/token-coin.svg";
 import { refillWait } from "./tokenRules";
 
 export function WalletBalance({ wallet, error }) {
