@@ -14,6 +14,9 @@ export default function HomeGameCard({ game, variant, currentUsername, available
             <h3>{game.name}</h3>
             <GameStatusBadge status={game.status} />
         </div>
+        {(game.gunboat || game.country_draft) && <p className="home-game-modes">
+            {game.gunboat && <span>Gunboat</span>}{game.country_draft && <span>Draft národů</span>}
+        </p>}
         {!waiting && player?.country && <p>Tvůj stát: <strong>{player.country_name || player.country}</strong></p>}
         {variant === "active" && <div className="home-game-card__meta">
             {phase && <>
@@ -30,8 +33,8 @@ export default function HomeGameCard({ game, variant, currentUsername, available
             {game.retreat_duration_minutes != null && <div><dt>Ústupy</dt><dd>{formatDuration(game.retreat_duration_minutes)}</dd></div>}
             {game.adjustment_duration_minutes != null && <div><dt>Úpravy</dt><dd>{formatDuration(game.adjustment_duration_minutes)}</dd></div>}
         </dl>
-        {game.creator && <p>Zakladatel: {game.creator}</p>}
-        {waiting && <p>Viditelnost: {game.is_public ? "Veřejná" : "Soukromá"}</p>}
+        <p className="home-game-card__details">{game.creator && <>Zakladatel: {game.creator}</>}
+            {waiting && <>{game.creator && " · "}{game.is_public ? "Veřejná" : "Soukromá"}</>}</p>
         {waiting && variant !== "join" && !game.is_public && game.invite_code && <p>Pozvánka: <code>{game.invite_code}</code></p>}
         {finished && <>
             {player?.token_payout != null && <p>Tvoje výplata: <strong>{player.token_payout} tokenů</strong></p>}

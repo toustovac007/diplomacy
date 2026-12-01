@@ -3,7 +3,7 @@ from time import sleep
 
 from django.db import connection, OperationalError, transaction
 from django.utils import timezone
-from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 
 from apps.games.models import Game
 from .models import ChatConversation, ChatMembership, ChatMessage
@@ -18,6 +18,8 @@ class ChatBusy(APIException):
 def lock_active_game(game_id):
     # Use the same game lock as phase transitions and game completion.
     game = Game.objects.select_for_update().get(pk=game_id)
+    if game.gunboat:
+        raise PermissionDenied("Gunboat: chat je v této hře vypnutý.")
     if game.status != "active":
         raise ValidationError({"detail": "Diplomacie je dostupná pouze během aktivní hry."})
     return game

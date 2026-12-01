@@ -11,6 +11,7 @@ from .serializer import GameSerializer, PublicGameSerializer, JoinByCodeSerializ
 from apps.users.tokens import reserve_stake
 from .services.lifecycle import cancel_waiting_game
 from .services.phase_lock import phase_transaction
+from .services.country_draft import assign_drafted_countries
 
 import random
 
@@ -173,7 +174,7 @@ class StartGameView(APIView):
             for country in GamePlayer.COUNTRY_CHOICES
         ]
 
-        assigned_countries = random.sample(
+        assigned_countries = assign_drafted_countries(players) if game.country_draft else random.sample(
             available_countries,
             len(players)
         )

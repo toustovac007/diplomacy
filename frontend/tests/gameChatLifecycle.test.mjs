@@ -38,6 +38,8 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     let rejectStart = false;
     let deleteRequest;
     let rejectDelete = false;
+    let gunboat = false, countryDraft = false, countryPreferences = null, rejectPreferences = false, preferenceRequest;
+    const preferencePayloads = [];
     const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
     const setClipboard = (value) => Object.defineProperty(navigator, 'clipboard', { configurable: true, value });
     let proposal = null;
@@ -45,11 +47,23 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     const requests = [];
     const game = () => ({ id: 1, name: 'Lifecycle regression', creator: 'france', status: waiting ? 'waiting' : finished ? 'finished' : 'active',
         is_public: isPublic, invite_code: inviteCode, manual_resolve_allowed: true, players, units: [], supply_centers: [], max_players: 7,
+        gunboat, country_draft: countryDraft, country_preferences: countryPreferences,
         current_phase: finished ? null : { id: phase, sequence: phase, year: 1901, season: 'spring', season_name: 'Jaro', phase_type: 'movement', phase_type_name: 'Pohyby', status: 'open' } });
     globalThis.__chatTest = {
         user: { username: 'france' },
         record: (...entry) => diagnostics.push(entry),
         api: {
+            async put(url, payload) {
+                requests.push(`PUT ${url}`);
+                assert.equal(url, 'games/1/country-preferences/');
+                preferencePayloads.push(payload);
+                if (rejectPreferences) throw { response: { data: { detail: 'Uložení selhalo.' } } };
+                await new Promise(resolve => { preferenceRequest = resolve; });
+                countryPreferences = payload.preferences;
+                players = players.map(player => player.username === globalThis.__chatTest.user.username
+                    ? {...player, preferences_submitted:true} : player);
+                return {data:{preferences:countryPreferences, submitted:true}};
+            },
             async delete(url) {
                 requests.push(`DELETE ${url}`);
                 await new Promise((resolve) => { deleteRequest = resolve; });
@@ -249,7 +263,29 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.ok(!document.body.textContent.includes(inviteCode));
         assert.equal(tab('Výsledek').getAttribute('aria-selected'), 'true');
         await click('Zpět na moje hry');
-        finished = false; waiting = true;
+        // Gunboat never mounts/polls chat, skips the disabled tab and expands fullscreen.
+        finished = false; gunboat = true;
+        const beforeGunboat = requests.length;
+        await click('Return to game');
+        assert.equal(tab('Diplomacie').disabled, true);
+        assert.equal(document.querySelector('.game-chat'), null);
+        assert.equal(document.getElementById('game-panel-diplomacy'), null);
+        await act(async () => tab('Hra').dispatchEvent(new window.KeyboardEvent('keydown', {key:'ArrowRight',bubbles:true})));
+        assert.equal(document.activeElement, tab('Historie'));
+        await click('Hra');
+        await click('Mapa na celou obrazovku');
+        assert.ok(document.querySelector('.focus-mode.gunboat-game'));
+        assert.equal(document.querySelector('.game-chat'), null);
+        await act(async () => { for (const timer of [...timers.values()]) timer.callback(); });
+        assert.equal(requests.slice(beforeGunboat).filter(url => url.includes('/chats/')).length, 0);
+        await click('Ukončit herní režim');
+        await click('Zpět na moje hry');
+        finished = true;
+        await click('Return to game');
+        assert.equal(tab('Diplomacie').disabled, true);
+        assert.equal(document.querySelector('.game-chat'), null);
+        await click('Zpět na moje hry');
+        gunboat = false; finished = false; waiting = true;
         await click('Return to game');
         assert.equal(document.querySelector('[role=tablist]'), null);
         assert.equal(document.querySelector('.game-chat'), null);
@@ -299,6 +335,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         await act(async () => { void lobbyTimer.callback(); });
         await click('Zpět na moje hry');
         assert.equal(timers.size, 0);
+
         assert.equal(refreshSignal.aborted, true);
         await act(async () => finishRefresh({ data: game() }));
         assert.equal(document.querySelector('.waiting-lobby'), null);
@@ -412,6 +449,51 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.equal(document.querySelector('.waiting-lobby'), null);
         assert.equal(document.querySelector('[role="alertdialog"]'), null);
         assert.equal(timers.size, 0);
+        // Draft ordering survives lobby polling, supports keyboard/drag and saves exactly once.
+        countryDraft = true;
+        globalThis.__chatTest.user = {username:'france'};
+        players = [{...player, preferences_submitted:false}, {id:2,username:'england',preferences_submitted:true}];
+        await click('Return to game');
+        const draftForm = document.querySelector('.country-draft');
+        const draftOrder = () => [...draftForm.querySelectorAll('li')].map(li => li.dataset.country);
+        const start = () => [...document.querySelectorAll('button')].find(button => button.textContent === 'Spustit hru');
+        assert.ok(draftForm);
+        assert.equal(start().disabled, true);
+        assert.deepEqual(draftOrder(), ['AUS','ENG','FRA','GER','ITA','RUS','TUR']);
+        await act(async () => draftForm.querySelector('.country-draft-handle').dispatchEvent(new window.KeyboardEvent('keydown', {key:'ArrowRight',bubbles:true})));
+        assert.deepEqual(draftOrder().slice(0,2), ['ENG','AUS']);
+        const transfer = {setData(){}, effectAllowed:'', dropEffect:''};
+        const drag = async (node,type) => act(async () => {
+            const event = new window.Event(type,{bubbles:true,cancelable:true});
+            Object.defineProperty(event,'dataTransfer',{value:transfer}); node.dispatchEvent(event);
+        });
+        await drag(draftForm.querySelector('[data-country="TUR"]'),'dragstart');
+        await drag(draftForm.querySelector('[data-country="ENG"]'),'dragover');
+        await drag(draftForm.querySelector('[data-country="ENG"]'),'drop');
+        assert.equal(draftOrder()[0], 'TUR');
+        await act(async () => [...timers.values()].find(timer => timer.ms===5000).callback());
+        assert.equal(document.querySelector('.country-draft'), draftForm);
+        assert.equal(draftOrder()[0], 'TUR');
+        const saveDraft = () => draftForm.dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));
+        rejectPreferences = true;
+        await act(async () => saveDraft());
+        assert.match(draftForm.querySelector('[role="alert"]').textContent,/Uložení selhalo/);
+        rejectPreferences = false;
+        const puts = preferencePayloads.length;
+        await act(async () => { saveDraft(); saveDraft(); });
+        assert.equal(preferencePayloads.length,puts+1);
+        assert.equal(start().disabled,true);
+        assert.ok([...draftForm.querySelectorAll('button')].every(button=>button.disabled));
+        await act(async () => preferenceRequest());
+        assert.deepEqual(preferencePayloads.at(-1).preferences,draftOrder());
+        assert.equal(start().disabled,false);
+        assert.match(draftForm.textContent,/Preference jsou uložené/);
+        await act(async () => [...timers.values()].find(timer=>timer.ms===5000).callback());
+        assert.equal(document.querySelector('.country-draft'),draftForm);
+        await click('Spustit hru');
+        await act(async () => startRequest());
+        assert.equal(document.querySelector('.country-draft'),null);
+        assert.ok(document.querySelector('.game-detail-page'));
     } finally {
         if (root) await act(async () => root.unmount());
         console.log = originalLog;

@@ -4,6 +4,7 @@ from rest_framework.pagination import CursorPagination
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.exceptions import PermissionDenied
 
 from apps.games.models import GamePlayer
 from .models import ChatConversation
@@ -20,7 +21,10 @@ class ChatView(APIView):
     permission_classes = [IsAuthenticated]
 
     def player(self, request, game_id):
-        return get_object_or_404(GamePlayer.objects.select_related("game", "user"), game_id=game_id, user=request.user)
+        player = get_object_or_404(GamePlayer.objects.select_related("game", "user"), game_id=game_id, user=request.user)
+        if player.game.gunboat:
+            raise PermissionDenied("Gunboat: chat je v této hře vypnutý.")
+        return player
 
     def conversations(self, player):
         # Membership is the only access grant, including for game creators/winners.

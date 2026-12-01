@@ -1,6 +1,7 @@
 #root:has(> .dashboard-shell) { width: 100%; border: 0; }
 
 .dashboard-shell {
+  --heading: var(--sans);
   --app-bg: #111820;
   --app-bg-elevated: #1b2632;
   --app-surface: #f8f5ef;
@@ -27,7 +28,7 @@
 .dashboard-navbar { background: var(--app-bg-elevated); border-bottom: 1px solid var(--app-gold); font-size: 16px; }
 .dashboard-navbar__inner { width: 100%; padding: 14px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; min-height: 84px; }
 .dashboard-brand, .dashboard-user { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.dashboard-brand { grid-column: 1; justify-self: start; font: bold 1.55rem Georgia, serif; color: var(--app-surface); text-decoration: none; white-space: nowrap; }
+.dashboard-brand { grid-column: 1; justify-self: start; font: bold 1.55rem "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: var(--app-surface); text-decoration: none; white-space: nowrap; }
 .dashboard-brand img { width: 40px; height: 40px; object-fit: contain; }
 .dashboard-navigation { grid-column: 2; justify-self: center; display: flex; gap: 4px; align-items: center; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
 .dashboard-navigation a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: 10px 12px; color: #eee7da; font-size: .9rem; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
@@ -80,40 +81,60 @@
 .dashboard-shell .home-feedback [role="alert"] { color: #69202a; background: #f7e6e5; border: 1px solid #c98f95; }
 .dashboard-shell .home-feedback [role="status"] { color: #274f3b; background: #e5efe6; border: 1px solid #8eaf97; }
 .dashboard-shell .game-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.dashboard-shell .home-game-card { max-width: none; padding: 24px; border-top: 3px solid var(--app-gold); }
+.dashboard-shell .home-game-card { max-width: none; padding: 12px 14px; border-top: 3px solid var(--app-gold); font-size: .85rem; line-height: 1.4; }
 .dashboard-shell .home-game-card--active { border-top-color: var(--app-blue); }
 .dashboard-shell .home-game-card--finished { border-top-color: var(--app-green); }
-.home-game-card__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-.dashboard-shell .home-game-card h3 { margin: 0; font-size: 1.3rem; }
-.dashboard-shell .home-game-card p { font-size: .95rem; }
+.home-game-card__header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px 10px; flex-wrap: wrap; }
+.dashboard-shell .home-game-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.dashboard-shell .home-game-card p { margin: 4px 0; font-size: .78rem; }
+.dashboard-shell .home-game-card code { font-family: var(--sans); font-size: .72rem; padding: 2px 5px; max-width: 100%; overflow-wrap: anywhere; }
+.home-game-modes { display: flex; flex-wrap: wrap; gap: 4px; }
+.home-game-modes span { border: 1px solid var(--app-border); border-radius: 4px; padding: 1px 5px; font-size: .7rem; }
+.dashboard-shell .home-game-card .game-status-badge { padding: 2px 7px; font-size: .7rem; }
+.dashboard-shell .home-game-card .home-game-card__action { margin-top: 8px; padding-top: 0; }
+.dashboard-shell .home-game-card__action a, .dashboard-shell .home-game-card__action button { min-height: 36px; padding: 6px 10px; font-size: .78rem; }
 .dashboard-shell .home-game-card__action { display: flex; justify-content: flex-end; }
-.dashboard-game-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-block: 18px; margin: 18px 0 8px; border-block: 1px solid var(--app-border); }
-.dashboard-game-stats dt { color: var(--app-muted); font-size: .85rem; }
-.dashboard-game-stats dd { margin: 4px 0 0; font-weight: 600; }
+.dashboard-game-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding-block: 8px; margin: 8px 0 4px; border-block: 1px solid var(--app-border); }
+.dashboard-game-stats dt { color: var(--app-muted); font-size: .7rem; }
+.dashboard-game-stats dd { margin: 1px 0 0; font-weight: 600; font-size: .8rem; }
 .dashboard-shell .game-status-badge { display: inline-flex; gap: 6px; align-items: center; padding: 5px 10px; border: 1px solid; border-radius: 20px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
 .game-status-badge--waiting { color: #762632; background: #f4e3e3; border-color: #d7b0b5; }
 .game-status-badge--active { color: #2c526c; background: #e2ebf1; border-color: #b1c5d3; }
 .game-status-badge--finished { color: #2e5842; background: #e4eee5; border-color: #afc8b6; }
 .game-status-badge--unknown { color: #50545a; background: #eaeaea; border-color: #bfc0c2; }
 .dashboard-shell .home-empty-state { padding: 28px; }
-.dashboard-shell .dashboard-main-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 28px; align-items: start; }
+.dashboard-shell .dashboard-main-grid { --card-columns: 3; --card-width: calc(100% / var(--card-columns) - 16px); display: flow-root; margin-inline: -8px; }
 .dashboard-shell .dashboard-owned, .dashboard-shell .dashboard-quick-actions { min-width: 0; }
-.dashboard-shell .dashboard-owned .game-card-grid { grid-template-columns: minmax(0, 1fr); }
-.dashboard-shell .dashboard-quick-actions { padding: 18px; border: 1px solid #53606c; border-radius: 10px; background: var(--app-bg-elevated); overflow-wrap: anywhere; }
+.dashboard-shell .dashboard-owned .game-card-grid { display: block; font-size: 0; line-height: 0; }
+.dashboard-shell .dashboard-owned .home-game-card { display: inline-flex; vertical-align: top; width: var(--card-width); margin: 0 8px 16px; }
+.dashboard-shell .dashboard-owned .home-empty-state { display: flow-root; margin: 0 8px 16px; }
+.dashboard-shell .ranking-scroll, .dashboard-shell .dashboard-owned > [role="status"] { margin-inline: 8px; }
+.dashboard-shell .dashboard-quick-actions { float: right; width: var(--card-width); margin: 0 8px 16px; padding: 18px; border: 1px solid #53606c; border-radius: 10px; background: var(--app-bg-elevated); overflow-wrap: anywhere; }
 .dashboard-shell .dashboard-quick-actions > h2 { color: var(--app-surface); font-size: 1.15rem; margin-bottom: 16px; }
 .dashboard-shell .dashboard-quick-actions .home-actions { margin-bottom: 0; }
 .dashboard-shell .dashboard-quick-actions .home-action-panel { padding: 10px 12px; background: var(--app-surface-muted); box-shadow: none; }
 .dashboard-shell .dashboard-quick-actions .dashboard-create-form { grid-template-columns: minmax(0, 1fr); }
 .dashboard-shell .dashboard-quick-actions input:not([type="checkbox"]) { width: 100%; min-width: 0; }
 .dashboard-shell .dashboard-quick-actions fieldset { min-width: 0; }
+.game-mode-options { margin: 0; border: 1px solid var(--app-border); border-radius: 5px; padding: 8px; font-size: .8rem; }
+.game-mode-options label { display: flex; align-items: flex-start; gap: 6px; margin: 6px 0; }
+.game-mode-options input { flex-shrink: 0; margin-top: 5px; }
+.game-mode-options small { display: block; line-height: 1.4; }
+@media (max-width: 980px) {
+  .dashboard-shell .dashboard-main-grid { --card-columns: 2; }
+}
 @media (max-width: 1360px) {
   .dashboard-navbar__inner { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
   .dashboard-user { grid-column: 2; }
   .dashboard-navigation { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: center; }
 }
 @media (max-width: 850px) {
-  .dashboard-shell .dashboard-main-grid { grid-template-columns: minmax(0, 1fr); }
-  .dashboard-shell .game-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-shell .dashboard-main-grid { display: flex; flex-direction: column; gap: 16px; margin-inline: 0; }
+  .dashboard-shell .dashboard-owned { order: 0; width: 100%; }
+  .dashboard-shell .dashboard-quick-actions { order: 1; float: none; width: 100%; margin: 0; }
+  .dashboard-shell .dashboard-owned .game-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; font-size: inherit; line-height: inherit; }
+  .dashboard-shell .dashboard-owned .home-game-card { width: 100%; margin: 0; }
+  .dashboard-shell .dashboard-owned .home-empty-state, .dashboard-shell .ranking-scroll { margin-inline: 0; }
 }
 @media (max-width: 600px) {
   .dashboard-navbar__inner { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }

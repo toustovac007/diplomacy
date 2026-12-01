@@ -265,6 +265,10 @@ code {
 .focus-mode .chat-compose textarea { max-height: 20dvh; }
 .focus-mobile-switch { display: flex; gap: 4px; }
 .focus-mobile-switch button[aria-pressed="true"] { outline: 2px solid var(--text-h); outline-offset: -2px; }
+.game-tab:disabled { color: #858585; opacity: .55; cursor: not-allowed; }
+.game-detail-page.focus-mode.gunboat-game { --focus-chat-width: 0px; grid-template-columns: minmax(0, 1fr); }
+.focus-mode.gunboat-game .focus-map-area { grid-row: 1; }
+.focus-mode.gunboat-game .focus-status-panel { grid-column: 1; }
 /* Scale the whole SVG, including hit targets, without changing board coordinates. */
 @media (min-width: 851px) {
   .game-map--focus .game-map-canvas > svg { transform: scale(1.04); transform-origin: center; }
@@ -277,6 +281,7 @@ code {
   .focus-status-overlay { position: absolute; bottom: 8px; left: 8px; right: 8px; z-index: 1; border: 1px solid var(--border); border-radius: 6px; }
   .focus-status-overlay:empty { display: none; }
   .focus-mode .focus-toolbar { position: static; grid-row: 1; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .focus-mode.gunboat-game .focus-map-area { grid-row: 2; }
   .focus-toolbar > div:first-child { flex-basis: 100%; }
 }
 .home-page { padding: clamp(12px, 3vw, 28px); text-align: left; min-width: 0; }

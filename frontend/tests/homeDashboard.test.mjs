@@ -110,14 +110,14 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(navbar.querySelector('.dashboard-brand img').getAttribute('src'), '/diplomacie-mark.svg');
             assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');
             const grid = document.querySelector('.dashboard-main-grid');
-            assert.deepEqual([...grid.children].map((node) => node.className), ['dashboard-owned', 'dashboard-quick-actions']);
+            assert.deepEqual([...grid.children].map((node) => node.className), ['dashboard-quick-actions', 'dashboard-owned']);
             assert.equal(grid.nextElementSibling, null);
             assert.equal(document.querySelector('.dashboard-public'), null);
-            assert.ok(grid.children[0].contains(panel('public')));
+            assert.ok(grid.querySelector('.dashboard-owned').contains(panel('public')));
             assert.equal(panel('public').hidden, true);
             assert.equal(document.querySelectorAll('#game-name').length, 1);
             assert.equal(document.querySelectorAll('#invite-code').length, 1);
-            assert.ok(grid.children[1].querySelector('.notification-settings'));
+            assert.ok(grid.querySelector('.dashboard-quick-actions .notification-settings'));
             assert.equal(panel('public').querySelector('code'), null);
             assert.equal(tab('active').getAttribute('aria-current'), 'page');
             for (const [id, count, names] of [['active', 1, ['Game 1']], ['waiting', 1, ['Game 2']], ['finished', 2, ['Game 4', 'Game 3']]]) {
@@ -202,7 +202,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             await submit(form);
             assert.deepEqual(calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2], {
                 name: 'Private creation', max_players: 3, is_public: false,
-                token_stake: 100, scoring: 'dss',
+                token_stake: 100, scoring: 'dss', gunboat: false, country_draft: false,
                 movement_duration_minutes: 360, retreat_duration_minutes: 60, adjustment_duration_minutes: 1440,
             });
             assert.match(panel('waiting').textContent, /created-private-code/);
@@ -221,6 +221,28 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             for (const [minutes, label] of [[60, '1 hodina'], [120, '2 hodiny'], [360, '6 hodin'], [720, '12 hodin'], [1440, '24 hodin'], [2880, '48 hodin'], [4320, '72 hodin'], [90, '90 min'], [null, '—']]) {
                 assert.equal(formatDuration(minutes), label);
             }
+        });
+        await t.test('mode checkboxes default off, persist across views, submit and reset; view subtitles', async () => {
+            const gunboat = document.getElementById('gunboat');
+            const draft = document.getElementById('country-draft');
+            assert.equal(gunboat.checked, false);
+            assert.equal(draft.checked, false);
+            await click(gunboat); await click(draft);
+            for (const [view, text] of [['waiting', 'Tvé plány a ambice čekající na uskutečnění.'],
+                ['finished', 'Záznam o tvých prohrách a triumfech'], ['ranking', 'Top 10 hráčů podle součtu tokenů.']]) {
+                await click(tab(view));
+                assert.equal(document.querySelector('.home-header > div > p:last-child').textContent, text);
+                assert.equal(document.getElementById('gunboat'), gunboat);
+                assert.equal(gunboat.checked, true);
+                assert.equal(draft.checked, true);
+            }
+            await input('game-name', 'Gunboat draft');
+            await submit(gunboat.closest('form'));
+            const payload = calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2];
+            assert.equal(payload.gunboat, true);
+            assert.equal(payload.country_draft, true);
+            assert.equal(gunboat.checked, false);
+            assert.equal(draft.checked, false);
         });
         await t.test('creation blocks duplicate in-flight submits and displays backend limits', async () => {
             const field=document.getElementById('game-name');

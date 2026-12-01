@@ -100,7 +100,8 @@ function GameDetail() {
     }, [gameId, game?.id, game?.status, starting, deleting, navigate]);
 
     const [focusGameId, setFocusGameId] = useState(null);
-    const [focusPane, setFocusPane] = useState("map");
+    const [focusPaneSelection, setFocusPane] = useState("map");
+    const focusPane = game?.gunboat ? "map" : focusPaneSelection;
     const [narrowFocus, setNarrowFocus] = useState(() => window.matchMedia?.("(max-width: 850px)").matches ?? false);
     const focusMode = focusGameId === gameId && String(game?.id) === gameId
         && game?.status === "active" && Boolean(game.current_phase);
@@ -161,8 +162,8 @@ function GameDetail() {
     const [tabSelection, setTabSelection] = useState(null);
     const [unreadCount, setUnreadCount] = useState(0);
     const tabScope = gameId + ":" + game?.status;
-    const activeTab = tabSelection?.scope === tabScope ? tabSelection.tab : "game";
-    const chatVisible = focusMode ? (!narrowFocus || focusPane === "chat") : activeTab === "diplomacy";
+    const activeTab = tabSelection?.scope === tabScope && !(game?.gunboat && tabSelection.tab === "diplomacy") ? tabSelection.tab : "game";
+    const chatVisible = !game?.gunboat && (focusMode ? (!narrowFocus || focusPane === "chat") : activeTab === "diplomacy");
     const historyVisited = tabSelection?.scope === tabScope && tabSelection.historyVisited;
     const selectTab = (tab) => setTabSelection({
         scope: tabScope, tab, historyVisited: historyVisited || tab === "history",
@@ -851,6 +852,9 @@ const handleCoastSelect = async (coastCode) => {
             username={user?.username} onLogout={logout} onStart={handleStartGame}
             starting={starting} error={error} message={message}
             onDelete={handleDeleteGame} deleting={deleting}
+            onPreferencesSaved={(preferences) => setGame((current) => String(current?.id) === gameId && current.status === "waiting"
+                ? { ...current, country_preferences: preferences, players: current.players.map((player) =>
+                    player.username === user?.username ? { ...player, preferences_submitted: true } : player) } : current)}
             refreshError={lobbyRefreshError?.gameId === gameId ? lobbyRefreshError.message : ""} />;
     }
 
@@ -922,17 +926,19 @@ const handleCoastSelect = async (coastCode) => {
     </>;
     const hasTabs = ["active", "finished"].includes(game.status);
     const tabs = [{ id: "game", label: game.status === "finished" ? "Výsledek" : "Hra" },
-        ...(currentPlayer ? [{ id: "diplomacy", label: "Diplomacie" }, { id: "history", label: "Historie" }] : [])];
+        ...(currentPlayer ? [{ id: "diplomacy", label: "Diplomacie", disabled: game.gunboat }, { id: "history", label: "Historie" }] : [])];
     const tabKeyDown = (event, index) => {
+        const enabled = tabs.map((tab, position) => ({ ...tab, position })).filter((tab) => !tab.disabled);
+        const current = enabled.findIndex((tab) => tab.position === index);
         let next;
-        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-        else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+        if (event.key === "ArrowRight") next = (current + 1) % enabled.length;
+        else if (event.key === "ArrowLeft") next = (current + enabled.length - 1) % enabled.length;
         else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = tabs.length - 1;
+        else if (event.key === "End") next = enabled.length - 1;
         else return;
         event.preventDefault();
-        selectTab(tabs[next].id);
-        event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[next].focus();
+        selectTab(enabled[next].id);
+        event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[enabled[next].position].focus();
     };
 
     const mapFeedback = (
@@ -995,7 +1001,7 @@ const handleCoastSelect = async (coastCode) => {
     );
 
     return (
-        <div ref={pageRef} className={`game-detail-page${focusMode ? " focus-mode" : ""}`}
+        <div ref={pageRef} className={`game-detail-page${focusMode ? " focus-mode" : ""}${game.gunboat ? " gunboat-game" : ""}`}
             role={focusMode ? "dialog" : undefined} aria-modal={focusMode ? true : undefined}
             aria-label={focusMode ? "Herní režim" : undefined} tabIndex={focusMode ? undefined : -1}>
             <div className="focus-toolbar" hidden={!focusMode}>
@@ -1005,7 +1011,7 @@ const handleCoastSelect = async (coastCode) => {
                     {readiness?.phase?.id === game.current_phase?.id && readiness?.readiness_supported &&
                         <span className="focus-ready"> · Připraveno: {readiness.ready_count} / {readiness.required_count}{readiness.is_ready && " · ✓ Hotovo"}</span>}
                 </div>
-                <div className="focus-mobile-switch" hidden={!narrowFocus} aria-label="Zobrazení herního režimu">
+                <div className="focus-mobile-switch" hidden={!narrowFocus || game.gunboat} aria-label="Zobrazení herního režimu">
                     <button type="button" aria-pressed={focusPane === "map"} onClick={() => setFocusPane("map")}>Mapa</button>
                     <button type="button" aria-pressed={focusPane === "chat"} onClick={() => setFocusPane("chat")}>Chat{unreadCount > 0 && ` (${unreadCount})`}</button>
                 </div>
@@ -1025,7 +1031,8 @@ const handleCoastSelect = async (coastCode) => {
             {hasTabs ? <details className="game-info-details"><summary>Informace o hře</summary>{gameInfo}</details> : gameInfo}
             {hasTabs && <div className="game-tabs" role="tablist" aria-label="Sekce hry">
                 {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab"
-                    className="game-tab" id={"game-tab-" + tab.id} aria-controls={"game-panel-" + tab.id}
+                    disabled={tab.disabled} title={tab.disabled ? "Gunboat – chat je vypnutý" : undefined}
+                    className="game-tab" id={"game-tab-" + tab.id} aria-controls={tab.disabled ? undefined : "game-panel-" + tab.id}
                     aria-selected={activeTab === tab.id} tabIndex={activeTab === tab.id ? 0 : -1}
                     onKeyDown={(event) => tabKeyDown(event, index)} onClick={() => selectTab(tab.id)}>
                     {tab.label}{tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge" aria-label={unreadCount + " nepřečtených zpráv"}>{unreadCount}</span>}
@@ -1301,7 +1308,7 @@ const handleCoastSelect = async (coastCode) => {
             )}
             </section>}
             {focusMode && <aside className={`focus-status-panel${narrowFocus && focusPane === "map" ? " focus-status-overlay" : ""}`} aria-label="Stav a instrukce">{mapFeedback}</aside>}
-            {hasTabs && currentPlayer && <section className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
+            {hasTabs && currentPlayer && !game.gunboat && <section className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
                 aria-labelledby={focusMode ? undefined : "game-tab-diplomacy"} aria-label={focusMode ? "Diplomacie" : undefined} hidden={!chatVisible} tabIndex={focusMode ? -1 : 0}>
                 <GameChat key={"chat:" + game.id + ":" + currentPlayer.id} game={game} currentPlayer={currentPlayer}
                     visible={chatVisible} onUnreadCountChange={setUnreadCount} />

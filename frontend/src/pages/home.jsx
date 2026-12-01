@@ -14,6 +14,8 @@ import { TOKEN_STAKES } from "../components/tokens/tokenRules";
 const defaultSettings = {
     max_players: 7,
     is_public: true,
+    gunboat: false,
+    country_draft: false,
     token_stake: 100,
     scoring: "dss",
     movement_duration_minutes: 1440,
@@ -29,6 +31,7 @@ const fieldLabels = Object.fromEntries([
     ["name", "Název hry"], ["max_players", "Počet hráčů"], ["is_public", "Viditelnost"],
     ["invite_code", "Pozvánka"], ...durationFields.map(([field, label]) => [field, label]),
     ["token_stake", "Sázka"], ["scoring", "Bodování"],
+    ["gunboat", "Gunboat"], ["country_draft", "Draftování národů"],
 ]);
 function backendError(error, fallback) {
     const data = error.response?.data;
@@ -68,6 +71,13 @@ function Home() {
         : tabs.some((tab) => tab.id !== "ranking" && tab.id === requestedView) ? requestedView : initialTab ?? "active";
     const selectedTitle = selectedTab === "ranking" ? "Žebříček hráčů"
         : selectedTab === "public" ? "Veřejné hry" : `${tabs.find((tab) => tab.id === selectedTab).label} hry`;
+    const subtitles = {
+        active: "Tvá tažení, aliance a další kroky na mapě Evropy.",
+        waiting: "Tvé plány a ambice čekající na uskutečnění.",
+        finished: "Záznam o tvých prohrách a triumfech",
+        public: "Najdi nové spoluhráče a přidej se k jednání.",
+        ranking: "Top 10 hráčů podle součtu tokenů.",
+    };
 
     const [name, setName] = useState("");
     const [settings, setSettings] = useState(defaultSettings);
@@ -205,8 +215,7 @@ function Home() {
         <main className="home-page">
             <header className="home-header">
                 <div><p className="dashboard-eyebrow">VELITELSTVÍ</p><h1>{selectedTitle}</h1>
-                    <p>{selectedTab === "ranking" ? "Top 10 podle součtu dostupných a zmražených tokenů. Při shodě rozhoduje dříve založený účet."
-                        : selectedTab === "public" ? "Najdi nové spoluhráče a přidej se k jednání." : "Tvá tažení, aliance a další kroky na mapě Evropy."}</p></div>
+                    <p>{subtitles[selectedTab]}</p></div>
             </header>
             <div className="home-feedback">
                 {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>Zkusit znovu</button></p>}
@@ -216,18 +225,6 @@ function Home() {
             </div>
             <TokenRefillNotice wallet={wallet} />
             <div className="dashboard-main-grid">
-                <section className="dashboard-owned" aria-label="Přehled her">
-            {!loaded ? <p role="status">Načítám hry…</p> : <>
-                {tabs.map((tab) => <section key={tab.id} className="dashboard-view-panel" role="region"
-                    id={`home-panel-${tab.id}`} aria-labelledby={`home-nav-${tab.id}`} hidden={selectedTab !== tab.id} tabIndex={0}>
-                    {tab.id === "ranking" ? selectedTab === "ranking" && <Leaderboard username={user?.username} />
-                        : tab.games.length ? <div className="game-card-grid">
-                        {tab.games.map((game) => <HomeGameCard key={game.id} game={game} variant={tab.id === "public" ? "join" : tab.id}
-                            currentUsername={user?.username} availableTokens={availableTokens} onJoin={handleJoinGame} />)}
-                    </div> : <p className="home-empty-state">{tab.empty}</p>}
-                </section>)}
-            </>}
-                </section>
                 <aside className="dashboard-quick-actions" aria-labelledby="quick-actions-title">
                     <h2 id="quick-actions-title">Rychlé akce</h2>
             <div className="home-actions">
@@ -281,6 +278,14 @@ function Home() {
                         <option value="unranked">Unranked – vrácení sázky všem</option>
                     </select>
                 </div>
+                <fieldset className="game-mode-options">
+                    <legend>Herní režimy</legend>
+                    <label><input id="gunboat" type="checkbox" checked={settings.gunboat}
+                        onChange={(event) => setSettings({ ...settings, gunboat: event.target.checked })} /> Gunboat – bez chatu</label>
+                    <label><input id="country-draft" type="checkbox" checked={settings.country_draft}
+                        onChange={(event) => setSettings({ ...settings, country_draft: event.target.checked })} /> Draftování národů</label>
+                    <small>U draftu hráči v lobby seřadí všech sedm národů podle svých preferencí.</small>
+                </fieldset>
                 <p className="token-form-help">Sázka se zmrazí při založení i připojení. U DSS a SoS získá sólový vítěz celý bank.</p>
                 {durationFields.map(([field, label, values]) => <div key={field}>
                     <label htmlFor={field}>{label}</label>{" "}
@@ -314,6 +319,19 @@ function Home() {
                 </details>
             </div>
                 </aside>
+                <section className="dashboard-owned" aria-label="Přehled her">
+            {!loaded ? <p role="status">Načítám hry…</p> : <>
+                {tabs.map((tab) => <section key={tab.id} className="dashboard-view-panel" role="region"
+                    id={`home-panel-${tab.id}`} aria-labelledby={`home-nav-${tab.id}`} hidden={selectedTab !== tab.id} tabIndex={0}>
+                    {tab.id === "ranking" ? selectedTab === "ranking" && <Leaderboard username={user?.username} />
+                        : tab.games.length ? <div className="game-card-grid">
+                        {tab.games.map((game) => <HomeGameCard key={game.id} game={game} variant={tab.id === "public" ? "join" : tab.id}
+                            currentUsername={user?.username} availableTokens={availableTokens} onJoin={handleJoinGame} />)}
+                    </div> : <p className="home-empty-state">{tab.empty}</p>}
+                </section>)}
+            </>}
+                </section>
+
             </div>
         </main>
         </DashboardShell>

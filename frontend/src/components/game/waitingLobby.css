@@ -6,6 +6,7 @@
 .waiting-lobby__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .waiting-lobby__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: start; }
 .waiting-lobby__side { display: grid; gap: 24px; min-width: 0; }
+.waiting-lobby__main { display: grid; gap: 24px; min-width: 0; }
 .waiting-lobby .waiting-lobby__card { min-width: 0; padding: 24px; margin: 0; border: 1px solid var(--app-border); border-top: 3px solid var(--app-gold); border-radius: 12px; background: var(--app-surface); color: var(--app-ink); box-shadow: var(--app-shadow); }
 .waiting-lobby__card h2 { font-size: 1.3rem; margin: 0 0 20px; }
 .waiting-lobby__players { list-style: none; margin: 0; padding: 0; }

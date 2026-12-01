@@ -44,6 +44,8 @@ class Game(models.Model):
     )
 
     is_public = models.BooleanField(default=True)
+    gunboat = models.BooleanField(default=False)
+    country_draft = models.BooleanField(default=False)
     invite_code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     token_stake = models.PositiveIntegerField(default=100, choices=STAKE_CHOICES)
     scoring = models.CharField(max_length=8, default="dss", choices=SCORING_CHOICES)
@@ -110,6 +112,7 @@ class GamePlayer(models.Model):
         null=True,
         blank=True,
     )
+    country_preferences = models.JSONField(null=True, blank=True, default=None)
 
     joined_at = models.DateTimeField(
         auto_now_add=True,

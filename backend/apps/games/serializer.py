@@ -15,6 +15,12 @@ from apps.games.models import (
 
 
 class GamePlayerSerializer(serializers.ModelSerializer):
+    preferences_submitted = serializers.SerializerMethodField()
+
+    def get_preferences_submitted(self, player):
+        from .services.country_draft import valid_preferences
+        return valid_preferences(player.country_preferences)
+
     token_stake = serializers.IntegerField(source="token_reservation.amount", read_only=True, default=None)
     token_status = serializers.CharField(source="token_reservation.status", read_only=True, default=None)
     token_payout = serializers.IntegerField(source="token_reservation.payout", read_only=True, default=None)
@@ -36,7 +42,7 @@ class GamePlayerSerializer(serializers.ModelSerializer):
             "country",
             "country_name",
             "joined_at",
-            "token_stake", "token_status", "token_payout",
+            "token_stake", "token_status", "token_payout", "preferences_submitted",
         )
 
 
@@ -187,8 +193,11 @@ class GameSerializer(serializers.ModelSerializer):
     def to_representation(self, instance):
         data = super().to_representation(instance)
         request = self.context.get("request")
-        if request and request.user.is_authenticated and instance.players.filter(user=request.user).exists():
+        membership = instance.players.filter(user=request.user).first() if request and request.user.is_authenticated else None
+        if membership:
             data["invite_code"] = str(instance.invite_code)
+            if instance.country_draft and instance.status == "waiting":
+                data["country_preferences"] = membership.country_preferences
             data["manual_resolve_allowed"] = bool(
                 settings.ALLOW_MANUAL_PHASE_RESOLVE and instance.creator_id == request.user.id
                 and instance.status == "active" and data["current_phase"]
@@ -238,6 +247,7 @@ class GameSerializer(serializers.ModelSerializer):
             "turn_duration_minutes",
             "max_players",
             "is_public",
+            "gunboat", "country_draft",
             "token_stake", "scoring", "token_pot", "tokens_settled_at",
             "token_pot_remaining", "waiting_expires_at", "inactive_phase_count", "termination_reason",
             "movement_duration_minutes",
@@ -299,7 +309,7 @@ class PublicGameSerializer(serializers.ModelSerializer):
         model = Game
         fields = ("id", "name", "creator", "status", "players", "max_players", "is_public",
                   "movement_duration_minutes", "retreat_duration_minutes", "adjustment_duration_minutes",
-                  "token_stake", "scoring", "token_pot")
+                  "token_stake", "scoring", "token_pot", "gunboat", "country_draft")
 
 
 class JoinByCodeSerializer(serializers.Serializer):
