@@ -72,10 +72,52 @@
 .dashboard-shell .home-action-panel:first-child summary { color: var(--app-burgundy); }
 .dashboard-shell .dashboard-create-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .dashboard-shell .dashboard-create-form > div { margin: 0; }
-.dashboard-shell .dashboard-create-form label { display: block; margin-bottom: 6px; }
+.dashboard-shell .dashboard-create-form > div > label { display: block; margin-bottom: 6px; }
 .dashboard-shell .dashboard-create-form br { display: none; }
 .dashboard-shell .home-action-panel input:not([type="checkbox"]), .dashboard-shell .home-action-panel select { min-height: 44px; background: #fffcf7; color: var(--app-ink); border: 1px solid #938c80; border-radius: 5px; padding: 9px; font: inherit; }
-.dashboard-shell .dashboard-create-form input, .dashboard-shell .dashboard-create-form select { width: 100%; }
+.dashboard-shell .dashboard-create-form input:not([type="checkbox"]), .dashboard-shell .dashboard-create-form select { width: 100%; }
+.dashboard-shell .home-action-panel select {
+  appearance: none;
+  min-width: 0;
+  border-color: #b4a58c;
+  border-radius: 7px;
+  padding: 10px 38px 10px 12px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--app-gold) 50%), linear-gradient(135deg, var(--app-gold) 50%, transparent 50%);
+  background-position: calc(100% - 19px) 50%, calc(100% - 13px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.dashboard-shell .home-action-panel select:hover { border-color: var(--app-gold); }
+.dashboard-shell .home-action-panel select:focus-visible { border-color: var(--app-gold); }
+.dashboard-shell .home-action-panel select option { background: #fffcf7; color: var(--app-ink); }
+.dashboard-shell .home-action-panel select option:disabled { color: var(--app-muted); }
+/* Enhance desktop pickers without replacing native selection and keyboard handling. */
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    .dashboard-shell .home-action-panel select,
+    .dashboard-shell .home-action-panel select::picker(select) { appearance: base-select; }
+    .dashboard-shell .home-action-panel select { background-image: none; padding: 10px 12px; gap: 12px; }
+    .dashboard-shell .home-action-panel select::picker-icon { color: var(--app-gold); }
+    .dashboard-shell .home-action-panel select::picker(select) {
+      margin-block: 6px;
+      max-height: min(20rem, 60vh);
+      max-width: calc(100vw - 24px);
+      padding: 4px;
+      border: 1px solid var(--app-gold);
+      border-radius: 8px;
+      background: #fffcf7;
+      color: var(--app-ink);
+      box-shadow: 0 10px 24px #1118202e;
+      font: inherit;
+    }
+    .dashboard-shell .home-action-panel select option { min-height: 40px; padding: 9px 10px; border-radius: 4px; white-space: normal; }
+    .dashboard-shell .home-action-panel select option:enabled { cursor: pointer; }
+    .dashboard-shell .home-action-panel select option:enabled:is(:hover, :focus-visible) { background: var(--app-surface-muted); outline-offset: -3px; }
+    .dashboard-shell .home-action-panel select option:checked { background: var(--app-burgundy); color: #fffaf3; }
+    .dashboard-shell .home-action-panel select option::checkmark { color: currentColor; margin-inline-start: auto; order: 1; }
+  }
+}
 .dashboard-shell .home-action-panel form:not(.dashboard-create-form) button { margin: 8px 0; }
 .dashboard-shell .home-feedback [role] { padding: 16px; border-radius: 8px; }
 .dashboard-shell .home-feedback [role="alert"] { color: #69202a; background: #f7e6e5; border: 1px solid #c98f95; }
@@ -116,10 +158,34 @@
 .dashboard-shell .dashboard-quick-actions .dashboard-create-form { grid-template-columns: minmax(0, 1fr); }
 .dashboard-shell .dashboard-quick-actions input:not([type="checkbox"]) { width: 100%; min-width: 0; }
 .dashboard-shell .dashboard-quick-actions fieldset { min-width: 0; }
-.game-mode-options { margin: 0; border: 1px solid var(--app-border); border-radius: 5px; padding: 8px; font-size: .8rem; }
-.game-mode-options label { display: flex; align-items: flex-start; gap: 6px; margin: 6px 0; }
-.game-mode-options input { flex-shrink: 0; margin-top: 5px; }
-.game-mode-options small { display: block; line-height: 1.4; }
+.dashboard-shell .game-mode-options { margin: 0; border: 1px solid var(--app-border); border-radius: 7px; padding: 8px 10px 12px; font-size: .85rem; }
+.dashboard-shell .game-mode-options legend { padding-inline: 5px; color: var(--app-muted); }
+.dashboard-shell .game-mode-options label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 2px 0; line-height: 1.4; cursor: pointer; }
+.dashboard-shell .game-mode-options input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--app-gold);
+  border-radius: 5px;
+  background: #fffcf7;
+  accent-color: var(--app-burgundy);
+  cursor: pointer;
+}
+.dashboard-shell .game-mode-options input[type="checkbox"]::before { content: ""; width: 5px; height: 10px; border: solid #fffaf3; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); visibility: hidden; }
+.dashboard-shell .game-mode-options input[type="checkbox"]:checked { border-color: var(--app-burgundy); background: var(--app-burgundy); }
+.dashboard-shell .game-mode-options input[type="checkbox"]:checked::before { visibility: visible; }
+.dashboard-shell .game-mode-options label:hover input { border-color: var(--app-burgundy); }
+.dashboard-shell .game-mode-options small { display: block; margin-top: 8px; color: var(--app-muted); line-height: 1.5; }
+@media (forced-colors: active) {
+  .dashboard-shell .game-mode-options input[type="checkbox"] { appearance: auto; }
+  .dashboard-shell .game-mode-options input[type="checkbox"]::before { display: none; }
+  .dashboard-shell .home-action-panel select { appearance: auto; background-image: none; }
+  .dashboard-shell .home-action-panel select::picker(select) { appearance: auto; }
+}
 @media (max-width: 980px) {
   .dashboard-shell .dashboard-main-grid { --card-columns: 2; }
 }
