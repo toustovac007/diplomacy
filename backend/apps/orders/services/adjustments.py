@@ -4,6 +4,7 @@ from apps.games.models import (
     Unit,
 )
 from apps.maps.models import Province
+from apps.maps.definitions.standard import RULES as STANDARD_RULES
 
 from collections import deque
 
@@ -103,9 +104,8 @@ def can_build_unit(
         return False
 
     # Musí jít o domácí centrum daného státu.
-    if (
-        province.home_country is None
-        or province.home_country.code != player.country
+    if not STANDARD_RULES.can_build_at(
+        player.country, province.home_country.code if province.home_country else None,
     ):
         return False
 

@@ -1,0 +1,4 @@
+# Preserve the exact pinned source bytes used by each SHA-256 manifest on every OS.
+*/upstream/** -text
+*/upstream-engine-install.php -text
+*/AGPL-3.0.txt -text

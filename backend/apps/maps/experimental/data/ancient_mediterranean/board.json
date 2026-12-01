@@ -1,0 +1,2566 @@
+{
+  "format_version": 1,
+  "map": {
+    "key": "ancient_mediterranean",
+    "name": "The Ancient Mediterranean",
+    "countries": [
+      [
+        "carthage",
+        "Carthage"
+      ],
+      [
+        "egypt",
+        "Egypt"
+      ],
+      [
+        "greece",
+        "Greece"
+      ],
+      [
+        "persia",
+        "Persia"
+      ],
+      [
+        "rome",
+        "Rome"
+      ]
+    ],
+    "provinces": [
+      [
+        "lusitania",
+        "Lusitania",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "tarraconensis",
+        "Tarraconensis",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "saguntum",
+        "Saguntum",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "gaul",
+        "Gaul",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "massilia",
+        "Massilia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "rhaetia",
+        "Rhaetia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "etruria",
+        "Etruria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "venetia",
+        "Venetia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "roma",
+        "Roma",
+        "coastal",
+        true,
+        "rome"
+      ],
+      [
+        "ravenna",
+        "Ravenna",
+        "coastal",
+        true,
+        "rome"
+      ],
+      [
+        "neapolis",
+        "Neapolis",
+        "coastal",
+        true,
+        "rome"
+      ],
+      [
+        "apulia",
+        "Apulia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "vindobona",
+        "Vindobona",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "dalmatia",
+        "Dalmatia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "illyria",
+        "Illyria",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "sarmatia",
+        "Sarmatia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "dacia",
+        "Dacia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "chersonesus",
+        "Chersonesus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "epirus",
+        "Epirus",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "macedonia",
+        "Macedonia",
+        "coastal",
+        true,
+        "greece"
+      ],
+      [
+        "athens",
+        "Athens",
+        "coastal",
+        true,
+        "greece"
+      ],
+      [
+        "sparta",
+        "Sparta",
+        "coastal",
+        true,
+        "greece"
+      ],
+      [
+        "byzantium",
+        "Byzantium",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "bithynia",
+        "Bithynia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "sinope",
+        "Sinope",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "miletus",
+        "Miletus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "galatia",
+        "Galatia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "isauria",
+        "Isauria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "cappadocia",
+        "Cappadocia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "armenia",
+        "Armenia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "antioch",
+        "Antioch",
+        "coastal",
+        true,
+        "persia"
+      ],
+      [
+        "damascus",
+        "Damascus",
+        "inland",
+        true,
+        "persia"
+      ],
+      [
+        "sidon",
+        "Sidon",
+        "coastal",
+        true,
+        "persia"
+      ],
+      [
+        "tyre",
+        "Tyre",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "arabia",
+        "Arabia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "jerusalem",
+        "Jerusalem",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "petra",
+        "Petra",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "nabatea",
+        "Nabatea",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "sinai",
+        "Sinai",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "thebes",
+        "Thebes",
+        "coastal",
+        true,
+        "egypt"
+      ],
+      [
+        "bayuda",
+        "Bayuda",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "memphis",
+        "Memphis",
+        "coastal",
+        true,
+        "egypt"
+      ],
+      [
+        "alexandria",
+        "Alexandria",
+        "coastal",
+        true,
+        "egypt"
+      ],
+      [
+        "cyrene",
+        "Cyrene",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "marmarica",
+        "Marmarica",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "leptis",
+        "Leptis",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "phazania",
+        "Phazania",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "sahara",
+        "Sahara",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "numidia",
+        "Numidia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "thapsus",
+        "Thapsus",
+        "coastal",
+        true,
+        "carthage"
+      ],
+      [
+        "carthage",
+        "Carthage",
+        "coastal",
+        true,
+        "carthage"
+      ],
+      [
+        "cirta",
+        "Cirta",
+        "inland",
+        true,
+        "carthage"
+      ],
+      [
+        "mauretania",
+        "Mauretania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "baleares",
+        "Baleares",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "sardinia",
+        "Sardinia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "corsica",
+        "Corsica",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "sicilia",
+        "Sicilia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "crete",
+        "Crete",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "cyprus",
+        "Cyprus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "iberian_sea",
+        "Iberian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "berber_sea",
+        "Berber Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ligurian_sea",
+        "Ligurian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "tyrrhenean_sea",
+        "Tyrrhenean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "punic_sea",
+        "Punic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "gulf_of_tacape",
+        "Gulf of Tacape",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ausonian_sea",
+        "Ausonian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "adriatic_sea",
+        "Adriatic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ionian_sea",
+        "Ionian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "messenian_sea",
+        "Messenian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "libyan_sea",
+        "Libyan Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "gulf_of_syrtis",
+        "Gulf of Syrtis",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "aegean_sea",
+        "Aegean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "black_sea",
+        "Black Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "egyptian_sea",
+        "Egyptian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "minoan_sea",
+        "Minoan Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "cilician_strait",
+        "Cilician Strait",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "syrian_sea",
+        "Syrian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "gulf_of_pelusium",
+        "Gulf of Pelusium",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "red_sea",
+        "Red Sea",
+        "sea",
+        false,
+        null
+      ]
+    ],
+    "coasts": [],
+    "edges": [
+      [
+        "adriatic_sea",
+        "apulia",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "dalmatia",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "epirus",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "ravenna",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "venetia",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "athens",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "byzantium",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "crete",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "macedonia",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "messenian_sea",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "miletus",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "minoan_sea",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "sparta",
+        "F"
+      ],
+      [
+        "alexandria",
+        "cyrene",
+        "AF"
+      ],
+      [
+        "alexandria",
+        "egyptian_sea",
+        "F"
+      ],
+      [
+        "alexandria",
+        "gulf_of_pelusium",
+        "F"
+      ],
+      [
+        "alexandria",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "alexandria",
+        "memphis",
+        "AF"
+      ],
+      [
+        "alexandria",
+        "sinai",
+        "AF"
+      ],
+      [
+        "alexandria",
+        "thebes",
+        "AF"
+      ],
+      [
+        "antioch",
+        "cappadocia",
+        "AF"
+      ],
+      [
+        "antioch",
+        "cilician_strait",
+        "F"
+      ],
+      [
+        "antioch",
+        "damascus",
+        "A"
+      ],
+      [
+        "antioch",
+        "sidon",
+        "AF"
+      ],
+      [
+        "apulia",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "apulia",
+        "neapolis",
+        "AF"
+      ],
+      [
+        "apulia",
+        "ravenna",
+        "AF"
+      ],
+      [
+        "apulia",
+        "roma",
+        "A"
+      ],
+      [
+        "arabia",
+        "damascus",
+        "A"
+      ],
+      [
+        "arabia",
+        "jerusalem",
+        "A"
+      ],
+      [
+        "arabia",
+        "nabatea",
+        "A"
+      ],
+      [
+        "arabia",
+        "sidon",
+        "A"
+      ],
+      [
+        "arabia",
+        "tyre",
+        "A"
+      ],
+      [
+        "armenia",
+        "cappadocia",
+        "A"
+      ],
+      [
+        "armenia",
+        "chersonesus",
+        "A"
+      ],
+      [
+        "armenia",
+        "damascus",
+        "A"
+      ],
+      [
+        "armenia",
+        "sinope",
+        "A"
+      ],
+      [
+        "athens",
+        "epirus",
+        "AF"
+      ],
+      [
+        "athens",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "athens",
+        "macedonia",
+        "AF"
+      ],
+      [
+        "athens",
+        "sparta",
+        "AF"
+      ],
+      [
+        "ausonian_sea",
+        "gulf_of_tacape",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "messenian_sea",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "neapolis",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "punic_sea",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "sicilia",
+        "F"
+      ],
+      [
+        "ausonian_sea",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "baleares",
+        "berber_sea",
+        "F"
+      ],
+      [
+        "baleares",
+        "ligurian_sea",
+        "F"
+      ],
+      [
+        "baleares",
+        "saguntum",
+        "F"
+      ],
+      [
+        "baleares",
+        "tarraconensis",
+        "F"
+      ],
+      [
+        "bayuda",
+        "marmarica",
+        "A"
+      ],
+      [
+        "bayuda",
+        "memphis",
+        "AF"
+      ],
+      [
+        "bayuda",
+        "phazania",
+        "A"
+      ],
+      [
+        "bayuda",
+        "sahara",
+        "A"
+      ],
+      [
+        "bayuda",
+        "thebes",
+        "AF"
+      ],
+      [
+        "berber_sea",
+        "carthage",
+        "F"
+      ],
+      [
+        "berber_sea",
+        "iberian_sea",
+        "F"
+      ],
+      [
+        "berber_sea",
+        "ligurian_sea",
+        "F"
+      ],
+      [
+        "berber_sea",
+        "mauretania",
+        "F"
+      ],
+      [
+        "berber_sea",
+        "punic_sea",
+        "F"
+      ],
+      [
+        "berber_sea",
+        "saguntum",
+        "F"
+      ],
+      [
+        "berber_sea",
+        "sardinia",
+        "F"
+      ],
+      [
+        "bithynia",
+        "black_sea",
+        "F"
+      ],
+      [
+        "bithynia",
+        "byzantium",
+        "AF"
+      ],
+      [
+        "bithynia",
+        "galatia",
+        "A"
+      ],
+      [
+        "bithynia",
+        "sinope",
+        "AF"
+      ],
+      [
+        "black_sea",
+        "byzantium",
+        "F"
+      ],
+      [
+        "black_sea",
+        "chersonesus",
+        "F"
+      ],
+      [
+        "black_sea",
+        "dacia",
+        "F"
+      ],
+      [
+        "black_sea",
+        "sinope",
+        "F"
+      ],
+      [
+        "byzantium",
+        "dacia",
+        "AF"
+      ],
+      [
+        "byzantium",
+        "galatia",
+        "A"
+      ],
+      [
+        "byzantium",
+        "macedonia",
+        "AF"
+      ],
+      [
+        "byzantium",
+        "miletus",
+        "AF"
+      ],
+      [
+        "cappadocia",
+        "cilician_strait",
+        "F"
+      ],
+      [
+        "cappadocia",
+        "damascus",
+        "A"
+      ],
+      [
+        "cappadocia",
+        "galatia",
+        "A"
+      ],
+      [
+        "cappadocia",
+        "isauria",
+        "AF"
+      ],
+      [
+        "cappadocia",
+        "sinope",
+        "A"
+      ],
+      [
+        "carthage",
+        "cirta",
+        "A"
+      ],
+      [
+        "carthage",
+        "mauretania",
+        "AF"
+      ],
+      [
+        "carthage",
+        "punic_sea",
+        "F"
+      ],
+      [
+        "carthage",
+        "thapsus",
+        "AF"
+      ],
+      [
+        "chersonesus",
+        "dacia",
+        "AF"
+      ],
+      [
+        "chersonesus",
+        "sarmatia",
+        "A"
+      ],
+      [
+        "chersonesus",
+        "sinope",
+        "AF"
+      ],
+      [
+        "cilician_strait",
+        "cyprus",
+        "F"
+      ],
+      [
+        "cilician_strait",
+        "egyptian_sea",
+        "F"
+      ],
+      [
+        "cilician_strait",
+        "isauria",
+        "F"
+      ],
+      [
+        "cilician_strait",
+        "miletus",
+        "F"
+      ],
+      [
+        "cilician_strait",
+        "minoan_sea",
+        "F"
+      ],
+      [
+        "cilician_strait",
+        "sidon",
+        "F"
+      ],
+      [
+        "cilician_strait",
+        "syrian_sea",
+        "F"
+      ],
+      [
+        "cirta",
+        "mauretania",
+        "A"
+      ],
+      [
+        "cirta",
+        "numidia",
+        "A"
+      ],
+      [
+        "cirta",
+        "phazania",
+        "A"
+      ],
+      [
+        "cirta",
+        "sahara",
+        "A"
+      ],
+      [
+        "cirta",
+        "thapsus",
+        "A"
+      ],
+      [
+        "corsica",
+        "ligurian_sea",
+        "F"
+      ],
+      [
+        "corsica",
+        "sardinia",
+        "AF"
+      ],
+      [
+        "corsica",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "crete",
+        "egyptian_sea",
+        "F"
+      ],
+      [
+        "crete",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "crete",
+        "messenian_sea",
+        "F"
+      ],
+      [
+        "crete",
+        "minoan_sea",
+        "F"
+      ],
+      [
+        "cyprus",
+        "egyptian_sea",
+        "F"
+      ],
+      [
+        "cyprus",
+        "syrian_sea",
+        "F"
+      ],
+      [
+        "cyrene",
+        "gulf_of_syrtis",
+        "F"
+      ],
+      [
+        "cyrene",
+        "leptis",
+        "AF"
+      ],
+      [
+        "cyrene",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "cyrene",
+        "marmarica",
+        "A"
+      ],
+      [
+        "cyrene",
+        "memphis",
+        "A"
+      ],
+      [
+        "dacia",
+        "illyria",
+        "A"
+      ],
+      [
+        "dacia",
+        "macedonia",
+        "A"
+      ],
+      [
+        "dacia",
+        "sarmatia",
+        "A"
+      ],
+      [
+        "dalmatia",
+        "epirus",
+        "AF"
+      ],
+      [
+        "dalmatia",
+        "illyria",
+        "A"
+      ],
+      [
+        "dalmatia",
+        "venetia",
+        "AF"
+      ],
+      [
+        "dalmatia",
+        "vindobona",
+        "A"
+      ],
+      [
+        "damascus",
+        "sidon",
+        "A"
+      ],
+      [
+        "egyptian_sea",
+        "gulf_of_pelusium",
+        "F"
+      ],
+      [
+        "egyptian_sea",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "egyptian_sea",
+        "minoan_sea",
+        "F"
+      ],
+      [
+        "egyptian_sea",
+        "syrian_sea",
+        "F"
+      ],
+      [
+        "epirus",
+        "illyria",
+        "A"
+      ],
+      [
+        "epirus",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "epirus",
+        "macedonia",
+        "A"
+      ],
+      [
+        "etruria",
+        "ligurian_sea",
+        "F"
+      ],
+      [
+        "etruria",
+        "massilia",
+        "AF"
+      ],
+      [
+        "etruria",
+        "ravenna",
+        "A"
+      ],
+      [
+        "etruria",
+        "rhaetia",
+        "A"
+      ],
+      [
+        "etruria",
+        "roma",
+        "AF"
+      ],
+      [
+        "etruria",
+        "venetia",
+        "A"
+      ],
+      [
+        "galatia",
+        "isauria",
+        "A"
+      ],
+      [
+        "galatia",
+        "miletus",
+        "A"
+      ],
+      [
+        "galatia",
+        "sinope",
+        "A"
+      ],
+      [
+        "gaul",
+        "lusitania",
+        "A"
+      ],
+      [
+        "gaul",
+        "massilia",
+        "A"
+      ],
+      [
+        "gaul",
+        "rhaetia",
+        "A"
+      ],
+      [
+        "gaul",
+        "tarraconensis",
+        "A"
+      ],
+      [
+        "gulf_of_pelusium",
+        "jerusalem",
+        "F"
+      ],
+      [
+        "gulf_of_pelusium",
+        "sinai",
+        "F"
+      ],
+      [
+        "gulf_of_pelusium",
+        "syrian_sea",
+        "F"
+      ],
+      [
+        "gulf_of_pelusium",
+        "thebes",
+        "F"
+      ],
+      [
+        "gulf_of_syrtis",
+        "gulf_of_tacape",
+        "F"
+      ],
+      [
+        "gulf_of_syrtis",
+        "leptis",
+        "F"
+      ],
+      [
+        "gulf_of_syrtis",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "gulf_of_tacape",
+        "leptis",
+        "F"
+      ],
+      [
+        "gulf_of_tacape",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "gulf_of_tacape",
+        "messenian_sea",
+        "F"
+      ],
+      [
+        "gulf_of_tacape",
+        "numidia",
+        "F"
+      ],
+      [
+        "gulf_of_tacape",
+        "punic_sea",
+        "F"
+      ],
+      [
+        "gulf_of_tacape",
+        "thapsus",
+        "F"
+      ],
+      [
+        "iberian_sea",
+        "mauretania",
+        "F"
+      ],
+      [
+        "iberian_sea",
+        "saguntum",
+        "F"
+      ],
+      [
+        "illyria",
+        "macedonia",
+        "A"
+      ],
+      [
+        "illyria",
+        "sarmatia",
+        "A"
+      ],
+      [
+        "illyria",
+        "vindobona",
+        "A"
+      ],
+      [
+        "ionian_sea",
+        "messenian_sea",
+        "F"
+      ],
+      [
+        "ionian_sea",
+        "neapolis",
+        "F"
+      ],
+      [
+        "ionian_sea",
+        "sparta",
+        "F"
+      ],
+      [
+        "isauria",
+        "miletus",
+        "AF"
+      ],
+      [
+        "jerusalem",
+        "nabatea",
+        "A"
+      ],
+      [
+        "jerusalem",
+        "petra",
+        "A"
+      ],
+      [
+        "jerusalem",
+        "sinai",
+        "AF"
+      ],
+      [
+        "jerusalem",
+        "syrian_sea",
+        "F"
+      ],
+      [
+        "jerusalem",
+        "tyre",
+        "AF"
+      ],
+      [
+        "leptis",
+        "marmarica",
+        "A"
+      ],
+      [
+        "leptis",
+        "numidia",
+        "AF"
+      ],
+      [
+        "leptis",
+        "phazania",
+        "A"
+      ],
+      [
+        "libyan_sea",
+        "messenian_sea",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "massilia",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "roma",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "sardinia",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "tarraconensis",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "lusitania",
+        "saguntum",
+        "A"
+      ],
+      [
+        "lusitania",
+        "tarraconensis",
+        "A"
+      ],
+      [
+        "marmarica",
+        "memphis",
+        "A"
+      ],
+      [
+        "marmarica",
+        "phazania",
+        "A"
+      ],
+      [
+        "massilia",
+        "rhaetia",
+        "A"
+      ],
+      [
+        "massilia",
+        "tarraconensis",
+        "AF"
+      ],
+      [
+        "mauretania",
+        "saguntum",
+        "AF"
+      ],
+      [
+        "mauretania",
+        "sahara",
+        "A"
+      ],
+      [
+        "memphis",
+        "thebes",
+        "AF"
+      ],
+      [
+        "messenian_sea",
+        "sparta",
+        "F"
+      ],
+      [
+        "miletus",
+        "minoan_sea",
+        "F"
+      ],
+      [
+        "nabatea",
+        "petra",
+        "AF"
+      ],
+      [
+        "nabatea",
+        "red_sea",
+        "F"
+      ],
+      [
+        "neapolis",
+        "roma",
+        "AF"
+      ],
+      [
+        "neapolis",
+        "sicilia",
+        "AF"
+      ],
+      [
+        "neapolis",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "numidia",
+        "phazania",
+        "A"
+      ],
+      [
+        "numidia",
+        "thapsus",
+        "AF"
+      ],
+      [
+        "petra",
+        "red_sea",
+        "F"
+      ],
+      [
+        "petra",
+        "sinai",
+        "AF"
+      ],
+      [
+        "phazania",
+        "sahara",
+        "A"
+      ],
+      [
+        "punic_sea",
+        "sardinia",
+        "F"
+      ],
+      [
+        "punic_sea",
+        "sicilia",
+        "F"
+      ],
+      [
+        "punic_sea",
+        "thapsus",
+        "F"
+      ],
+      [
+        "punic_sea",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "ravenna",
+        "roma",
+        "A"
+      ],
+      [
+        "ravenna",
+        "venetia",
+        "AF"
+      ],
+      [
+        "red_sea",
+        "sinai",
+        "F"
+      ],
+      [
+        "red_sea",
+        "thebes",
+        "F"
+      ],
+      [
+        "rhaetia",
+        "sarmatia",
+        "A"
+      ],
+      [
+        "rhaetia",
+        "venetia",
+        "A"
+      ],
+      [
+        "rhaetia",
+        "vindobona",
+        "A"
+      ],
+      [
+        "roma",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "saguntum",
+        "tarraconensis",
+        "AF"
+      ],
+      [
+        "sardinia",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "sarmatia",
+        "vindobona",
+        "A"
+      ],
+      [
+        "sicilia",
+        "tyrrhenean_sea",
+        "F"
+      ],
+      [
+        "sidon",
+        "syrian_sea",
+        "F"
+      ],
+      [
+        "sidon",
+        "tyre",
+        "AF"
+      ],
+      [
+        "sinai",
+        "thebes",
+        "AF"
+      ],
+      [
+        "syrian_sea",
+        "tyre",
+        "F"
+      ],
+      [
+        "venetia",
+        "vindobona",
+        "A"
+      ]
+    ],
+    "starting_units": [
+      [
+        "carthage",
+        "fleet",
+        "thapsus",
+        null
+      ],
+      [
+        "carthage",
+        "army",
+        "cirta",
+        null
+      ],
+      [
+        "carthage",
+        "army",
+        "carthage",
+        null
+      ],
+      [
+        "egypt",
+        "fleet",
+        "alexandria",
+        null
+      ],
+      [
+        "egypt",
+        "army",
+        "memphis",
+        null
+      ],
+      [
+        "egypt",
+        "army",
+        "thebes",
+        null
+      ],
+      [
+        "greece",
+        "fleet",
+        "sparta",
+        null
+      ],
+      [
+        "greece",
+        "army",
+        "athens",
+        null
+      ],
+      [
+        "greece",
+        "army",
+        "macedonia",
+        null
+      ],
+      [
+        "persia",
+        "fleet",
+        "sidon",
+        null
+      ],
+      [
+        "persia",
+        "army",
+        "antioch",
+        null
+      ],
+      [
+        "persia",
+        "army",
+        "damascus",
+        null
+      ],
+      [
+        "rome",
+        "fleet",
+        "neapolis",
+        null
+      ],
+      [
+        "rome",
+        "army",
+        "roma",
+        null
+      ],
+      [
+        "rome",
+        "army",
+        "ravenna",
+        null
+      ]
+    ],
+    "rules": {
+      "solo_centers": 18,
+      "build_anywhere": false,
+      "neutral_armies": false,
+      "transform_units": false
+    },
+    "initial_year": 1,
+    "initial_owners": [
+      [
+        "roma",
+        "rome"
+      ],
+      [
+        "ravenna",
+        "rome"
+      ],
+      [
+        "neapolis",
+        "rome"
+      ],
+      [
+        "macedonia",
+        "greece"
+      ],
+      [
+        "athens",
+        "greece"
+      ],
+      [
+        "sparta",
+        "greece"
+      ],
+      [
+        "antioch",
+        "persia"
+      ],
+      [
+        "damascus",
+        "persia"
+      ],
+      [
+        "sidon",
+        "persia"
+      ],
+      [
+        "thebes",
+        "egypt"
+      ],
+      [
+        "memphis",
+        "egypt"
+      ],
+      [
+        "alexandria",
+        "egypt"
+      ],
+      [
+        "thapsus",
+        "carthage"
+      ],
+      [
+        "carthage",
+        "carthage"
+      ],
+      [
+        "cirta",
+        "carthage"
+      ]
+    ]
+  },
+  "geometry": {
+    "positions": {
+      "lusitania": [
+        40,
+        280,
+        20,
+        135
+      ],
+      "tarraconensis": [
+        165,
+        280,
+        80,
+        130
+      ],
+      "saguntum": [
+        75,
+        380,
+        65,
+        177
+      ],
+      "gaul": [
+        250,
+        120,
+        120,
+        45
+      ],
+      "massilia": [
+        327,
+        182,
+        165,
+        93
+      ],
+      "rhaetia": [
+        440,
+        80,
+        205,
+        45
+      ],
+      "etruria": [
+        405,
+        165,
+        190,
+        85
+      ],
+      "venetia": [
+        470,
+        130,
+        233,
+        65
+      ],
+      "roma": [
+        475,
+        248,
+        216,
+        110
+      ],
+      "ravenna": [
+        481,
+        190,
+        239,
+        105
+      ],
+      "neapolis": [
+        566,
+        322,
+        280,
+        172
+      ],
+      "apulia": [
+        560,
+        271,
+        264,
+        132
+      ],
+      "vindobona": [
+        530,
+        80,
+        258,
+        47
+      ],
+      "dalmatia": [
+        594,
+        200,
+        280,
+        95
+      ],
+      "illyria": [
+        710,
+        227,
+        323,
+        98
+      ],
+      "sarmatia": [
+        685,
+        65,
+        320,
+        25
+      ],
+      "dacia": [
+        800,
+        187,
+        385,
+        90
+      ],
+      "chersonesus": [
+        990,
+        58,
+        452,
+        42
+      ],
+      "epirus": [
+        695,
+        335,
+        330,
+        165
+      ],
+      "macedonia": [
+        760,
+        295,
+        370,
+        155
+      ],
+      "athens": [
+        750,
+        373,
+        355,
+        174
+      ],
+      "sparta": [
+        757,
+        423,
+        365,
+        202
+      ],
+      "byzantium": [
+        905,
+        315,
+        415,
+        159
+      ],
+      "bithynia": [
+        990,
+        257,
+        457,
+        129
+      ],
+      "sinope": [
+        1095,
+        248,
+        527,
+        111
+      ],
+      "miletus": [
+        920,
+        390,
+        430,
+        192
+      ],
+      "galatia": [
+        1010,
+        322,
+        470,
+        150
+      ],
+      "isauria": [
+        1025,
+        392,
+        485,
+        196
+      ],
+      "cappadocia": [
+        1100,
+        340,
+        520,
+        164
+      ],
+      "armenia": [
+        1240,
+        270,
+        580,
+        135
+      ],
+      "antioch": [
+        1160,
+        400,
+        547,
+        185
+      ],
+      "damascus": [
+        1250,
+        390,
+        585,
+        195
+      ],
+      "sidon": [
+        1162,
+        451,
+        555,
+        220
+      ],
+      "tyre": [
+        1163,
+        503,
+        550,
+        235
+      ],
+      "arabia": [
+        1230,
+        514,
+        585,
+        240
+      ],
+      "jerusalem": [
+        1145,
+        560,
+        540,
+        274
+      ],
+      "petra": [
+        1168,
+        632,
+        550,
+        311
+      ],
+      "nabatea": [
+        1240,
+        650,
+        585,
+        310
+      ],
+      "sinai": [
+        1105,
+        600,
+        520,
+        282
+      ],
+      "thebes": [
+        1107,
+        720,
+        525,
+        350
+      ],
+      "bayuda": [
+        860,
+        780,
+        420,
+        365
+      ],
+      "memphis": [
+        960,
+        715,
+        460,
+        328
+      ],
+      "alexandria": [
+        940,
+        630,
+        440,
+        295
+      ],
+      "cyrene": [
+        760,
+        630,
+        365,
+        293
+      ],
+      "marmarica": [
+        730,
+        730,
+        355,
+        335
+      ],
+      "leptis": [
+        530,
+        638,
+        270,
+        310
+      ],
+      "phazania": [
+        480,
+        680,
+        245,
+        330
+      ],
+      "sahara": [
+        260,
+        650,
+        135,
+        298
+      ],
+      "numidia": [
+        428,
+        590,
+        205,
+        274
+      ],
+      "thapsus": [
+        400,
+        525,
+        187,
+        245
+      ],
+      "carthage": [
+        365,
+        460,
+        175,
+        215
+      ],
+      "cirta": [
+        312,
+        532,
+        148,
+        255
+      ],
+      "mauretania": [
+        125,
+        525,
+        70,
+        245
+      ],
+      "baleares": [
+        252,
+        335,
+        111,
+        155
+      ],
+      "sardinia": [
+        398,
+        340,
+        188,
+        155
+      ],
+      "corsica": [
+        400,
+        270,
+        190,
+        125
+      ],
+      "sicilia": [
+        530,
+        422,
+        250,
+        197
+      ],
+      "crete": [
+        835,
+        493,
+        394,
+        233
+      ],
+      "cyprus": [
+        1045,
+        481,
+        492,
+        229
+      ],
+      "iberian_sea": [
+        145,
+        440,
+        78,
+        210
+      ],
+      "berber_sea": [
+        275,
+        395,
+        140,
+        175
+      ],
+      "ligurian_sea": [
+        340,
+        255,
+        170,
+        120
+      ],
+      "tyrrhenean_sea": [
+        490,
+        330,
+        240,
+        170
+      ],
+      "punic_sea": [
+        420,
+        405,
+        220,
+        210
+      ],
+      "gulf_of_tacape": [
+        530,
+        550,
+        250,
+        275
+      ],
+      "ausonian_sea": [
+        590,
+        475,
+        280,
+        215
+      ],
+      "adriatic_sea": [
+        575,
+        249,
+        260,
+        110
+      ],
+      "ionian_sea": [
+        650,
+        380,
+        307,
+        172
+      ],
+      "messenian_sea": [
+        720,
+        475,
+        335,
+        217
+      ],
+      "libyan_sea": [
+        750,
+        550,
+        330,
+        260
+      ],
+      "gulf_of_syrtis": [
+        660,
+        620,
+        315,
+        310
+      ],
+      "aegean_sea": [
+        840,
+        430,
+        392,
+        193
+      ],
+      "black_sea": [
+        1000,
+        190,
+        445,
+        90
+      ],
+      "egyptian_sea": [
+        940,
+        550,
+        440,
+        255
+      ],
+      "minoan_sea": [
+        920,
+        465,
+        425,
+        226
+      ],
+      "cilician_strait": [
+        1085,
+        437,
+        510,
+        205
+      ],
+      "syrian_sea": [
+        1080,
+        510,
+        510,
+        235
+      ],
+      "gulf_of_pelusium": [
+        1060,
+        560,
+        512,
+        268
+      ],
+      "red_sea": [
+        1190,
+        745,
+        550,
+        340
+      ]
+    },
+    "initial_control": {
+      "lusitania": null,
+      "tarraconensis": null,
+      "saguntum": null,
+      "gaul": null,
+      "massilia": null,
+      "rhaetia": null,
+      "etruria": null,
+      "venetia": null,
+      "roma": "rome",
+      "ravenna": "rome",
+      "neapolis": "rome",
+      "apulia": null,
+      "vindobona": null,
+      "dalmatia": null,
+      "illyria": null,
+      "sarmatia": null,
+      "dacia": null,
+      "chersonesus": null,
+      "epirus": null,
+      "macedonia": "greece",
+      "athens": "greece",
+      "sparta": "greece",
+      "byzantium": null,
+      "bithynia": null,
+      "sinope": null,
+      "miletus": null,
+      "galatia": null,
+      "isauria": null,
+      "cappadocia": null,
+      "armenia": null,
+      "antioch": "persia",
+      "damascus": "persia",
+      "sidon": "persia",
+      "tyre": null,
+      "arabia": null,
+      "jerusalem": null,
+      "petra": null,
+      "nabatea": null,
+      "sinai": null,
+      "thebes": "egypt",
+      "bayuda": null,
+      "memphis": "egypt",
+      "alexandria": "egypt",
+      "cyrene": null,
+      "marmarica": null,
+      "leptis": null,
+      "phazania": null,
+      "sahara": null,
+      "numidia": null,
+      "thapsus": "carthage",
+      "carthage": "carthage",
+      "cirta": "carthage",
+      "mauretania": null,
+      "baleares": null,
+      "sardinia": null,
+      "corsica": null,
+      "sicilia": null,
+      "crete": null,
+      "cyprus": null,
+      "iberian_sea": null,
+      "berber_sea": null,
+      "ligurian_sea": null,
+      "tyrrhenean_sea": null,
+      "punic_sea": null,
+      "gulf_of_tacape": null,
+      "ausonian_sea": null,
+      "adriatic_sea": null,
+      "ionian_sea": null,
+      "messenian_sea": null,
+      "libyan_sea": null,
+      "gulf_of_syrtis": null,
+      "aegean_sea": null,
+      "black_sea": null,
+      "egyptian_sea": null,
+      "minoan_sea": null,
+      "cilician_strait": null,
+      "syrian_sea": null,
+      "gulf_of_pelusium": null,
+      "red_sea": null
+    },
+    "source_ids": {
+      "lusitania": 1,
+      "tarraconensis": 2,
+      "saguntum": 3,
+      "gaul": 4,
+      "massilia": 5,
+      "rhaetia": 6,
+      "etruria": 7,
+      "venetia": 8,
+      "roma": 9,
+      "ravenna": 10,
+      "neapolis": 11,
+      "apulia": 12,
+      "vindobona": 13,
+      "dalmatia": 14,
+      "illyria": 15,
+      "sarmatia": 16,
+      "dacia": 17,
+      "chersonesus": 18,
+      "epirus": 19,
+      "macedonia": 20,
+      "athens": 21,
+      "sparta": 22,
+      "byzantium": 23,
+      "bithynia": 24,
+      "sinope": 25,
+      "miletus": 26,
+      "galatia": 27,
+      "isauria": 28,
+      "cappadocia": 29,
+      "armenia": 30,
+      "antioch": 31,
+      "damascus": 32,
+      "sidon": 33,
+      "tyre": 34,
+      "arabia": 35,
+      "jerusalem": 36,
+      "petra": 37,
+      "nabatea": 38,
+      "sinai": 39,
+      "thebes": 40,
+      "bayuda": 41,
+      "memphis": 42,
+      "alexandria": 43,
+      "cyrene": 44,
+      "marmarica": 45,
+      "leptis": 46,
+      "phazania": 47,
+      "sahara": 48,
+      "numidia": 49,
+      "thapsus": 50,
+      "carthage": 51,
+      "cirta": 52,
+      "mauretania": 53,
+      "baleares": 54,
+      "sardinia": 55,
+      "corsica": 56,
+      "sicilia": 57,
+      "crete": 58,
+      "cyprus": 59,
+      "iberian_sea": 60,
+      "berber_sea": 61,
+      "ligurian_sea": 62,
+      "tyrrhenean_sea": 63,
+      "punic_sea": 64,
+      "gulf_of_tacape": 65,
+      "ausonian_sea": 66,
+      "adriatic_sea": 67,
+      "ionian_sea": 68,
+      "messenian_sea": 69,
+      "libyan_sea": 70,
+      "gulf_of_syrtis": 71,
+      "aegean_sea": 72,
+      "black_sea": 73,
+      "egyptian_sea": 74,
+      "minoan_sea": 75,
+      "cilician_strait": 76,
+      "syrian_sea": 77,
+      "gulf_of_pelusium": 78,
+      "red_sea": 79
+    },
+    "decorations": [],
+    "raw_territories": 79,
+    "raw_borders": 222,
+    "country_colors": {
+      "neutral": [
+        226,
+        198,
+        158
+      ],
+      "carthage": [
+        121,
+        175,
+        198
+      ],
+      "egypt": [
+        234,
+        234,
+        175
+      ],
+      "greece": [
+        164,
+        196,
+        153
+      ],
+      "persia": [
+        168,
+        126,
+        159
+      ],
+      "rome": [
+        196,
+        143,
+        133
+      ]
+    },
+    "map_size": [
+      1300,
+      835
+    ],
+    "small_map_size": [
+      612,
+      393
+    ]
+  },
+  "provenance": {
+    "repository": "https://github.com/kestasjk/webDiplomacy",
+    "revision": "25fdcc7068510cef7e0a1ed4f3c9baaf9c86ba58",
+    "directory": "variants/AncMed",
+    "variant_version": "1.7",
+    "license": "AGPL-3.0-or-later",
+    "sha256": {
+      "upstream/classes/adjudicatorPreGame.php": "8c9cfc4385c3cd4ef8fd68455983f9c73603ff9737d1927048352d763f10e5fe",
+      "upstream/classes/drawMap.php": "680b78edf71ead23213bc8606b32338c3b09dbc4291632ff1433ccab515ef9ee",
+      "upstream/install.php": "05cbc4c2cf9c7b8f48819fafed78ccadaaec8969743c337dcf12046d729657b0",
+      "upstream/resources/darkMode/style.css": "bf556aa8574a7556512f2bcbafa08f5834159ce440e5d80e734179379b7e26e3",
+      "upstream/resources/map.png": "a20b38209f4ce111d8af58aed7d944a39936791ea071f1d608cd0af819eca395",
+      "upstream/resources/mapNames.png": "06c1a99a1eaf4a66ef26123f7ebf4b852792325beb81a560fc2dad4183b96553",
+      "upstream/resources/smallmap.png": "6be055f4533668414186c27afcffcdadb39063cb917d0d2fa394926c1a576ecd",
+      "upstream/resources/smallmapNames.png": "6caff79ae0494153cc6a6b5dc81de9cde9d335b89125cf0daa23535e08b0068d",
+      "upstream/resources/style.css": "84043278ede94517a5d0ccd90426ca1e03c5e3697fc3aaae631f2ee93f49b169",
+      "upstream/rules.html": "43b0260e8becbcb2a5f2b06f4b84e2da6185b7c5a80a6f77e293a1727636aeda",
+      "upstream/variant.php": "4cf2c41a0c4508744111eaafb5814673f20ef3df8d5a8f9884f202c273d27aab",
+      "AGPL-3.0.txt": "63aa2618c653c6130e18a8d83eaad7477cbe1a884b528926c2c1fab8802f08ef",
+      "upstream-engine-install.php": "6d6b7a520100607af4edfc18c738ab626e2cb7c0ff073114f428bc27f81f4fbe"
+    },
+    "code_version": null,
+    "author": "Don Hessong",
+    "adapter": "Oliver Auth"
+  }
+}

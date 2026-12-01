@@ -1,0 +1,4714 @@
+{
+  "format_version": 1,
+  "map": {
+    "key": "modern2",
+    "name": "Modern Diplomacy II",
+    "countries": [
+      [
+        "britain",
+        "Britain"
+      ],
+      [
+        "egypt",
+        "Egypt"
+      ],
+      [
+        "france",
+        "France"
+      ],
+      [
+        "germany",
+        "Germany"
+      ],
+      [
+        "italy",
+        "Italy"
+      ],
+      [
+        "poland",
+        "Poland"
+      ],
+      [
+        "russia",
+        "Russia"
+      ],
+      [
+        "spain",
+        "Spain"
+      ],
+      [
+        "turkey",
+        "Turkey"
+      ],
+      [
+        "ukraine",
+        "Ukraine"
+      ]
+    ],
+    "provinces": [
+      [
+        "adana",
+        "Adana",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "adriatic_sea",
+        "Adriatic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "aegean_sea",
+        "Aegean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "albania",
+        "Albania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "alexandria",
+        "Alexandria",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "algeria",
+        "Algeria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "alsace",
+        "Alsace",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "anatolia",
+        "Anatolia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "andalucia",
+        "Andalucia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ankara",
+        "Ankara",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "apulia",
+        "Apulia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "arabian_sea",
+        "Arabian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "arctic_ocean",
+        "Arctic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "armenia",
+        "Armenia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "aswan",
+        "Aswan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "austria",
+        "Austria",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "auvergne",
+        "Auvergne",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "azerbaijan",
+        "Azerbaijan",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "baltic_sea",
+        "Baltic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "barcelona",
+        "Barcelona",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "barents_sea",
+        "Barents Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "bay_of_biscay",
+        "Bay of Biscay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "belgium",
+        "Belgium",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "berlin",
+        "Berlin",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "bhm_sea",
+        "Bhm. Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "bielorussia",
+        "Bielorussia",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "bordeaux",
+        "Bordeaux",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "bosnia",
+        "Bosnia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "brittany",
+        "Brittany",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "bulgaria",
+        "Bulgaria",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "cairo",
+        "Cairo",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "caspian_sea",
+        "Caspian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "caucasus",
+        "Caucasus",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "central_russian_plateau",
+        "Central Russian Plateau",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "clyde",
+        "Clyde",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "croatia",
+        "Croatia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "czech_republic",
+        "Czech Republic",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "denmark",
+        "Denmark",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "donetsk",
+        "Donetsk",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "eastern_black_sea",
+        "Eastern Black Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "eastern_mediterranean",
+        "Eastern Mediterranean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "eastern_sahara",
+        "Eastern Sahara",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "edinburgh",
+        "Edinburgh",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "english_channel",
+        "English Channel",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "estonia",
+        "Estonia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "finland",
+        "Finland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "frankfurt",
+        "Frankfurt",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "gdansk",
+        "Gdansk",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "georgia",
+        "Georgia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "gibraltar",
+        "Gibraltar",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "gorky",
+        "Gorky",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "greece",
+        "Greece",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "gulf_of_bothnia",
+        "Gulf of Bothnia",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "gulf_of_lyon",
+        "Gulf of Lyon",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "hamburg",
+        "Hamburg",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "heligoland_bight",
+        "Heligoland Bight",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "holland",
+        "Holland",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "hungary",
+        "Hungary",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "iceland",
+        "Iceland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ionian_sea",
+        "Ionian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "iran",
+        "Iran",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "iraq",
+        "Iraq",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ireland",
+        "Ireland",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "irish_sea",
+        "Irish Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "israel",
+        "Israel",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "istanbul",
+        "Istanbul",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "izmir",
+        "Izmir",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "jordan",
+        "Jordan",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "kazakhstan",
+        "Kazakhstan",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "kharkov",
+        "Kharkov",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "kiev",
+        "Kiev",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "krakow",
+        "Krakow",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "lapland",
+        "Lapland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "latvia",
+        "Latvia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "libya",
+        "Libya",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "libyan_sea",
+        "Libyan Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ligurian_sea",
+        "Ligurian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "lithuania",
+        "Lithuania",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "liverpool",
+        "Liverpool",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "london",
+        "London",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "lyon",
+        "Lyon",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "macedonia",
+        "Macedonia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "madrid",
+        "Madrid",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "maltese_sea",
+        "Maltese Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "marseilles",
+        "Marseilles",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "mid_atlantic_ocean",
+        "Mid-Atlantic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "milan",
+        "Milan",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "moldavia",
+        "Moldavia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "monaco",
+        "Monaco",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "morocco",
+        "Morocco",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "moscow",
+        "Moscow",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "munich",
+        "Munich",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "murmansk",
+        "Murmansk",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "naples",
+        "Naples",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "navarra",
+        "Navarra",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "north_atlantic_ocean",
+        "North Atlantic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "north_sea",
+        "North Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "norway",
+        "Norway",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "norwegian_sea",
+        "Norwegian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "odessa",
+        "Odessa",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "paris",
+        "Paris",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "persian_gulf",
+        "Persian Gulf",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "picardy",
+        "Picardy",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "piedmont",
+        "Piedmont",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "podolia",
+        "Podolia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "portugal",
+        "Portugal",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "prussia",
+        "Prussia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "red_sea",
+        "Red Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "rome",
+        "Rome",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "rostov",
+        "Rostov",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ruhr",
+        "Ruhr",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "rumania",
+        "Rumania",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "saudi_arabia",
+        "Saudi Arabia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "saxony",
+        "Saxony",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "sea_of_gibraltar",
+        "Sea of Gibraltar",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "serbia",
+        "Serbia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "sevastopol",
+        "Sevastopol",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "seville",
+        "Seville",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "siberia",
+        "Siberia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "silecia",
+        "Silecia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "sinai_peninsula",
+        "Sinai Peninsula",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "skagerrak",
+        "Skagerrak",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "slovakia",
+        "Slovakia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "south_atlantic_ocean",
+        "South Atlantic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "st_petersburg",
+        "St. Petersburg",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "sweden",
+        "Sweden",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "switzerland",
+        "Switzerland",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "syria",
+        "Syria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "tunisia",
+        "Tunisia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "tuscany",
+        "Tuscany",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "tyrrhenian_sea",
+        "Tyrrhenian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "urals",
+        "Urals",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "venice",
+        "Venice",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "volga",
+        "Volga",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "wales",
+        "Wales",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "warsaw",
+        "Warsaw",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "western_black_sea",
+        "Western Black Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "western_mediterranean",
+        "Western Mediterranean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "western_sahara",
+        "Western Sahara",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "white_sea",
+        "White Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "yorkshire",
+        "Yorkshire",
+        "coastal",
+        false,
+        null
+      ]
+    ],
+    "coasts": [
+      [
+        "iran",
+        "nc"
+      ],
+      [
+        "iran",
+        "sc"
+      ]
+    ],
+    "edges": [
+      [
+        "adana",
+        "anatolia",
+        "AF"
+      ],
+      [
+        "adana",
+        "ankara",
+        "A"
+      ],
+      [
+        "adana",
+        "armenia",
+        "A"
+      ],
+      [
+        "adana",
+        "eastern_mediterranean",
+        "F"
+      ],
+      [
+        "adana",
+        "iran",
+        "A"
+      ],
+      [
+        "adana",
+        "iraq",
+        "A"
+      ],
+      [
+        "adana",
+        "syria",
+        "AF"
+      ],
+      [
+        "adriatic_sea",
+        "albania",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "apulia",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "croatia",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "serbia",
+        "F"
+      ],
+      [
+        "adriatic_sea",
+        "venice",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "eastern_mediterranean",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "greece",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "istanbul",
+        "F"
+      ],
+      [
+        "aegean_sea",
+        "izmir",
+        "F"
+      ],
+      [
+        "albania",
+        "greece",
+        "AF"
+      ],
+      [
+        "albania",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "albania",
+        "macedonia",
+        "A"
+      ],
+      [
+        "albania",
+        "serbia",
+        "AF"
+      ],
+      [
+        "alexandria",
+        "aswan",
+        "A"
+      ],
+      [
+        "alexandria",
+        "cairo",
+        "AF"
+      ],
+      [
+        "alexandria",
+        "eastern_mediterranean",
+        "F"
+      ],
+      [
+        "alexandria",
+        "eastern_sahara",
+        "AF"
+      ],
+      [
+        "alexandria",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "algeria",
+        "libya",
+        "A"
+      ],
+      [
+        "algeria",
+        "morocco",
+        "AF"
+      ],
+      [
+        "algeria",
+        "sea_of_gibraltar",
+        "F"
+      ],
+      [
+        "algeria",
+        "tunisia",
+        "AF"
+      ],
+      [
+        "algeria",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "algeria",
+        "western_sahara",
+        "A"
+      ],
+      [
+        "alsace",
+        "belgium",
+        "A"
+      ],
+      [
+        "alsace",
+        "lyon",
+        "A"
+      ],
+      [
+        "alsace",
+        "munich",
+        "A"
+      ],
+      [
+        "alsace",
+        "paris",
+        "A"
+      ],
+      [
+        "alsace",
+        "picardy",
+        "A"
+      ],
+      [
+        "alsace",
+        "ruhr",
+        "A"
+      ],
+      [
+        "alsace",
+        "switzerland",
+        "A"
+      ],
+      [
+        "anatolia",
+        "ankara",
+        "A"
+      ],
+      [
+        "anatolia",
+        "eastern_mediterranean",
+        "F"
+      ],
+      [
+        "anatolia",
+        "izmir",
+        "AF"
+      ],
+      [
+        "andalucia",
+        "barcelona",
+        "AF"
+      ],
+      [
+        "andalucia",
+        "gibraltar",
+        "AF"
+      ],
+      [
+        "andalucia",
+        "madrid",
+        "A"
+      ],
+      [
+        "andalucia",
+        "sea_of_gibraltar",
+        "F"
+      ],
+      [
+        "andalucia",
+        "seville",
+        "A"
+      ],
+      [
+        "andalucia",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "ankara",
+        "armenia",
+        "A"
+      ],
+      [
+        "ankara",
+        "eastern_black_sea",
+        "F"
+      ],
+      [
+        "ankara",
+        "georgia",
+        "AF"
+      ],
+      [
+        "ankara",
+        "istanbul",
+        "AF"
+      ],
+      [
+        "ankara",
+        "izmir",
+        "A"
+      ],
+      [
+        "ankara",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "apulia",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "apulia",
+        "naples",
+        "AF"
+      ],
+      [
+        "apulia",
+        "rome",
+        "A"
+      ],
+      [
+        "apulia",
+        "venice",
+        "AF"
+      ],
+      [
+        "arabian_sea",
+        "iran/sc",
+        "F"
+      ],
+      [
+        "arabian_sea",
+        "persian_gulf",
+        "F"
+      ],
+      [
+        "arabian_sea",
+        "red_sea",
+        "F"
+      ],
+      [
+        "arabian_sea",
+        "saudi_arabia",
+        "F"
+      ],
+      [
+        "arctic_ocean",
+        "barents_sea",
+        "F"
+      ],
+      [
+        "arctic_ocean",
+        "iceland",
+        "F"
+      ],
+      [
+        "arctic_ocean",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "arctic_ocean",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "armenia",
+        "azerbaijan",
+        "A"
+      ],
+      [
+        "armenia",
+        "georgia",
+        "A"
+      ],
+      [
+        "armenia",
+        "iran",
+        "A"
+      ],
+      [
+        "aswan",
+        "cairo",
+        "AF"
+      ],
+      [
+        "aswan",
+        "eastern_sahara",
+        "A"
+      ],
+      [
+        "aswan",
+        "red_sea",
+        "F"
+      ],
+      [
+        "austria",
+        "croatia",
+        "A"
+      ],
+      [
+        "austria",
+        "czech_republic",
+        "A"
+      ],
+      [
+        "austria",
+        "hungary",
+        "A"
+      ],
+      [
+        "austria",
+        "milan",
+        "A"
+      ],
+      [
+        "austria",
+        "munich",
+        "A"
+      ],
+      [
+        "austria",
+        "saxony",
+        "A"
+      ],
+      [
+        "austria",
+        "slovakia",
+        "A"
+      ],
+      [
+        "austria",
+        "switzerland",
+        "A"
+      ],
+      [
+        "austria",
+        "venice",
+        "A"
+      ],
+      [
+        "auvergne",
+        "barcelona",
+        "AF"
+      ],
+      [
+        "auvergne",
+        "bordeaux",
+        "A"
+      ],
+      [
+        "auvergne",
+        "gulf_of_lyon",
+        "F"
+      ],
+      [
+        "auvergne",
+        "lyon",
+        "A"
+      ],
+      [
+        "auvergne",
+        "marseilles",
+        "AF"
+      ],
+      [
+        "auvergne",
+        "navarra",
+        "A"
+      ],
+      [
+        "auvergne",
+        "paris",
+        "A"
+      ],
+      [
+        "azerbaijan",
+        "caspian_sea",
+        "F"
+      ],
+      [
+        "azerbaijan",
+        "caucasus",
+        "AF"
+      ],
+      [
+        "azerbaijan",
+        "georgia",
+        "A"
+      ],
+      [
+        "azerbaijan",
+        "iran",
+        "A"
+      ],
+      [
+        "azerbaijan",
+        "iran/nc",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "bhm_sea",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "gdansk",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "gulf_of_bothnia",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "latvia",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "lithuania",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "prussia",
+        "F"
+      ],
+      [
+        "baltic_sea",
+        "sweden",
+        "F"
+      ],
+      [
+        "barcelona",
+        "gulf_of_lyon",
+        "F"
+      ],
+      [
+        "barcelona",
+        "madrid",
+        "A"
+      ],
+      [
+        "barcelona",
+        "navarra",
+        "A"
+      ],
+      [
+        "barcelona",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "barents_sea",
+        "lapland",
+        "F"
+      ],
+      [
+        "barents_sea",
+        "murmansk",
+        "F"
+      ],
+      [
+        "barents_sea",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "barents_sea",
+        "urals",
+        "F"
+      ],
+      [
+        "barents_sea",
+        "white_sea",
+        "F"
+      ],
+      [
+        "bay_of_biscay",
+        "bordeaux",
+        "F"
+      ],
+      [
+        "bay_of_biscay",
+        "brittany",
+        "F"
+      ],
+      [
+        "bay_of_biscay",
+        "english_channel",
+        "F"
+      ],
+      [
+        "bay_of_biscay",
+        "mid_atlantic_ocean",
+        "F"
+      ],
+      [
+        "bay_of_biscay",
+        "navarra",
+        "F"
+      ],
+      [
+        "belgium",
+        "english_channel",
+        "F"
+      ],
+      [
+        "belgium",
+        "holland",
+        "AF"
+      ],
+      [
+        "belgium",
+        "north_sea",
+        "F"
+      ],
+      [
+        "belgium",
+        "picardy",
+        "AF"
+      ],
+      [
+        "belgium",
+        "ruhr",
+        "A"
+      ],
+      [
+        "berlin",
+        "bhm_sea",
+        "F"
+      ],
+      [
+        "berlin",
+        "frankfurt",
+        "A"
+      ],
+      [
+        "berlin",
+        "hamburg",
+        "AF"
+      ],
+      [
+        "berlin",
+        "prussia",
+        "AF"
+      ],
+      [
+        "berlin",
+        "saxony",
+        "A"
+      ],
+      [
+        "berlin",
+        "silecia",
+        "A"
+      ],
+      [
+        "bhm_sea",
+        "denmark",
+        "F"
+      ],
+      [
+        "bhm_sea",
+        "hamburg",
+        "F"
+      ],
+      [
+        "bhm_sea",
+        "prussia",
+        "F"
+      ],
+      [
+        "bhm_sea",
+        "sweden",
+        "F"
+      ],
+      [
+        "bielorussia",
+        "central_russian_plateau",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "kiev",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "krakow",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "latvia",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "lithuania",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "moscow",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "podolia",
+        "A"
+      ],
+      [
+        "bielorussia",
+        "warsaw",
+        "A"
+      ],
+      [
+        "bordeaux",
+        "brittany",
+        "AF"
+      ],
+      [
+        "bordeaux",
+        "navarra",
+        "AF"
+      ],
+      [
+        "bordeaux",
+        "paris",
+        "A"
+      ],
+      [
+        "bosnia",
+        "croatia",
+        "A"
+      ],
+      [
+        "bosnia",
+        "serbia",
+        "A"
+      ],
+      [
+        "brittany",
+        "english_channel",
+        "F"
+      ],
+      [
+        "brittany",
+        "paris",
+        "A"
+      ],
+      [
+        "brittany",
+        "picardy",
+        "AF"
+      ],
+      [
+        "bulgaria",
+        "greece",
+        "A"
+      ],
+      [
+        "bulgaria",
+        "istanbul",
+        "AF"
+      ],
+      [
+        "bulgaria",
+        "macedonia",
+        "A"
+      ],
+      [
+        "bulgaria",
+        "rumania",
+        "AF"
+      ],
+      [
+        "bulgaria",
+        "serbia",
+        "A"
+      ],
+      [
+        "bulgaria",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "cairo",
+        "eastern_mediterranean",
+        "F"
+      ],
+      [
+        "cairo",
+        "israel",
+        "AF"
+      ],
+      [
+        "cairo",
+        "red_sea",
+        "F"
+      ],
+      [
+        "cairo",
+        "sinai_peninsula",
+        "AF"
+      ],
+      [
+        "caspian_sea",
+        "caucasus",
+        "F"
+      ],
+      [
+        "caspian_sea",
+        "iran/nc",
+        "F"
+      ],
+      [
+        "caspian_sea",
+        "kazakhstan",
+        "F"
+      ],
+      [
+        "caspian_sea",
+        "volga",
+        "F"
+      ],
+      [
+        "caucasus",
+        "georgia",
+        "A"
+      ],
+      [
+        "caucasus",
+        "rostov",
+        "A"
+      ],
+      [
+        "caucasus",
+        "volga",
+        "AF"
+      ],
+      [
+        "central_russian_plateau",
+        "kharkov",
+        "A"
+      ],
+      [
+        "central_russian_plateau",
+        "kiev",
+        "A"
+      ],
+      [
+        "central_russian_plateau",
+        "moscow",
+        "A"
+      ],
+      [
+        "central_russian_plateau",
+        "volga",
+        "A"
+      ],
+      [
+        "clyde",
+        "edinburgh",
+        "AF"
+      ],
+      [
+        "clyde",
+        "liverpool",
+        "AF"
+      ],
+      [
+        "clyde",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "clyde",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "croatia",
+        "hungary",
+        "A"
+      ],
+      [
+        "croatia",
+        "serbia",
+        "AF"
+      ],
+      [
+        "croatia",
+        "venice",
+        "AF"
+      ],
+      [
+        "czech_republic",
+        "krakow",
+        "A"
+      ],
+      [
+        "czech_republic",
+        "saxony",
+        "A"
+      ],
+      [
+        "czech_republic",
+        "silecia",
+        "A"
+      ],
+      [
+        "czech_republic",
+        "slovakia",
+        "A"
+      ],
+      [
+        "denmark",
+        "hamburg",
+        "AF"
+      ],
+      [
+        "denmark",
+        "heligoland_bight",
+        "F"
+      ],
+      [
+        "denmark",
+        "north_sea",
+        "F"
+      ],
+      [
+        "denmark",
+        "skagerrak",
+        "F"
+      ],
+      [
+        "denmark",
+        "sweden",
+        "AF"
+      ],
+      [
+        "donetsk",
+        "eastern_black_sea",
+        "F"
+      ],
+      [
+        "donetsk",
+        "kharkov",
+        "A"
+      ],
+      [
+        "donetsk",
+        "kiev",
+        "A"
+      ],
+      [
+        "donetsk",
+        "rostov",
+        "AF"
+      ],
+      [
+        "donetsk",
+        "sevastopol",
+        "AF"
+      ],
+      [
+        "donetsk",
+        "volga",
+        "A"
+      ],
+      [
+        "eastern_black_sea",
+        "georgia",
+        "F"
+      ],
+      [
+        "eastern_black_sea",
+        "rostov",
+        "F"
+      ],
+      [
+        "eastern_black_sea",
+        "sevastopol",
+        "F"
+      ],
+      [
+        "eastern_black_sea",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "eastern_mediterranean",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "eastern_mediterranean",
+        "israel",
+        "F"
+      ],
+      [
+        "eastern_mediterranean",
+        "izmir",
+        "F"
+      ],
+      [
+        "eastern_mediterranean",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "eastern_mediterranean",
+        "syria",
+        "F"
+      ],
+      [
+        "eastern_sahara",
+        "libya",
+        "AF"
+      ],
+      [
+        "eastern_sahara",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "edinburgh",
+        "liverpool",
+        "A"
+      ],
+      [
+        "edinburgh",
+        "north_sea",
+        "F"
+      ],
+      [
+        "edinburgh",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "edinburgh",
+        "yorkshire",
+        "AF"
+      ],
+      [
+        "english_channel",
+        "irish_sea",
+        "F"
+      ],
+      [
+        "english_channel",
+        "london",
+        "F"
+      ],
+      [
+        "english_channel",
+        "mid_atlantic_ocean",
+        "F"
+      ],
+      [
+        "english_channel",
+        "north_sea",
+        "F"
+      ],
+      [
+        "english_channel",
+        "picardy",
+        "F"
+      ],
+      [
+        "english_channel",
+        "wales",
+        "F"
+      ],
+      [
+        "estonia",
+        "gulf_of_bothnia",
+        "F"
+      ],
+      [
+        "estonia",
+        "latvia",
+        "AF"
+      ],
+      [
+        "estonia",
+        "st_petersburg",
+        "AF"
+      ],
+      [
+        "finland",
+        "gulf_of_bothnia",
+        "F"
+      ],
+      [
+        "finland",
+        "lapland",
+        "A"
+      ],
+      [
+        "finland",
+        "murmansk",
+        "A"
+      ],
+      [
+        "finland",
+        "st_petersburg",
+        "AF"
+      ],
+      [
+        "finland",
+        "sweden",
+        "AF"
+      ],
+      [
+        "frankfurt",
+        "hamburg",
+        "A"
+      ],
+      [
+        "frankfurt",
+        "munich",
+        "A"
+      ],
+      [
+        "frankfurt",
+        "ruhr",
+        "A"
+      ],
+      [
+        "frankfurt",
+        "saxony",
+        "A"
+      ],
+      [
+        "gdansk",
+        "lithuania",
+        "AF"
+      ],
+      [
+        "gdansk",
+        "prussia",
+        "AF"
+      ],
+      [
+        "gdansk",
+        "warsaw",
+        "A"
+      ],
+      [
+        "georgia",
+        "rostov",
+        "AF"
+      ],
+      [
+        "gibraltar",
+        "sea_of_gibraltar",
+        "F"
+      ],
+      [
+        "gibraltar",
+        "seville",
+        "AF"
+      ],
+      [
+        "gibraltar",
+        "south_atlantic_ocean",
+        "F"
+      ],
+      [
+        "gorky",
+        "moscow",
+        "A"
+      ],
+      [
+        "gorky",
+        "murmansk",
+        "A"
+      ],
+      [
+        "gorky",
+        "st_petersburg",
+        "A"
+      ],
+      [
+        "gorky",
+        "urals",
+        "A"
+      ],
+      [
+        "gorky",
+        "volga",
+        "A"
+      ],
+      [
+        "greece",
+        "ionian_sea",
+        "F"
+      ],
+      [
+        "greece",
+        "istanbul",
+        "AF"
+      ],
+      [
+        "greece",
+        "macedonia",
+        "A"
+      ],
+      [
+        "gulf_of_bothnia",
+        "latvia",
+        "F"
+      ],
+      [
+        "gulf_of_bothnia",
+        "st_petersburg",
+        "F"
+      ],
+      [
+        "gulf_of_bothnia",
+        "sweden",
+        "F"
+      ],
+      [
+        "gulf_of_lyon",
+        "ligurian_sea",
+        "F"
+      ],
+      [
+        "gulf_of_lyon",
+        "marseilles",
+        "F"
+      ],
+      [
+        "gulf_of_lyon",
+        "tyrrhenian_sea",
+        "F"
+      ],
+      [
+        "gulf_of_lyon",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "hamburg",
+        "heligoland_bight",
+        "F"
+      ],
+      [
+        "hamburg",
+        "holland",
+        "AF"
+      ],
+      [
+        "hamburg",
+        "ruhr",
+        "A"
+      ],
+      [
+        "heligoland_bight",
+        "holland",
+        "F"
+      ],
+      [
+        "heligoland_bight",
+        "north_sea",
+        "F"
+      ],
+      [
+        "holland",
+        "north_sea",
+        "F"
+      ],
+      [
+        "holland",
+        "ruhr",
+        "A"
+      ],
+      [
+        "hungary",
+        "podolia",
+        "A"
+      ],
+      [
+        "hungary",
+        "rumania",
+        "A"
+      ],
+      [
+        "hungary",
+        "serbia",
+        "A"
+      ],
+      [
+        "hungary",
+        "slovakia",
+        "A"
+      ],
+      [
+        "iceland",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "iceland",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "ionian_sea",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "ionian_sea",
+        "maltese_sea",
+        "F"
+      ],
+      [
+        "ionian_sea",
+        "naples",
+        "F"
+      ],
+      [
+        "iran",
+        "iraq",
+        "A"
+      ],
+      [
+        "iran",
+        "kazakhstan",
+        "A"
+      ],
+      [
+        "iran/nc",
+        "kazakhstan",
+        "F"
+      ],
+      [
+        "iran/sc",
+        "iraq",
+        "F"
+      ],
+      [
+        "iran/sc",
+        "persian_gulf",
+        "F"
+      ],
+      [
+        "iraq",
+        "jordan",
+        "A"
+      ],
+      [
+        "iraq",
+        "persian_gulf",
+        "F"
+      ],
+      [
+        "iraq",
+        "saudi_arabia",
+        "AF"
+      ],
+      [
+        "iraq",
+        "syria",
+        "A"
+      ],
+      [
+        "ireland",
+        "irish_sea",
+        "F"
+      ],
+      [
+        "ireland",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "irish_sea",
+        "liverpool",
+        "F"
+      ],
+      [
+        "irish_sea",
+        "mid_atlantic_ocean",
+        "F"
+      ],
+      [
+        "irish_sea",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "irish_sea",
+        "wales",
+        "F"
+      ],
+      [
+        "israel",
+        "jordan",
+        "A"
+      ],
+      [
+        "israel",
+        "sinai_peninsula",
+        "A"
+      ],
+      [
+        "israel",
+        "syria",
+        "AF"
+      ],
+      [
+        "istanbul",
+        "izmir",
+        "AF"
+      ],
+      [
+        "istanbul",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "jordan",
+        "red_sea",
+        "F"
+      ],
+      [
+        "jordan",
+        "saudi_arabia",
+        "AF"
+      ],
+      [
+        "jordan",
+        "sinai_peninsula",
+        "AF"
+      ],
+      [
+        "jordan",
+        "syria",
+        "A"
+      ],
+      [
+        "kazakhstan",
+        "siberia",
+        "A"
+      ],
+      [
+        "kazakhstan",
+        "volga",
+        "AF"
+      ],
+      [
+        "kharkov",
+        "kiev",
+        "A"
+      ],
+      [
+        "kharkov",
+        "volga",
+        "A"
+      ],
+      [
+        "kiev",
+        "odessa",
+        "A"
+      ],
+      [
+        "kiev",
+        "podolia",
+        "A"
+      ],
+      [
+        "kiev",
+        "sevastopol",
+        "A"
+      ],
+      [
+        "krakow",
+        "podolia",
+        "A"
+      ],
+      [
+        "krakow",
+        "silecia",
+        "A"
+      ],
+      [
+        "krakow",
+        "slovakia",
+        "A"
+      ],
+      [
+        "krakow",
+        "warsaw",
+        "A"
+      ],
+      [
+        "lapland",
+        "murmansk",
+        "AF"
+      ],
+      [
+        "lapland",
+        "norway",
+        "AF"
+      ],
+      [
+        "lapland",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "lapland",
+        "sweden",
+        "A"
+      ],
+      [
+        "latvia",
+        "lithuania",
+        "AF"
+      ],
+      [
+        "latvia",
+        "moscow",
+        "A"
+      ],
+      [
+        "latvia",
+        "st_petersburg",
+        "A"
+      ],
+      [
+        "libya",
+        "libyan_sea",
+        "F"
+      ],
+      [
+        "libya",
+        "maltese_sea",
+        "F"
+      ],
+      [
+        "libya",
+        "tunisia",
+        "AF"
+      ],
+      [
+        "libya",
+        "western_sahara",
+        "A"
+      ],
+      [
+        "libyan_sea",
+        "maltese_sea",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "marseilles",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "monaco",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "piedmont",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "rome",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "tuscany",
+        "F"
+      ],
+      [
+        "ligurian_sea",
+        "tyrrhenian_sea",
+        "F"
+      ],
+      [
+        "lithuania",
+        "warsaw",
+        "A"
+      ],
+      [
+        "liverpool",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "liverpool",
+        "wales",
+        "AF"
+      ],
+      [
+        "liverpool",
+        "yorkshire",
+        "A"
+      ],
+      [
+        "london",
+        "north_sea",
+        "F"
+      ],
+      [
+        "london",
+        "wales",
+        "AF"
+      ],
+      [
+        "london",
+        "yorkshire",
+        "AF"
+      ],
+      [
+        "lyon",
+        "marseilles",
+        "A"
+      ],
+      [
+        "lyon",
+        "paris",
+        "A"
+      ],
+      [
+        "lyon",
+        "switzerland",
+        "A"
+      ],
+      [
+        "macedonia",
+        "serbia",
+        "A"
+      ],
+      [
+        "madrid",
+        "navarra",
+        "A"
+      ],
+      [
+        "madrid",
+        "portugal",
+        "A"
+      ],
+      [
+        "madrid",
+        "seville",
+        "A"
+      ],
+      [
+        "maltese_sea",
+        "naples",
+        "F"
+      ],
+      [
+        "maltese_sea",
+        "tunisia",
+        "F"
+      ],
+      [
+        "maltese_sea",
+        "tyrrhenian_sea",
+        "F"
+      ],
+      [
+        "marseilles",
+        "monaco",
+        "AF"
+      ],
+      [
+        "marseilles",
+        "piedmont",
+        "A"
+      ],
+      [
+        "marseilles",
+        "switzerland",
+        "A"
+      ],
+      [
+        "mid_atlantic_ocean",
+        "navarra",
+        "F"
+      ],
+      [
+        "mid_atlantic_ocean",
+        "north_atlantic_ocean",
+        "F"
+      ],
+      [
+        "mid_atlantic_ocean",
+        "portugal",
+        "F"
+      ],
+      [
+        "mid_atlantic_ocean",
+        "south_atlantic_ocean",
+        "F"
+      ],
+      [
+        "milan",
+        "piedmont",
+        "A"
+      ],
+      [
+        "milan",
+        "switzerland",
+        "A"
+      ],
+      [
+        "milan",
+        "tuscany",
+        "A"
+      ],
+      [
+        "milan",
+        "venice",
+        "A"
+      ],
+      [
+        "moldavia",
+        "odessa",
+        "A"
+      ],
+      [
+        "moldavia",
+        "podolia",
+        "A"
+      ],
+      [
+        "moldavia",
+        "rumania",
+        "A"
+      ],
+      [
+        "monaco",
+        "piedmont",
+        "AF"
+      ],
+      [
+        "morocco",
+        "sea_of_gibraltar",
+        "F"
+      ],
+      [
+        "morocco",
+        "south_atlantic_ocean",
+        "F"
+      ],
+      [
+        "morocco",
+        "western_sahara",
+        "A"
+      ],
+      [
+        "moscow",
+        "st_petersburg",
+        "A"
+      ],
+      [
+        "moscow",
+        "volga",
+        "A"
+      ],
+      [
+        "munich",
+        "ruhr",
+        "A"
+      ],
+      [
+        "munich",
+        "saxony",
+        "A"
+      ],
+      [
+        "munich",
+        "switzerland",
+        "A"
+      ],
+      [
+        "murmansk",
+        "st_petersburg",
+        "A"
+      ],
+      [
+        "murmansk",
+        "urals",
+        "AF"
+      ],
+      [
+        "murmansk",
+        "white_sea",
+        "F"
+      ],
+      [
+        "naples",
+        "rome",
+        "AF"
+      ],
+      [
+        "naples",
+        "tyrrhenian_sea",
+        "F"
+      ],
+      [
+        "navarra",
+        "portugal",
+        "AF"
+      ],
+      [
+        "north_atlantic_ocean",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "north_sea",
+        "norway",
+        "F"
+      ],
+      [
+        "north_sea",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "north_sea",
+        "skagerrak",
+        "F"
+      ],
+      [
+        "north_sea",
+        "yorkshire",
+        "F"
+      ],
+      [
+        "norway",
+        "norwegian_sea",
+        "F"
+      ],
+      [
+        "norway",
+        "skagerrak",
+        "F"
+      ],
+      [
+        "norway",
+        "sweden",
+        "AF"
+      ],
+      [
+        "odessa",
+        "podolia",
+        "A"
+      ],
+      [
+        "odessa",
+        "rumania",
+        "AF"
+      ],
+      [
+        "odessa",
+        "sevastopol",
+        "AF"
+      ],
+      [
+        "odessa",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "paris",
+        "picardy",
+        "A"
+      ],
+      [
+        "persian_gulf",
+        "saudi_arabia",
+        "F"
+      ],
+      [
+        "piedmont",
+        "switzerland",
+        "A"
+      ],
+      [
+        "piedmont",
+        "tuscany",
+        "AF"
+      ],
+      [
+        "podolia",
+        "rumania",
+        "A"
+      ],
+      [
+        "podolia",
+        "slovakia",
+        "A"
+      ],
+      [
+        "portugal",
+        "seville",
+        "AF"
+      ],
+      [
+        "portugal",
+        "south_atlantic_ocean",
+        "F"
+      ],
+      [
+        "prussia",
+        "silecia",
+        "A"
+      ],
+      [
+        "prussia",
+        "warsaw",
+        "A"
+      ],
+      [
+        "red_sea",
+        "saudi_arabia",
+        "F"
+      ],
+      [
+        "red_sea",
+        "sinai_peninsula",
+        "F"
+      ],
+      [
+        "rome",
+        "tuscany",
+        "AF"
+      ],
+      [
+        "rome",
+        "tyrrhenian_sea",
+        "F"
+      ],
+      [
+        "rome",
+        "venice",
+        "A"
+      ],
+      [
+        "rostov",
+        "volga",
+        "AF"
+      ],
+      [
+        "rumania",
+        "serbia",
+        "A"
+      ],
+      [
+        "rumania",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "saxony",
+        "silecia",
+        "A"
+      ],
+      [
+        "sea_of_gibraltar",
+        "south_atlantic_ocean",
+        "F"
+      ],
+      [
+        "sea_of_gibraltar",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "sevastopol",
+        "western_black_sea",
+        "F"
+      ],
+      [
+        "seville",
+        "south_atlantic_ocean",
+        "F"
+      ],
+      [
+        "siberia",
+        "urals",
+        "A"
+      ],
+      [
+        "siberia",
+        "volga",
+        "A"
+      ],
+      [
+        "silecia",
+        "warsaw",
+        "A"
+      ],
+      [
+        "skagerrak",
+        "sweden",
+        "F"
+      ],
+      [
+        "tunisia",
+        "tyrrhenian_sea",
+        "F"
+      ],
+      [
+        "tunisia",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "tuscany",
+        "venice",
+        "A"
+      ],
+      [
+        "tyrrhenian_sea",
+        "western_mediterranean",
+        "F"
+      ],
+      [
+        "urals",
+        "volga",
+        "A"
+      ],
+      [
+        "urals",
+        "white_sea",
+        "F"
+      ],
+      [
+        "wales",
+        "yorkshire",
+        "A"
+      ]
+    ],
+    "starting_units": [
+      [
+        "spain",
+        "fleet",
+        "barcelona",
+        null
+      ],
+      [
+        "spain",
+        "army",
+        "madrid",
+        null
+      ],
+      [
+        "spain",
+        "army",
+        "seville",
+        null
+      ],
+      [
+        "egypt",
+        "fleet",
+        "alexandria",
+        null
+      ],
+      [
+        "egypt",
+        "fleet",
+        "cairo",
+        null
+      ],
+      [
+        "egypt",
+        "army",
+        "aswan",
+        null
+      ],
+      [
+        "poland",
+        "army",
+        "warsaw",
+        null
+      ],
+      [
+        "poland",
+        "army",
+        "krakow",
+        null
+      ],
+      [
+        "poland",
+        "fleet",
+        "gdansk",
+        null
+      ],
+      [
+        "britain",
+        "fleet",
+        "edinburgh",
+        null
+      ],
+      [
+        "britain",
+        "fleet",
+        "london",
+        null
+      ],
+      [
+        "britain",
+        "fleet",
+        "liverpool",
+        null
+      ],
+      [
+        "britain",
+        "fleet",
+        "gibraltar",
+        null
+      ],
+      [
+        "france",
+        "army",
+        "marseilles",
+        null
+      ],
+      [
+        "france",
+        "army",
+        "paris",
+        null
+      ],
+      [
+        "france",
+        "fleet",
+        "bordeaux",
+        null
+      ],
+      [
+        "france",
+        "army",
+        "lyon",
+        null
+      ],
+      [
+        "italy",
+        "army",
+        "milan",
+        null
+      ],
+      [
+        "italy",
+        "army",
+        "rome",
+        null
+      ],
+      [
+        "italy",
+        "fleet",
+        "naples",
+        null
+      ],
+      [
+        "italy",
+        "fleet",
+        "venice",
+        null
+      ],
+      [
+        "germany",
+        "fleet",
+        "hamburg",
+        null
+      ],
+      [
+        "germany",
+        "fleet",
+        "berlin",
+        null
+      ],
+      [
+        "germany",
+        "army",
+        "munich",
+        null
+      ],
+      [
+        "germany",
+        "army",
+        "frankfurt",
+        null
+      ],
+      [
+        "turkey",
+        "army",
+        "istanbul",
+        null
+      ],
+      [
+        "turkey",
+        "fleet",
+        "ankara",
+        null
+      ],
+      [
+        "turkey",
+        "fleet",
+        "izmir",
+        null
+      ],
+      [
+        "turkey",
+        "army",
+        "adana",
+        null
+      ],
+      [
+        "ukraine",
+        "fleet",
+        "sevastopol",
+        null
+      ],
+      [
+        "ukraine",
+        "army",
+        "kiev",
+        null
+      ],
+      [
+        "ukraine",
+        "army",
+        "odessa",
+        null
+      ],
+      [
+        "ukraine",
+        "army",
+        "kharkov",
+        null
+      ],
+      [
+        "russia",
+        "army",
+        "moscow",
+        null
+      ],
+      [
+        "russia",
+        "army",
+        "gorky",
+        null
+      ],
+      [
+        "russia",
+        "fleet",
+        "murmansk",
+        null
+      ],
+      [
+        "russia",
+        "fleet",
+        "rostov",
+        null
+      ],
+      [
+        "russia",
+        "fleet",
+        "st_petersburg",
+        null
+      ]
+    ],
+    "rules": {
+      "solo_centers": 33,
+      "build_anywhere": true,
+      "neutral_armies": false,
+      "transform_units": false
+    },
+    "initial_year": 1994,
+    "initial_owners": [
+      [
+        "adana",
+        "turkey"
+      ],
+      [
+        "alexandria",
+        "egypt"
+      ],
+      [
+        "ankara",
+        "turkey"
+      ],
+      [
+        "aswan",
+        "egypt"
+      ],
+      [
+        "barcelona",
+        "spain"
+      ],
+      [
+        "berlin",
+        "germany"
+      ],
+      [
+        "bordeaux",
+        "france"
+      ],
+      [
+        "cairo",
+        "egypt"
+      ],
+      [
+        "edinburgh",
+        "britain"
+      ],
+      [
+        "frankfurt",
+        "germany"
+      ],
+      [
+        "gdansk",
+        "poland"
+      ],
+      [
+        "gibraltar",
+        "britain"
+      ],
+      [
+        "gorky",
+        "russia"
+      ],
+      [
+        "hamburg",
+        "germany"
+      ],
+      [
+        "istanbul",
+        "turkey"
+      ],
+      [
+        "izmir",
+        "turkey"
+      ],
+      [
+        "kharkov",
+        "ukraine"
+      ],
+      [
+        "kiev",
+        "ukraine"
+      ],
+      [
+        "krakow",
+        "poland"
+      ],
+      [
+        "liverpool",
+        "britain"
+      ],
+      [
+        "london",
+        "britain"
+      ],
+      [
+        "lyon",
+        "france"
+      ],
+      [
+        "madrid",
+        "spain"
+      ],
+      [
+        "marseilles",
+        "france"
+      ],
+      [
+        "milan",
+        "italy"
+      ],
+      [
+        "moscow",
+        "russia"
+      ],
+      [
+        "munich",
+        "germany"
+      ],
+      [
+        "murmansk",
+        "russia"
+      ],
+      [
+        "naples",
+        "italy"
+      ],
+      [
+        "odessa",
+        "ukraine"
+      ],
+      [
+        "paris",
+        "france"
+      ],
+      [
+        "rome",
+        "italy"
+      ],
+      [
+        "rostov",
+        "russia"
+      ],
+      [
+        "sevastopol",
+        "ukraine"
+      ],
+      [
+        "seville",
+        "spain"
+      ],
+      [
+        "st_petersburg",
+        "russia"
+      ],
+      [
+        "venice",
+        "italy"
+      ],
+      [
+        "warsaw",
+        "poland"
+      ]
+    ]
+  },
+  "geometry": {
+    "positions": {
+      "adana": [
+        940,
+        626,
+        494,
+        389
+      ],
+      "adriatic_sea": [
+        572,
+        594,
+        280,
+        329
+      ],
+      "aegean_sea": [
+        726,
+        684,
+        383,
+        401
+      ],
+      "albania": [
+        616,
+        602,
+        322,
+        361
+      ],
+      "alexandria": [
+        792,
+        816,
+        438,
+        485
+      ],
+      "algeria": [
+        272,
+        700,
+        138,
+        423
+      ],
+      "alsace": [
+        384,
+        434,
+        205,
+        258
+      ],
+      "anatolia": [
+        872,
+        666,
+        461,
+        409
+      ],
+      "andalucia": [
+        204,
+        622,
+        87,
+        380
+      ],
+      "ankara": [
+        962,
+        570,
+        471,
+        348
+      ],
+      "apulia": [
+        528,
+        598,
+        284,
+        354
+      ],
+      "arabian_sea": [
+        1242,
+        1034,
+        692,
+        532
+      ],
+      "arctic_ocean": [
+        138,
+        18,
+        157,
+        12
+      ],
+      "armenia": [
+        1044,
+        554,
+        567,
+        333
+      ],
+      "aswan": [
+        922,
+        942,
+        501,
+        542
+      ],
+      "austria": [
+        522,
+        446,
+        280,
+        275
+      ],
+      "auvergne": [
+        302,
+        528,
+        159,
+        314
+      ],
+      "azerbaijan": [
+        1114,
+        562,
+        612,
+        322
+      ],
+      "baltic_sea": [
+        614,
+        314,
+        319,
+        168
+      ],
+      "barcelona": [
+        218,
+        588,
+        116,
+        349
+      ],
+      "barents_sea": [
+        720,
+        18,
+        310,
+        11
+      ],
+      "bay_of_biscay": [
+        204,
+        476,
+        105,
+        277
+      ],
+      "belgium": [
+        356,
+        352,
+        198,
+        227
+      ],
+      "berlin": [
+        512,
+        348,
+        268,
+        197
+      ],
+      "bhm_sea": [
+        552,
+        305,
+        291,
+        178
+      ],
+      "bielorussia": [
+        726,
+        372,
+        397,
+        186
+      ],
+      "bordeaux": [
+        244,
+        504,
+        140,
+        285
+      ],
+      "bosnia": [
+        584,
+        546,
+        309,
+        317
+      ],
+      "brittany": [
+        268,
+        424,
+        142,
+        260
+      ],
+      "bulgaria": [
+        752,
+        546,
+        381,
+        347
+      ],
+      "cairo": [
+        864,
+        836,
+        475,
+        488
+      ],
+      "caspian_sea": [
+        1154,
+        524,
+        591,
+        266
+      ],
+      "caucasus": [
+        1052,
+        484,
+        589,
+        300
+      ],
+      "central_russian_plateau": [
+        798,
+        353,
+        441,
+        189
+      ],
+      "clyde": [
+        288,
+        216,
+        145,
+        121
+      ],
+      "croatia": [
+        538,
+        530,
+        279,
+        304
+      ],
+      "czech_republic": [
+        522,
+        424,
+        276,
+        244
+      ],
+      "denmark": [
+        488,
+        268,
+        256,
+        146
+      ],
+      "donetsk": [
+        888,
+        452,
+        489,
+        256
+      ],
+      "eastern_black_sea": [
+        902,
+        530,
+        483,
+        305
+      ],
+      "eastern_mediterranean": [
+        832,
+        752,
+        420,
+        434
+      ],
+      "eastern_sahara": [
+        730,
+        804,
+        359,
+        471
+      ],
+      "edinburgh": [
+        326,
+        204,
+        159,
+        134
+      ],
+      "english_channel": [
+        264,
+        366,
+        93,
+        226
+      ],
+      "estonia": [
+        680,
+        246,
+        358,
+        127
+      ],
+      "finland": [
+        662,
+        198,
+        365,
+        76
+      ],
+      "frankfurt": [
+        458,
+        386,
+        247,
+        221
+      ],
+      "gdansk": [
+        614,
+        346,
+        329,
+        181
+      ],
+      "georgia": [
+        992,
+        534,
+        540,
+        314
+      ],
+      "gibraltar": [
+        134,
+        622,
+        55,
+        385
+      ],
+      "gorky": [
+        920,
+        224,
+        493,
+        123
+      ],
+      "greece": [
+        658,
+        662,
+        350,
+        397
+      ],
+      "gulf_of_bothnia": [
+        622,
+        236,
+        339,
+        131
+      ],
+      "gulf_of_lyon": [
+        330,
+        558,
+        166,
+        344
+      ],
+      "hamburg": [
+        456,
+        332,
+        247,
+        187
+      ],
+      "heligoland_bight": [
+        427,
+        307,
+        226,
+        170
+      ],
+      "holland": [
+        424,
+        334,
+        202,
+        208
+      ],
+      "hungary": [
+        618,
+        468,
+        322,
+        277
+      ],
+      "iceland": [
+        278,
+        52,
+        125,
+        33
+      ],
+      "ionian_sea": [
+        600,
+        670,
+        319,
+        407
+      ],
+      "iran": [
+        1166,
+        702,
+        636,
+        393
+      ],
+      "iran/nc": [
+        1148,
+        600,
+        651,
+        354
+      ],
+      "iran/sc": [
+        1200,
+        808,
+        677,
+        452
+      ],
+      "iraq": [
+        1088,
+        772,
+        583,
+        407
+      ],
+      "ireland": [
+        222,
+        274,
+        96,
+        165
+      ],
+      "irish_sea": [
+        228,
+        310,
+        111,
+        187
+      ],
+      "israel": [
+        930,
+        764,
+        506,
+        432
+      ],
+      "istanbul": [
+        770,
+        598,
+        432,
+        365
+      ],
+      "izmir": [
+        808,
+        674,
+        425,
+        416
+      ],
+      "jordan": [
+        952,
+        792,
+        523,
+        452
+      ],
+      "kazakhstan": [
+        1192,
+        456,
+        655,
+        212
+      ],
+      "kharkov": [
+        868,
+        400,
+        471,
+        240
+      ],
+      "kiev": [
+        832,
+        418,
+        447,
+        243
+      ],
+      "krakow": [
+        642,
+        414,
+        349,
+        231
+      ],
+      "lapland": [
+        574,
+        68,
+        321,
+        24
+      ],
+      "latvia": [
+        648,
+        294,
+        345,
+        150
+      ],
+      "libya": [
+        504,
+        822,
+        285,
+        488
+      ],
+      "libyan_sea": [
+        690,
+        754,
+        396,
+        457
+      ],
+      "ligurian_sea": [
+        428,
+        573,
+        216,
+        331
+      ],
+      "lithuania": [
+        648,
+        326,
+        349,
+        167
+      ],
+      "liverpool": [
+        300,
+        244,
+        149,
+        152
+      ],
+      "london": [
+        344,
+        312,
+        169,
+        204
+      ],
+      "lyon": [
+        340,
+        476,
+        175,
+        280
+      ],
+      "macedonia": [
+        652,
+        594,
+        345,
+        350
+      ],
+      "madrid": [
+        160,
+        568,
+        86,
+        345
+      ],
+      "maltese_sea": [
+        524,
+        722,
+        249,
+        428
+      ],
+      "marseilles": [
+        364,
+        496,
+        181,
+        306
+      ],
+      "mid_atlantic_ocean": [
+        76,
+        436,
+        27,
+        253
+      ],
+      "milan": [
+        452,
+        512,
+        237,
+        304
+      ],
+      "moldavia": [
+        767,
+        460,
+        407,
+        277
+      ],
+      "monaco": [
+        371,
+        533,
+        200,
+        319
+      ],
+      "morocco": [
+        134,
+        676,
+        47,
+        412
+      ],
+      "moscow": [
+        796,
+        304,
+        413,
+        147
+      ],
+      "munich": [
+        448,
+        412,
+        224,
+        257
+      ],
+      "murmansk": [
+        806,
+        128,
+        395,
+        63
+      ],
+      "naples": [
+        526,
+        676,
+        291,
+        386
+      ],
+      "navarra": [
+        152,
+        502,
+        70,
+        293
+      ],
+      "north_atlantic_ocean": [
+        148,
+        186,
+        67,
+        115
+      ],
+      "north_sea": [
+        388,
+        264,
+        198,
+        165
+      ],
+      "norway": [
+        476,
+        186,
+        245,
+        109
+      ],
+      "norwegian_sea": [
+        366,
+        112,
+        209,
+        64
+      ],
+      "odessa": [
+        820,
+        456,
+        426,
+        267
+      ],
+      "paris": [
+        314,
+        442,
+        160,
+        262
+      ],
+      "persian_gulf": [
+        1162,
+        816,
+        629,
+        452
+      ],
+      "picardy": [
+        336,
+        372,
+        165,
+        230
+      ],
+      "piedmont": [
+        402,
+        512,
+        219,
+        309
+      ],
+      "podolia": [
+        698,
+        408,
+        381,
+        235
+      ],
+      "portugal": [
+        94,
+        582,
+        40,
+        336
+      ],
+      "prussia": [
+        570,
+        346,
+        309,
+        191
+      ],
+      "red_sea": [
+        958,
+        916,
+        519,
+        507
+      ],
+      "rome": [
+        470,
+        570,
+        260,
+        352
+      ],
+      "rostov": [
+        962,
+        458,
+        511,
+        274
+      ],
+      "ruhr": [
+        414,
+        386,
+        217,
+        232
+      ],
+      "rumania": [
+        750,
+        506,
+        376,
+        299
+      ],
+      "saudi_arabia": [
+        1168,
+        986,
+        587,
+        491
+      ],
+      "saxony": [
+        476,
+        406,
+        251,
+        245
+      ],
+      "sea_of_gibraltar": [
+        206,
+        652,
+        87,
+        397
+      ],
+      "serbia": [
+        612,
+        566,
+        335,
+        322
+      ],
+      "sevastopol": [
+        882,
+        490,
+        458,
+        282
+      ],
+      "seville": [
+        142,
+        600,
+        62,
+        347
+      ],
+      "siberia": [
+        1160,
+        190,
+        656,
+        61
+      ],
+      "silecia": [
+        562,
+        393,
+        301,
+        221
+      ],
+      "sinai_peninsula": [
+        914,
+        838,
+        499,
+        470
+      ],
+      "skagerrak": [
+        512,
+        260,
+        239,
+        138
+      ],
+      "slovakia": [
+        576,
+        436,
+        329,
+        260
+      ],
+      "south_atlantic_ocean": [
+        36,
+        594,
+        15,
+        361
+      ],
+      "st_petersburg": [
+        734,
+        240,
+        412,
+        106
+      ],
+      "sweden": [
+        558,
+        190,
+        300,
+        125
+      ],
+      "switzerland": [
+        414,
+        454,
+        223,
+        272
+      ],
+      "syria": [
+        952,
+        698,
+        507,
+        411
+      ],
+      "tunisia": [
+        394,
+        710,
+        209,
+        430
+      ],
+      "tuscany": [
+        449,
+        545,
+        241,
+        326
+      ],
+      "tyrrhenian_sea": [
+        446,
+        618,
+        239,
+        368
+      ],
+      "urals": [
+        932,
+        64,
+        516,
+        39
+      ],
+      "venice": [
+        488,
+        550,
+        263,
+        326
+      ],
+      "volga": [
+        1024,
+        390,
+        535,
+        219
+      ],
+      "wales": [
+        282,
+        328,
+        142,
+        201
+      ],
+      "warsaw": [
+        604,
+        392,
+        324,
+        210
+      ],
+      "western_black_sea": [
+        820,
+        554,
+        429,
+        336
+      ],
+      "western_mediterranean": [
+        332,
+        620,
+        120,
+        387
+      ],
+      "western_sahara": [
+        176,
+        844,
+        75,
+        517
+      ],
+      "white_sea": [
+        830,
+        68,
+        427,
+        53
+      ],
+      "yorkshire": [
+        336,
+        270,
+        166,
+        177
+      ]
+    },
+    "initial_control": {
+      "adana": "turkey",
+      "adriatic_sea": null,
+      "aegean_sea": null,
+      "albania": null,
+      "alexandria": "egypt",
+      "algeria": null,
+      "alsace": "france",
+      "anatolia": "turkey",
+      "andalucia": "spain",
+      "ankara": "turkey",
+      "apulia": "italy",
+      "arabian_sea": null,
+      "arctic_ocean": null,
+      "armenia": null,
+      "aswan": "egypt",
+      "austria": null,
+      "auvergne": "france",
+      "azerbaijan": null,
+      "baltic_sea": null,
+      "barcelona": "spain",
+      "barents_sea": null,
+      "bay_of_biscay": null,
+      "belgium": null,
+      "berlin": "germany",
+      "bhm_sea": null,
+      "bielorussia": null,
+      "bordeaux": "france",
+      "bosnia": null,
+      "brittany": "france",
+      "bulgaria": null,
+      "cairo": "egypt",
+      "caspian_sea": null,
+      "caucasus": "russia",
+      "central_russian_plateau": "russia",
+      "clyde": "britain",
+      "croatia": null,
+      "czech_republic": null,
+      "denmark": null,
+      "donetsk": "ukraine",
+      "eastern_black_sea": null,
+      "eastern_mediterranean": null,
+      "eastern_sahara": "egypt",
+      "edinburgh": "britain",
+      "english_channel": null,
+      "estonia": null,
+      "finland": null,
+      "frankfurt": "germany",
+      "gdansk": "poland",
+      "georgia": null,
+      "gibraltar": "britain",
+      "gorky": "russia",
+      "greece": null,
+      "gulf_of_bothnia": null,
+      "gulf_of_lyon": null,
+      "hamburg": "germany",
+      "heligoland_bight": null,
+      "holland": null,
+      "hungary": null,
+      "iceland": null,
+      "ionian_sea": null,
+      "iran": null,
+      "iraq": null,
+      "ireland": null,
+      "irish_sea": null,
+      "israel": null,
+      "istanbul": "turkey",
+      "izmir": "turkey",
+      "jordan": null,
+      "kazakhstan": null,
+      "kharkov": "ukraine",
+      "kiev": "ukraine",
+      "krakow": "poland",
+      "lapland": null,
+      "latvia": null,
+      "libya": null,
+      "libyan_sea": null,
+      "ligurian_sea": null,
+      "lithuania": null,
+      "liverpool": "britain",
+      "london": "britain",
+      "lyon": "france",
+      "macedonia": null,
+      "madrid": "spain",
+      "maltese_sea": null,
+      "marseilles": "france",
+      "mid_atlantic_ocean": null,
+      "milan": "italy",
+      "moldavia": null,
+      "monaco": null,
+      "morocco": null,
+      "moscow": "russia",
+      "munich": "germany",
+      "murmansk": "russia",
+      "naples": "italy",
+      "navarra": "spain",
+      "north_atlantic_ocean": null,
+      "north_sea": null,
+      "norway": null,
+      "norwegian_sea": null,
+      "odessa": "ukraine",
+      "paris": "france",
+      "persian_gulf": null,
+      "picardy": "france",
+      "piedmont": "italy",
+      "podolia": "ukraine",
+      "portugal": null,
+      "prussia": "poland",
+      "red_sea": null,
+      "rome": "italy",
+      "rostov": "russia",
+      "ruhr": "germany",
+      "rumania": null,
+      "saudi_arabia": null,
+      "saxony": "germany",
+      "sea_of_gibraltar": null,
+      "serbia": null,
+      "sevastopol": "ukraine",
+      "seville": "spain",
+      "siberia": "russia",
+      "silecia": "poland",
+      "sinai_peninsula": "egypt",
+      "skagerrak": null,
+      "slovakia": null,
+      "south_atlantic_ocean": null,
+      "st_petersburg": "russia",
+      "sweden": null,
+      "switzerland": null,
+      "syria": null,
+      "tunisia": null,
+      "tuscany": "italy",
+      "tyrrhenian_sea": null,
+      "urals": "russia",
+      "venice": "italy",
+      "volga": "russia",
+      "wales": "britain",
+      "warsaw": "poland",
+      "western_black_sea": null,
+      "western_mediterranean": null,
+      "western_sahara": null,
+      "white_sea": null,
+      "yorkshire": "britain"
+    },
+    "source_ids": {
+      "adana": 1,
+      "adriatic_sea": 2,
+      "aegean_sea": 3,
+      "albania": 4,
+      "alexandria": 5,
+      "algeria": 6,
+      "alsace": 7,
+      "anatolia": 8,
+      "andalucia": 9,
+      "ankara": 10,
+      "apulia": 11,
+      "arabian_sea": 12,
+      "arctic_ocean": 13,
+      "armenia": 14,
+      "aswan": 15,
+      "austria": 16,
+      "auvergne": 17,
+      "azerbaijan": 18,
+      "baltic_sea": 19,
+      "barcelona": 20,
+      "barents_sea": 21,
+      "bay_of_biscay": 22,
+      "belgium": 23,
+      "berlin": 24,
+      "bhm_sea": 25,
+      "bielorussia": 26,
+      "bordeaux": 27,
+      "bosnia": 28,
+      "brittany": 29,
+      "bulgaria": 30,
+      "cairo": 31,
+      "caspian_sea": 32,
+      "caucasus": 33,
+      "central_russian_plateau": 34,
+      "clyde": 35,
+      "croatia": 36,
+      "czech_republic": 37,
+      "denmark": 38,
+      "donetsk": 39,
+      "eastern_black_sea": 40,
+      "eastern_mediterranean": 41,
+      "eastern_sahara": 42,
+      "edinburgh": 43,
+      "english_channel": 44,
+      "estonia": 45,
+      "finland": 46,
+      "frankfurt": 47,
+      "gdansk": 48,
+      "georgia": 49,
+      "gibraltar": 50,
+      "gorky": 51,
+      "greece": 52,
+      "gulf_of_bothnia": 53,
+      "gulf_of_lyon": 54,
+      "hamburg": 55,
+      "heligoland_bight": 56,
+      "holland": 57,
+      "hungary": 58,
+      "iceland": 59,
+      "ionian_sea": 60,
+      "iran": 61,
+      "iran/nc": 62,
+      "iran/sc": 63,
+      "iraq": 64,
+      "ireland": 65,
+      "irish_sea": 66,
+      "israel": 67,
+      "istanbul": 68,
+      "izmir": 69,
+      "jordan": 70,
+      "kazakhstan": 71,
+      "kharkov": 72,
+      "kiev": 73,
+      "krakow": 74,
+      "lapland": 75,
+      "latvia": 76,
+      "libya": 77,
+      "libyan_sea": 78,
+      "ligurian_sea": 79,
+      "lithuania": 80,
+      "liverpool": 81,
+      "london": 82,
+      "lyon": 83,
+      "macedonia": 84,
+      "madrid": 85,
+      "maltese_sea": 86,
+      "marseilles": 87,
+      "mid_atlantic_ocean": 88,
+      "milan": 89,
+      "moldavia": 90,
+      "monaco": 91,
+      "morocco": 92,
+      "moscow": 93,
+      "munich": 94,
+      "murmansk": 95,
+      "naples": 96,
+      "navarra": 97,
+      "north_atlantic_ocean": 98,
+      "north_sea": 99,
+      "norway": 100,
+      "norwegian_sea": 101,
+      "odessa": 102,
+      "paris": 103,
+      "persian_gulf": 104,
+      "picardy": 105,
+      "piedmont": 106,
+      "podolia": 107,
+      "portugal": 108,
+      "prussia": 109,
+      "red_sea": 110,
+      "rome": 111,
+      "rostov": 112,
+      "ruhr": 113,
+      "rumania": 114,
+      "saudi_arabia": 115,
+      "saxony": 116,
+      "sea_of_gibraltar": 117,
+      "serbia": 118,
+      "sevastopol": 119,
+      "seville": 120,
+      "siberia": 121,
+      "silecia": 122,
+      "sinai_peninsula": 123,
+      "skagerrak": 124,
+      "slovakia": 125,
+      "south_atlantic_ocean": 126,
+      "st_petersburg": 127,
+      "sweden": 128,
+      "switzerland": 129,
+      "syria": 130,
+      "tunisia": 131,
+      "tuscany": 132,
+      "tyrrhenian_sea": 133,
+      "urals": 134,
+      "venice": 135,
+      "volga": 136,
+      "wales": 137,
+      "warsaw": 138,
+      "western_black_sea": 139,
+      "western_mediterranean": 140,
+      "western_sahara": 141,
+      "white_sea": 142,
+      "yorkshire": 143
+    },
+    "decorations": [],
+    "raw_territories": 143,
+    "raw_borders": 405,
+    "country_colors": {
+      "neutral": [
+        226,
+        198,
+        158
+      ],
+      "britain": [
+        239,
+        196,
+        228
+      ],
+      "egypt": [
+        114,
+        146,
+        103
+      ],
+      "france": [
+        121,
+        175,
+        198
+      ],
+      "germany": [
+        160,
+        138,
+        117
+      ],
+      "italy": [
+        164,
+        196,
+        153
+      ],
+      "poland": [
+        196,
+        143,
+        133
+      ],
+      "russia": [
+        168,
+        126,
+        159
+      ],
+      "spain": [
+        206,
+        153,
+        103
+      ],
+      "turkey": [
+        234,
+        234,
+        175
+      ],
+      "ukraine": [
+        120,
+        120,
+        120
+      ]
+    },
+    "map_size": [
+      1400,
+      1090
+    ],
+    "small_map_size": [
+      716,
+      560
+    ]
+  },
+  "provenance": {
+    "repository": "https://github.com/kestasjk/webDiplomacy",
+    "revision": "25fdcc7068510cef7e0a1ed4f3c9baaf9c86ba58",
+    "directory": "variants/Modern2",
+    "variant_version": "II",
+    "license": "AGPL-3.0-or-later",
+    "sha256": {
+      "upstream/classes/adjudicatorPreGame.php": "830f2b5bdb3d20ac9ddfa8902e27f2a410c3146e598b35be681babf92db635e5",
+      "upstream/classes/drawMap.php": "89c1a2ce67176418948e1edaa5e79f6ee8a9813bdbe9a9471f4f3d937907ea40",
+      "upstream/classes/OrderInterface.php": "f10f45ec093267cdff4fb8a4e463faae1326ba4254d401ca4af209d856aadce7",
+      "upstream/classes/processOrderBuilds.php": "39626ff97c24080fe7d25aa805f4953bd3016dbd0f69513e7a7e2d76e050ab91",
+      "upstream/classes/processOrderDiplomacy.php": "47399da0356e6ce2d255565b2c3c0cff39f18166182b8cad344f10c6c3e205db",
+      "upstream/classes/userOrderBuilds.php": "cda8dfff6191f22060277c70c8ab809caa8afa9c6223cc404e573e3d09c395b4",
+      "upstream/install.php": "b67b4847225f23065b3a42c3f3e03207df80bf31f76c2e5b2d84b7ceebd8297b",
+      "upstream/resources/darkMode/style.css": "7b30fcf9c39508660d9a9f83465e166127bc5bb05a55a67dc0ca87dc8e613dba",
+      "upstream/resources/map.png": "d9869985f063983703e1ecefa30f2fa4da4273cb323a35efe864e81c9718a0c4",
+      "upstream/resources/mapNames.png": "4e39313dee3c7144b7cd1e480161c3edbd8aa629693e2dc5a1f123d8a8ac1876",
+      "upstream/resources/smallmap.png": "bca86d8404da5c1c022f31c79552d4a0547f987378db526663e1625a77ae05e8",
+      "upstream/resources/smallmapNames.png": "d2f23f332af701129aebc1eeed59b084e8fc8ea82eb2d5e16981aaad0476ea61",
+      "upstream/resources/style.css": "2b16f8db052229930b54a7a97abe6b269a1aaa1851a1bc1ec303a5a62add6229",
+      "upstream/resources/supplycenterscorrect.js": "4d7ad472e20a8cd6670dbcdc0ad25dca498615ce12231a8757774416a25452b6",
+      "upstream/rules.html": "d1afab04129f9ea195b1b53a03e6ba307e5d6ca0ef724623b6fb17172abea1ee",
+      "upstream/variant.php": "3d6b48b9a5a53a7cb2492f18852a031f292656f4f4adf25aba47301126f33166",
+      "AGPL-3.0.txt": "63aa2618c653c6130e18a8d83eaad7477cbe1a884b528926c2c1fab8802f08ef",
+      "upstream-engine-install.php": "6d6b7a520100607af4edfc18c738ab626e2cb7c0ff073114f428bc27f81f4fbe"
+    },
+    "code_version": "1.7.4",
+    "author": "Vincent Mous",
+    "adapter": "Carey Jensen / Oliver Auth"
+  }
+}

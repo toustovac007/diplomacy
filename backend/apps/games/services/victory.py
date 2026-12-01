@@ -2,12 +2,13 @@
 from django.utils import timezone
 from django.db import transaction
 from apps.notifications.services import send_game_finished_notifications
+from apps.maps.definitions.standard import RULES as STANDARD_RULES
 
 from .supply_centers import get_supply_center_count
 from .tokens import settle_game
 from .phase_lock import lock_game
 
-SOLO_VICTORY_SUPPLY_CENTERS = 18
+SOLO_VICTORY_SUPPLY_CENTERS = STANDARD_RULES.solo_centers
 
 
 def find_solo_winner(game):

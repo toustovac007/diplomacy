@@ -1,52 +1,7 @@
 from apps.maps.models import Province, Coast
+from apps.maps.definitions.standard import STARTING_UNITS
 
 from apps.games.models import Unit
-
-
-STARTING_UNITS = {
-    "AUS": [
-        ("army", "VIE", None),
-        ("army", "BUD", None),
-        ("fleet", "TRI", None),
-    ],
-
-    "ENG": [
-        ("fleet", "LON", None),
-        ("fleet", "EDI", None),
-        ("army", "LVP", None),
-    ],
-
-    "FRA": [
-        ("army", "PAR", None),
-        ("army", "MAR", None),
-        ("fleet", "BRE", None),
-    ],
-
-    "GER": [
-        ("army", "BER", None),
-        ("army", "MUN", None),
-        ("fleet", "KIE", None),
-    ],
-
-    "ITA": [
-        ("army", "ROM", None),
-        ("army", "VEN", None),
-        ("fleet", "NAP", None),
-    ],
-
-    "RUS": [
-        ("army", "MOS", None),
-        ("army", "WAR", None),
-        ("fleet", "SEV", None),
-        ("fleet", "STP", "sc"),
-    ],
-
-    "TUR": [
-        ("army", "CON", None),
-        ("army", "SMY", None),
-        ("fleet", "ANK", None),
-    ],
-}
 
 
 def create_starting_units(game):

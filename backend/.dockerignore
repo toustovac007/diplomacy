@@ -16,3 +16,6 @@ logs
 *.log
 media
 staticfiles
+
+# Offline prototypes and their upstream artwork are not part of production images.
+apps/maps/experimental
