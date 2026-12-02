@@ -531,7 +531,7 @@ function GameMap({
                     variant
                 );
 
-            if (!province) {
+            if (!province || (variant && province.dataset.center !== "true")) {
                 continue;
             }
 
@@ -1638,9 +1638,15 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
             }
         }
 
+        function keepProvinceFocusForKeyboard(event) {
+            if (event.button === 0 && event.target.closest("path[data-province]")) event.preventDefault();
+        }
+
+        if (variant) mouseLayer?.addEventListener("mousedown", keepProvinceFocusForKeyboard);
         mouseLayer?.addEventListener("click", onMapAction);
         mouseLayer?.addEventListener("keydown", onMapAction);
         return () => {
+            if (variant) mouseLayer?.removeEventListener("mousedown", keepProvinceFocusForKeyboard);
             mouseLayer?.removeEventListener("click", onMapAction);
             mouseLayer?.removeEventListener("keydown", onMapAction);
             uiLayer.remove();

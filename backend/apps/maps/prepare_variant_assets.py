@@ -11,11 +11,12 @@ from textwrap import wrap
 
 from .definitions.catalog import DATA_ROOT, MAP_CHOICES, map_document
 from .experimental.loader import variant_directory
+from .variant_geometry import join_raster_gaps, province_paths
 
 
 SEA = "#c5dfea"
-LAND = "#e6dfb3"
-COASTLINE = "#52676f"
+LAND = "#f8ebd7"
+NEUTRAL_CENTER = "#e6dfb3"
 # Start with hues from the standard board and add colors for larger variants.
 POWER_COLORS = (
     "#4169e1", "#a8665b", "#287a49", "#7d45ac", "#987c63", "#606e8c", "#8d7a11",
@@ -28,7 +29,6 @@ ARTWORK_SCALE = {
     "known_world_901": 2.25,
     "modern2": 1.95,
 }
-DIRECTIONS = ((1, 0), (0, 1), (-1, 0), (0, -1))
 
 
 def soften(color):
@@ -37,7 +37,7 @@ def soften(color):
     return "#" + "".join(f"{round(c * .36 + base * .64):02x}" for c, base in zip(channels, paper))
 
 
-def label_pixels(image, provinces, positions):
+def label_pixels(image, provinces, positions, impassable_color=None):
     """Use province sample points to identify regions in the offline reference."""
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -62,6 +62,8 @@ def label_pixels(image, provinces, positions):
         samples[traced.getpixel(tuple(positions[code][:2]))].append(index)
 
     ordinary = {color: ids[0] for color, ids in samples.items() if len(ids) == 1}
+    if impassable_color is not None:
+        ordinary[impassable_color] = len(provinces) + 1
     shared = {color: ids for color, ids in samples.items() if len(ids) > 1}
     # The Modern II reference leaves the Lyon/Ligurian line open. Divide the
     # shared water at the perpendicular bisector of its two official anchors.
@@ -82,51 +84,26 @@ def label_pixels(image, provinces, positions):
     return labels
 
 
-def province_paths(labels, width, height):
-    """Walk each province's oriented boundary, including islands and holes."""
-    stride = width + 1
-    edges = defaultdict(lambda: defaultdict(set))
-    for y in range(height):
-        for x in range(width):
-            offset = y * width + x
-            label = labels[offset]
-            if not label:
-                continue
-            vertex = y * stride + x
-            boundary = edges[label]
-            if y == 0 or labels[offset - width] != label:
-                boundary[vertex].add(0)
-            if x == width - 1 or labels[offset + 1] != label:
-                boundary[vertex + 1].add(1)
-            if y == height - 1 or labels[offset + width] != label:
-                boundary[vertex + stride + 1].add(2)
-            if x == 0 or labels[offset - 1] != label:
-                boundary[vertex + stride].add(3)
+def remove_printed_legends(key, image):
+    """Cover the fixed title boxes on the pinned reference artwork."""
+    from PIL import ImageDraw
 
-    paths = {}
-    for label, boundary in edges.items():
-        loops = []
-        while boundary:
-            start = next(iter(boundary))
-            vertex, direction = start, min(boundary[start])
-            points = [start]
-            while True:
-                available = boundary[vertex]
-                available.remove(direction)
-                if not available:
-                    del boundary[vertex]
-                dx, dy = DIRECTIONS[direction]
-                vertex += dy * stride + dx
-                if vertex == start:
-                    break
-                incoming = direction
-                outgoing = boundary[vertex]
-                direction = next(turn for turn in ((incoming + 1) % 4, incoming, (incoming - 1) % 4) if turn in outgoing)
-                if direction != incoming:
-                    points.append(vertex)
-            loops.append("M" + "L".join(f"{point % stride} {point // stride}" for point in points) + "Z")
-        paths[label] = "".join(loops)
-    return paths
+    drawing = ImageDraw.Draw(image)
+    if key == "ancient_mediterranean":
+        drawing.rectangle((18, 729, 230, 822), fill=image.getpixel((16, 728)))
+    if key == "cold_war":
+        drawing.rectangle((1, 1, 207, 48), fill=image.getpixel((215, 50)))
+    if key == "empire4":
+        left, top, right, bottom = 1079, 13, 1385, 84
+        land = image.getpixel((left - 3, top))
+        sea = image.getpixel((right + 5, top))
+        # The credit box interrupts Greenland's coast. Join the visible ends
+        # of that coast through the space previously hidden under the box.
+        top_shore = max(x for x in range(left - 5, left + 55) if image.getpixel((x, top - 1)) == land)
+        bottom_shore = max(x for x in range(left, left + 70) if image.getpixel((x, bottom + 1)) == land)
+        drawing.rectangle((left, top, right, bottom), fill=sea)
+        drawing.polygon(((left, top), (top_shore, top), (bottom_shore, bottom), (left, bottom)), fill=land)
+        drawing.line(((top_shore + 1, top), (bottom_shore + 1, bottom)), fill=(0, 0, 0))
 
 
 def province_label(code, name, terrain, label, positions, labels, size, occupied):
@@ -175,9 +152,12 @@ def write_svg(key, document, destination, source):
     width, height = image.size
     if [width, height] != geometry["map_size"]:
         raise ValueError(f"{key}: reference size differs from the board")
-    labels = label_pixels(image, provinces, positions)
-    paths = province_paths(labels, width, height)
-    if set(paths) != set(range(1, len(provinces) + 1)):
+    remove_printed_legends(key, image)
+    impassable_color = (170, 170, 170) if key == "modern2" else None
+    labels = label_pixels(image, provinces, positions, impassable_color)
+    lakes = join_raster_gaps(labels, width, height)
+    paths, borders = province_paths(labels, width, height)
+    if not set(range(1, len(provinces) + 1)).issubset(paths):
         raise ValueError(f"{key}: incomplete province geometry")
 
     scale = ARTWORK_SCALE[key]
@@ -197,20 +177,49 @@ def write_svg(key, document, destination, source):
     lines += ['</PROVINCE_DATA>', '<POWER_COLORS>']
     for code, color in colors.items():
         lines.append(f'<POWER code="{escape(code)}" color="{color}" supply="{soften(color)}"/>')
-    lines += ['</POWER_COLORS>', '</metadata>',
-              f'<rect x="{-margin}" y="{-margin}" width="{width * scale + 2 * margin:g}" height="{height * scale + 2 * margin:g}" fill="{SEA}"/>',
-              f'<g transform="scale({scale})">',
-              f'<g id="ProvinceLayer" fill-rule="evenodd" stroke="{COASTLINE}" stroke-width="1.45" stroke-linejoin="round">']
+    lines += ['</POWER_COLORS>', '</metadata>', f'<g transform="scale({scale})">']
+    for region, d in paths.items():
+        if region > len(provinces):
+            fill = SEA if region == lakes else "#49443e"
+            lines.append(f'<path d="{d}" fill="{fill}" fill-rule="evenodd" pointer-events="none"/>')
+    lines.append('<g id="ProvinceLayer" fill-rule="evenodd">')
+    water_regions = {i for i, row in enumerate(provinces, 1) if row[2] == "sea"} | {lakes}
     for index, (code, name, terrain, center, _) in enumerate(provinces, 1):
         owner = geometry["initial_control"].get(code)
-        fill = SEA if terrain == "sea" else soften(colors[owner]) if owner in colors else LAND
+        if terrain == "sea":
+            fill = SEA
+        elif center:
+            fill = soften(colors[owner]) if owner in colors else NEUTRAL_CENTER
+        else:
+            fill = LAND
         lines.append(f'<path id="_{code.lower()}" data-province="{escape(code)}" data-terrain="{terrain}" '
                      f'data-center="{str(center).lower()}" d="{paths[index]}" fill="{fill}"><title>{escape(name)}</title></path>')
-    lines += ['</g>', '<g id="SupplyCenterLayer" pointer-events="none" fill="#fffdf3" stroke="#283b44" stroke-width="1.3">']
-    for code, _, _, center, _ in provinces:
-        if center:
-            x, y = positions[code][:2]
-            lines.append(f'<path d="M{x} {y - 19}l4 4-4 4-4-4z"/>')
+
+    lines += ['</g>', '<g id="BorderLayer" fill="none" stroke="#181411" stroke-linecap="round" '
+              'stroke-linejoin="round" pointer-events="none">']
+    sea_lines, land_lines, rim = [], [], []
+    for (first, second), d in borders.items():
+        if not first:
+            rim.append(d)
+        elif first in water_regions and second in water_regions:
+            sea_lines.append(d)
+        else:
+            land_lines.append(d)
+    for paths_of_kind, stroke_width, kind in ((sea_lines, 1.65, "sea"), (land_lines, 2.3, "land"), (rim, 2.6, "rim")):
+        if paths_of_kind:
+            lines.append(f'<path data-border="{kind}" stroke-width="{stroke_width}" d="' + "".join(paths_of_kind) + '"/>')
+
+    lines += ['</g>', '<g id="SupplyCenterLayer" pointer-events="none">']
+    for region, (code, _, _, center, _) in enumerate(provinces, 1):
+        if not center:
+            continue
+        x, y = positions[code][:2]
+        offsets = ((0, -16), (0, 16), (-16, 0), (16, 0), (0, 0))
+        dx, dy = next(((dx, dy) for dx, dy in offsets
+                       if 0 <= x + dx < width and 0 <= y + dy < height
+                       and labels[(y + dy) * width + x + dx] == region), (0, 0))
+        lines.append(f'<g data-center-marker="{escape(code)}" transform="translate({x + dx} {y + dy})">'
+                     '<circle r="2.7" fill="#14110f"/><circle r="4.75" fill="none" stroke="#14110f" stroke-width="1"/></g>')
     lines += ['</g>', '<g id="BriefLabelLayer" pointer-events="none" text-anchor="middle" '
               'font-family="Arial, sans-serif" font-weight="600" fill="#243541" stroke="#f7efcf" '
               'stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke">']

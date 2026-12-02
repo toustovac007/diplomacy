@@ -61,7 +61,23 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 assert.deepEqual(new Set(targets.map(node => node.dataset.province)), new Set(map.provinces.map(([code]) => code)));
                 assert.equal(targets.length, map.provinces.length);
                 assert.equal(svg.querySelector('image'), null);
-                assert.equal(svg.querySelectorAll('#SupplyCenterLayer > path').length, map.provinces.filter(row => row[3]).length);
+                const centers = [...svg.querySelectorAll('#SupplyCenterLayer > [data-center-marker]')];
+                assert.deepEqual(new Set(centers.map(marker => marker.dataset.centerMarker)),
+                    new Set(map.provinces.filter(row => row[3]).map(([code]) => code)));
+                assert.ok(centers.every(marker => marker.children.length === 2 &&
+                    marker.querySelector('circle[fill="#14110f"]') && marker.querySelector('circle[fill="none"][stroke="#14110f"]')));
+                assert.equal(svg.querySelector(':scope > rect'), null, 'transparent space surrounds the paper');
+                assert.match(svg.querySelector('#BorderLayer path[data-border="sea"]').getAttribute('d'), /Q/, 'shared maritime curves');
+                assert.equal(svg.querySelector('#ProvinceLayer').hasAttribute('stroke'), false, 'fills do not each stroke their own border');
+
+                const ordinary = targets.find(node => node.dataset.center === 'false' && node.dataset.terrain !== 'sea');
+                const supply = targets.find(node => node.dataset.center === 'true');
+                await render({supplyCenters: [
+                    {province_code: ordinary.dataset.province, owner_country: map.countries[0][0]},
+                    {province_code: supply.dataset.province, owner_country: map.countries[0][0]},
+                ]});
+                assert.equal(ordinary.style.fill, '', 'only a supply center can take the owner color');
+                assert.ok(supply.style.fill);
                 assert.equal(svg.querySelectorAll('#ReactUnitLayer > g').length, units.length);
 
                 const [x, y, width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
@@ -99,6 +115,34 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     })));
                     assert.ok(view()[2] < width);
                     assertNear(coordinatesAtCursor(), beforeZoom);
+                    await click(document.querySelector('.game-map-toolbar button'));
+
+                    canvas.setPointerCapture = () => {};
+                    const pointer = (type, button, buttons, clientX, clientY) => {
+                        const event = new window.MouseEvent(type, {button, buttons, clientX, clientY, bubbles:true, cancelable:true});
+                        Object.defineProperties(event, {
+                            isPrimary:{value:true}, pointerId:{value:1}, pointerType:{value:'mouse'},
+                        });
+                        canvas.dispatchEvent(event);
+                    };
+                    await act(async () => {
+                        pointer('pointerdown', 0, 1, 200, 200);
+                        pointer('pointermove', -1, 1, 300, 300);
+                        pointer('pointerup', 0, 0, 300, 300);
+                    });
+                    assertNear(view(), [x, y, width, height]);
+                    await act(async () => {
+                        pointer('pointerdown', 2, 2, 200, 200);
+                        pointer('pointermove', -1, 2, 100000, 100000);
+                    });
+                    assertNear(view(), [x - width * .065, y - height * .065, width, height]);
+                    const context = new window.MouseEvent('contextmenu', {button:2, bubbles:true, cancelable:true});
+                    canvas.dispatchEvent(context);
+                    assert.ok(context.defaultPrevented);
+                    await act(async () => pointer('pointerup', 2, 0, 100000, 100000));
+                    assert.equal(canvas.hasAttribute('data-panning'), false);
+                    await click(document.querySelector('.game-map-toolbar button'));
+                    assertNear(view(), [x, y, width, height]);
                 }
 
                 const unit = myUnits[0];
@@ -115,6 +159,9 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 assert.deepEqual(calls.at(-1), ['order', 'hold']);
 
                 const target = targets.find(node => node.dataset.province !== unit.province_code);
+                const press = new window.MouseEvent('mousedown', {button:0, bubbles:true, cancelable:true});
+                target.dispatchEvent(press);
+                assert.equal(press.defaultPrevented, true, 'mouse press does not focus the province bounding box');
                 await click(target);
                 assert.equal(calls.at(-1)[1], target.dataset.province);
                 const order = {origin: unit.province_code, origin_coast_code: unit.coast, order_type: 'move',
