@@ -26,12 +26,14 @@ a offline náhledy zůstávají v `experimental/`, který je nadále vynechaný 
 Produkční kódy jsou převedené na velká písmena; testy kontrolují úplnou shodu
 hran, počátečních jednotek a vlastnictví s původními balíky.
 
-Frontend vybírá původní `GameMap` pro standard a samostatný adaptér `VariantMap`
-pro varianty. Oba používají stejné API rozkazů. Varianty mají interaktivní SVG,
-přiblížení, vykreslení jednotek, uložených rozkazů i historických stavů.
-Přesné plochy jsou odvozené z původních barevných oblastí a hranic. V Modern II
-není původní hranice mezi Gulf of Lyon a Ligurian Sea uzavřená; obě oblasti mají
-samostatné klikatelně označené body na původních souřadnicích namísto odhadnuté hranice.
+Standard i varianty vykresluje stejná komponenta `GameMap`. Data o polohách
+jednotek a pobřeží čte přímo z příslušného SVG. Všechny mapy používají stejnou
+nabídku rozkazů na mapě, komunikaci s API a vrstvu historie.
+
+SVG variant obsahují vektorové hranice, značky center a popisky. Hranice se
+odvozují z lokálních zdrojových podkladů. Vodu v Modern II původní podklad
+mezi Gulf of Lyon a Ligurian Sea neodděluje uzavřenou čarou. Generátor
+tam vede hranici podle vzdálenosti od původních bodů obou provincií.
 Úplná původní pravidla jsou dostupná z formuláře i detailu hry.
 
 ## Inventář

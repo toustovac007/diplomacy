@@ -10,13 +10,16 @@ import {build} from 'vite';
 test('real variant assets, map selection, orders, coast callbacks and fifteen-country draft', async t => {
     const dir = await mkdtemp(resolve('node_modules', '.variant-test-'));
     const dom = new JSDOM('<div id="root"></div>', {url:'http://localhost/', pretendToBeVisual:true});
-    Object.assign(globalThis, {window:dom.window, document:dom.window.document, IS_REACT_ACT_ENVIRONMENT:true});
+    Object.assign(globalThis, {
+        window: dom.window, document: dom.window.document, DOMParser: dom.window.DOMParser,
+        XMLSerializer: dom.window.XMLSerializer, IS_REACT_ACT_ENVIRONMENT: true,
+    });
     const {createRoot} = await import('react-dom/client');
     const originalFetch = globalThis.fetch;
     let pending = [];
     globalThis.fetch = (url) => {
-        assert.match(url, /^\/maps\/variants\/[a-z_0-9]+\.(json|svg)$/);
-        const request = readFile(resolve('public' + url), 'utf8').then(text => ({ok:true, text:async()=>text, json:async()=>JSON.parse(text)}));
+        assert.match(url, /^\/maps\/variants\/[a-z_0-9]+\.svg$/);
+        const request = readFile(resolve('public' + url), 'utf8').then(text => ({ok:true, text:async()=>text}));
         pending.push(request);
         return request;
     };
@@ -37,13 +40,14 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
         for (const key of ['ancient_mediterranean','cold_war','empire4','known_world_901','modern2']) {
             await t.test(key, async()=>{
                 const {map}=JSON.parse(await readFile(resolve('public/maps/variants',`${key}.json`),'utf8'));
-                const units=map.starting_units.map(([country,unit_type,province,coast],index)=>({id:index+1,country,unit_type,province,coast,
+                const units=map.starting_units.map(([country,unit_type,province,coast],index)=>({id:index+1,country,unit_type,province,province_code:province,coast,
                     province_type:map.provinces.find(row=>row[0]===province)[2],province_name:province,country_name:country??'Neutrální armáda'}));
                 const myUnits=units.filter(unit=>unit.country===map.countries[0][0]);
                 const calls=[];
                 let props={mapKey:key,mapInfo:{name:map.name,...map.rules},phaseType:'movement',units,myUnits,
                     onSelectUnit:unit=>calls.push(['select',unit.id]),onProvinceClick:(province,unit)=>calls.push(['province',province,unit?.id]),
-                    onOrderTypeSelect:kind=>calls.push(['order',kind]),onCoastSelect:coast=>calls.push(['coast',coast])};
+                    onOrderTypeSelect:kind=>calls.push(['order',kind]),onCoastSelect:coast=>calls.push(['coast',coast]),
+                    onSupportModeSelect:mode=>calls.push(['support',mode]),onBuildTypeSelect:kind=>calls.push(['build',kind])};
                 const render=async extra=>{
                     props={...props,...extra};
                     await act(async()=>root.render(React.createElement(GameBoard,{key,...props})));
@@ -52,46 +56,149 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 await render({});
                 await act(async()=>{await Promise.all(pending); await new Promise(resolve=>setTimeout(resolve,10));});
                 assert.equal(document.querySelector('[role=alert]'),null);
-                const background=document.querySelector('.variant-map-viewport > svg > g');
-                assert.ok(background, 'map must load its real SVG');
-                const targets=[...background.querySelectorAll('path[data-province],circle[data-province]')];
-                assert.equal(targets.length,map.provinces.length);
-                assert.equal(new Set(targets.map(node=>node.dataset.province)).size,map.provinces.length);
-                assert.equal(document.querySelectorAll('.variant-map-unit').length,units.length);
-                await click(document.querySelector(`.variant-map-unit[data-unit-id="${myUnits[0].id}"]`));
-                assert.deepEqual(calls.at(-1),['select',myUnits[0].id]);
-                await render({selectedUnit:myUnits[0],draftOrderType:'move'});
-                const target=targets.find(node=>node.dataset.province!==myUnits[0].province);
-                await click(target);
-                assert.equal(calls.at(-1)[1],target.dataset.province);
-                const hold=[...document.querySelectorAll('.variant-map-controls button')].find(button=>button.textContent==='HOLD');
-                await click(hold);
-                assert.deepEqual(calls.at(-1),['order','hold']);
-                if (map.coasts.length) {
-                    await render({coastSelection:{options:[map.coasts[0][1]]}});
-                    await click([...document.querySelectorAll('.variant-map-controls button')].find(button=>button.textContent.startsWith('Pobřeží')));
-                    assert.deepEqual(calls.at(-1),['coast',map.coasts[0][1]]);
+                const svg = document.querySelector('.game-map-canvas > svg');
+                const targets = [...svg.querySelectorAll('#ProvinceLayer > path[data-province]')];
+                assert.deepEqual(new Set(targets.map(node => node.dataset.province)), new Set(map.provinces.map(([code]) => code)));
+                assert.equal(targets.length, map.provinces.length);
+                assert.equal(svg.querySelector('image'), null);
+                assert.equal(svg.querySelectorAll('#SupplyCenterLayer > path').length, map.provinces.filter(row => row[3]).length);
+                assert.equal(svg.querySelectorAll('#ReactUnitLayer > g').length, units.length);
+
+                const [x, y, width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
+                const canvas = svg.parentElement;
+                svg.getBoundingClientRect = () => ({left:30, top:50, width:900, height:700});
+                const view = () => svg.getAttribute('viewBox').split(' ').map(Number);
+                const viewCenter = () => {
+                    const [left, top, w, h] = view();
+                    return [left + w / 2, top + h / 2];
+                };
+                const assertNear = (actual, expected) => actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < .001));
+                const slider = document.querySelector('.game-map-toolbar input');
+                const zoomTo = async (value) => {
+                    await act(async () => {
+                        Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(slider, value);
+                        slider.dispatchEvent(new window.Event('input', {bubbles:true}));
+                        slider.dispatchEvent(new window.Event('change', {bubbles:true}));
+                    });
+                };
+                if (key === 'known_world_901') {
+                    await zoomTo('200');
+                    assertNear(view().slice(2), [width / 2, height / 2]);
+                    assertNear(viewCenter(), [x + width / 2, y + height / 2]);
+                    await click(document.querySelector('.game-map-toolbar button'));
+
+                    const coordinatesAtCursor = () => {
+                        const [, , w, h] = view();
+                        const pixels = Math.min(900 / w, 700 / h);
+                        const [cx, cy] = viewCenter();
+                        return [cx + (240 - 480) / pixels, cy + (480 - 400) / pixels];
+                    };
+                    const beforeZoom = coordinatesAtCursor();
+                    await act(async () => canvas.dispatchEvent(new window.WheelEvent('wheel', {
+                        deltaY:-240, clientX:240, clientY:480, bubbles:true, cancelable:true,
+                    })));
+                    assert.ok(view()[2] < width);
+                    assertNear(coordinatesAtCursor(), beforeZoom);
                 }
-                await render({ordersLocked:true});
-                const before=calls.length;
+
+                const unit = myUnits[0];
+                await click(svg.querySelector(`#ReactUnitLayer [data-unit-id="${unit.id}"]`));
+                assert.deepEqual(calls.at(-1), ['select', unit.id]);
+                await render({selectedUnit: unit, draftOrderType: 'move'});
+                if (key === 'known_world_901') {
+                    const marker = svg.querySelector(`#ReactUnitLayer [data-unit-id="${unit.id}"]`);
+                    const position = marker.getAttribute('transform').match(/translate\((.*)\)/)[1].split(' ').map(Number);
+                    await zoomTo('225');
+                    assertNear(viewCenter(), position);
+                }
+                await click(svg.querySelector('#ReactOrderWheel [aria-label="HOLD"]'));
+                assert.deepEqual(calls.at(-1), ['order', 'hold']);
+
+                const target = targets.find(node => node.dataset.province !== unit.province_code);
                 await click(target);
-                assert.equal(calls.length,before);
-                assert.ok([...document.querySelectorAll('.variant-map-controls button')].every(button=>button.disabled));
-                await render({phaseType:'finished'});
-                assert.equal(document.querySelector('.variant-map-controls'),null);
+                assert.equal(calls.at(-1)[1], target.dataset.province);
+                const order = {origin: unit.province_code, origin_coast_code: unit.coast, order_type: 'move',
+                    target_code: target.dataset.province, saved_unit_id: unit.id};
+                await render({orders: [order], selectedTarget: target.dataset.province});
+                assert.ok(svg.querySelector('#ReactOrderLayer [marker-end^="url(#move-arrow-"]'));
+                assert.equal(target.style.stroke, '#ef4444');
+                if (key === 'known_world_901') {
+                    await render({coastSelection:{provinceCode:target.dataset.province, options:['nc']}});
+                    const position = svg.querySelector('#ReactCoastSelector').getAttribute('transform')
+                        .match(/translate\((.*)\)/)[1].split(' ').map(Number);
+                    await zoomTo('260');
+                    assertNear(viewCenter(), position);
+                    await render({coastSelection:null});
+                    await click(document.querySelector('.game-map-toolbar button'));
+                    assertNear(view(), [x, y, width, height]);
+                }
+                assert.equal(svg.querySelector(`[data-unit-id="${unit.id}"] > circle`).getAttribute('stroke'), '#ffffff');
+
+                await render({draftOrderType: 'support-mode', supportedUnit: units.find(other => other.id !== unit.id)});
+                await click(svg.querySelector('#ReactSupportModeWheel [aria-label="SUPPORT MOVE"]'));
+                assert.deepEqual(calls.at(-1), ['support', 'move']);
+
+                if (map.coasts.length) {
+                    const [provinceCode, coast] = map.coasts[0];
+                    await render({coastSelection:{provinceCode, options:[coast]}});
+                    await click(svg.querySelector('#ReactCoastSelector [role="button"]'));
+                    assert.deepEqual(calls.at(-1), ['coast', coast]);
+                }
+
+                const [center, name] = map.provinces.find(row => row[3] && units.every(unit => unit.province_code !== row[0]))
+                    ?? map.provinces.find(row => row[3]);
+                await render({phaseType:'adjustment', draftOrderType:null, coastSelection:null, selectedUnit:null,
+                    units:units.filter(unit => unit.province_code !== center), selectedTarget: center,
+                    buildableCenters:[{code: center, name, army_allowed:true, fleet_allowed:false}]});
+                await click(svg.querySelector('#ReactBuildWheel [role="button"]'));
+                assert.deepEqual(calls.at(-1), ['build', 'army']);
+
+                await render({ordersLocked:true});
+                const before = calls.length;
+                await click(target);
+                assert.equal(calls.length, before);
+                assert.equal(svg.querySelector('#ReactBuildWheel'), null);
+
+                await render({phaseType:'finished', showHistoricalOrders:true, historicalOrders:[{...order, result:'failed'}]});
+                const failed = svg.querySelector('#ReactOrderLayer [marker-end^="url(#failed-arrow-"]');
+                assert.equal(failed?.getAttribute('stroke'), '#dc2626');
+                assert.equal(svg.querySelector('#ReactOrderWheel'), null);
             });
         }
-        await t.test('Known World preference keyboard ordering saves all fifteen countries',async()=>{
+        await t.test('Known World country labels, keyboard ordering and drag autoscroll',async()=>{
             const {map}=JSON.parse(await readFile(resolve('public/maps/variants/known_world_901.json'),'utf8'));
-            await act(async()=>root.render(React.createElement(CountryDraft,{game:{id:99,map_info:{countries:map.countries.map(([code,name])=>({code,name}))}}})));
+            await act(async()=>root.render(React.createElement(CountryDraft,{game:{id:99,map_key:'known_world_901',map_info:{countries:map.countries.map(([code,name])=>({code,name}))}}})));
             assert.equal(document.querySelectorAll('.country-draft-list li').length,15);
             const first=document.querySelector('.country-draft-handle');
+            assert.deepEqual([...first.children].map(node => node.textContent), ['Arabia', 'Arábie']);
             await act(async()=>first.dispatchEvent(new window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true})));
             let actual=[...document.querySelectorAll('.country-draft-list li')].map(node=>node.dataset.country);
             assert.equal(actual[1],map.countries[0][0]);
             await act(async()=>first.dispatchEvent(new window.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true})));
             actual=[...document.querySelectorAll('.country-draft-list li')].map(node=>node.dataset.country);
             assert.equal(actual[14],map.countries[0][0]);
+            const list = document.querySelector('.country-draft-list');
+            list.getBoundingClientRect = () => ({left:0, right:500, top:0, bottom:120, width:500, height:120});
+            Object.defineProperties(list, {clientWidth:{value:500}, scrollWidth:{value:1600}});
+            list.scrollLeft = 1000;
+            const dataTransfer = {setData(){}, effectAllowed:'', dropEffect:''};
+            const dragEvent = (type, x = 0) => {
+                const event = new window.MouseEvent(type, {clientX:x, clientY:50, bubbles:true, cancelable:true});
+                Object.defineProperty(event, 'dataTransfer', {value:dataTransfer});
+                return event;
+            };
+            await act(async () => {
+                list.lastElementChild.dispatchEvent(dragEvent('dragstart'));
+                list.firstElementChild.dispatchEvent(dragEvent('dragover', 5));
+                await new Promise(resolve => setTimeout(resolve, 110));
+            });
+            assert.ok(list.scrollLeft < 975, 'holding the pointer at the left edge scrolls more than one frame');
+            await act(async () => list.firstElementChild.dispatchEvent(dragEvent('drop', 5)));
+            const settledScroll = list.scrollLeft;
+            await new Promise(resolve => setTimeout(resolve, 50));
+            assert.equal(list.scrollLeft, settledScroll, 'drop ends autoscroll');
+            actual = [...list.children].map(node => node.dataset.country);
+            assert.equal(actual[0], map.countries[0][0]);
             await act(async()=>document.querySelector('form').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
             assert.deepEqual(saved.at(-1),{url:'games/99/country-preferences/',payload:{preferences:actual}});
         });

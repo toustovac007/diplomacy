@@ -57,7 +57,7 @@ test('Gulf of Lyon SVG aliases use canonical LYO throughout the real map', async
             await t.test(`${name} arrow locates canonical LYO`, async () => {
                 const order = { origin: 'MAR', ...fields };
                 await render({ orders: [order], historicalOrders: [order], ...props });
-                const arrow = document.querySelector(`#ReactOrderLayer line[marker-end="url(#${marker}-arrow)"]`);
+                const arrow = document.querySelector(`#ReactOrderLayer line[marker-end^="url(#${marker}-arrow-"]`);
                 assert.ok(arrow, 'order must render an arrow');
                 // The arrow stops just short of the canonical LYO UNIT coordinate.
                 const distance = Math.hypot(Number(arrow.getAttribute('x2')) - 514.3, Number(arrow.getAttribute('y2')) - 1055);

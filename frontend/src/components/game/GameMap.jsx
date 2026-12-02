@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COUNTRY_COLORS } from "./countryColors";
+import useMapViewport from "./useMapViewport";
 
 
 
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+const EMPTY_LIST = [];
 
 const PROVINCE_CODES = [
     "ADR", "AEG", "ALB", "ANK", "APU", "ARM", "BAL", "BAR", "BEL", "BER",
@@ -99,7 +101,10 @@ function normalizeSvgProvinceId(rawId) {
     return null;
 }
 
-function getVisibleProvinceElement(svg, gameCode) {
+function getVisibleProvinceElement(svg, gameCode, variant) {
+    if (variant) {
+        return svg.querySelector(`#_${gameCode.toLowerCase()}`);
+    }
     for (const baseId of getSvgBaseIds(gameCode)) {
         const element = svg.querySelector(
             `#_${baseId}`
@@ -221,17 +226,63 @@ function drawHold(layer, position, color = "#111827") {
     layer.appendChild(ring);
 }
 
+function locationOf(positions, code, coast) {
+    if (!code) return undefined;
+    const province = code.toUpperCase();
+    return (coast && positions[`${province}/${coast.toLowerCase()}`]) || positions[province];
+}
+
+function unitPosition(positions, unit, offsetDislodged) {
+    const position = locationOf(positions, unit?.province_code, unit?.coast);
+    return position && offsetDislodged && unit.is_dislodged
+        ? { x: position.x + 64, y: position.y + 40 }
+        : position;
+}
+
+function bindMapAction(element, action) {
+    element.setAttribute("role", "button");
+    element.setAttribute("tabindex", "0");
+    element.addEventListener("click", action);
+    element.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            action(event);
+        }
+    });
+}
+
+function drawOrderBadge(layer, position, label, color) {
+    const group = createSvgElement("g");
+    group.setAttribute("transform", `translate(${position.x + 26} ${position.y - 26})`);
+    const circle = createSvgElement("circle");
+    circle.setAttribute("r", "16");
+    circle.setAttribute("fill", "#ffffff");
+    circle.setAttribute("stroke", color);
+    circle.setAttribute("stroke-width", "3");
+    const text = createSvgElement("text");
+    text.setAttribute("y", "6");
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("font-size", "18");
+    text.setAttribute("font-weight", "700");
+    text.setAttribute("fill", color);
+    text.textContent = label;
+    group.append(circle, text);
+    layer.appendChild(group);
+}
+
 function GameMap({
+    mapKey = "standard",
+    mapInfo,
     focusMode = false,
     phaseType = "movement",
-    buildableCenters = [],
-    units = [],
-    myUnits = [],
-    orders = [],
-    historicalOrders = [],
+    buildableCenters = EMPTY_LIST,
+    units = EMPTY_LIST,
+    myUnits = EMPTY_LIST,
+    orders = EMPTY_LIST,
+    historicalOrders = EMPTY_LIST,
     showHistoricalOrders = false,
     ordersLocked = false,
-    supplyCenters = [],
+    supplyCenters = EMPTY_LIST,
 
     selectedUnit = null,
     supportedUnit = null,
@@ -249,11 +300,20 @@ function GameMap({
     onCoastSelect,
 }) {
     const containerRef = useRef(null);
+    const variant = mapKey !== "standard";
+    const mapUrl = variant ? `/maps/variants/${encodeURIComponent(mapKey)}.svg` : "/maps/standard.svg";
+    const markerPrefix = useId();
+    const transformUnits = mapInfo?.transform_units;
 
     const [svgMarkup, setSvgMarkup] = useState("");
     // Presentation-only renders must not replace the imperative SVG subtree.
     const svgContent = useMemo(() => ({ __html: svgMarkup }), [svgMarkup]);
-    const [unitPositions, setUnitPositions] = useState({});
+    const [mapData, setMapData] = useState({ positions: {}, colors: {} });
+    const { positions: unitPositions, colors: powerColors } = mapData;
+    const { zoom, setSliderZoom } = useMapViewport(containerRef, svgMarkup);
+    const selectedPosition = showHistoricalOrders ? null
+        : locationOf(unitPositions, coastSelection?.provinceCode ?? selectedTarget)
+            ?? unitPosition(unitPositions, selectedUnit, phaseType === "retreat");
     const [loadError, setLoadError] = useState("");
 
     const myUnitIds = useMemo(
@@ -296,15 +356,11 @@ function GameMap({
 
 
     useEffect(() => {
-        let cancelled = false;
+        const controller = new AbortController();
 
         async function loadSvg() {
             try {
-                setLoadError("");
-
-                const response = await fetch(
-                    "/maps/standard.svg"
-                );
+                const response = await fetch(mapUrl, { signal: controller.signal });
 
                 if (!response.ok) {
                     throw new Error(
@@ -328,7 +384,7 @@ function GameMap({
 
                 if (parseError) {
                     throw new Error(
-                        "Soubor standard.svg není platné SVG."
+                        "Mapový soubor není platné SVG."
                     );
                 }
 
@@ -342,6 +398,7 @@ function GameMap({
                 root.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
                 const positions = {};
+                const colors = {};
 
                 const allElements =
                     Array.from(
@@ -349,25 +406,22 @@ function GameMap({
                     );
 
                 for (const element of allElements) {
+                    if (element.localName === "POWER") {
+                        colors[element.getAttribute("code")] = {
+                            unit: element.getAttribute("color"),
+                            supply: element.getAttribute("supply"),
+                        };
+                    }
                     if (
                         element.localName !== "PROVINCE"
                     ) {
                         continue;
                     }
 
-                    const sourceProvinceName =
-                        element
-                            .getAttribute("name")
-                            ?.toUpperCase();
-
-                    if (!sourceProvinceName) {
-                        continue;
-                    }
-
-                    const normalizedProvinceName =
-                        normalizeSvgProvinceId(
-                            sourceProvinceName
-                        );
+                    const [sourceProvinceName, coast] = (element.getAttribute("name") ?? "").split("/");
+                    const code = sourceProvinceName.toUpperCase();
+                    const province = variant ? code : normalizeSvgProvinceId(code);
+                    const normalizedProvinceName = coast ? `${province}/${coast.toLowerCase()}` : province;
 
                     if (!normalizedProvinceName) {
                         continue;
@@ -401,8 +455,7 @@ function GameMap({
                     }
 
                     const sourceIsCanonical =
-                        sourceProvinceName ===
-                        normalizedProvinceName;
+                        code === normalizedProvinceName;
 
                     if (
                         !positions[
@@ -424,15 +477,13 @@ function GameMap({
                         root
                     );
 
-                if (!cancelled) {
-                    setUnitPositions(positions);
+                if (!controller.signal.aborted) {
+                    setMapData({ positions, colors });
                     setSvgMarkup(serialized);
                 }
 
             } catch (error) {
-                console.error(error);
-
-                if (!cancelled) {
+                if (!controller.signal.aborted) {
                     setLoadError(
                         error.message ||
                         "Mapu se nepodařilo načíst."
@@ -443,10 +494,8 @@ function GameMap({
 
         loadSvg();
 
-        return () => {
-            cancelled = true;
-        };
-    }, []);
+        return () => controller.abort();
+    }, [mapUrl, variant]);
 
 
 
@@ -478,7 +527,8 @@ function GameMap({
             const province =
                 getVisibleProvinceElement(
                     svg,
-                    provinceCode
+                    provinceCode,
+                    variant
                 );
 
             if (!province) {
@@ -491,7 +541,7 @@ function GameMap({
             province.style.fill =
                 owner
                     ? (
-                        SUPPLY_CENTER_COLORS[owner] ??
+                        powerColors[owner]?.supply ?? SUPPLY_CENTER_COLORS[owner] ??
                         "#dddddd"
                     )
                     : NEUTRAL_SUPPLY_CENTER_COLOR;
@@ -520,25 +570,10 @@ function GameMap({
 
         uiLayer.appendChild(defs);
 
-        addArrowMarker(
-            defs,
-            "move-arrow",
-            "#111827"
-        );
-
-        addArrowMarker(
-            defs,
-            "support-arrow",
-            "#111827"
-        );
-
-        addArrowMarker(
-            defs,
-            "convoy-arrow",
-            "#111827"
-        );
-
-        addArrowMarker(defs, "failed-arrow", "#dc2626");
+        const markerId = (kind) => `${kind}-arrow-${markerPrefix}`;
+        for (const kind of ["move", "support", "convoy", "failed"]) {
+            addArrowMarker(defs, markerId(kind), kind === "failed" ? "#dc2626" : "#111827");
+        }
 
         const orderLayer =
             createSvgElement("g");
@@ -555,13 +590,26 @@ function GameMap({
 
         uiLayer.appendChild(orderLayer);
 
-        const positionForUnit = (unit) => {
-            const position = unitPositions[unit?.province_code?.toUpperCase()];
-            return position && (phaseType === "retreat" || showHistoricalOrders) && unit.is_dislodged
-                // Separate both markers, their selection rings and the R/D wheel.
-                ? { x: position.x + 64, y: position.y + 40 }
-                : position;
-        };
+        const positionForUnit = (unit) => unitPosition(unitPositions, unit, phaseType === "retreat" || showHistoricalOrders);
+        const interactive = !showHistoricalOrders && !ordersLocked && phaseType !== "finished";
+
+        function activateProvince(provinceCode, unit) {
+            if (phaseType === "adjustment") {
+                if (unit && myUnitIds.has(unit.id) && !unit.is_dislodged) {
+                    onSelectUnit?.(unit);
+                } else if (buildableCenters.some((center) => center.code === provinceCode)) {
+                    onProvinceClick?.(provinceCode, unit);
+                }
+            } else if (draftOrderType) {
+                onProvinceClick?.(provinceCode, unit);
+            } else if (phaseType === "retreat") {
+                if (unit?.is_dislodged && myUnitIds.has(unit.id)) onSelectUnit?.(unit);
+            } else if (unit && myUnitIds.has(unit.id)) {
+                onSelectUnit?.(unit);
+            } else if (selectedUnit) {
+                onProvinceClick?.(provinceCode, unit);
+            }
+        }
 
         /*
          * Draw saved orders first so unit markers and the wheel remain
@@ -570,14 +618,19 @@ function GameMap({
         for (const order of (showHistoricalOrders ? historicalOrders : orders)) {
             const failed = showHistoricalOrders && order.result === "failed";
             const color = failed ? "#dc2626" : "#111827";
-            const originCode =
-                order.origin?.toUpperCase();
-
-            const origin = !showHistoricalOrders && order.order_type === "retreat"
-                ? positionForUnit(units.find((unit) => unit.id === order.saved_unit_id))
-                : unitPositions[originCode];
+            const orderedUnit = order.saved_unit_id == null ? null
+                : units.find((unit) => unit.id === order.saved_unit_id);
+            const origin = (!showHistoricalOrders && order.order_type === "retreat" && positionForUnit(orderedUnit))
+                || locationOf(unitPositions, order.origin ?? order.province_code, order.origin_coast_code ?? order.saved_coast_code)
+                || positionForUnit(orderedUnit);
 
             if (!origin) {
+                continue;
+            }
+
+            if (order.order_type === "transform" || order.order_type === "build" || order.order_type === "disband") {
+                const label = order.order_type === "transform" ? "T" : order.order_type === "build" ? "+" : "×";
+                drawOrderBadge(orderLayer, origin, label, color);
                 continue;
             }
 
@@ -597,7 +650,7 @@ function GameMap({
                         ?.toUpperCase();
 
                 const target =
-                    unitPositions[targetCode];
+                    locationOf(unitPositions, targetCode, order.saved_target_coast);
 
                 if (!target) {
                     continue;
@@ -608,7 +661,7 @@ function GameMap({
                     origin,
                     target,
                     {
-                        markerId: failed ? "failed-arrow" : order.via_convoy ? "convoy-arrow" : "move-arrow",
+                        markerId: markerId(failed ? "failed" : order.via_convoy ? "convoy" : "move"),
                         innerStroke: color,
                         dash: order.via_convoy ? "14 6 3 6" : "",
                     }
@@ -623,8 +676,9 @@ function GameMap({
                     order.supported_origin
                 )?.toUpperCase();
 
-                const target =
-                    unitPositions[targetCode];
+                const targetCoast = !order.support_target_code || order.support_target_code === order.supported_origin
+                    ? order.supported_origin_coast_code : order.saved_support_target_coast;
+                const target = locationOf(unitPositions, targetCode, targetCoast);
 
                 if (!target) {
                     continue;
@@ -636,7 +690,7 @@ function GameMap({
                     target,
                     {
                         dash: "3 8",
-                        markerId: failed ? "failed-arrow" : "support-arrow",
+                        markerId: markerId(failed ? "failed" : "support"),
                         innerStroke: color,
                     }
                 );
@@ -660,7 +714,7 @@ function GameMap({
                     target,
                     {
                         dash: "14 6 3 6",
-                        markerId: failed ? "failed-arrow" : "convoy-arrow",
+                        markerId: markerId(failed ? "failed" : "convoy"),
                         innerStroke: color,
                     }
                 );
@@ -709,6 +763,10 @@ function GameMap({
                 `translate(${position.x} ${position.y})`
             );
 
+            group.dataset.unitId = unit.id;
+            group.dataset.province = provinceCode;
+            group.setAttribute("aria-label", `${unit.unit_type_name ?? unit.unit_type} ${unit.province_name ?? provinceCode}`);
+
             const circle =
                 createSvgElement("circle");
 
@@ -729,9 +787,7 @@ function GameMap({
 
             circle.setAttribute(
                 "fill",
-                COUNTRY_COLORS[
-                    unit.country
-                ] || "#333333"
+                powerColors[unit.country]?.unit ?? COUNTRY_COLORS[unit.country] ?? "#333333"
             );
 
             /*
@@ -772,20 +828,16 @@ function GameMap({
                 group.appendChild(title);
             }
 
-            if (phaseType === "retreat" && !showHistoricalOrders && !ordersLocked) {
-                const canSelect = unit.is_dislodged && myUnitIds.has(unit.id);
-                // Override the unit layer's pointer-events="none". All markers
-                // consume clicks so an occupant cannot select a defender beneath it.
+            if (interactive && (variant || phaseType === "retreat")) {
+                const canSelect = myUnitIds.has(unit.id) && (phaseType !== "retreat" || unit.is_dislodged);
                 group.setAttribute("pointer-events", "all");
                 group.style.cursor = canSelect || draftOrderType ? "pointer" : "default";
-                group.addEventListener("click", (event) => {
+                const select = (event) => {
                     event.stopPropagation();
-                    if (draftOrderType) {
-                        onProvinceClick?.(provinceCode, unit);
-                    } else if (canSelect) {
-                        onSelectUnit?.(unit);
-                    }
-                });
+                    activateProvince(provinceCode, unit);
+                };
+                if (canSelect || draftOrderType) bindMapAction(group, select);
+                else group.addEventListener("click", select);
             }
 
             if (
@@ -890,12 +942,9 @@ function GameMap({
             ? buildableCenters.find((center) => center.code === selectedTarget)
             : null;
         if (
-            !showHistoricalOrders && !ordersLocked && ((buildCenter && coastSelection?.mode !== "build") ||
-            (selectedUnit &&
-            (phaseType !== "retreat" || selectedUnit.is_dislodged) &&
-            myUnitIds.has(
-                selectedUnit.id
-            )))
+            interactive && !coastSelection && (buildCenter ||
+                (selectedUnit && (phaseType !== "retreat" || selectedUnit.is_dislodged)
+                    && myUnitIds.has(selectedUnit.id)))
         ) {
             const selectedPosition = buildCenter
                 ? unitPositions[buildCenter.code]
@@ -996,11 +1045,16 @@ function GameMap({
                             : []),
                     ];
 
-                const orbitRadius = 60;
+                if (phaseType === "movement" && transformUnits &&
+                    selectedUnit.province_type === "coastal" && selectedUnit.is_supply_center) {
+                    options.push({ type: "transform", label: "T", title: "TRANSFORM – přeměnit armádu nebo flotilu", angle: -41 });
+                }
 
-                for (const option of options) {
+                const orbitRadius = options.length > 4 ? 65 : 60;
+
+                for (const [index, option] of options.entries()) {
                     const radians =
-                        option.angle *
+                        (options.length > 4 ? -90 + index * 72 : option.angle) *
                         Math.PI /
                         180;
 
@@ -1150,18 +1204,12 @@ function GameMap({
                     );
 
                     if (!option.disabled) {
-                        button.addEventListener(
-                            "click",
-                            (event) => {
-                                event.stopPropagation();
-
-                                if (buildCenter) {
-                                    onBuildTypeSelect?.(option.type);
-                                } else {
-                                    onOrderTypeSelect?.(option.type);
-                                }
-                            }
-                        );
+                        button.setAttribute("aria-label", option.title);
+                        bindMapAction(button, (event) => {
+                            event.stopPropagation();
+                            if (buildCenter) onBuildTypeSelect?.(option.type);
+                            else onOrderTypeSelect?.(option.type);
+                        });
                     }
 
                     wheel.appendChild(
@@ -1181,11 +1229,7 @@ if (
     supportedUnit
 ) {
     const position =
-        unitPositions[
-            supportedUnit
-                .province_code
-                ?.toUpperCase()
-        ];
+        positionForUnit(supportedUnit);
 
     if (position) {
         const supportWheel =
@@ -1318,16 +1362,11 @@ if (
             button.appendChild(circle);
             button.appendChild(text);
 
-            button.addEventListener(
-                "click",
-                (event) => {
-                    event.stopPropagation();
-
-                    onSupportModeSelect?.(
-                        option.mode
-                    );
-                }
-            );
+            button.setAttribute("aria-label", option.title);
+            bindMapAction(button, (event) => {
+                event.stopPropagation();
+                onSupportModeSelect?.(option.mode);
+            });
 
             supportWheel.appendChild(
                 button
@@ -1479,16 +1518,11 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
                     text
                 );
 
-                button.addEventListener(
-                    "click",
-                    (event) => {
-                        event.stopPropagation();
-
-                        onCoastSelect?.(
-                            coastCode
-                        );
-                    }
-                );
+                button.setAttribute("aria-label", title.textContent);
+                bindMapAction(button, (event) => {
+                    event.stopPropagation();
+                    onCoastSelect?.(coastCode);
+                });
 
                 coastWheel.appendChild(
                     button
@@ -1500,11 +1534,13 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
 
 
         // Visual target highlight.
-        for (const code of PROVINCE_CODES) {
+        const codes = variant ? Object.keys(unitPositions).filter((code) => !code.includes("/")) : PROVINCE_CODES;
+        for (const code of codes) {
             const visibleProvince =
                 getVisibleProvinceElement(
                     svg,
-                    code
+                    code,
+                    variant
                 );
 
             if (!visibleProvince) {
@@ -1537,7 +1573,8 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
             const visibleProvince =
                 getVisibleProvinceElement(
                     svg,
-                    code
+                    code,
+                    variant
                 );
 
             if (!visibleProvince) {
@@ -1576,134 +1613,43 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
             }
         }
 
-        const mouseLayer =
-            svg.querySelector(
-                "#MouseLayer"
-            );
-
-        let mouseLayerListener =
-            null;
-
-        if (mouseLayer) {
-            const hitShapes =
-                mouseLayer.querySelectorAll(
-                    "path, polygon, rect, circle, ellipse, g"
-                );
-
-            for (const shape of hitShapes) {
-                shape.style.pointerEvents =
-                    "all";
-
-                shape.style.cursor =
-                    showHistoricalOrders || ordersLocked ? "default" : "pointer";
+        const mouseLayer = svg.querySelector(variant ? "#ProvinceLayer" : "#MouseLayer");
+        const hitShapes = mouseLayer?.querySelectorAll(variant ? "[data-province]" : "path, polygon, rect, circle, ellipse, g");
+        for (const shape of hitShapes ?? []) {
+            shape.style.pointerEvents = "all";
+            shape.style.cursor = interactive ? "pointer" : "default";
+            if (variant) {
+                shape.setAttribute("role", "button");
+                shape.setAttribute("tabindex", interactive ? "0" : "-1");
             }
-
-            mouseLayer.style.pointerEvents =
-                "all";
-
-            mouseLayerListener = (
-                event
-            ) => {
-                if (showHistoricalOrders || ordersLocked) return;
-                let current =
-                    event.target;
-
-                while (
-                    current &&
-                    current !== mouseLayer
-                ) {
-                    const provinceCode =
-                        normalizeSvgProvinceId(
-                            current.id
-                        );
-
-                    if (provinceCode) {
-                        const unit =
-                            activeUnitByProvince.get(
-                                provinceCode
-                            ) ?? null;
-
-                        if (phaseType === "adjustment") {
-                            if (unit && myUnitIds.has(unit.id) && !unit.is_dislodged) {
-                                onSelectUnit?.(unit);
-                            } else if (buildableCenters.some((center) => center.code === provinceCode)) {
-                                onProvinceClick?.(provinceCode, unit);
-                            }
-                            return;
-                        }
-
-                        /*
-                         * When an order type is already selected, every map
-                         * click is part of that order. Otherwise, clicking an
-                         * own unit selects it and opens the radial wheel.
-                         */
-                        if (
-                            draftOrderType
-                        ) {
-                            onProvinceClick?.(
-                                provinceCode,
-                                unit
-                            );
-
-                            return;
-                        }
-
-                        // In Retreat only the exact owned dislodged marker (or
-                        // the page's unit list) selects a unit, never the province.
-                        if (phaseType === "retreat") {
-                            return;
-                        }
-
-                        if (
-                            unit &&
-                            myUnitIds.has(
-                                unit.id
-                            )
-                        ) {
-                            onSelectUnit?.(
-                                unit
-                            );
-
-                            return;
-                        }
-
-                        if (selectedUnit) {
-                            onProvinceClick?.(
-                                provinceCode,
-                                unit
-                            );
-
-                            return;
-                        }
-
-                        return;
-                    }
-
-                    current =
-                        current.parentElement;
-                }
-            };
-
-            mouseLayer.addEventListener(
-                "click",
-                mouseLayerListener
-            );
         }
 
-        return () => {
-            if (
-                mouseLayer &&
-                mouseLayerListener
-            ) {
-                mouseLayer.removeEventListener(
-                    "click",
-                    mouseLayerListener
-                );
+        function onMapAction(event) {
+            if (!interactive || (event.type === "keydown" && event.key !== "Enter" && event.key !== " ")) return;
+            let current = event.target;
+            while (current && current !== mouseLayer) {
+                const code = variant ? current.dataset?.province : normalizeSvgProvinceId(current.id);
+                if (code) {
+                    if (event.type === "keydown") event.preventDefault();
+                    activateProvince(code, activeUnitByProvince.get(code) ?? null);
+                    return;
+                }
+                current = current.parentElement;
             }
+        }
 
+        mouseLayer?.addEventListener("click", onMapAction);
+        mouseLayer?.addEventListener("keydown", onMapAction);
+        return () => {
+            mouseLayer?.removeEventListener("click", onMapAction);
+            mouseLayer?.removeEventListener("keydown", onMapAction);
             uiLayer.remove();
         };
     }, [
+        variant,
+        transformUnits,
+        powerColors,
+        markerPrefix,
         phaseType,
         historicalOrders,
         showHistoricalOrders,
@@ -1731,37 +1677,19 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         onBuildTypeSelect,
     ]);
 
-    if (loadError) {
-        return (
-            <section className={`game-map${focusMode ? " game-map--focus" : ""}`}>
-                {!focusMode && <h3>Mapa</h3>}
-
-                <p>{loadError}</p>
-
-                <p>
-                    Zkontroluj, že existuje soubor:{" "}
-                    <code>
-                        frontend/public/maps/standard.svg
-                    </code>
-                </p>
-            </section>
-        );
-    }
-
     return (
-        <section className={`game-map${focusMode ? " game-map--focus" : ""}`}>
+        <section className={`game-map${focusMode ? " game-map--focus" : ""}`} aria-label={mapInfo?.name ?? "Herní mapa"}>
             {!focusMode && <h3>Mapa</h3>}
-
-            {!svgMarkup && (
-                <p>Načítání mapy...</p>
-            )}
-
-            <div
-                ref={containerRef}
-                className="game-map-canvas"
-                dangerouslySetInnerHTML={svgContent}
-            >
-            </div>
+            {loadError && <p role="alert">{loadError}</p>}
+            {!svgMarkup && !loadError && <p role="status">Načítání mapy…</p>}
+            {svgMarkup && <div className="game-map-toolbar">
+                <label>Přiblížení <input type="range" min="100" max="400" step="1" value={zoom}
+                    aria-label="Přiblížení mapy" aria-valuetext={`${zoom} %`}
+                    onChange={(event) => setSliderZoom(Number(event.target.value), selectedPosition)} /></label>
+                <button type="button" onClick={() => setSliderZoom(100)}>Celá mapa</button>
+            </div>}
+            <div ref={containerRef} className="game-map-canvas" hidden={!svgMarkup}
+                dangerouslySetInnerHTML={svgContent} />
         </section>
     );
 }

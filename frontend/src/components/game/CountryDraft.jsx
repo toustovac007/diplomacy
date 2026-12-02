@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../../services/api";
 import { COUNTRY_COLORS } from "./countryColors";
 import "./countryDraft.css";
@@ -8,8 +8,32 @@ const standardCountries = [
     ["GER", "Německo"], ["ITA", "Itálie"], ["RUS", "Rusko"], ["TUR", "Turecko"],
 ];
 
+const czechCountryNames = {
+    ARABIA: "Arábie", AXUM: "Aksúmská říše", BYZANTINUM: "Byzantská říše", CHINA: "Čína",
+    DENMARK: "Dánsko", FRANCE: "Francie", GERMANY: "Německo", KHAZARIA: "Chazarská říše",
+    RUSSIA: "Rusko", SPAIN: "Španělsko", TURAN: "Turán", SRIVIJAYA: "Šrívidžaja",
+    WAGADU: "Ghanská říše", INDIA: "Indie", CARTHAGE: "Kartágo", GREECE: "Řecko",
+    PERSIA: "Persie", ROME: "Řím", USSR: "SSSR", BRITAIN: "Británie", ITALY: "Itálie",
+    POLAND: "Polsko", TURKEY: "Turecko", UKRAINE: "Ukrajina", MEXICO: "Mexiko",
+    CUBA: "Kuba", CALIFORNIA: "Kalifornie", BRITISH_COLUMBIA: "Britská Kolumbie",
+};
+
+function edgeSpeed(pointerX, list) {
+    const { left, right, width } = list.getBoundingClientRect();
+    const edge = Math.min(64, width / 4);
+    if (!edge || pointerX < left || pointerX > right) return 0;
+    const leftDepth = Math.max(0, left + edge - pointerX) / edge;
+    const rightDepth = Math.max(0, pointerX - (right - edge)) / edge;
+    return (rightDepth - leftDepth) * 950;
+}
+
 export default function CountryDraft({ game, disabled, onSaved }) {
+    const variant = game.map_key && game.map_key !== "standard";
     const countries = game.map_info?.countries?.map(({code, name}) => [code, name]) ?? standardCountries;
+    const czechName = (code) => {
+        const name = countries.find(([id]) => id === code)[1];
+        return variant ? czechCountryNames[code] ?? name : name;
+    };
     const [order, setOrder] = useState(() => game.country_preferences ?? countries.map(([code]) => code));
     const [saved, setSaved] = useState(game.country_preferences ?? null);
     const [saving, setSaving] = useState(false);
@@ -17,9 +41,53 @@ export default function CountryDraft({ game, disabled, onSaved }) {
     const [error, setError] = useState("");
     const dragged = useRef(null);
     const pending = useRef(false);
+    const scroll = useRef({ frame: 0, pointerX: null });
     const list = useRef(null);
     const locked = disabled || saving;
     const dirty = !saved || saved.join() !== order.join();
+
+    useEffect(() => {
+        const activeScroll = scroll.current;
+        return () => {
+            if (activeScroll.frame) window.cancelAnimationFrame(activeScroll.frame);
+        };
+    }, []);
+
+    const stopScrolling = () => {
+        if (scroll.current.frame) window.cancelAnimationFrame(scroll.current.frame);
+        scroll.current.frame = 0;
+        scroll.current.pointerX = null;
+    };
+
+    const finishDrag = () => {
+        dragged.current = null;
+        stopScrolling();
+    };
+
+    const onDragOver = (event) => {
+        if (!dragged.current || locked) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        const viewport = event.currentTarget;
+        const activeScroll = scroll.current;
+        activeScroll.pointerX = event.clientX;
+        if (activeScroll.frame) return;
+
+        let previousTime;
+        function step(time) {
+            activeScroll.frame = 0;
+            if (!dragged.current || activeScroll.pointerX === null) return;
+            const speed = edgeSpeed(activeScroll.pointerX, viewport);
+            if (!speed || (speed < 0 && viewport.scrollLeft <= 0) ||
+                (speed > 0 && viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1)) return;
+
+            const elapsed = Math.min(32, time - (previousTime ?? time - 16));
+            viewport.scrollLeft += Math.sign(speed) * Math.max(1, Math.round(Math.abs(speed) * elapsed / 1000));
+            previousTime = time;
+            activeScroll.frame = window.requestAnimationFrame(step);
+        }
+        activeScroll.frame = window.requestAnimationFrame(step);
+    };
 
     const move = (code, target) => {
         if (locked || target < 0 || target >= order.length) return;
@@ -28,7 +96,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
             next.splice(target, 0, code);
             return next;
         });
-        setMessage(`${countries.find(([id]) => id === code)[1]}: priorita ${target + 1}.`);
+        setMessage(`${czechName(code)}: priorita ${target + 1}.`);
         queueMicrotask(() => list.current?.querySelector(`[data-country="${code}"] .country-draft-handle`)?.focus());
     };
 
@@ -55,20 +123,27 @@ export default function CountryDraft({ game, disabled, onSaved }) {
         <h2 id="country-draft-title">Draftování národů</h2>
         <p id="country-draft-help">Přetáhni národy do svého pořadí, nebo použij šipky. 1 = chci nejvíc, {countries.length} = chci nejméně.</p>
         <div className="country-draft-axis" aria-hidden="true"><span>Chci nejvíc</span><span>Chci nejméně</span></div>
-        <ol className="country-draft-list" ref={list} aria-describedby="country-draft-help">
+        <ol className="country-draft-list" ref={list} aria-describedby="country-draft-help"
+            onDragOver={onDragOver} onDragEnd={finishDrag} onDragLeave={(event) => {
+                if (event.relatedTarget instanceof window.Node && event.currentTarget.contains(event.relatedTarget)) return;
+                const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+                if (event.clientX <= left || event.clientX >= right || event.clientY <= top || event.clientY >= bottom) {
+                    stopScrolling();
+                }
+            }}>
             {order.map((code, index) => {
-                const name = countries.find(([id]) => id === code)[1];
+                const originalName = countries.find(([id]) => id === code)[1];
+                const name = czechName(code);
+                const heading = variant ? originalName : code;
                 return <li key={code} data-country={code} style={{ "--country-color": COUNTRY_COLORS[code] ?? "var(--app-gold)" }}
                     draggable={!locked} onDragStart={(event) => {
                         dragged.current = code;
                         event.dataTransfer.setData("text/plain", code);
                         event.dataTransfer.effectAllowed = "move";
-                    }} onDragEnd={() => { dragged.current = null; }}
-                    onDragOver={(event) => { if (dragged.current && !locked) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; } }}
-                    onDrop={(event) => {
+                    }} onDrop={(event) => {
                         event.preventDefault();
                         if (dragged.current) move(dragged.current, index);
-                        dragged.current = null;
+                        finishDrag();
                     }}>
                     <span className="country-draft-rank">{index + 1}</span>
                     <button type="button" className="country-draft-handle" disabled={locked}
@@ -79,7 +154,8 @@ export default function CountryDraft({ game, disabled, onSaved }) {
                             if (target === null) return;
                             event.preventDefault();
                             move(code, target);
-                        }}><span className="country-draft-code">{code}</span><span>{name}</span></button>
+                        }}><span className="country-draft-code">{heading}</span>
+                        {heading !== name && <span>{name}</span>}</button>
                     <div className="country-draft-arrows">
                         <button type="button" disabled={locked || index === 0} aria-label={`Posunout ${name} doleva`}
                             onClick={() => move(code, index - 1)}>←</button>
