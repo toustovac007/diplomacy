@@ -20,16 +20,16 @@ class Command(BaseCommand):
 
     def _seed_countries(self):
         for code, name in COUNTRIES:
-            Country.objects.update_or_create(code=code, defaults={"name": name})
+            Country.objects.update_or_create(map_key="standard", code=code, defaults={"name": name})
 
-        self.stdout.write(f"Státy: {Country.objects.filter(code__in=[c[0] for c in COUNTRIES]).count()}")
+        self.stdout.write(f"Státy: {Country.objects.filter(map_key="standard", code__in=[c[0] for c in COUNTRIES]).count()}")
 
     def _seed_provinces(self):
-        countries = {country.code: country for country in Country.objects.all()}
+        countries = {country.code: country for country in Country.objects.filter(map_key="standard")}
 
         for code, name, province_type, is_supply_center, home_country_code in PROVINCES:
             Province.objects.update_or_create(
-                code=code,
+                map_key="standard", code=code,
                 defaults={
                     "name": name,
                     "province_type": province_type,
@@ -38,17 +38,17 @@ class Command(BaseCommand):
                 },
             )
 
-        self.stdout.write(f"Provincie: {Province.objects.filter(code__in=[p[0] for p in PROVINCES]).count()}")
+        self.stdout.write(f"Provincie: {Province.objects.filter(map_key="standard", code__in=[p[0] for p in PROVINCES]).count()}")
 
     def _seed_coasts(self):
         for province_code, coast_code in COASTS:
-            province = Province.objects.get(code=province_code)
+            province = Province.objects.get(map_key="standard", code=province_code)
             Coast.objects.update_or_create(
                 province=province,
                 code=coast_code,
             )
 
-        self.stdout.write(f"Pobřeží: {Coast.objects.filter(province__code__in=['BUL', 'SPA', 'STP']).count()}")
+        self.stdout.write(f"Pobřeží: {Coast.objects.filter(province__map_key="standard", province__code__in=['BUL', 'SPA', 'STP']).count()}")
 
     @staticmethod
     def _location(location):
@@ -57,7 +57,7 @@ class Command(BaseCommand):
         else:
             province_code, coast_code = location, None
 
-        province = Province.objects.get(code=province_code)
+        province = Province.objects.get(map_key="standard", code=province_code)
         coast = None
 
         if coast_code:
@@ -71,7 +71,7 @@ class Command(BaseCommand):
     def _seed_adjacencies(self):
         # Map adjacency is static metadata. Rebuilding it prevents old/test edges
         # from remaining in the database after changes to the seed data.
-        ProvinceAdjacency.objects.all().delete()
+        ProvinceAdjacency.objects.filter(from_province__map_key="standard").delete()
 
         for location_a, location_b, units in EDGES:
             province_a, coast_a = self._location(location_a)
@@ -99,14 +99,14 @@ class Command(BaseCommand):
             )
 
         self.stdout.write(
-            f"Směrové sousednosti: {ProvinceAdjacency.objects.count()} "
+            f"Směrové sousednosti: {ProvinceAdjacency.objects.filter(from_province__map_key="standard").count()} "
             f"({len(EDGES)} obousměrných hran)"
         )
 
     def _validate_map(self):
         expected_codes = {province[0] for province in PROVINCES}
         actual_codes = set(
-            Province.objects.filter(code__in=expected_codes).values_list("code", flat=True)
+            Province.objects.filter(map_key="standard", code__in=expected_codes).values_list("code", flat=True)
         )
 
         if actual_codes != expected_codes:
@@ -117,14 +117,14 @@ class Command(BaseCommand):
             raise RuntimeError(f"Definice mapy má {len(PROVINCES)} provincií místo 75.")
 
         supply_centers = Province.objects.filter(
-            code__in=expected_codes,
+            map_key="standard", code__in=expected_codes,
             is_supply_center=True,
         ).count()
         if supply_centers != 34:
             raise RuntimeError(f"Mapa má {supply_centers} supply center místo 34.")
 
         home_centers = Province.objects.filter(
-            code__in=expected_codes,
+            map_key="standard", code__in=expected_codes,
             is_supply_center=True,
             home_country__isnull=False,
         ).count()
@@ -132,7 +132,7 @@ class Command(BaseCommand):
             raise RuntimeError(f"Mapa má {home_centers} domácích center místo 22.")
 
         coast_set = set(
-            Coast.objects.filter(province__code__in=["BUL", "SPA", "STP"])
+            Coast.objects.filter(province__map_key="standard", province__code__in=["BUL", "SPA", "STP"])
             .values_list("province__code", "code")
         )
         if coast_set != set(COASTS):

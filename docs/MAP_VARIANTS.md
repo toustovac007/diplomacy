@@ -1,22 +1,38 @@
-# Mapové varianty – oddělené prototypy
+# Mapové varianty
 
-## Výsledek a hranice změny
+## Zapojení do aplikace
 
-Je připraveno všech pět požadovaných map: úplné provincie, centra, pobřeží,
-hrany pro armády/flotily, počáteční vlastnictví a rozmístění jednotek,
-izolovaná pravidla, původní grafické podklady a samostatné SVG náhledy.
-Sousednost pochází z instalačních dat, nikoli z odhadu podle obrázku.
+Standard a pět variant jsou součástí produkčního katalogu `apps.maps.definitions.catalog`.
+Variantu smí založit pouze premium účet. Basic účet se může připojit; zaplatí
+2× základní vklad. Práva a částka se ověřují na serveru pod zámkem uživatelského řádku.
+Založení standardní hry zůstává dostupné všem.
 
-Balíky jsou v `backend/apps/maps/experimental/data/`. Lokální přehled otevře
-`backend/apps/maps/experimental/index.html`; nepotřebuje server ani API.
-Každé `initial.svg` je samostatný náhled s vloženými původními rastry,
-vektorovými obrysy pevniny a označením jednotek A/F. Není to nová interaktivní
-komponenta GameMap.
+`Game.map_key` určuje země, maximální kapacitu, počáteční rok, jednotky,
+vlastnictví center, podmínky výstavby a počet center k sólovému vítězství.
+Kapacita je 2 až počet národů mapy. Při výběru mapy formulář nabídne odpovídající
+kapacitu; start může proběhnout i s neobsazenými národy stejně jako u standardu.
+Draft používá země příslušné mapy; pro více než sedm národů hledá optimální
+přiřazení dynamickým programováním místo enumerace všech permutací. Shody řeší náhoda.
 
-**Varianty nejsou zapojené do běžících her.** Produkční katalog povoluje pouze
-`standard`, seed zavádí jen standardní mapu a formuláře ani HTTP API nenabízejí
-výběr varianty. Celý adresář `apps/maps/experimental` je navíc vyloučený
-z backendového Docker image. Nevznikla databázová migrace.
+Záznamy `Country` a `Province` jsou oddělené podle `map_key`. Kódy a názvy jsou
+unikátní v rámci mapy. Migrace stávající geografii i všechny existující hry
+přiřadí ke `standard` bez změny jejich ID a cizích klíčů.
+`MapInstallation` serializuje první import variant a chrání jejich definice otiskem.
+`docker_init.py` instaluje chybějící varianty po migracích; standardní data zachovává.
+Opakovaný `seed_map` obnovuje pouze standardní hrany.
+
+Produkční definice jsou v `backend/apps/maps/variants/`. Původní zdroje, importér
+a offline náhledy zůstávají v `experimental/`, který je nadále vynechaný z Docker image.
+Produkční kódy jsou převedené na velká písmena; testy kontrolují úplnou shodu
+hran, počátečních jednotek a vlastnictví s původními balíky.
+
+Frontend vybírá původní `GameMap` pro standard a samostatný adaptér `VariantMap`
+pro varianty. Oba používají stejné API rozkazů. Varianty mají interaktivní SVG,
+přiblížení, vykreslení jednotek, uložených rozkazů i historických stavů.
+Přesné plochy jsou odvozené z původních barevných oblastí a hranic. V Modern II
+není původní hranice mezi Gulf of Lyon a Ligurian Sea uzavřená; obě oblasti mají
+samostatné klikatelně označené body na původních souřadnicích namísto odhadnuté hranice.
+Úplná původní pravidla jsou dostupná z formuláře i detailu hry.
 
 ## Inventář
 
@@ -72,10 +88,13 @@ výhradně explicitní offline `experimental.loader.load_variant(key)`.
   a propojení Rostova s Volhou do Kaspického moře. Počáteční Gibraltar patří
   Británii a Rusko má pět počátečních jednotek. Domácí centra nejsou podmínkou stavby.
 
-`experimental/policies.py` poskytuje spustitelné lokální podmínky stavby,
-přeměny jednotky, rozpuštění a obnovy neutrálních armád. Nevyhodnocuje střety
-ani nepřidává nový typ rozkazu do produkčního adjudikátoru. `can_move()`
-ověřuje geografii, nikoli úspěch rozkazu ve střetu.
+Produkční úpravy respektují pravidla konkrétní mapy. Known World navíc přidává
+rozkaz `transform` s cílovým typem a případným pobřežím. Útok během stejného tahu
+zablokuje přeměnu i při odražení; jednotka se při obraně chová jako při HOLD.
+Neutrální armády dostávají automatický HOLD, nejsou hráči vyžadovanými pro
+připravenost, při vytlačení se rozpustí a v zimě se obnovují pouze v původních
+prázdných nevlastněných neutrálních centrech. Obnova si vynutí zimní fázi i při
+nulových hráčských úpravách.
 
 Husitské války ani samostatná říční varianta nejsou součástí změny.
 
@@ -111,34 +130,33 @@ Z kořene `backend` lze zopakovat import například takto:
 Náhledy obnoví `python -m apps.maps.experimental.render`. Pillow je potřeba
 pouze v prostředí pro tento vývojový převod; není přidané mezi produkční závislosti.
 
+## Obnovení produkčních podkladů
+
+Z kořene `backend` spusť v prostředí s Pillow:
+
+```powershell
+python -m apps.maps.prepare_variant_assets
+```
+
+Příkaz vytvoří `frontend/public/maps/variants/`: SVG, metadata, úplná původní
+pravidla a licenci. Původní zdrojové soubory se neupravují. Pillow není potřeba
+v produkčním kontejneru.
+
 ## Ověření
 
 ```powershell
 cd backend
-.\venv\Scripts\python.exe -m unittest apps.maps.experimental.test_variants apps.maps.test_definitions -v
-.\venv\Scripts\python.exe manage.py test apps.maps apps.orders.tests.test_adjustments apps.games.test_game_modes --noinput
+.\venv\Scripts\python.exe manage.py test --noinput
 .\venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+cd ..\frontend
+node --test tests/*.test.mjs src/components/game/chatUtils.test.js
+npm.cmd run build
 ```
 
-Testy porovnávají všechny balíky s přiloženými zdroji, kontrolní součty,
-počty, souvislost grafu, všechny hrany v obou směrech, umístění jednotek,
-vlastnictví, souřadnice, SVG náhledy, geografické výjimky a lokální pravidla.
-Integrační testy ověřují opakovatelnost standardního seedu, shodu databázové
-a samostatné kontroly pohybu, nepřítomnost variantního API a zachování
-standardního startu i při podstrčených parametrech varianty.
-
-Před přidáním geografických balíků prošla celá backendová sada: 385 testů,
-bez selhání, 26 přeskočeno při běhu na SQLite. Samostatná sada společného
-formátu a pěti kompletních balíků obsahuje 48 testů.
-
-Po dokončení balíků prošla cílená integrační regrese: **75 testů, bez selhání**.
-`manage.py check` nehlásí problém a `makemigrations --check --dry-run` opět
-potvrdilo, že nejsou potřeba nové migrace. Frontend ani veřejné API se nemění.
-
-## Budoucí zapojení do hry
-
-Zpřístupnění variant vyžaduje samostatnou změnu: mapově oddělené databázové
-záznamy a uložení mapy u hry, zemi a kapacitu podle mapy, adaptér pravidel
-v adjudikátoru a fázích a podporu mapových podkladů v interaktivním frontendu.
-Současný globální seed se nikdy nesmí použít k přimíchání variantních území
-ke standardní mapě. Výběr mapy v UI sám o sobě nestačí a tato změna jej nepřidává.
+`apps.games.test_variants` ověřuje celý start a vyhodnocení všech pěti map,
+kapacity, zákaz založení pro basic, veřejná i soukromá připojení, skutečné vklady,
+vrácení tokenů, oddělení map, vítězství, výstavbu, patnáctičlenný draft,
+přeměny a neutrální armády. Migrační test zachovává ID a vazby staré hry,
+rozkazu, jednotky, centra a vkladu. Frontendové testy načítají skutečné SVG
+všech variant a ověřují jejich ovládání, volbu kapacity a klávesnicový draft.
+PostgreSQL testy souběhu se na SQLite přeskakují; SQLite neprokazuje řádkové zámky.

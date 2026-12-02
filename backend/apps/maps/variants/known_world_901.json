@@ -1,0 +1,9525 @@
+{
+  "map": {
+    "key": "known_world_901",
+    "name": "Known World 901",
+    "countries": [
+      [
+        "ARABIA",
+        "Arabia"
+      ],
+      [
+        "AXUM",
+        "Axum"
+      ],
+      [
+        "BYZANTINUM",
+        "Byzantinum"
+      ],
+      [
+        "CHINA",
+        "China"
+      ],
+      [
+        "DENMARK",
+        "Denmark"
+      ],
+      [
+        "EGYPT",
+        "Egypt"
+      ],
+      [
+        "FRANCE",
+        "France"
+      ],
+      [
+        "GERMANY",
+        "Germany"
+      ],
+      [
+        "KHAZARIA",
+        "Khazaria"
+      ],
+      [
+        "RUSSIA",
+        "Russia"
+      ],
+      [
+        "SPAIN",
+        "Spain"
+      ],
+      [
+        "TURAN",
+        "Turan"
+      ],
+      [
+        "SRIVIJAYA",
+        "Srivijaya"
+      ],
+      [
+        "WAGADU",
+        "Wagadu"
+      ],
+      [
+        "INDIA",
+        "India"
+      ]
+    ],
+    "provinces": [
+      [
+        "MUNSTER",
+        "Munster",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "DUBLIN",
+        "Dublin",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ICELANDIC_SEA",
+        "Icelandic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CALEDONIA",
+        "Caledonia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "JORVIK",
+        "Jorvik",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "WALES",
+        "Wales",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "WELSH_SEA",
+        "Welsh Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "WESSEX",
+        "Wessex",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NORTH_GERMAN_SEA",
+        "North German Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_GERMAN_SEA",
+        "South German Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BRITTISH_CHANNEL",
+        "Brittish Channel",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "NORTH_OCEAN_SEA",
+        "North Ocean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "NORWAY",
+        "Norway",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "UPPLAND",
+        "Uppland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VIKEN",
+        "Viken",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "GOTTLAND",
+        "Gottland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SCANIA",
+        "Scania",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "KATTEGAT",
+        "Kattegat",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ABODRITE_SEA",
+        "Abodrite Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LETTISH_SEA",
+        "Lettish Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "FINNISH_SEA",
+        "Finnish Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "WHITE_SEA",
+        "White Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "KARELIA",
+        "Karelia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ESTELAND",
+        "Esteland",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LIVONIA",
+        "Livonia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BORUSSIA",
+        "Borussia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "POMERANIA",
+        "Pomerania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "JELLING",
+        "Jelling",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BREMEN",
+        "Bremen",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "FRIESLAND",
+        "Friesland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NOVGOROD",
+        "Novgorod",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LOTHAIRINGIA",
+        "Lothairingia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PARIS",
+        "Paris",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BRITTANY",
+        "Brittany",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "AQUITAINE",
+        "Aquitaine",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BJARMALAND",
+        "Bjarmaland",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "KORNIA",
+        "Kornia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "YUGRA",
+        "Yugra",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TUNGUZ",
+        "Tunguz",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MERKIT",
+        "Merkit",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SAXONY",
+        "Saxony",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "POLANIA",
+        "Polania",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MAZOVIA",
+        "Mazovia",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "DREGOVICHIA",
+        "Dregovichia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SMOLENSK",
+        "Smolensk",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "CANTABRIC_SEA",
+        "Cantabric Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "FRANCONIA",
+        "Franconia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SWABIA",
+        "Swabia",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "BAVARIA",
+        "Bavaria",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "MORAVIA",
+        "Moravia",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "ROSTOV",
+        "Rostov",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "KRIVICHIA",
+        "Krivichia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KIEV",
+        "Kiev",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "VOLHYNIA",
+        "Volhynia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "VLACHA",
+        "Vlacha",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ONOGURIA",
+        "Onoguria",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SLAVONIA",
+        "Slavonia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MACEDONIA",
+        "Macedonia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "THRACE",
+        "Thrace",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CONSTANTINOPLE",
+        "Constantinople",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "DALMATIA",
+        "Dalmatia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "EPIRUS",
+        "Epirus",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "AQUILEIA",
+        "Aquileia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SPOLETO",
+        "Spoleto",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TARANTO",
+        "Taranto",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SALERNO",
+        "Salerno",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "LOMBARDY",
+        "Lombardy",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "HELVETIA",
+        "Helvetia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "UPPER_BURGUNDY",
+        "Upper Burgundy",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "AUTUN",
+        "Autun",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "NARBONNE",
+        "Narbonne",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LOWER_BURGUNDY",
+        "Lower Burgundy",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "TOULOUSE",
+        "Toulouse",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "GASCONY",
+        "Gascony",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SPANISH_MARCH",
+        "Spanish March",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VALENCIA",
+        "Valencia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CORSICA",
+        "Corsica",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SARDINIA",
+        "Sardinia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SICILY",
+        "Sicily",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CRETE",
+        "Crete",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CYPRUS",
+        "Cyprus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PAMPLONA",
+        "Pamplona",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ASTURIAS",
+        "Asturias",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GALICIA",
+        "Galicia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ZARAGOZA",
+        "Zaragoza",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "TOLEDO",
+        "Toledo",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "GRANADA",
+        "Granada",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CORDOVA",
+        "Cordova",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "SALAMANCA",
+        "Salamanca",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "CADIZ",
+        "Cadiz",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CHERSON",
+        "Cherson",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "STONE_BELT",
+        "Stone Belt",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "UDMURTIA",
+        "Udmurtia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "BULGAR",
+        "Bulgar",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "CHEREMISSIA",
+        "Cheremissia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MAURETANIA",
+        "Mauretania",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "KUTAMIA",
+        "Kutamia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VYATICHIA",
+        "Vyatichia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SEVERYANA",
+        "Severyana",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MORDVINIA",
+        "Mordvinia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "WEST_EUXINE_SEA",
+        "West Euxine Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EAST_EUXINE_SEA",
+        "East Euxine Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "AEGEAN_SEA",
+        "Aegean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CILICIAN_SEA",
+        "Cilician Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_TYRE",
+        "Sea of Tyre",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "Egyptian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "IONIAN_SEA",
+        "Ionian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ILLYRIAN_SEA",
+        "Illyrian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "TYRRHENIAN_SEA",
+        "Tyrrhenian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LIBYAN_SEA",
+        "Libyan Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "STRAITS_OF_JEBEL_TARIK",
+        "Straits of Jebel Tarik",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BALEARIC_SEA",
+        "Balearic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LIGURIAN_SEA",
+        "Ligurian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_TANGIERS",
+        "Sea of Tangiers",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_WORMS",
+        "Sea of Worms",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "KOTOKO",
+        "Kotoko",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "KONGO",
+        "Kongo",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NAMIB",
+        "Namib",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "IFRIQIYA",
+        "Ifriqiya",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "TAHERT",
+        "Tahert",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "TKANAREN",
+        "Tkanaren",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "TAKRUR_SEA",
+        "Takrur Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BARGHAWATA",
+        "Barghawata",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SIJILMASSA",
+        "Sijilmassa",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SANHAJA",
+        "Sanhaja",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TRIPOLITANIA",
+        "Tripolitania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BARCA",
+        "Barca",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "FAZZAN",
+        "Fazzan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ASSODE",
+        "Assode",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KANEM",
+        "Kanem",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "ZAWILA",
+        "Zawila",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "DAJU",
+        "Daju",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ALEXANDRIA",
+        "Alexandria",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "AL_QATTA_I",
+        "Al-Qatta'i",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NORTH_RED_SEA",
+        "North Red Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BERENICE",
+        "Berenice",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MAKURAN",
+        "Makuran",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "BASHKORTOSTAN",
+        "Bashkortostan",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "ATIL",
+        "Atil",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NORTH_KHAZAR_SEA",
+        "North Khazar Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_KHAZAR_SEA",
+        "South Khazar Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SARKEL",
+        "Sarkel",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "TAMANTARKA",
+        "Tamantarka",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ABKHAZIA",
+        "Abkhazia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BALANJAR",
+        "Balanjar",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "DERBENT",
+        "Derbent",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GEORGIA",
+        "Georgia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BUCCELLARIA",
+        "Buccellaria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ATTALIA",
+        "Attalia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CAPPADOCIA",
+        "Cappadocia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "DAMASCUS",
+        "Damascus",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "KAKHETI",
+        "Kakheti",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ARMENIA",
+        "Armenia",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "MOSUL",
+        "Mosul",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "BAGHDAD",
+        "Baghdad",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "AZERBAIJAN",
+        "Azerbaijan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "GHUZZ",
+        "Ghuzz",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ARDEBIL",
+        "Ardebil",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ALIDISTAN",
+        "Alidistan",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "URGENCH",
+        "Urgench",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "KIPCHAK",
+        "Kipchak",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ISFAHAN",
+        "Isfahan",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "KHORASAN",
+        "Khorasan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KYRGYZSTAN",
+        "Kyrgyzstan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KYZYL_KUM",
+        "Kyzyl Kum",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "QARLUK",
+        "Qarluk",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ORDU_BALYK",
+        "Ordu-Balyk",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "KHITAI",
+        "Khitai",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "CHANGCHENG",
+        "Changcheng",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "YANJING",
+        "Yanjing",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SILLA",
+        "Silla",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "YELLOW_SEA",
+        "Yellow Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_NIHON",
+        "Sea of Nihon",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "UYGHURSTAN",
+        "Uyghurstan",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "SAMARKAND",
+        "Samarkand",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "BUKHARA",
+        "Bukhara",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "SOGDIA",
+        "Sogdia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "WESTERN_SEA",
+        "Western Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_OCEAN_SEA",
+        "South Ocean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "Antipodean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GOKOMERE_SEA",
+        "Gokomere Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ZIMBABWE",
+        "Zimbabwe",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "AWLIL",
+        "Awlil",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "AWDAGOST",
+        "Awdagost",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KUMBI_SALEH",
+        "Kumbi Saleh",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "WALATA",
+        "Walata",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "BURE",
+        "Bure",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NIORE",
+        "Niore",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "KANGABA",
+        "Kangaba",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BASSIKINU",
+        "Bassikinu",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "TIRAQQA",
+        "Tiraqqa",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "JENNE_JENO",
+        "Jenne-Jeno",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "LUBA",
+        "Luba",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "RHAPTA",
+        "Rhapta",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "AZANIA",
+        "Azania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MALAO",
+        "Malao",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ZEILA",
+        "Zeila",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ADULIS",
+        "Adulis",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "MEROE",
+        "Meroe",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SUDD",
+        "Sudd",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "LUO",
+        "Luo",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ROHA",
+        "Roha",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "AXUM",
+        "Axum",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "MENUTHIAN_SEA",
+        "Menuthian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_ADEN",
+        "Gulf of Aden",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "PHEBOL",
+        "Phebol",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MAHILAKA",
+        "Mahilaka",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SOCOTRA",
+        "Socotra",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "YEMEN",
+        "Yemen",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "MECCA",
+        "Mecca",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "JERUSALEM",
+        "Jerusalem",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NEFUD",
+        "Nefud",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "OMAN",
+        "Oman",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BASRA",
+        "Basra",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SIJISTAN",
+        "Sijistan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "HERAT",
+        "Herat",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "BALKH",
+        "Balkh",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MANSURAH",
+        "Mansurah",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ARABIAN_SEA",
+        "Arabian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MALABAR_SEA",
+        "Malabar Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "KASHMIR",
+        "Kashmir",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "SHAHIYA",
+        "Shahiya",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "INDRAPRASTHA",
+        "Indraprastha",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "KANNAUJ",
+        "Kannauj",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "NEPAL",
+        "Nepal",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "TIBET",
+        "Tibet",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "AMDO",
+        "Amdo",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "CHANG_AN",
+        "Chang'an",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "HENAN",
+        "Henan",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NANJING",
+        "Nanjing",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "EASTERN_SEA",
+        "Eastern Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SAIKAIDO",
+        "Saikaido",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LUSONG_SEA",
+        "Lusong Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_TEPANGA",
+        "Sea of Tepanga",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_CHAM",
+        "Sea of Cham",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "JAVA_SEA",
+        "Java Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "KARIMATA_STRAITS",
+        "Karimata Straits",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTHERN_SEA",
+        "Southern Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MINANG_SEA",
+        "Minang Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ANDAMAN_SEA",
+        "Andaman Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "COROMANDEL_BAY",
+        "Coromandel Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SERENDIB",
+        "Serendib",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CHOLA",
+        "Chola",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "RASTRAKUTA",
+        "Rastrakuta",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "UJJAIN",
+        "Ujjain",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CHALUKYA",
+        "Chalukya",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VARANASI",
+        "Varanasi",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PALA",
+        "Pala",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "PAGAN",
+        "Pagan",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "NANZHAO",
+        "Nanzhao",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SICHUAN",
+        "Sichuan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "JIANGXI",
+        "Jiangxi",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "GUANGZHOU",
+        "Guangzhou",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ANNAM",
+        "Annam",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CHAMPA",
+        "Champa",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "KAMBUJA",
+        "Kambuja",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "DVARAVATI",
+        "Dvaravati",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CAHAYA",
+        "Cahaya",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "JAMBI",
+        "Jambi",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PALEMBANG",
+        "Palembang",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "KALIMANTAN",
+        "Kalimantan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SABAH",
+        "Sabah",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BUTUAN",
+        "Butuan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SAAMILAND",
+        "Saamiland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VELETIA",
+        "Veletia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ROME",
+        "Rome",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PECHENEGA",
+        "Pechenega",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BALHAE",
+        "Balhae",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SOUTH_RED_SEA",
+        "South Red Sea",
+        "sea",
+        false,
+        null
+      ]
+    ],
+    "coasts": [
+      [
+        "JORVIK",
+        "ec"
+      ],
+      [
+        "JORVIK",
+        "wc"
+      ],
+      [
+        "SAAMILAND",
+        "nc"
+      ],
+      [
+        "SAAMILAND",
+        "sc"
+      ],
+      [
+        "VELETIA",
+        "nc"
+      ],
+      [
+        "VELETIA",
+        "wc"
+      ],
+      [
+        "ROME",
+        "wc"
+      ],
+      [
+        "ROME",
+        "ec"
+      ],
+      [
+        "PECHENEGA",
+        "ec"
+      ],
+      [
+        "PECHENEGA",
+        "wc"
+      ],
+      [
+        "BALHAE",
+        "ec"
+      ],
+      [
+        "BALHAE",
+        "sc"
+      ]
+    ],
+    "edges": [
+      [
+        "ABKHAZIA",
+        "BALANJAR",
+        "A"
+      ],
+      [
+        "ABKHAZIA",
+        "EAST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "ABKHAZIA",
+        "GEORGIA",
+        "AF"
+      ],
+      [
+        "ABKHAZIA",
+        "TAMANTARKA",
+        "AF"
+      ],
+      [
+        "ABODRITE_SEA",
+        "BORUSSIA",
+        "F"
+      ],
+      [
+        "ABODRITE_SEA",
+        "JELLING",
+        "F"
+      ],
+      [
+        "ABODRITE_SEA",
+        "KATTEGAT",
+        "F"
+      ],
+      [
+        "ABODRITE_SEA",
+        "LETTISH_SEA",
+        "F"
+      ],
+      [
+        "ABODRITE_SEA",
+        "POMERANIA",
+        "F"
+      ],
+      [
+        "ABODRITE_SEA",
+        "SCANIA",
+        "F"
+      ],
+      [
+        "ABODRITE_SEA",
+        "VELETIA/nc",
+        "F"
+      ],
+      [
+        "ADULIS",
+        "AXUM",
+        "A"
+      ],
+      [
+        "ADULIS",
+        "GULF_OF_ADEN",
+        "F"
+      ],
+      [
+        "ADULIS",
+        "MEROE",
+        "AF"
+      ],
+      [
+        "ADULIS",
+        "ROHA",
+        "A"
+      ],
+      [
+        "ADULIS",
+        "SOUTH_RED_SEA",
+        "F"
+      ],
+      [
+        "ADULIS",
+        "ZEILA",
+        "AF"
+      ],
+      [
+        "AEGEAN_SEA",
+        "ATTALIA",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "CILICIAN_SEA",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "CONSTANTINOPLE",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "CRETE",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "AL_QATTA_I",
+        "ALEXANDRIA",
+        "AF"
+      ],
+      [
+        "AL_QATTA_I",
+        "BERENICE",
+        "AF"
+      ],
+      [
+        "AL_QATTA_I",
+        "DAJU",
+        "A"
+      ],
+      [
+        "AL_QATTA_I",
+        "FAZZAN",
+        "A"
+      ],
+      [
+        "AL_QATTA_I",
+        "MAKURAN",
+        "A"
+      ],
+      [
+        "AL_QATTA_I",
+        "NORTH_RED_SEA",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "BARCA",
+        "AF"
+      ],
+      [
+        "ALEXANDRIA",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "FAZZAN",
+        "A"
+      ],
+      [
+        "ALEXANDRIA",
+        "JERUSALEM",
+        "AF"
+      ],
+      [
+        "ALEXANDRIA",
+        "MECCA",
+        "AF"
+      ],
+      [
+        "ALEXANDRIA",
+        "NORTH_RED_SEA",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "TRIPOLITANIA",
+        "A"
+      ],
+      [
+        "ALIDISTAN",
+        "ARDEBIL",
+        "AF"
+      ],
+      [
+        "ALIDISTAN",
+        "ISFAHAN",
+        "A"
+      ],
+      [
+        "ALIDISTAN",
+        "KHORASAN",
+        "A"
+      ],
+      [
+        "ALIDISTAN",
+        "SOUTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "ALIDISTAN",
+        "URGENCH",
+        "AF"
+      ],
+      [
+        "AMDO",
+        "CHANG_AN",
+        "A"
+      ],
+      [
+        "AMDO",
+        "SOGDIA",
+        "A"
+      ],
+      [
+        "AMDO",
+        "TIBET",
+        "A"
+      ],
+      [
+        "AMDO",
+        "UYGHURSTAN",
+        "A"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "CAHAYA",
+        "F"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "COROMANDEL_BAY",
+        "F"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "DVARAVATI",
+        "F"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "JAMBI",
+        "F"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "KARIMATA_STRAITS",
+        "F"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "MINANG_SEA",
+        "F"
+      ],
+      [
+        "ANDAMAN_SEA",
+        "SERENDIB",
+        "F"
+      ],
+      [
+        "ANNAM",
+        "CHAMPA",
+        "AF"
+      ],
+      [
+        "ANNAM",
+        "DVARAVATI",
+        "A"
+      ],
+      [
+        "ANNAM",
+        "GUANGZHOU",
+        "AF"
+      ],
+      [
+        "ANNAM",
+        "KAMBUJA",
+        "A"
+      ],
+      [
+        "ANNAM",
+        "NANZHAO",
+        "A"
+      ],
+      [
+        "ANNAM",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "GOKOMERE_SEA",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "MAHILAKA",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "MENUTHIAN_SEA",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "PHEBOL",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "ANTIPODEAN_SEA",
+        "WESTERN_SEA",
+        "F"
+      ],
+      [
+        "AQUILEIA",
+        "BAVARIA",
+        "A"
+      ],
+      [
+        "AQUILEIA",
+        "DALMATIA",
+        "AF"
+      ],
+      [
+        "AQUILEIA",
+        "ILLYRIAN_SEA",
+        "F"
+      ],
+      [
+        "AQUILEIA",
+        "LOMBARDY",
+        "A"
+      ],
+      [
+        "AQUILEIA",
+        "ROME",
+        "A"
+      ],
+      [
+        "AQUILEIA",
+        "ROME/ec",
+        "F"
+      ],
+      [
+        "AQUILEIA",
+        "SLAVONIA",
+        "A"
+      ],
+      [
+        "AQUITAINE",
+        "AUTUN",
+        "A"
+      ],
+      [
+        "AQUITAINE",
+        "BRITTANY",
+        "AF"
+      ],
+      [
+        "AQUITAINE",
+        "CANTABRIC_SEA",
+        "F"
+      ],
+      [
+        "AQUITAINE",
+        "GASCONY",
+        "AF"
+      ],
+      [
+        "AQUITAINE",
+        "PARIS",
+        "A"
+      ],
+      [
+        "AQUITAINE",
+        "TOULOUSE",
+        "A"
+      ],
+      [
+        "ARABIAN_SEA",
+        "BASRA",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "GULF_OF_ADEN",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "MALABAR_SEA",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "MANSURAH",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "OMAN",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "SOCOTRA",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "UJJAIN",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "YEMEN",
+        "F"
+      ],
+      [
+        "ARDEBIL",
+        "AZERBAIJAN",
+        "AF"
+      ],
+      [
+        "ARDEBIL",
+        "BAGHDAD",
+        "A"
+      ],
+      [
+        "ARDEBIL",
+        "ISFAHAN",
+        "A"
+      ],
+      [
+        "ARDEBIL",
+        "MOSUL",
+        "A"
+      ],
+      [
+        "ARDEBIL",
+        "SOUTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "ARMENIA",
+        "CAPPADOCIA",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "DAMASCUS",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "KAKHETI",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "MOSUL",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "DAJU",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "FAZZAN",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "KANEM",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "KOTOKO",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "SIJILMASSA",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "TAHERT",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "TIRAQQA",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "WALATA",
+        "A"
+      ],
+      [
+        "ASSODE",
+        "ZAWILA",
+        "A"
+      ],
+      [
+        "ASTURIAS",
+        "CANTABRIC_SEA",
+        "F"
+      ],
+      [
+        "ASTURIAS",
+        "GALICIA",
+        "AF"
+      ],
+      [
+        "ASTURIAS",
+        "PAMPLONA",
+        "AF"
+      ],
+      [
+        "ASTURIAS",
+        "SALAMANCA",
+        "A"
+      ],
+      [
+        "ASTURIAS",
+        "ZARAGOZA",
+        "A"
+      ],
+      [
+        "ATIL",
+        "BALANJAR",
+        "AF"
+      ],
+      [
+        "ATIL",
+        "BASHKORTOSTAN",
+        "A"
+      ],
+      [
+        "ATIL",
+        "KIPCHAK",
+        "AF"
+      ],
+      [
+        "ATIL",
+        "MORDVINIA",
+        "A"
+      ],
+      [
+        "ATIL",
+        "NORTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "ATIL",
+        "SARKEL",
+        "A"
+      ],
+      [
+        "ATIL",
+        "UDMURTIA",
+        "A"
+      ],
+      [
+        "ATTALIA",
+        "BUCCELLARIA",
+        "A"
+      ],
+      [
+        "ATTALIA",
+        "CAPPADOCIA",
+        "AF"
+      ],
+      [
+        "ATTALIA",
+        "CILICIAN_SEA",
+        "F"
+      ],
+      [
+        "ATTALIA",
+        "CONSTANTINOPLE",
+        "AF"
+      ],
+      [
+        "AUTUN",
+        "LOTHAIRINGIA",
+        "A"
+      ],
+      [
+        "AUTUN",
+        "LOWER_BURGUNDY",
+        "A"
+      ],
+      [
+        "AUTUN",
+        "NARBONNE",
+        "A"
+      ],
+      [
+        "AUTUN",
+        "PARIS",
+        "A"
+      ],
+      [
+        "AUTUN",
+        "TOULOUSE",
+        "A"
+      ],
+      [
+        "AUTUN",
+        "UPPER_BURGUNDY",
+        "A"
+      ],
+      [
+        "AWDAGOST",
+        "AWLIL",
+        "A"
+      ],
+      [
+        "AWDAGOST",
+        "BURE",
+        "A"
+      ],
+      [
+        "AWDAGOST",
+        "KUMBI_SALEH",
+        "A"
+      ],
+      [
+        "AWDAGOST",
+        "NIORE",
+        "A"
+      ],
+      [
+        "AWDAGOST",
+        "SANHAJA",
+        "A"
+      ],
+      [
+        "AWLIL",
+        "BURE",
+        "AF"
+      ],
+      [
+        "AWLIL",
+        "SANHAJA",
+        "AF"
+      ],
+      [
+        "AWLIL",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "AWLIL",
+        "TAKRUR_SEA",
+        "F"
+      ],
+      [
+        "AXUM",
+        "MEROE",
+        "A"
+      ],
+      [
+        "AXUM",
+        "ROHA",
+        "A"
+      ],
+      [
+        "AXUM",
+        "SUDD",
+        "A"
+      ],
+      [
+        "AZANIA",
+        "GULF_OF_ADEN",
+        "F"
+      ],
+      [
+        "AZANIA",
+        "MALAO",
+        "AF"
+      ],
+      [
+        "AZANIA",
+        "MENUTHIAN_SEA",
+        "F"
+      ],
+      [
+        "AZANIA",
+        "RHAPTA",
+        "AF"
+      ],
+      [
+        "AZERBAIJAN",
+        "DERBENT",
+        "AF"
+      ],
+      [
+        "AZERBAIJAN",
+        "KAKHETI",
+        "A"
+      ],
+      [
+        "AZERBAIJAN",
+        "MOSUL",
+        "A"
+      ],
+      [
+        "AZERBAIJAN",
+        "SOUTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "BAGHDAD",
+        "BASRA",
+        "A"
+      ],
+      [
+        "BAGHDAD",
+        "DAMASCUS",
+        "A"
+      ],
+      [
+        "BAGHDAD",
+        "ISFAHAN",
+        "A"
+      ],
+      [
+        "BAGHDAD",
+        "MOSUL",
+        "A"
+      ],
+      [
+        "BAGHDAD",
+        "NEFUD",
+        "A"
+      ],
+      [
+        "BALANJAR",
+        "DERBENT",
+        "AF"
+      ],
+      [
+        "BALANJAR",
+        "GEORGIA",
+        "A"
+      ],
+      [
+        "BALANJAR",
+        "KAKHETI",
+        "A"
+      ],
+      [
+        "BALANJAR",
+        "NORTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "BALANJAR",
+        "SARKEL",
+        "A"
+      ],
+      [
+        "BALANJAR",
+        "TAMANTARKA",
+        "A"
+      ],
+      [
+        "BALEARIC_SEA",
+        "CORSICA",
+        "F"
+      ],
+      [
+        "BALEARIC_SEA",
+        "LIGURIAN_SEA",
+        "F"
+      ],
+      [
+        "BALEARIC_SEA",
+        "SARDINIA",
+        "F"
+      ],
+      [
+        "BALEARIC_SEA",
+        "SPANISH_MARCH",
+        "F"
+      ],
+      [
+        "BALEARIC_SEA",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "BALEARIC_SEA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "BALEARIC_SEA",
+        "VALENCIA",
+        "F"
+      ],
+      [
+        "BALHAE",
+        "KHITAI",
+        "A"
+      ],
+      [
+        "BALHAE",
+        "MERKIT",
+        "A"
+      ],
+      [
+        "BALHAE",
+        "SILLA",
+        "A"
+      ],
+      [
+        "BALHAE",
+        "YANJING",
+        "A"
+      ],
+      [
+        "BALHAE/ec",
+        "SEA_OF_NIHON",
+        "F"
+      ],
+      [
+        "BALHAE/ec",
+        "SILLA",
+        "F"
+      ],
+      [
+        "BALHAE/sc",
+        "SILLA",
+        "F"
+      ],
+      [
+        "BALHAE/sc",
+        "YANJING",
+        "F"
+      ],
+      [
+        "BALHAE/sc",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "BALKH",
+        "BUKHARA",
+        "A"
+      ],
+      [
+        "BALKH",
+        "HERAT",
+        "A"
+      ],
+      [
+        "BALKH",
+        "KASHMIR",
+        "A"
+      ],
+      [
+        "BALKH",
+        "MANSURAH",
+        "A"
+      ],
+      [
+        "BALKH",
+        "SAMARKAND",
+        "A"
+      ],
+      [
+        "BALKH",
+        "SHAHIYA",
+        "A"
+      ],
+      [
+        "BALKH",
+        "SOGDIA",
+        "A"
+      ],
+      [
+        "BARCA",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "BARCA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "BARCA",
+        "TRIPOLITANIA",
+        "AF"
+      ],
+      [
+        "BARGHAWATA",
+        "MAURETANIA",
+        "AF"
+      ],
+      [
+        "BARGHAWATA",
+        "SANHAJA",
+        "AF"
+      ],
+      [
+        "BARGHAWATA",
+        "SEA_OF_TANGIERS",
+        "F"
+      ],
+      [
+        "BARGHAWATA",
+        "SIJILMASSA",
+        "A"
+      ],
+      [
+        "BARGHAWATA",
+        "TAKRUR_SEA",
+        "F"
+      ],
+      [
+        "BASHKORTOSTAN",
+        "KIPCHAK",
+        "A"
+      ],
+      [
+        "BASHKORTOSTAN",
+        "STONE_BELT",
+        "A"
+      ],
+      [
+        "BASHKORTOSTAN",
+        "UDMURTIA",
+        "A"
+      ],
+      [
+        "BASHKORTOSTAN",
+        "YUGRA",
+        "A"
+      ],
+      [
+        "BASRA",
+        "ISFAHAN",
+        "A"
+      ],
+      [
+        "BASRA",
+        "MANSURAH",
+        "AF"
+      ],
+      [
+        "BASRA",
+        "NEFUD",
+        "A"
+      ],
+      [
+        "BASRA",
+        "OMAN",
+        "AF"
+      ],
+      [
+        "BASRA",
+        "SIJISTAN",
+        "A"
+      ],
+      [
+        "BASSIKINU",
+        "JENNE_JENO",
+        "A"
+      ],
+      [
+        "BASSIKINU",
+        "KOTOKO",
+        "A"
+      ],
+      [
+        "BASSIKINU",
+        "NIORE",
+        "A"
+      ],
+      [
+        "BASSIKINU",
+        "TIRAQQA",
+        "A"
+      ],
+      [
+        "BASSIKINU",
+        "WALATA",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "HELVETIA",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "LOMBARDY",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "MORAVIA",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "POLANIA",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "SAXONY",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "SLAVONIA",
+        "A"
+      ],
+      [
+        "BAVARIA",
+        "SWABIA",
+        "A"
+      ],
+      [
+        "BERENICE",
+        "MAKURAN",
+        "A"
+      ],
+      [
+        "BERENICE",
+        "MEROE",
+        "AF"
+      ],
+      [
+        "BERENICE",
+        "NORTH_RED_SEA",
+        "F"
+      ],
+      [
+        "BERENICE",
+        "SOUTH_RED_SEA",
+        "F"
+      ],
+      [
+        "BJARMALAND",
+        "CHEREMISSIA",
+        "A"
+      ],
+      [
+        "BJARMALAND",
+        "ICELANDIC_SEA",
+        "F"
+      ],
+      [
+        "BJARMALAND",
+        "KARELIA",
+        "A"
+      ],
+      [
+        "BJARMALAND",
+        "KORNIA",
+        "AF"
+      ],
+      [
+        "BJARMALAND",
+        "SAAMILAND",
+        "A"
+      ],
+      [
+        "BJARMALAND",
+        "SAAMILAND/nc",
+        "F"
+      ],
+      [
+        "BJARMALAND",
+        "WHITE_SEA",
+        "F"
+      ],
+      [
+        "BORUSSIA",
+        "DREGOVICHIA",
+        "A"
+      ],
+      [
+        "BORUSSIA",
+        "LETTISH_SEA",
+        "F"
+      ],
+      [
+        "BORUSSIA",
+        "LIVONIA",
+        "AF"
+      ],
+      [
+        "BORUSSIA",
+        "MAZOVIA",
+        "A"
+      ],
+      [
+        "BORUSSIA",
+        "POLANIA",
+        "A"
+      ],
+      [
+        "BORUSSIA",
+        "POMERANIA",
+        "AF"
+      ],
+      [
+        "BREMEN",
+        "FRANCONIA",
+        "A"
+      ],
+      [
+        "BREMEN",
+        "FRIESLAND",
+        "AF"
+      ],
+      [
+        "BREMEN",
+        "SAXONY",
+        "A"
+      ],
+      [
+        "BREMEN",
+        "SOUTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "BREMEN",
+        "VELETIA",
+        "A"
+      ],
+      [
+        "BREMEN",
+        "VELETIA/wc",
+        "F"
+      ],
+      [
+        "BRITTANY",
+        "BRITTISH_CHANNEL",
+        "F"
+      ],
+      [
+        "BRITTANY",
+        "CANTABRIC_SEA",
+        "F"
+      ],
+      [
+        "BRITTANY",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "BRITTANY",
+        "PARIS",
+        "AF"
+      ],
+      [
+        "BRITTISH_CHANNEL",
+        "LOTHAIRINGIA",
+        "F"
+      ],
+      [
+        "BRITTISH_CHANNEL",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "BRITTISH_CHANNEL",
+        "PARIS",
+        "F"
+      ],
+      [
+        "BRITTISH_CHANNEL",
+        "SOUTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "BRITTISH_CHANNEL",
+        "WESSEX",
+        "F"
+      ],
+      [
+        "BUCCELLARIA",
+        "CAPPADOCIA",
+        "A"
+      ],
+      [
+        "BUCCELLARIA",
+        "CONSTANTINOPLE",
+        "AF"
+      ],
+      [
+        "BUCCELLARIA",
+        "EAST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "BUCCELLARIA",
+        "GEORGIA",
+        "AF"
+      ],
+      [
+        "BUCCELLARIA",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "BUKHARA",
+        "HERAT",
+        "A"
+      ],
+      [
+        "BUKHARA",
+        "KYZYL_KUM",
+        "A"
+      ],
+      [
+        "BUKHARA",
+        "SAMARKAND",
+        "A"
+      ],
+      [
+        "BUKHARA",
+        "URGENCH",
+        "A"
+      ],
+      [
+        "BULGAR",
+        "CHEREMISSIA",
+        "A"
+      ],
+      [
+        "BULGAR",
+        "KORNIA",
+        "A"
+      ],
+      [
+        "BULGAR",
+        "MORDVINIA",
+        "A"
+      ],
+      [
+        "BULGAR",
+        "UDMURTIA",
+        "A"
+      ],
+      [
+        "BULGAR",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "BURE",
+        "KANGABA",
+        "AF"
+      ],
+      [
+        "BURE",
+        "NIORE",
+        "A"
+      ],
+      [
+        "BURE",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "BUTUAN",
+        "JAVA_SEA",
+        "F"
+      ],
+      [
+        "BUTUAN",
+        "LUSONG_SEA",
+        "F"
+      ],
+      [
+        "BUTUAN",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "BUTUAN",
+        "SEA_OF_TEPANGA",
+        "F"
+      ],
+      [
+        "CADIZ",
+        "CORDOVA",
+        "A"
+      ],
+      [
+        "CADIZ",
+        "GALICIA",
+        "AF"
+      ],
+      [
+        "CADIZ",
+        "GRANADA",
+        "AF"
+      ],
+      [
+        "CADIZ",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "CADIZ",
+        "SALAMANCA",
+        "A"
+      ],
+      [
+        "CADIZ",
+        "SEA_OF_TANGIERS",
+        "F"
+      ],
+      [
+        "CADIZ",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "CAHAYA",
+        "DVARAVATI",
+        "AF"
+      ],
+      [
+        "CAHAYA",
+        "KAMBUJA",
+        "AF"
+      ],
+      [
+        "CAHAYA",
+        "KARIMATA_STRAITS",
+        "F"
+      ],
+      [
+        "CALEDONIA",
+        "ICELANDIC_SEA",
+        "F"
+      ],
+      [
+        "CALEDONIA",
+        "JORVIK",
+        "A"
+      ],
+      [
+        "CALEDONIA",
+        "JORVIK/ec",
+        "F"
+      ],
+      [
+        "CALEDONIA",
+        "JORVIK/wc",
+        "F"
+      ],
+      [
+        "CALEDONIA",
+        "WELSH_SEA",
+        "F"
+      ],
+      [
+        "CANTABRIC_SEA",
+        "GALICIA",
+        "F"
+      ],
+      [
+        "CANTABRIC_SEA",
+        "GASCONY",
+        "F"
+      ],
+      [
+        "CANTABRIC_SEA",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "CANTABRIC_SEA",
+        "PAMPLONA",
+        "F"
+      ],
+      [
+        "CAPPADOCIA",
+        "CILICIAN_SEA",
+        "F"
+      ],
+      [
+        "CAPPADOCIA",
+        "DAMASCUS",
+        "AF"
+      ],
+      [
+        "CAPPADOCIA",
+        "GEORGIA",
+        "A"
+      ],
+      [
+        "CAPPADOCIA",
+        "KAKHETI",
+        "A"
+      ],
+      [
+        "CAPPADOCIA",
+        "SEA_OF_TYRE",
+        "F"
+      ],
+      [
+        "CHALUKYA",
+        "CHOLA",
+        "AF"
+      ],
+      [
+        "CHALUKYA",
+        "COROMANDEL_BAY",
+        "F"
+      ],
+      [
+        "CHALUKYA",
+        "KANNAUJ",
+        "A"
+      ],
+      [
+        "CHALUKYA",
+        "RASTRAKUTA",
+        "A"
+      ],
+      [
+        "CHALUKYA",
+        "VARANASI",
+        "AF"
+      ],
+      [
+        "CHAMPA",
+        "KAMBUJA",
+        "AF"
+      ],
+      [
+        "CHAMPA",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "CHANG_AN",
+        "CHANGCHENG",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "HENAN",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "JIANGXI",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "NANZHAO",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "SICHUAN",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "TIBET",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "UYGHURSTAN",
+        "A"
+      ],
+      [
+        "CHANG_AN",
+        "YANJING",
+        "A"
+      ],
+      [
+        "CHANGCHENG",
+        "KHITAI",
+        "A"
+      ],
+      [
+        "CHANGCHENG",
+        "ORDU_BALYK",
+        "A"
+      ],
+      [
+        "CHANGCHENG",
+        "UYGHURSTAN",
+        "A"
+      ],
+      [
+        "CHANGCHENG",
+        "YANJING",
+        "A"
+      ],
+      [
+        "CHEREMISSIA",
+        "KARELIA",
+        "A"
+      ],
+      [
+        "CHEREMISSIA",
+        "KORNIA",
+        "A"
+      ],
+      [
+        "CHEREMISSIA",
+        "KRIVICHIA",
+        "A"
+      ],
+      [
+        "CHEREMISSIA",
+        "ROSTOV",
+        "A"
+      ],
+      [
+        "CHEREMISSIA",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "CHERSON",
+        "EAST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "CHERSON",
+        "PECHENEGA",
+        "A"
+      ],
+      [
+        "CHERSON",
+        "PECHENEGA/ec",
+        "F"
+      ],
+      [
+        "CHERSON",
+        "PECHENEGA/wc",
+        "F"
+      ],
+      [
+        "CHERSON",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "CHOLA",
+        "COROMANDEL_BAY",
+        "F"
+      ],
+      [
+        "CHOLA",
+        "MALABAR_SEA",
+        "F"
+      ],
+      [
+        "CHOLA",
+        "RASTRAKUTA",
+        "AF"
+      ],
+      [
+        "CILICIAN_SEA",
+        "CRETE",
+        "F"
+      ],
+      [
+        "CILICIAN_SEA",
+        "CYPRUS",
+        "F"
+      ],
+      [
+        "CILICIAN_SEA",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "CILICIAN_SEA",
+        "SEA_OF_TYRE",
+        "F"
+      ],
+      [
+        "CONSTANTINOPLE",
+        "EPIRUS",
+        "AF"
+      ],
+      [
+        "CONSTANTINOPLE",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "CONSTANTINOPLE",
+        "MACEDONIA",
+        "A"
+      ],
+      [
+        "CONSTANTINOPLE",
+        "THRACE",
+        "AF"
+      ],
+      [
+        "CONSTANTINOPLE",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "CORDOVA",
+        "GRANADA",
+        "A"
+      ],
+      [
+        "CORDOVA",
+        "SALAMANCA",
+        "A"
+      ],
+      [
+        "CORDOVA",
+        "TOLEDO",
+        "A"
+      ],
+      [
+        "CORDOVA",
+        "VALENCIA",
+        "A"
+      ],
+      [
+        "COROMANDEL_BAY",
+        "DVARAVATI",
+        "F"
+      ],
+      [
+        "COROMANDEL_BAY",
+        "MALABAR_SEA",
+        "F"
+      ],
+      [
+        "COROMANDEL_BAY",
+        "PALA",
+        "F"
+      ],
+      [
+        "COROMANDEL_BAY",
+        "SERENDIB",
+        "F"
+      ],
+      [
+        "COROMANDEL_BAY",
+        "VARANASI",
+        "F"
+      ],
+      [
+        "CORSICA",
+        "LIGURIAN_SEA",
+        "F"
+      ],
+      [
+        "CORSICA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "CRETE",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "CRETE",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "CYPRUS",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "CYPRUS",
+        "SEA_OF_TYRE",
+        "F"
+      ],
+      [
+        "DAJU",
+        "FAZZAN",
+        "A"
+      ],
+      [
+        "DAJU",
+        "KANEM",
+        "A"
+      ],
+      [
+        "DAJU",
+        "MAKURAN",
+        "A"
+      ],
+      [
+        "DAJU",
+        "SUDD",
+        "A"
+      ],
+      [
+        "DAJU",
+        "ZAWILA",
+        "A"
+      ],
+      [
+        "DALMATIA",
+        "EPIRUS",
+        "AF"
+      ],
+      [
+        "DALMATIA",
+        "ILLYRIAN_SEA",
+        "F"
+      ],
+      [
+        "DALMATIA",
+        "MACEDONIA",
+        "A"
+      ],
+      [
+        "DALMATIA",
+        "ONOGURIA",
+        "A"
+      ],
+      [
+        "DALMATIA",
+        "SLAVONIA",
+        "A"
+      ],
+      [
+        "DAMASCUS",
+        "JERUSALEM",
+        "AF"
+      ],
+      [
+        "DAMASCUS",
+        "MECCA",
+        "A"
+      ],
+      [
+        "DAMASCUS",
+        "MOSUL",
+        "A"
+      ],
+      [
+        "DAMASCUS",
+        "NEFUD",
+        "A"
+      ],
+      [
+        "DAMASCUS",
+        "SEA_OF_TYRE",
+        "F"
+      ],
+      [
+        "DERBENT",
+        "KAKHETI",
+        "A"
+      ],
+      [
+        "DERBENT",
+        "NORTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "DERBENT",
+        "SOUTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "DREGOVICHIA",
+        "KIEV",
+        "A"
+      ],
+      [
+        "DREGOVICHIA",
+        "LIVONIA",
+        "A"
+      ],
+      [
+        "DREGOVICHIA",
+        "MAZOVIA",
+        "A"
+      ],
+      [
+        "DREGOVICHIA",
+        "SMOLENSK",
+        "A"
+      ],
+      [
+        "DREGOVICHIA",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "DUBLIN",
+        "ICELANDIC_SEA",
+        "F"
+      ],
+      [
+        "DUBLIN",
+        "MUNSTER",
+        "AF"
+      ],
+      [
+        "DUBLIN",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "DUBLIN",
+        "WELSH_SEA",
+        "F"
+      ],
+      [
+        "DVARAVATI",
+        "KAMBUJA",
+        "A"
+      ],
+      [
+        "DVARAVATI",
+        "NANZHAO",
+        "A"
+      ],
+      [
+        "DVARAVATI",
+        "PAGAN",
+        "A"
+      ],
+      [
+        "DVARAVATI",
+        "PALA",
+        "AF"
+      ],
+      [
+        "EAST_EUXINE_SEA",
+        "GEORGIA",
+        "F"
+      ],
+      [
+        "EAST_EUXINE_SEA",
+        "PECHENEGA/ec",
+        "F"
+      ],
+      [
+        "EAST_EUXINE_SEA",
+        "TAMANTARKA",
+        "F"
+      ],
+      [
+        "EAST_EUXINE_SEA",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "GUANGZHOU",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "LUSONG_SEA",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "NANJING",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "SAIKAIDO",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "SEA_OF_NIHON",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "SEA_OF_TEPANGA",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "SILLA",
+        "F"
+      ],
+      [
+        "EASTERN_SEA",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "JERUSALEM",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "SEA_OF_TYRE",
+        "F"
+      ],
+      [
+        "EPIRUS",
+        "ILLYRIAN_SEA",
+        "F"
+      ],
+      [
+        "EPIRUS",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "EPIRUS",
+        "MACEDONIA",
+        "A"
+      ],
+      [
+        "ESTELAND",
+        "FINNISH_SEA",
+        "F"
+      ],
+      [
+        "ESTELAND",
+        "LIVONIA",
+        "AF"
+      ],
+      [
+        "ESTELAND",
+        "NOVGOROD",
+        "AF"
+      ],
+      [
+        "FAZZAN",
+        "IFRIQIYA",
+        "A"
+      ],
+      [
+        "FAZZAN",
+        "TAHERT",
+        "A"
+      ],
+      [
+        "FAZZAN",
+        "TRIPOLITANIA",
+        "A"
+      ],
+      [
+        "FAZZAN",
+        "ZAWILA",
+        "A"
+      ],
+      [
+        "FINNISH_SEA",
+        "KARELIA",
+        "F"
+      ],
+      [
+        "FINNISH_SEA",
+        "LETTISH_SEA",
+        "F"
+      ],
+      [
+        "FINNISH_SEA",
+        "LIVONIA",
+        "F"
+      ],
+      [
+        "FINNISH_SEA",
+        "NOVGOROD",
+        "F"
+      ],
+      [
+        "FINNISH_SEA",
+        "SAAMILAND/sc",
+        "F"
+      ],
+      [
+        "FINNISH_SEA",
+        "UPPLAND",
+        "F"
+      ],
+      [
+        "FRANCONIA",
+        "FRIESLAND",
+        "A"
+      ],
+      [
+        "FRANCONIA",
+        "LOTHAIRINGIA",
+        "A"
+      ],
+      [
+        "FRANCONIA",
+        "SAXONY",
+        "A"
+      ],
+      [
+        "FRANCONIA",
+        "SWABIA",
+        "A"
+      ],
+      [
+        "FRIESLAND",
+        "LOTHAIRINGIA",
+        "AF"
+      ],
+      [
+        "FRIESLAND",
+        "SOUTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "GALICIA",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "GALICIA",
+        "SALAMANCA",
+        "A"
+      ],
+      [
+        "GASCONY",
+        "PAMPLONA",
+        "AF"
+      ],
+      [
+        "GASCONY",
+        "TOULOUSE",
+        "A"
+      ],
+      [
+        "GEORGIA",
+        "KAKHETI",
+        "A"
+      ],
+      [
+        "GHUZZ",
+        "KIPCHAK",
+        "AF"
+      ],
+      [
+        "GHUZZ",
+        "KYZYL_KUM",
+        "A"
+      ],
+      [
+        "GHUZZ",
+        "NORTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "GHUZZ",
+        "URGENCH",
+        "AF"
+      ],
+      [
+        "GOKOMERE_SEA",
+        "MENUTHIAN_SEA",
+        "F"
+      ],
+      [
+        "GOKOMERE_SEA",
+        "NAMIB",
+        "F"
+      ],
+      [
+        "GOKOMERE_SEA",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "GOKOMERE_SEA",
+        "ZIMBABWE",
+        "F"
+      ],
+      [
+        "GOTTLAND",
+        "LETTISH_SEA",
+        "F"
+      ],
+      [
+        "GOTTLAND",
+        "SCANIA",
+        "AF"
+      ],
+      [
+        "GOTTLAND",
+        "UPPLAND",
+        "AF"
+      ],
+      [
+        "GOTTLAND",
+        "VIKEN",
+        "A"
+      ],
+      [
+        "GRANADA",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "GRANADA",
+        "VALENCIA",
+        "AF"
+      ],
+      [
+        "GUANGZHOU",
+        "JIANGXI",
+        "A"
+      ],
+      [
+        "GUANGZHOU",
+        "NANJING",
+        "AF"
+      ],
+      [
+        "GUANGZHOU",
+        "NANZHAO",
+        "A"
+      ],
+      [
+        "GUANGZHOU",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "GUANGZHOU",
+        "SEA_OF_TEPANGA",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "MAHILAKA",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "MALABAR_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "MALAO",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "MENUTHIAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "PHEBOL",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "SOCOTRA",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "SOUTH_RED_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "YEMEN",
+        "F"
+      ],
+      [
+        "GULF_OF_ADEN",
+        "ZEILA",
+        "F"
+      ],
+      [
+        "HELVETIA",
+        "LOMBARDY",
+        "A"
+      ],
+      [
+        "HELVETIA",
+        "LOWER_BURGUNDY",
+        "A"
+      ],
+      [
+        "HELVETIA",
+        "SWABIA",
+        "A"
+      ],
+      [
+        "HELVETIA",
+        "UPPER_BURGUNDY",
+        "A"
+      ],
+      [
+        "HENAN",
+        "JIANGXI",
+        "A"
+      ],
+      [
+        "HENAN",
+        "NANJING",
+        "AF"
+      ],
+      [
+        "HENAN",
+        "YANJING",
+        "AF"
+      ],
+      [
+        "HENAN",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "HERAT",
+        "KHORASAN",
+        "A"
+      ],
+      [
+        "HERAT",
+        "MANSURAH",
+        "A"
+      ],
+      [
+        "HERAT",
+        "SIJISTAN",
+        "A"
+      ],
+      [
+        "HERAT",
+        "URGENCH",
+        "A"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "JORVIK/ec",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "MUNSTER",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "NORTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "NORWAY",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "SAAMILAND/nc",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "SEA_OF_WORMS",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "WELSH_SEA",
+        "F"
+      ],
+      [
+        "ICELANDIC_SEA",
+        "WHITE_SEA",
+        "F"
+      ],
+      [
+        "IFRIQIYA",
+        "KUTAMIA",
+        "AF"
+      ],
+      [
+        "IFRIQIYA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "IFRIQIYA",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "IFRIQIYA",
+        "TAHERT",
+        "A"
+      ],
+      [
+        "IFRIQIYA",
+        "TRIPOLITANIA",
+        "AF"
+      ],
+      [
+        "IFRIQIYA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "ILLYRIAN_SEA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "ILLYRIAN_SEA",
+        "ROME/ec",
+        "F"
+      ],
+      [
+        "ILLYRIAN_SEA",
+        "SPOLETO",
+        "F"
+      ],
+      [
+        "ILLYRIAN_SEA",
+        "TARANTO",
+        "F"
+      ],
+      [
+        "INDRAPRASTHA",
+        "KANNAUJ",
+        "A"
+      ],
+      [
+        "INDRAPRASTHA",
+        "KASHMIR",
+        "A"
+      ],
+      [
+        "INDRAPRASTHA",
+        "NEPAL",
+        "A"
+      ],
+      [
+        "INDRAPRASTHA",
+        "SHAHIYA",
+        "A"
+      ],
+      [
+        "INDRAPRASTHA",
+        "UJJAIN",
+        "A"
+      ],
+      [
+        "IONIAN_SEA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "SICILY",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "TARANTO",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "ISFAHAN",
+        "KHORASAN",
+        "A"
+      ],
+      [
+        "ISFAHAN",
+        "SIJISTAN",
+        "A"
+      ],
+      [
+        "JAMBI",
+        "KARIMATA_STRAITS",
+        "F"
+      ],
+      [
+        "JAMBI",
+        "MINANG_SEA",
+        "F"
+      ],
+      [
+        "JAMBI",
+        "PALEMBANG",
+        "AF"
+      ],
+      [
+        "JAMBI",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "KALIMANTAN",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "KARIMATA_STRAITS",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "LUSONG_SEA",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "PALEMBANG",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "SABAH",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "JAVA_SEA",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "JELLING",
+        "KATTEGAT",
+        "F"
+      ],
+      [
+        "JELLING",
+        "NORTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "JELLING",
+        "SOUTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "JELLING",
+        "VELETIA",
+        "A"
+      ],
+      [
+        "JELLING",
+        "VELETIA/nc",
+        "F"
+      ],
+      [
+        "JELLING",
+        "VELETIA/wc",
+        "F"
+      ],
+      [
+        "JENNE_JENO",
+        "KOTOKO",
+        "A"
+      ],
+      [
+        "JENNE_JENO",
+        "TIRAQQA",
+        "A"
+      ],
+      [
+        "JERUSALEM",
+        "MECCA",
+        "A"
+      ],
+      [
+        "JERUSALEM",
+        "SEA_OF_TYRE",
+        "F"
+      ],
+      [
+        "JIANGXI",
+        "NANJING",
+        "A"
+      ],
+      [
+        "JIANGXI",
+        "NANZHAO",
+        "A"
+      ],
+      [
+        "JORVIK",
+        "WALES",
+        "A"
+      ],
+      [
+        "JORVIK",
+        "WESSEX",
+        "A"
+      ],
+      [
+        "JORVIK/ec",
+        "NORTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "JORVIK/ec",
+        "WESSEX",
+        "F"
+      ],
+      [
+        "JORVIK/wc",
+        "WALES",
+        "F"
+      ],
+      [
+        "JORVIK/wc",
+        "WELSH_SEA",
+        "F"
+      ],
+      [
+        "KAKHETI",
+        "MOSUL",
+        "A"
+      ],
+      [
+        "KALIMANTAN",
+        "KARIMATA_STRAITS",
+        "F"
+      ],
+      [
+        "KALIMANTAN",
+        "SABAH",
+        "AF"
+      ],
+      [
+        "KALIMANTAN",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "KAMBUJA",
+        "KARIMATA_STRAITS",
+        "F"
+      ],
+      [
+        "KAMBUJA",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "KANEM",
+        "KOTOKO",
+        "A"
+      ],
+      [
+        "KANEM",
+        "LUO",
+        "A"
+      ],
+      [
+        "KANEM",
+        "SUDD",
+        "A"
+      ],
+      [
+        "KANGABA",
+        "KOTOKO",
+        "AF"
+      ],
+      [
+        "KANGABA",
+        "NIORE",
+        "A"
+      ],
+      [
+        "KANGABA",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "KANNAUJ",
+        "NEPAL",
+        "A"
+      ],
+      [
+        "KANNAUJ",
+        "RASTRAKUTA",
+        "A"
+      ],
+      [
+        "KANNAUJ",
+        "UJJAIN",
+        "A"
+      ],
+      [
+        "KANNAUJ",
+        "VARANASI",
+        "A"
+      ],
+      [
+        "KARELIA",
+        "NOVGOROD",
+        "AF"
+      ],
+      [
+        "KARELIA",
+        "ROSTOV",
+        "A"
+      ],
+      [
+        "KARELIA",
+        "SAAMILAND",
+        "A"
+      ],
+      [
+        "KARELIA",
+        "SAAMILAND/sc",
+        "F"
+      ],
+      [
+        "KARIMATA_STRAITS",
+        "PALEMBANG",
+        "F"
+      ],
+      [
+        "KARIMATA_STRAITS",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "KASHMIR",
+        "NEPAL",
+        "A"
+      ],
+      [
+        "KASHMIR",
+        "SHAHIYA",
+        "A"
+      ],
+      [
+        "KASHMIR",
+        "SOGDIA",
+        "A"
+      ],
+      [
+        "KASHMIR",
+        "TIBET",
+        "A"
+      ],
+      [
+        "KATTEGAT",
+        "NORTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "KATTEGAT",
+        "NORWAY",
+        "F"
+      ],
+      [
+        "KATTEGAT",
+        "SCANIA",
+        "F"
+      ],
+      [
+        "KATTEGAT",
+        "VIKEN",
+        "F"
+      ],
+      [
+        "KHITAI",
+        "MERKIT",
+        "A"
+      ],
+      [
+        "KHITAI",
+        "ORDU_BALYK",
+        "A"
+      ],
+      [
+        "KHITAI",
+        "YANJING",
+        "A"
+      ],
+      [
+        "KHORASAN",
+        "SIJISTAN",
+        "A"
+      ],
+      [
+        "KHORASAN",
+        "URGENCH",
+        "A"
+      ],
+      [
+        "KIEV",
+        "PECHENEGA",
+        "A"
+      ],
+      [
+        "KIEV",
+        "SEVERYANA",
+        "A"
+      ],
+      [
+        "KIEV",
+        "SMOLENSK",
+        "A"
+      ],
+      [
+        "KIEV",
+        "VLACHA",
+        "A"
+      ],
+      [
+        "KIEV",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "KIEV",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "KIPCHAK",
+        "KYRGYZSTAN",
+        "A"
+      ],
+      [
+        "KIPCHAK",
+        "KYZYL_KUM",
+        "A"
+      ],
+      [
+        "KIPCHAK",
+        "NORTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "KIPCHAK",
+        "YUGRA",
+        "A"
+      ],
+      [
+        "KONGO",
+        "KOTOKO",
+        "AF"
+      ],
+      [
+        "KONGO",
+        "LUBA",
+        "A"
+      ],
+      [
+        "KONGO",
+        "NAMIB",
+        "AF"
+      ],
+      [
+        "KONGO",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "KONGO",
+        "ZIMBABWE",
+        "A"
+      ],
+      [
+        "KORNIA",
+        "STONE_BELT",
+        "A"
+      ],
+      [
+        "KORNIA",
+        "UDMURTIA",
+        "A"
+      ],
+      [
+        "KORNIA",
+        "WHITE_SEA",
+        "F"
+      ],
+      [
+        "KORNIA",
+        "YUGRA",
+        "AF"
+      ],
+      [
+        "KOTOKO",
+        "LUBA",
+        "A"
+      ],
+      [
+        "KOTOKO",
+        "LUO",
+        "A"
+      ],
+      [
+        "KOTOKO",
+        "NIORE",
+        "A"
+      ],
+      [
+        "KOTOKO",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "KOTOKO",
+        "TIRAQQA",
+        "A"
+      ],
+      [
+        "KRIVICHIA",
+        "NOVGOROD",
+        "A"
+      ],
+      [
+        "KRIVICHIA",
+        "ROSTOV",
+        "A"
+      ],
+      [
+        "KRIVICHIA",
+        "SMOLENSK",
+        "A"
+      ],
+      [
+        "KRIVICHIA",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "KUMBI_SALEH",
+        "NIORE",
+        "A"
+      ],
+      [
+        "KUMBI_SALEH",
+        "SANHAJA",
+        "A"
+      ],
+      [
+        "KUMBI_SALEH",
+        "WALATA",
+        "A"
+      ],
+      [
+        "KUTAMIA",
+        "MAURETANIA",
+        "AF"
+      ],
+      [
+        "KUTAMIA",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "KUTAMIA",
+        "TAHERT",
+        "A"
+      ],
+      [
+        "KYRGYZSTAN",
+        "KYZYL_KUM",
+        "A"
+      ],
+      [
+        "KYRGYZSTAN",
+        "ORDU_BALYK",
+        "A"
+      ],
+      [
+        "KYRGYZSTAN",
+        "QARLUK",
+        "A"
+      ],
+      [
+        "KYRGYZSTAN",
+        "TUNGUZ",
+        "A"
+      ],
+      [
+        "KYRGYZSTAN",
+        "YUGRA",
+        "A"
+      ],
+      [
+        "KYZYL_KUM",
+        "QARLUK",
+        "A"
+      ],
+      [
+        "KYZYL_KUM",
+        "SAMARKAND",
+        "A"
+      ],
+      [
+        "KYZYL_KUM",
+        "URGENCH",
+        "A"
+      ],
+      [
+        "LETTISH_SEA",
+        "LIVONIA",
+        "F"
+      ],
+      [
+        "LETTISH_SEA",
+        "SCANIA",
+        "F"
+      ],
+      [
+        "LETTISH_SEA",
+        "UPPLAND",
+        "F"
+      ],
+      [
+        "LIBYAN_SEA",
+        "SICILY",
+        "F"
+      ],
+      [
+        "LIBYAN_SEA",
+        "TRIPOLITANIA",
+        "F"
+      ],
+      [
+        "LIBYAN_SEA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "LOMBARDY",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "LOWER_BURGUNDY",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "NARBONNE",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "ROME/wc",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "SPANISH_MARCH",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "LIVONIA",
+        "NOVGOROD",
+        "A"
+      ],
+      [
+        "LIVONIA",
+        "SMOLENSK",
+        "A"
+      ],
+      [
+        "LOMBARDY",
+        "LOWER_BURGUNDY",
+        "AF"
+      ],
+      [
+        "LOMBARDY",
+        "ROME",
+        "A"
+      ],
+      [
+        "LOMBARDY",
+        "ROME/wc",
+        "F"
+      ],
+      [
+        "LOTHAIRINGIA",
+        "PARIS",
+        "AF"
+      ],
+      [
+        "LOTHAIRINGIA",
+        "SOUTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "LOTHAIRINGIA",
+        "SWABIA",
+        "A"
+      ],
+      [
+        "LOTHAIRINGIA",
+        "UPPER_BURGUNDY",
+        "A"
+      ],
+      [
+        "LOWER_BURGUNDY",
+        "NARBONNE",
+        "AF"
+      ],
+      [
+        "LOWER_BURGUNDY",
+        "UPPER_BURGUNDY",
+        "A"
+      ],
+      [
+        "LUBA",
+        "LUO",
+        "A"
+      ],
+      [
+        "LUBA",
+        "MALAO",
+        "A"
+      ],
+      [
+        "LUBA",
+        "RHAPTA",
+        "A"
+      ],
+      [
+        "LUBA",
+        "ROHA",
+        "A"
+      ],
+      [
+        "LUBA",
+        "ZIMBABWE",
+        "A"
+      ],
+      [
+        "LUO",
+        "ROHA",
+        "A"
+      ],
+      [
+        "LUO",
+        "SUDD",
+        "A"
+      ],
+      [
+        "LUSONG_SEA",
+        "SAIKAIDO",
+        "F"
+      ],
+      [
+        "LUSONG_SEA",
+        "SEA_OF_NIHON",
+        "F"
+      ],
+      [
+        "LUSONG_SEA",
+        "SEA_OF_TEPANGA",
+        "F"
+      ],
+      [
+        "MACEDONIA",
+        "ONOGURIA",
+        "A"
+      ],
+      [
+        "MACEDONIA",
+        "THRACE",
+        "A"
+      ],
+      [
+        "MAHILAKA",
+        "MALABAR_SEA",
+        "F"
+      ],
+      [
+        "MAHILAKA",
+        "PHEBOL",
+        "AF"
+      ],
+      [
+        "MAHILAKA",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "MAKURAN",
+        "MEROE",
+        "A"
+      ],
+      [
+        "MAKURAN",
+        "SUDD",
+        "A"
+      ],
+      [
+        "MALABAR_SEA",
+        "MINANG_SEA",
+        "F"
+      ],
+      [
+        "MALABAR_SEA",
+        "RASTRAKUTA",
+        "F"
+      ],
+      [
+        "MALABAR_SEA",
+        "SERENDIB",
+        "F"
+      ],
+      [
+        "MALABAR_SEA",
+        "SOCOTRA",
+        "F"
+      ],
+      [
+        "MALABAR_SEA",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "MALABAR_SEA",
+        "UJJAIN",
+        "F"
+      ],
+      [
+        "MALAO",
+        "RHAPTA",
+        "A"
+      ],
+      [
+        "MALAO",
+        "ROHA",
+        "A"
+      ],
+      [
+        "MALAO",
+        "ZEILA",
+        "AF"
+      ],
+      [
+        "MANSURAH",
+        "SHAHIYA",
+        "A"
+      ],
+      [
+        "MANSURAH",
+        "SIJISTAN",
+        "A"
+      ],
+      [
+        "MANSURAH",
+        "UJJAIN",
+        "AF"
+      ],
+      [
+        "MAURETANIA",
+        "SEA_OF_TANGIERS",
+        "F"
+      ],
+      [
+        "MAURETANIA",
+        "SIJILMASSA",
+        "A"
+      ],
+      [
+        "MAURETANIA",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "MAURETANIA",
+        "TAHERT",
+        "A"
+      ],
+      [
+        "MAZOVIA",
+        "POLANIA",
+        "A"
+      ],
+      [
+        "MAZOVIA",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "MECCA",
+        "NEFUD",
+        "A"
+      ],
+      [
+        "MECCA",
+        "NORTH_RED_SEA",
+        "F"
+      ],
+      [
+        "MECCA",
+        "SOUTH_RED_SEA",
+        "F"
+      ],
+      [
+        "MECCA",
+        "YEMEN",
+        "AF"
+      ],
+      [
+        "MENUTHIAN_SEA",
+        "PHEBOL",
+        "F"
+      ],
+      [
+        "MENUTHIAN_SEA",
+        "RHAPTA",
+        "F"
+      ],
+      [
+        "MENUTHIAN_SEA",
+        "ZIMBABWE",
+        "F"
+      ],
+      [
+        "MERKIT",
+        "ORDU_BALYK",
+        "A"
+      ],
+      [
+        "MERKIT",
+        "TUNGUZ",
+        "A"
+      ],
+      [
+        "MEROE",
+        "SOUTH_RED_SEA",
+        "F"
+      ],
+      [
+        "MEROE",
+        "SUDD",
+        "A"
+      ],
+      [
+        "MINANG_SEA",
+        "SERENDIB",
+        "F"
+      ],
+      [
+        "MINANG_SEA",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "MORAVIA",
+        "ONOGURIA",
+        "A"
+      ],
+      [
+        "MORAVIA",
+        "POLANIA",
+        "A"
+      ],
+      [
+        "MORAVIA",
+        "SLAVONIA",
+        "A"
+      ],
+      [
+        "MORAVIA",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "MORDVINIA",
+        "SARKEL",
+        "A"
+      ],
+      [
+        "MORDVINIA",
+        "SEVERYANA",
+        "A"
+      ],
+      [
+        "MORDVINIA",
+        "UDMURTIA",
+        "A"
+      ],
+      [
+        "MORDVINIA",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "MUNSTER",
+        "NORTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "NAMIB",
+        "SOUTH_OCEAN_SEA",
+        "F"
+      ],
+      [
+        "NAMIB",
+        "ZIMBABWE",
+        "AF"
+      ],
+      [
+        "NANJING",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "NANZHAO",
+        "PAGAN",
+        "A"
+      ],
+      [
+        "NANZHAO",
+        "PALA",
+        "A"
+      ],
+      [
+        "NANZHAO",
+        "SICHUAN",
+        "A"
+      ],
+      [
+        "NANZHAO",
+        "TIBET",
+        "A"
+      ],
+      [
+        "NARBONNE",
+        "SPANISH_MARCH",
+        "AF"
+      ],
+      [
+        "NARBONNE",
+        "TOULOUSE",
+        "A"
+      ],
+      [
+        "NEFUD",
+        "OMAN",
+        "A"
+      ],
+      [
+        "NEFUD",
+        "YEMEN",
+        "A"
+      ],
+      [
+        "NEPAL",
+        "PALA",
+        "A"
+      ],
+      [
+        "NEPAL",
+        "TIBET",
+        "A"
+      ],
+      [
+        "NEPAL",
+        "VARANASI",
+        "A"
+      ],
+      [
+        "NIORE",
+        "WALATA",
+        "A"
+      ],
+      [
+        "NORTH_GERMAN_SEA",
+        "NORWAY",
+        "F"
+      ],
+      [
+        "NORTH_GERMAN_SEA",
+        "SOUTH_GERMAN_SEA",
+        "F"
+      ],
+      [
+        "NORTH_GERMAN_SEA",
+        "WESSEX",
+        "F"
+      ],
+      [
+        "NORTH_KHAZAR_SEA",
+        "SOUTH_KHAZAR_SEA",
+        "F"
+      ],
+      [
+        "NORTH_KHAZAR_SEA",
+        "URGENCH",
+        "F"
+      ],
+      [
+        "NORTH_OCEAN_SEA",
+        "SEA_OF_TANGIERS",
+        "F"
+      ],
+      [
+        "NORTH_OCEAN_SEA",
+        "SEA_OF_WORMS",
+        "F"
+      ],
+      [
+        "NORTH_OCEAN_SEA",
+        "WELSH_SEA",
+        "F"
+      ],
+      [
+        "NORTH_OCEAN_SEA",
+        "WESSEX",
+        "F"
+      ],
+      [
+        "NORTH_RED_SEA",
+        "SOUTH_RED_SEA",
+        "F"
+      ],
+      [
+        "NORWAY",
+        "SAAMILAND",
+        "A"
+      ],
+      [
+        "NORWAY",
+        "SAAMILAND/nc",
+        "F"
+      ],
+      [
+        "NORWAY",
+        "UPPLAND",
+        "A"
+      ],
+      [
+        "NORWAY",
+        "VIKEN",
+        "AF"
+      ],
+      [
+        "NOVGOROD",
+        "ROSTOV",
+        "A"
+      ],
+      [
+        "NOVGOROD",
+        "SMOLENSK",
+        "A"
+      ],
+      [
+        "OMAN",
+        "YEMEN",
+        "AF"
+      ],
+      [
+        "ONOGURIA",
+        "SLAVONIA",
+        "A"
+      ],
+      [
+        "ONOGURIA",
+        "THRACE",
+        "A"
+      ],
+      [
+        "ONOGURIA",
+        "VLACHA",
+        "A"
+      ],
+      [
+        "ONOGURIA",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "ORDU_BALYK",
+        "QARLUK",
+        "A"
+      ],
+      [
+        "ORDU_BALYK",
+        "SAMARKAND",
+        "A"
+      ],
+      [
+        "ORDU_BALYK",
+        "TUNGUZ",
+        "A"
+      ],
+      [
+        "ORDU_BALYK",
+        "UYGHURSTAN",
+        "A"
+      ],
+      [
+        "PAGAN",
+        "PALA",
+        "A"
+      ],
+      [
+        "PALA",
+        "TIBET",
+        "A"
+      ],
+      [
+        "PALA",
+        "VARANASI",
+        "AF"
+      ],
+      [
+        "PALEMBANG",
+        "SOUTHERN_SEA",
+        "F"
+      ],
+      [
+        "PAMPLONA",
+        "SPANISH_MARCH",
+        "A"
+      ],
+      [
+        "PAMPLONA",
+        "TOULOUSE",
+        "A"
+      ],
+      [
+        "PAMPLONA",
+        "ZARAGOZA",
+        "A"
+      ],
+      [
+        "PECHENEGA",
+        "SEVERYANA",
+        "A"
+      ],
+      [
+        "PECHENEGA",
+        "TAMANTARKA",
+        "A"
+      ],
+      [
+        "PECHENEGA",
+        "VLACHA",
+        "A"
+      ],
+      [
+        "PECHENEGA/ec",
+        "TAMANTARKA",
+        "F"
+      ],
+      [
+        "PECHENEGA/wc",
+        "VLACHA",
+        "F"
+      ],
+      [
+        "PECHENEGA/wc",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "POLANIA",
+        "POMERANIA",
+        "A"
+      ],
+      [
+        "POLANIA",
+        "SAXONY",
+        "A"
+      ],
+      [
+        "POLANIA",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "POMERANIA",
+        "SAXONY",
+        "A"
+      ],
+      [
+        "POMERANIA",
+        "VELETIA",
+        "A"
+      ],
+      [
+        "POMERANIA",
+        "VELETIA/nc",
+        "F"
+      ],
+      [
+        "QARLUK",
+        "SAMARKAND",
+        "A"
+      ],
+      [
+        "RASTRAKUTA",
+        "UJJAIN",
+        "AF"
+      ],
+      [
+        "RHAPTA",
+        "ZIMBABWE",
+        "AF"
+      ],
+      [
+        "ROHA",
+        "SUDD",
+        "A"
+      ],
+      [
+        "ROHA",
+        "ZEILA",
+        "A"
+      ],
+      [
+        "ROME",
+        "SALERNO",
+        "A"
+      ],
+      [
+        "ROME",
+        "SPOLETO",
+        "A"
+      ],
+      [
+        "ROME/ec",
+        "SPOLETO",
+        "F"
+      ],
+      [
+        "ROME/wc",
+        "SALERNO",
+        "F"
+      ],
+      [
+        "ROME/wc",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "SAAMILAND",
+        "UPPLAND",
+        "A"
+      ],
+      [
+        "SAAMILAND/sc",
+        "UPPLAND",
+        "F"
+      ],
+      [
+        "SABAH",
+        "SEA_OF_CHAM",
+        "F"
+      ],
+      [
+        "SAIKAIDO",
+        "SEA_OF_NIHON",
+        "F"
+      ],
+      [
+        "SALAMANCA",
+        "TOLEDO",
+        "A"
+      ],
+      [
+        "SALAMANCA",
+        "ZARAGOZA",
+        "A"
+      ],
+      [
+        "SALERNO",
+        "SPOLETO",
+        "A"
+      ],
+      [
+        "SALERNO",
+        "TARANTO",
+        "AF"
+      ],
+      [
+        "SALERNO",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "SAMARKAND",
+        "SOGDIA",
+        "A"
+      ],
+      [
+        "SAMARKAND",
+        "UYGHURSTAN",
+        "A"
+      ],
+      [
+        "SANHAJA",
+        "SIJILMASSA",
+        "A"
+      ],
+      [
+        "SANHAJA",
+        "TAKRUR_SEA",
+        "F"
+      ],
+      [
+        "SANHAJA",
+        "WALATA",
+        "A"
+      ],
+      [
+        "SARDINIA",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "SARDINIA",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "SARKEL",
+        "SEVERYANA",
+        "A"
+      ],
+      [
+        "SARKEL",
+        "TAMANTARKA",
+        "A"
+      ],
+      [
+        "SAXONY",
+        "SWABIA",
+        "A"
+      ],
+      [
+        "SAXONY",
+        "VELETIA",
+        "A"
+      ],
+      [
+        "SCANIA",
+        "VIKEN",
+        "AF"
+      ],
+      [
+        "SEA_OF_CHAM",
+        "SEA_OF_TEPANGA",
+        "F"
+      ],
+      [
+        "SEA_OF_NIHON",
+        "SILLA",
+        "F"
+      ],
+      [
+        "SEA_OF_TANGIERS",
+        "SEA_OF_WORMS",
+        "F"
+      ],
+      [
+        "SEA_OF_TANGIERS",
+        "STRAITS_OF_JEBEL_TARIK",
+        "F"
+      ],
+      [
+        "SEA_OF_TANGIERS",
+        "TAKRUR_SEA",
+        "F"
+      ],
+      [
+        "SEA_OF_TANGIERS",
+        "TKANAREN",
+        "F"
+      ],
+      [
+        "SEA_OF_WORMS",
+        "TKANAREN",
+        "F"
+      ],
+      [
+        "SEA_OF_WORMS",
+        "WESTERN_SEA",
+        "F"
+      ],
+      [
+        "SEVERYANA",
+        "TAMANTARKA",
+        "A"
+      ],
+      [
+        "SEVERYANA",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "SHAHIYA",
+        "UJJAIN",
+        "A"
+      ],
+      [
+        "SICHUAN",
+        "TIBET",
+        "A"
+      ],
+      [
+        "SICILY",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "SIJILMASSA",
+        "TAHERT",
+        "A"
+      ],
+      [
+        "SIJILMASSA",
+        "WALATA",
+        "A"
+      ],
+      [
+        "SILLA",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "SMOLENSK",
+        "VYATICHIA",
+        "A"
+      ],
+      [
+        "SOGDIA",
+        "TIBET",
+        "A"
+      ],
+      [
+        "SOGDIA",
+        "UYGHURSTAN",
+        "A"
+      ],
+      [
+        "SOUTH_GERMAN_SEA",
+        "VELETIA/wc",
+        "F"
+      ],
+      [
+        "SOUTH_GERMAN_SEA",
+        "WESSEX",
+        "F"
+      ],
+      [
+        "SOUTH_KHAZAR_SEA",
+        "URGENCH",
+        "F"
+      ],
+      [
+        "SOUTH_OCEAN_SEA",
+        "TAKRUR_SEA",
+        "F"
+      ],
+      [
+        "SOUTH_OCEAN_SEA",
+        "WESTERN_SEA",
+        "F"
+      ],
+      [
+        "SOUTH_RED_SEA",
+        "YEMEN",
+        "F"
+      ],
+      [
+        "SPANISH_MARCH",
+        "TOULOUSE",
+        "A"
+      ],
+      [
+        "SPANISH_MARCH",
+        "VALENCIA",
+        "AF"
+      ],
+      [
+        "SPANISH_MARCH",
+        "ZARAGOZA",
+        "A"
+      ],
+      [
+        "SPOLETO",
+        "TARANTO",
+        "AF"
+      ],
+      [
+        "STONE_BELT",
+        "UDMURTIA",
+        "A"
+      ],
+      [
+        "STONE_BELT",
+        "YUGRA",
+        "A"
+      ],
+      [
+        "STRAITS_OF_JEBEL_TARIK",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "STRAITS_OF_JEBEL_TARIK",
+        "VALENCIA",
+        "F"
+      ],
+      [
+        "SWABIA",
+        "UPPER_BURGUNDY",
+        "A"
+      ],
+      [
+        "TAKRUR_SEA",
+        "TKANAREN",
+        "F"
+      ],
+      [
+        "TAKRUR_SEA",
+        "WESTERN_SEA",
+        "F"
+      ],
+      [
+        "TARANTO",
+        "TYRRHENIAN_SEA",
+        "F"
+      ],
+      [
+        "THRACE",
+        "VLACHA",
+        "AF"
+      ],
+      [
+        "THRACE",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "TIRAQQA",
+        "WALATA",
+        "A"
+      ],
+      [
+        "TKANAREN",
+        "WESTERN_SEA",
+        "F"
+      ],
+      [
+        "TOLEDO",
+        "VALENCIA",
+        "A"
+      ],
+      [
+        "TOLEDO",
+        "ZARAGOZA",
+        "A"
+      ],
+      [
+        "TUNGUZ",
+        "WHITE_SEA",
+        "F"
+      ],
+      [
+        "TUNGUZ",
+        "YUGRA",
+        "AF"
+      ],
+      [
+        "UPPLAND",
+        "VIKEN",
+        "A"
+      ],
+      [
+        "VALENCIA",
+        "ZARAGOZA",
+        "A"
+      ],
+      [
+        "VLACHA",
+        "VOLHYNIA",
+        "A"
+      ],
+      [
+        "VLACHA",
+        "WEST_EUXINE_SEA",
+        "F"
+      ],
+      [
+        "WALES",
+        "WELSH_SEA",
+        "F"
+      ],
+      [
+        "WALES",
+        "WESSEX",
+        "AF"
+      ],
+      [
+        "WELSH_SEA",
+        "WESSEX",
+        "F"
+      ],
+      [
+        "WHITE_SEA",
+        "YUGRA",
+        "F"
+      ],
+      [
+        "YANJING",
+        "YELLOW_SEA",
+        "F"
+      ]
+    ],
+    "starting_units": [
+      [
+        "ARABIA",
+        "army",
+        "ARDEBIL",
+        null
+      ],
+      [
+        "ARABIA",
+        "army",
+        "BAGHDAD",
+        null
+      ],
+      [
+        "ARABIA",
+        "army",
+        "ISFAHAN",
+        null
+      ],
+      [
+        "ARABIA",
+        "fleet",
+        "BASRA",
+        null
+      ],
+      [
+        "AXUM",
+        "army",
+        "AXUM",
+        null
+      ],
+      [
+        "AXUM",
+        "army",
+        "ROHA",
+        null
+      ],
+      [
+        "AXUM",
+        "army",
+        "MALAO",
+        null
+      ],
+      [
+        "AXUM",
+        "fleet",
+        "ADULIS",
+        null
+      ],
+      [
+        "BYZANTINUM",
+        "fleet",
+        "TARANTO",
+        null
+      ],
+      [
+        "BYZANTINUM",
+        "army",
+        "CONSTANTINOPLE",
+        null
+      ],
+      [
+        "BYZANTINUM",
+        "fleet",
+        "ATTALIA",
+        null
+      ],
+      [
+        "BYZANTINUM",
+        "fleet",
+        "CHERSON",
+        null
+      ],
+      [
+        "CHINA",
+        "fleet",
+        "GUANGZHOU",
+        null
+      ],
+      [
+        "CHINA",
+        "army",
+        "NANJING",
+        null
+      ],
+      [
+        "CHINA",
+        "army",
+        "CHANG_AN",
+        null
+      ],
+      [
+        "CHINA",
+        "army",
+        "YANJING",
+        null
+      ],
+      [
+        "DENMARK",
+        "fleet",
+        "JELLING",
+        null
+      ],
+      [
+        "DENMARK",
+        "army",
+        "VIKEN",
+        null
+      ],
+      [
+        "DENMARK",
+        "fleet",
+        "SCANIA",
+        null
+      ],
+      [
+        "DENMARK",
+        "fleet",
+        "JORVIK",
+        "ec"
+      ],
+      [
+        "EGYPT",
+        "army",
+        "AL_QATTA_I",
+        null
+      ],
+      [
+        "EGYPT",
+        "army",
+        "ALEXANDRIA",
+        null
+      ],
+      [
+        "EGYPT",
+        "fleet",
+        "BARCA",
+        null
+      ],
+      [
+        "EGYPT",
+        "fleet",
+        "JERUSALEM",
+        null
+      ],
+      [
+        "FRANCE",
+        "fleet",
+        "PARIS",
+        null
+      ],
+      [
+        "FRANCE",
+        "army",
+        "AQUITAINE",
+        null
+      ],
+      [
+        "FRANCE",
+        "army",
+        "GASCONY",
+        null
+      ],
+      [
+        "FRANCE",
+        "army",
+        "NARBONNE",
+        null
+      ],
+      [
+        "GERMANY",
+        "army",
+        "BAVARIA",
+        null
+      ],
+      [
+        "GERMANY",
+        "army",
+        "SWABIA",
+        null
+      ],
+      [
+        "GERMANY",
+        "army",
+        "SAXONY",
+        null
+      ],
+      [
+        "GERMANY",
+        "fleet",
+        "BREMEN",
+        null
+      ],
+      [
+        "KHAZARIA",
+        "army",
+        "SARKEL",
+        null
+      ],
+      [
+        "KHAZARIA",
+        "army",
+        "ATIL",
+        null
+      ],
+      [
+        "KHAZARIA",
+        "army",
+        "BALANJAR",
+        null
+      ],
+      [
+        "KHAZARIA",
+        "army",
+        "TAMANTARKA",
+        null
+      ],
+      [
+        "RUSSIA",
+        "fleet",
+        "NOVGOROD",
+        null
+      ],
+      [
+        "RUSSIA",
+        "army",
+        "ROSTOV",
+        null
+      ],
+      [
+        "RUSSIA",
+        "army",
+        "SMOLENSK",
+        null
+      ],
+      [
+        "RUSSIA",
+        "army",
+        "KIEV",
+        null
+      ],
+      [
+        "SPAIN",
+        "fleet",
+        "CADIZ",
+        null
+      ],
+      [
+        "SPAIN",
+        "army",
+        "SALAMANCA",
+        null
+      ],
+      [
+        "SPAIN",
+        "army",
+        "CORDOVA",
+        null
+      ],
+      [
+        "SPAIN",
+        "fleet",
+        "VALENCIA",
+        null
+      ],
+      [
+        "TURAN",
+        "army",
+        "URGENCH",
+        null
+      ],
+      [
+        "TURAN",
+        "army",
+        "HERAT",
+        null
+      ],
+      [
+        "TURAN",
+        "army",
+        "BUKHARA",
+        null
+      ],
+      [
+        "TURAN",
+        "army",
+        "SAMARKAND",
+        null
+      ],
+      [
+        "SRIVIJAYA",
+        "fleet",
+        "CAHAYA",
+        null
+      ],
+      [
+        "SRIVIJAYA",
+        "fleet",
+        "PALEMBANG",
+        null
+      ],
+      [
+        "SRIVIJAYA",
+        "fleet",
+        "KALIMANTAN",
+        null
+      ],
+      [
+        "SRIVIJAYA",
+        "army",
+        "JAMBI",
+        null
+      ],
+      [
+        "WAGADU",
+        "fleet",
+        "AWLIL",
+        null
+      ],
+      [
+        "WAGADU",
+        "army",
+        "NIORE",
+        null
+      ],
+      [
+        "WAGADU",
+        "army",
+        "KUMBI_SALEH",
+        null
+      ],
+      [
+        "WAGADU",
+        "army",
+        "WALATA",
+        null
+      ],
+      [
+        "INDIA",
+        "fleet",
+        "UJJAIN",
+        null
+      ],
+      [
+        "INDIA",
+        "army",
+        "KANNAUJ",
+        null
+      ],
+      [
+        "INDIA",
+        "army",
+        "INDRAPRASTHA",
+        null
+      ],
+      [
+        "INDIA",
+        "army",
+        "VARANASI",
+        null
+      ],
+      [
+        null,
+        "army",
+        "DUBLIN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "WESSEX",
+        null
+      ],
+      [
+        null,
+        "army",
+        "BRITTANY",
+        null
+      ],
+      [
+        null,
+        "army",
+        "LOTHAIRINGIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "LOWER_BURGUNDY",
+        null
+      ],
+      [
+        null,
+        "army",
+        "PAMPLONA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "MAURETANIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "CORSICA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "SARDINIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "ROME",
+        null
+      ],
+      [
+        null,
+        "army",
+        "SICILY",
+        null
+      ],
+      [
+        null,
+        "army",
+        "IFRIQIYA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "CRETE",
+        null
+      ],
+      [
+        null,
+        "army",
+        "CYPRUS",
+        null
+      ],
+      [
+        null,
+        "army",
+        "THRACE",
+        null
+      ],
+      [
+        null,
+        "army",
+        "MORAVIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "MAZOVIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "BORUSSIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "ESTELAND",
+        null
+      ],
+      [
+        null,
+        "army",
+        "BJARMALAND",
+        null
+      ],
+      [
+        null,
+        "army",
+        "BULGAR",
+        null
+      ],
+      [
+        null,
+        "army",
+        "GEORGIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "ARMENIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "AZERBAIJAN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "PECHENEGA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "DALMATIA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "BASHKORTOSTAN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "GHUZZ",
+        null
+      ],
+      [
+        null,
+        "army",
+        "ORDU_BALYK",
+        null
+      ],
+      [
+        null,
+        "army",
+        "UYGHURSTAN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "TIBET",
+        null
+      ],
+      [
+        null,
+        "army",
+        "KASHMIR",
+        null
+      ],
+      [
+        null,
+        "army",
+        "MANSURAH",
+        null
+      ],
+      [
+        null,
+        "army",
+        "CHOLA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "SERENDIB",
+        null
+      ],
+      [
+        null,
+        "army",
+        "PAGAN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "KAMBUJA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "SILLA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "SAIKAIDO",
+        null
+      ],
+      [
+        null,
+        "army",
+        "BUTUAN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "TKANAREN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "ZAWILA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "KANEM",
+        null
+      ],
+      [
+        null,
+        "army",
+        "JENNE_JENO",
+        null
+      ],
+      [
+        null,
+        "army",
+        "ZIMBABWE",
+        null
+      ],
+      [
+        null,
+        "army",
+        "MAHILAKA",
+        null
+      ],
+      [
+        null,
+        "army",
+        "MAKURAN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "YEMEN",
+        null
+      ],
+      [
+        null,
+        "army",
+        "SOCOTRA",
+        null
+      ]
+    ],
+    "rules": {
+      "solo_centers": 55,
+      "build_anywhere": true,
+      "neutral_armies": true,
+      "transform_units": true
+    },
+    "initial_year": 901,
+    "initial_owners": [
+      [
+        "JORVIK",
+        "DENMARK"
+      ],
+      [
+        "VIKEN",
+        "DENMARK"
+      ],
+      [
+        "SCANIA",
+        "DENMARK"
+      ],
+      [
+        "JELLING",
+        "DENMARK"
+      ],
+      [
+        "BREMEN",
+        "GERMANY"
+      ],
+      [
+        "NOVGOROD",
+        "RUSSIA"
+      ],
+      [
+        "PARIS",
+        "FRANCE"
+      ],
+      [
+        "AQUITAINE",
+        "FRANCE"
+      ],
+      [
+        "SAXONY",
+        "GERMANY"
+      ],
+      [
+        "SMOLENSK",
+        "RUSSIA"
+      ],
+      [
+        "SWABIA",
+        "GERMANY"
+      ],
+      [
+        "BAVARIA",
+        "GERMANY"
+      ],
+      [
+        "ROSTOV",
+        "RUSSIA"
+      ],
+      [
+        "KIEV",
+        "RUSSIA"
+      ],
+      [
+        "CONSTANTINOPLE",
+        "BYZANTINUM"
+      ],
+      [
+        "TARANTO",
+        "BYZANTINUM"
+      ],
+      [
+        "NARBONNE",
+        "FRANCE"
+      ],
+      [
+        "GASCONY",
+        "FRANCE"
+      ],
+      [
+        "VALENCIA",
+        "SPAIN"
+      ],
+      [
+        "CORDOVA",
+        "SPAIN"
+      ],
+      [
+        "SALAMANCA",
+        "SPAIN"
+      ],
+      [
+        "CADIZ",
+        "SPAIN"
+      ],
+      [
+        "CHERSON",
+        "BYZANTINUM"
+      ],
+      [
+        "BARCA",
+        "EGYPT"
+      ],
+      [
+        "ALEXANDRIA",
+        "EGYPT"
+      ],
+      [
+        "AL_QATTA_I",
+        "EGYPT"
+      ],
+      [
+        "ATIL",
+        "KHAZARIA"
+      ],
+      [
+        "SARKEL",
+        "KHAZARIA"
+      ],
+      [
+        "TAMANTARKA",
+        "KHAZARIA"
+      ],
+      [
+        "BALANJAR",
+        "KHAZARIA"
+      ],
+      [
+        "ATTALIA",
+        "BYZANTINUM"
+      ],
+      [
+        "BAGHDAD",
+        "ARABIA"
+      ],
+      [
+        "ARDEBIL",
+        "ARABIA"
+      ],
+      [
+        "URGENCH",
+        "TURAN"
+      ],
+      [
+        "ISFAHAN",
+        "ARABIA"
+      ],
+      [
+        "YANJING",
+        "CHINA"
+      ],
+      [
+        "SAMARKAND",
+        "TURAN"
+      ],
+      [
+        "BUKHARA",
+        "TURAN"
+      ],
+      [
+        "AWLIL",
+        "WAGADU"
+      ],
+      [
+        "KUMBI_SALEH",
+        "WAGADU"
+      ],
+      [
+        "WALATA",
+        "WAGADU"
+      ],
+      [
+        "NIORE",
+        "WAGADU"
+      ],
+      [
+        "MALAO",
+        "AXUM"
+      ],
+      [
+        "ADULIS",
+        "AXUM"
+      ],
+      [
+        "ROHA",
+        "AXUM"
+      ],
+      [
+        "AXUM",
+        "AXUM"
+      ],
+      [
+        "JERUSALEM",
+        "EGYPT"
+      ],
+      [
+        "BASRA",
+        "ARABIA"
+      ],
+      [
+        "HERAT",
+        "TURAN"
+      ],
+      [
+        "INDRAPRASTHA",
+        "INDIA"
+      ],
+      [
+        "KANNAUJ",
+        "INDIA"
+      ],
+      [
+        "CHANG_AN",
+        "CHINA"
+      ],
+      [
+        "NANJING",
+        "CHINA"
+      ],
+      [
+        "UJJAIN",
+        "INDIA"
+      ],
+      [
+        "VARANASI",
+        "INDIA"
+      ],
+      [
+        "GUANGZHOU",
+        "CHINA"
+      ],
+      [
+        "CAHAYA",
+        "SRIVIJAYA"
+      ],
+      [
+        "JAMBI",
+        "SRIVIJAYA"
+      ],
+      [
+        "PALEMBANG",
+        "SRIVIJAYA"
+      ],
+      [
+        "KALIMANTAN",
+        "SRIVIJAYA"
+      ]
+    ]
+  },
+  "geometry": {
+    "positions": {
+      "MUNSTER": [
+        237,
+        456,
+        0,
+        0
+      ],
+      "DUBLIN": [
+        271,
+        425,
+        0,
+        0
+      ],
+      "ICELANDIC_SEA": [
+        270,
+        185,
+        0,
+        0
+      ],
+      "CALEDONIA": [
+        309,
+        342,
+        0,
+        0
+      ],
+      "JORVIK": [
+        344,
+        419,
+        0,
+        0
+      ],
+      "JORVIK/ec": [
+        359,
+        416,
+        0,
+        0
+      ],
+      "JORVIK/wc": [
+        327,
+        423,
+        0,
+        0
+      ],
+      "WALES": [
+        318,
+        472,
+        0,
+        0
+      ],
+      "WELSH_SEA": [
+        278,
+        513,
+        0,
+        0
+      ],
+      "WESSEX": [
+        326,
+        505,
+        0,
+        0
+      ],
+      "NORTH_GERMAN_SEA": [
+        407,
+        401,
+        0,
+        0
+      ],
+      "SOUTH_GERMAN_SEA": [
+        434,
+        461,
+        0,
+        0
+      ],
+      "BRITTISH_CHANNEL": [
+        322,
+        536,
+        0,
+        0
+      ],
+      "NORTH_OCEAN_SEA": [
+        175,
+        551,
+        0,
+        0
+      ],
+      "NORWAY": [
+        507,
+        283,
+        0,
+        0
+      ],
+      "UPPLAND": [
+        636,
+        268,
+        0,
+        0
+      ],
+      "VIKEN": [
+        574,
+        334,
+        0,
+        0
+      ],
+      "GOTTLAND": [
+        631,
+        361,
+        0,
+        0
+      ],
+      "SCANIA": [
+        594,
+        394,
+        0,
+        0
+      ],
+      "KATTEGAT": [
+        564,
+        382,
+        0,
+        0
+      ],
+      "ABODRITE_SEA": [
+        554,
+        415,
+        0,
+        0
+      ],
+      "LETTISH_SEA": [
+        675,
+        385,
+        0,
+        0
+      ],
+      "FINNISH_SEA": [
+        746,
+        304,
+        0,
+        0
+      ],
+      "WHITE_SEA": [
+        1211,
+        81,
+        0,
+        0
+      ],
+      "KARELIA": [
+        832,
+        253,
+        0,
+        0
+      ],
+      "ESTELAND": [
+        787,
+        335,
+        0,
+        0
+      ],
+      "LIVONIA": [
+        729,
+        368,
+        0,
+        0
+      ],
+      "BORUSSIA": [
+        667,
+        426,
+        0,
+        0
+      ],
+      "POMERANIA": [
+        614,
+        437,
+        0,
+        0
+      ],
+      "JELLING": [
+        530,
+        367,
+        0,
+        0
+      ],
+      "BREMEN": [
+        505,
+        473,
+        0,
+        0
+      ],
+      "FRIESLAND": [
+        466,
+        456,
+        0,
+        0
+      ],
+      "NOVGOROD": [
+        856,
+        319,
+        0,
+        0
+      ],
+      "LOTHAIRINGIA": [
+        428,
+        503,
+        0,
+        0
+      ],
+      "PARIS": [
+        379,
+        547,
+        0,
+        0
+      ],
+      "BRITTANY": [
+        324,
+        558,
+        0,
+        0
+      ],
+      "AQUITAINE": [
+        366,
+        616,
+        0,
+        0
+      ],
+      "BJARMALAND": [
+        1055,
+        213,
+        0,
+        0
+      ],
+      "KORNIA": [
+        1231,
+        212,
+        0,
+        0
+      ],
+      "YUGRA": [
+        1520,
+        223,
+        0,
+        0
+      ],
+      "TUNGUZ": [
+        1849,
+        121,
+        0,
+        0
+      ],
+      "MERKIT": [
+        2118,
+        596,
+        0,
+        0
+      ],
+      "SAXONY": [
+        556,
+        500,
+        0,
+        0
+      ],
+      "POLANIA": [
+        640,
+        477,
+        0,
+        0
+      ],
+      "MAZOVIA": [
+        734,
+        488,
+        0,
+        0
+      ],
+      "DREGOVICHIA": [
+        801,
+        454,
+        0,
+        0
+      ],
+      "SMOLENSK": [
+        860,
+        426,
+        0,
+        0
+      ],
+      "CANTABRIC_SEA": [
+        308,
+        614,
+        0,
+        0
+      ],
+      "FRANCONIA": [
+        491,
+        528,
+        0,
+        0
+      ],
+      "SWABIA": [
+        527,
+        540,
+        0,
+        0
+      ],
+      "BAVARIA": [
+        566,
+        578,
+        0,
+        0
+      ],
+      "MORAVIA": [
+        639,
+        575,
+        0,
+        0
+      ],
+      "ROSTOV": [
+        981,
+        356,
+        0,
+        0
+      ],
+      "KRIVICHIA": [
+        935,
+        404,
+        0,
+        0
+      ],
+      "KIEV": [
+        868,
+        493,
+        0,
+        0
+      ],
+      "VOLHYNIA": [
+        756,
+        534,
+        0,
+        0
+      ],
+      "VLACHA": [
+        852,
+        613,
+        0,
+        0
+      ],
+      "ONOGURIA": [
+        714,
+        625,
+        0,
+        0
+      ],
+      "SLAVONIA": [
+        646,
+        605,
+        0,
+        0
+      ],
+      "MACEDONIA": [
+        734,
+        679,
+        0,
+        0
+      ],
+      "THRACE": [
+        828,
+        655,
+        0,
+        0
+      ],
+      "CONSTANTINOPLE": [
+        807,
+        755,
+        0,
+        0
+      ],
+      "DALMATIA": [
+        666,
+        683,
+        0,
+        0
+      ],
+      "EPIRUS": [
+        691,
+        733,
+        0,
+        0
+      ],
+      "AQUILEIA": [
+        596,
+        638,
+        0,
+        0
+      ],
+      "SPOLETO": [
+        606,
+        706,
+        0,
+        0
+      ],
+      "TARANTO": [
+        643,
+        771,
+        0,
+        0
+      ],
+      "SALERNO": [
+        614,
+        743,
+        0,
+        0
+      ],
+      "LOMBARDY": [
+        544,
+        660,
+        0,
+        0
+      ],
+      "HELVETIA": [
+        518,
+        591,
+        0,
+        0
+      ],
+      "UPPER_BURGUNDY": [
+        465,
+        619,
+        0,
+        0
+      ],
+      "AUTUN": [
+        431,
+        600,
+        0,
+        0
+      ],
+      "NARBONNE": [
+        434,
+        662,
+        0,
+        0
+      ],
+      "LOWER_BURGUNDY": [
+        460,
+        680,
+        0,
+        0
+      ],
+      "TOULOUSE": [
+        389,
+        676,
+        0,
+        0
+      ],
+      "GASCONY": [
+        363,
+        671,
+        0,
+        0
+      ],
+      "SPANISH_MARCH": [
+        400,
+        726,
+        0,
+        0
+      ],
+      "VALENCIA": [
+        378,
+        748,
+        0,
+        0
+      ],
+      "CORSICA": [
+        517,
+        698,
+        0,
+        0
+      ],
+      "SARDINIA": [
+        523,
+        746,
+        0,
+        0
+      ],
+      "SICILY": [
+        610,
+        821,
+        0,
+        0
+      ],
+      "CRETE": [
+        755,
+        870,
+        0,
+        0
+      ],
+      "CYPRUS": [
+        911,
+        866,
+        0,
+        0
+      ],
+      "PAMPLONA": [
+        338,
+        681,
+        0,
+        0
+      ],
+      "ASTURIAS": [
+        291,
+        678,
+        0,
+        0
+      ],
+      "GALICIA": [
+        256,
+        709,
+        0,
+        0
+      ],
+      "ZARAGOZA": [
+        338,
+        736,
+        0,
+        0
+      ],
+      "TOLEDO": [
+        323,
+        753,
+        0,
+        0
+      ],
+      "GRANADA": [
+        351,
+        815,
+        0,
+        0
+      ],
+      "CORDOVA": [
+        319,
+        806,
+        0,
+        0
+      ],
+      "SALAMANCA": [
+        281,
+        762,
+        0,
+        0
+      ],
+      "CADIZ": [
+        252,
+        772,
+        0,
+        0
+      ],
+      "CHERSON": [
+        903,
+        639,
+        0,
+        0
+      ],
+      "STONE_BELT": [
+        1313,
+        393,
+        0,
+        0
+      ],
+      "UDMURTIA": [
+        1185,
+        444,
+        0,
+        0
+      ],
+      "BULGAR": [
+        1096,
+        424,
+        0,
+        0
+      ],
+      "CHEREMISSIA": [
+        1035,
+        371,
+        0,
+        0
+      ],
+      "MAURETANIA": [
+        320,
+        899,
+        0,
+        0
+      ],
+      "KUTAMIA": [
+        442,
+        833,
+        0,
+        0
+      ],
+      "VYATICHIA": [
+        986,
+        466,
+        0,
+        0
+      ],
+      "SEVERYANA": [
+        983,
+        533,
+        0,
+        0
+      ],
+      "MORDVINIA": [
+        1097,
+        520,
+        0,
+        0
+      ],
+      "WEST_EUXINE_SEA": [
+        873,
+        655,
+        0,
+        0
+      ],
+      "EAST_EUXINE_SEA": [
+        955,
+        659,
+        0,
+        0
+      ],
+      "AEGEAN_SEA": [
+        778,
+        789,
+        0,
+        0
+      ],
+      "CILICIAN_SEA": [
+        816,
+        856,
+        0,
+        0
+      ],
+      "SEA_OF_TYRE": [
+        907,
+        926,
+        0,
+        0
+      ],
+      "EGYPTIAN_SEA": [
+        835,
+        929,
+        0,
+        0
+      ],
+      "IONIAN_SEA": [
+        695,
+        845,
+        0,
+        0
+      ],
+      "ILLYRIAN_SEA": [
+        656,
+        710,
+        0,
+        0
+      ],
+      "TYRRHENIAN_SEA": [
+        565,
+        746,
+        0,
+        0
+      ],
+      "LIBYAN_SEA": [
+        600,
+        863,
+        0,
+        0
+      ],
+      "STRAITS_OF_JEBEL_TARIK": [
+        448,
+        787,
+        0,
+        0
+      ],
+      "BALEARIC_SEA": [
+        455,
+        750,
+        0,
+        0
+      ],
+      "LIGURIAN_SEA": [
+        506,
+        685,
+        0,
+        0
+      ],
+      "SEA_OF_TANGIERS": [
+        203,
+        858,
+        0,
+        0
+      ],
+      "SEA_OF_WORMS": [
+        49,
+        740,
+        0,
+        0
+      ],
+      "KOTOKO": [
+        498,
+        1392,
+        0,
+        0
+      ],
+      "KONGO": [
+        617,
+        1586,
+        0,
+        0
+      ],
+      "NAMIB": [
+        713,
+        1842,
+        0,
+        0
+      ],
+      "IFRIQIYA": [
+        528,
+        860,
+        0,
+        0
+      ],
+      "TAHERT": [
+        463,
+        996,
+        0,
+        0
+      ],
+      "TKANAREN": [
+        118,
+        960,
+        0,
+        0
+      ],
+      "TAKRUR_SEA": [
+        107,
+        1098,
+        0,
+        0
+      ],
+      "BARGHAWATA": [
+        260,
+        963,
+        0,
+        0
+      ],
+      "SIJILMASSA": [
+        362,
+        1058,
+        0,
+        0
+      ],
+      "SANHAJA": [
+        170,
+        1120,
+        0,
+        0
+      ],
+      "TRIPOLITANIA": [
+        611,
+        940,
+        0,
+        0
+      ],
+      "BARCA": [
+        734,
+        931,
+        0,
+        0
+      ],
+      "FAZZAN": [
+        587,
+        1021,
+        0,
+        0
+      ],
+      "ASSODE": [
+        493,
+        1183,
+        0,
+        0
+      ],
+      "KANEM": [
+        600,
+        1218,
+        0,
+        0
+      ],
+      "ZAWILA": [
+        627,
+        1094,
+        0,
+        0
+      ],
+      "DAJU": [
+        710,
+        1191,
+        0,
+        0
+      ],
+      "ALEXANDRIA": [
+        885,
+        979,
+        0,
+        0
+      ],
+      "AL_QATTA_I": [
+        888,
+        1059,
+        0,
+        0
+      ],
+      "NORTH_RED_SEA": [
+        940,
+        1077,
+        0,
+        0
+      ],
+      "BERENICE": [
+        920,
+        1126,
+        0,
+        0
+      ],
+      "MAKURAN": [
+        834,
+        1187,
+        0,
+        0
+      ],
+      "BASHKORTOSTAN": [
+        1248,
+        470,
+        0,
+        0
+      ],
+      "ATIL": [
+        1148,
+        603,
+        0,
+        0
+      ],
+      "NORTH_KHAZAR_SEA": [
+        1172,
+        695,
+        0,
+        0
+      ],
+      "SOUTH_KHAZAR_SEA": [
+        1191,
+        745,
+        0,
+        0
+      ],
+      "SARKEL": [
+        1068,
+        603,
+        0,
+        0
+      ],
+      "TAMANTARKA": [
+        991,
+        620,
+        0,
+        0
+      ],
+      "ABKHAZIA": [
+        1042,
+        698,
+        0,
+        0
+      ],
+      "BALANJAR": [
+        1119,
+        677,
+        0,
+        0
+      ],
+      "DERBENT": [
+        1147,
+        730,
+        0,
+        0
+      ],
+      "GEORGIA": [
+        1040,
+        749,
+        0,
+        0
+      ],
+      "BUCCELLARIA": [
+        920,
+        720,
+        0,
+        0
+      ],
+      "ATTALIA": [
+        884,
+        825,
+        0,
+        0
+      ],
+      "CAPPADOCIA": [
+        957,
+        833,
+        0,
+        0
+      ],
+      "DAMASCUS": [
+        958,
+        882,
+        0,
+        0
+      ],
+      "KAKHETI": [
+        1089,
+        786,
+        0,
+        0
+      ],
+      "ARMENIA": [
+        1034,
+        819,
+        0,
+        0
+      ],
+      "MOSUL": [
+        1045,
+        850,
+        0,
+        0
+      ],
+      "BAGHDAD": [
+        1069,
+        924,
+        0,
+        0
+      ],
+      "AZERBAIJAN": [
+        1134,
+        780,
+        0,
+        0
+      ],
+      "GHUZZ": [
+        1209,
+        673,
+        0,
+        0
+      ],
+      "ARDEBIL": [
+        1184,
+        836,
+        0,
+        0
+      ],
+      "ALIDISTAN": [
+        1235,
+        821,
+        0,
+        0
+      ],
+      "URGENCH": [
+        1257,
+        737,
+        0,
+        0
+      ],
+      "KIPCHAK": [
+        1347,
+        561,
+        0,
+        0
+      ],
+      "ISFAHAN": [
+        1210,
+        904,
+        0,
+        0
+      ],
+      "KHORASAN": [
+        1292,
+        861,
+        0,
+        0
+      ],
+      "KYRGYZSTAN": [
+        1702,
+        554,
+        0,
+        0
+      ],
+      "KYZYL_KUM": [
+        1473,
+        695,
+        0,
+        0
+      ],
+      "QARLUK": [
+        1744,
+        710,
+        0,
+        0
+      ],
+      "ORDU_BALYK": [
+        1945,
+        721,
+        0,
+        0
+      ],
+      "KHITAI": [
+        2169,
+        731,
+        0,
+        0
+      ],
+      "CHANGCHENG": [
+        2039,
+        843,
+        0,
+        0
+      ],
+      "YANJING": [
+        2255,
+        812,
+        0,
+        0
+      ],
+      "SILLA": [
+        2402,
+        896,
+        0,
+        0
+      ],
+      "YELLOW_SEA": [
+        2331,
+        901,
+        0,
+        0
+      ],
+      "SEA_OF_NIHON": [
+        2466,
+        866,
+        0,
+        0
+      ],
+      "UYGHURSTAN": [
+        1794,
+        835,
+        0,
+        0
+      ],
+      "SAMARKAND": [
+        1618,
+        762,
+        0,
+        0
+      ],
+      "BUKHARA": [
+        1442,
+        822,
+        0,
+        0
+      ],
+      "SOGDIA": [
+        1697,
+        877,
+        0,
+        0
+      ],
+      "WESTERN_SEA": [
+        31,
+        1492,
+        0,
+        0
+      ],
+      "SOUTH_OCEAN_SEA": [
+        365,
+        1515,
+        0,
+        0
+      ],
+      "ANTIPODEAN_SEA": [
+        711,
+        1966,
+        0,
+        0
+      ],
+      "GOKOMERE_SEA": [
+        718,
+        1906,
+        0,
+        0
+      ],
+      "ZIMBABWE": [
+        911,
+        1786,
+        0,
+        0
+      ],
+      "AWLIL": [
+        139,
+        1253,
+        0,
+        0
+      ],
+      "AWDAGOST": [
+        201,
+        1235,
+        0,
+        0
+      ],
+      "KUMBI_SALEH": [
+        291,
+        1190,
+        0,
+        0
+      ],
+      "WALATA": [
+        338,
+        1237,
+        0,
+        0
+      ],
+      "BURE": [
+        199,
+        1342,
+        0,
+        0
+      ],
+      "NIORE": [
+        278,
+        1284,
+        0,
+        0
+      ],
+      "KANGABA": [
+        281,
+        1398,
+        0,
+        0
+      ],
+      "BASSIKINU": [
+        376,
+        1248,
+        0,
+        0
+      ],
+      "TIRAQQA": [
+        445,
+        1274,
+        0,
+        0
+      ],
+      "JENNE_JENO": [
+        386,
+        1290,
+        0,
+        0
+      ],
+      "LUBA": [
+        831,
+        1465,
+        0,
+        0
+      ],
+      "RHAPTA": [
+        993,
+        1585,
+        0,
+        0
+      ],
+      "AZANIA": [
+        1144,
+        1381,
+        0,
+        0
+      ],
+      "MALAO": [
+        1037,
+        1364,
+        0,
+        0
+      ],
+      "ZEILA": [
+        1053,
+        1326,
+        0,
+        0
+      ],
+      "ADULIS": [
+        1021,
+        1286,
+        0,
+        0
+      ],
+      "MEROE": [
+        948,
+        1215,
+        0,
+        0
+      ],
+      "SUDD": [
+        771,
+        1286,
+        0,
+        0
+      ],
+      "LUO": [
+        813,
+        1367,
+        0,
+        0
+      ],
+      "ROHA": [
+        918,
+        1330,
+        0,
+        0
+      ],
+      "AXUM": [
+        917,
+        1272,
+        0,
+        0
+      ],
+      "MENUTHIAN_SEA": [
+        1085,
+        1587,
+        0,
+        0
+      ],
+      "GULF_OF_ADEN": [
+        1250,
+        1463,
+        0,
+        0
+      ],
+      "PHEBOL": [
+        1091,
+        1769,
+        0,
+        0
+      ],
+      "MAHILAKA": [
+        1135,
+        1770,
+        0,
+        0
+      ],
+      "SOCOTRA": [
+        1221,
+        1291,
+        0,
+        0
+      ],
+      "YEMEN": [
+        1138,
+        1251,
+        0,
+        0
+      ],
+      "MECCA": [
+        979,
+        1068,
+        0,
+        0
+      ],
+      "JERUSALEM": [
+        942,
+        925,
+        0,
+        0
+      ],
+      "NEFUD": [
+        1068,
+        1041,
+        0,
+        0
+      ],
+      "OMAN": [
+        1286,
+        1160,
+        0,
+        0
+      ],
+      "BASRA": [
+        1203,
+        1014,
+        0,
+        0
+      ],
+      "SIJISTAN": [
+        1350,
+        1007,
+        0,
+        0
+      ],
+      "HERAT": [
+        1425,
+        932,
+        0,
+        0
+      ],
+      "BALKH": [
+        1559,
+        927,
+        0,
+        0
+      ],
+      "MANSURAH": [
+        1436,
+        1064,
+        0,
+        0
+      ],
+      "ARABIAN_SEA": [
+        1370,
+        1145,
+        0,
+        0
+      ],
+      "MALABAR_SEA": [
+        1475,
+        1476,
+        0,
+        0
+      ],
+      "KASHMIR": [
+        1636,
+        931,
+        0,
+        0
+      ],
+      "SHAHIYA": [
+        1543,
+        1013,
+        0,
+        0
+      ],
+      "INDRAPRASTHA": [
+        1604,
+        1034,
+        0,
+        0
+      ],
+      "KANNAUJ": [
+        1627,
+        1088,
+        0,
+        0
+      ],
+      "NEPAL": [
+        1695,
+        1011,
+        0,
+        0
+      ],
+      "TIBET": [
+        1810,
+        996,
+        0,
+        0
+      ],
+      "AMDO": [
+        1870,
+        930,
+        0,
+        0
+      ],
+      "CHANG_AN": [
+        2084,
+        963,
+        0,
+        0
+      ],
+      "HENAN": [
+        2248,
+        896,
+        0,
+        0
+      ],
+      "NANJING": [
+        2271,
+        959,
+        0,
+        0
+      ],
+      "EASTERN_SEA": [
+        2373,
+        966,
+        0,
+        0
+      ],
+      "SAIKAIDO": [
+        2449,
+        962,
+        0,
+        0
+      ],
+      "LUSONG_SEA": [
+        2464,
+        1199,
+        0,
+        0
+      ],
+      "SEA_OF_TEPANGA": [
+        2259,
+        1213,
+        0,
+        0
+      ],
+      "SEA_OF_CHAM": [
+        2174,
+        1277,
+        0,
+        0
+      ],
+      "JAVA_SEA": [
+        2311,
+        1659,
+        0,
+        0
+      ],
+      "KARIMATA_STRAITS": [
+        2051,
+        1418,
+        0,
+        0
+      ],
+      "SOUTHERN_SEA": [
+        1704,
+        1860,
+        0,
+        0
+      ],
+      "MINANG_SEA": [
+        1733,
+        1564,
+        0,
+        0
+      ],
+      "ANDAMAN_SEA": [
+        1780,
+        1352,
+        0,
+        0
+      ],
+      "COROMANDEL_BAY": [
+        1761,
+        1228,
+        0,
+        0
+      ],
+      "SERENDIB": [
+        1654,
+        1364,
+        0,
+        0
+      ],
+      "CHOLA": [
+        1606,
+        1347,
+        0,
+        0
+      ],
+      "RASTRAKUTA": [
+        1552,
+        1227,
+        0,
+        0
+      ],
+      "UJJAIN": [
+        1525,
+        1125,
+        0,
+        0
+      ],
+      "CHALUKYA": [
+        1698,
+        1197,
+        0,
+        0
+      ],
+      "VARANASI": [
+        1755,
+        1126,
+        0,
+        0
+      ],
+      "PALA": [
+        1812,
+        1122,
+        0,
+        0
+      ],
+      "PAGAN": [
+        1885,
+        1129,
+        0,
+        0
+      ],
+      "NANZHAO": [
+        1946,
+        1102,
+        0,
+        0
+      ],
+      "SICHUAN": [
+        1996,
+        1023,
+        0,
+        0
+      ],
+      "JIANGXI": [
+        2139,
+        1036,
+        0,
+        0
+      ],
+      "GUANGZHOU": [
+        2220,
+        1103,
+        0,
+        0
+      ],
+      "ANNAM": [
+        2040,
+        1187,
+        0,
+        0
+      ],
+      "CHAMPA": [
+        2077,
+        1248,
+        0,
+        0
+      ],
+      "KAMBUJA": [
+        2051,
+        1331,
+        0,
+        0
+      ],
+      "DVARAVATI": [
+        1936,
+        1234,
+        0,
+        0
+      ],
+      "CAHAYA": [
+        1999,
+        1441,
+        0,
+        0
+      ],
+      "JAMBI": [
+        1968,
+        1486,
+        0,
+        0
+      ],
+      "PALEMBANG": [
+        2043,
+        1576,
+        0,
+        0
+      ],
+      "KALIMANTAN": [
+        2127,
+        1492,
+        0,
+        0
+      ],
+      "SABAH": [
+        2224,
+        1434,
+        0,
+        0
+      ],
+      "BUTUAN": [
+        2350,
+        1399,
+        0,
+        0
+      ],
+      "SAAMILAND": [
+        762,
+        139,
+        0,
+        0
+      ],
+      "SAAMILAND/nc": [
+        729,
+        94,
+        0,
+        0
+      ],
+      "SAAMILAND/sc": [
+        782,
+        184,
+        0,
+        0
+      ],
+      "VELETIA": [
+        576,
+        454,
+        0,
+        0
+      ],
+      "VELETIA/nc": [
+        570,
+        432,
+        0,
+        0
+      ],
+      "VELETIA/wc": [
+        522,
+        435,
+        0,
+        0
+      ],
+      "ROME": [
+        583,
+        716,
+        0,
+        0
+      ],
+      "ROME/wc": [
+        578,
+        714,
+        0,
+        0
+      ],
+      "ROME/ec": [
+        573,
+        655,
+        0,
+        0
+      ],
+      "PECHENEGA": [
+        923,
+        562,
+        0,
+        0
+      ],
+      "PECHENEGA/ec": [
+        952,
+        600,
+        0,
+        0
+      ],
+      "PECHENEGA/wc": [
+        894,
+        614,
+        0,
+        0
+      ],
+      "BALHAE": [
+        2377,
+        744,
+        0,
+        0
+      ],
+      "BALHAE/ec": [
+        2442,
+        749,
+        0,
+        0
+      ],
+      "BALHAE/sc": [
+        2315,
+        820,
+        0,
+        0
+      ],
+      "SOUTH_RED_SEA": [
+        1036,
+        1246,
+        0,
+        0
+      ]
+    },
+    "initial_control": {
+      "MUNSTER": null,
+      "DUBLIN": null,
+      "ICELANDIC_SEA": null,
+      "CALEDONIA": "DENMARK",
+      "JORVIK": "DENMARK",
+      "WALES": null,
+      "WELSH_SEA": null,
+      "WESSEX": null,
+      "NORTH_GERMAN_SEA": null,
+      "SOUTH_GERMAN_SEA": null,
+      "BRITTISH_CHANNEL": null,
+      "NORTH_OCEAN_SEA": null,
+      "NORWAY": "DENMARK",
+      "UPPLAND": "DENMARK",
+      "VIKEN": "DENMARK",
+      "GOTTLAND": "DENMARK",
+      "SCANIA": "DENMARK",
+      "KATTEGAT": null,
+      "ABODRITE_SEA": null,
+      "LETTISH_SEA": null,
+      "FINNISH_SEA": null,
+      "WHITE_SEA": null,
+      "KARELIA": "RUSSIA",
+      "ESTELAND": null,
+      "LIVONIA": null,
+      "BORUSSIA": null,
+      "POMERANIA": null,
+      "JELLING": "DENMARK",
+      "BREMEN": "GERMANY",
+      "FRIESLAND": "GERMANY",
+      "NOVGOROD": "RUSSIA",
+      "LOTHAIRINGIA": null,
+      "PARIS": "FRANCE",
+      "BRITTANY": null,
+      "AQUITAINE": "FRANCE",
+      "BJARMALAND": null,
+      "KORNIA": null,
+      "YUGRA": null,
+      "TUNGUZ": null,
+      "MERKIT": null,
+      "SAXONY": "GERMANY",
+      "POLANIA": null,
+      "MAZOVIA": null,
+      "DREGOVICHIA": "RUSSIA",
+      "SMOLENSK": "RUSSIA",
+      "CANTABRIC_SEA": null,
+      "FRANCONIA": "GERMANY",
+      "SWABIA": "GERMANY",
+      "BAVARIA": "GERMANY",
+      "MORAVIA": null,
+      "ROSTOV": "RUSSIA",
+      "KRIVICHIA": "RUSSIA",
+      "KIEV": "RUSSIA",
+      "VOLHYNIA": "RUSSIA",
+      "VLACHA": "RUSSIA",
+      "ONOGURIA": null,
+      "SLAVONIA": null,
+      "MACEDONIA": "BYZANTINUM",
+      "THRACE": null,
+      "CONSTANTINOPLE": "BYZANTINUM",
+      "DALMATIA": null,
+      "EPIRUS": "BYZANTINUM",
+      "AQUILEIA": null,
+      "SPOLETO": null,
+      "TARANTO": "BYZANTINUM",
+      "SALERNO": null,
+      "LOMBARDY": "GERMANY",
+      "HELVETIA": "GERMANY",
+      "UPPER_BURGUNDY": null,
+      "AUTUN": "FRANCE",
+      "NARBONNE": "FRANCE",
+      "LOWER_BURGUNDY": null,
+      "TOULOUSE": "FRANCE",
+      "GASCONY": "FRANCE",
+      "SPANISH_MARCH": null,
+      "VALENCIA": "SPAIN",
+      "CORSICA": null,
+      "SARDINIA": null,
+      "SICILY": null,
+      "CRETE": null,
+      "CYPRUS": null,
+      "PAMPLONA": null,
+      "ASTURIAS": null,
+      "GALICIA": null,
+      "ZARAGOZA": "SPAIN",
+      "TOLEDO": "SPAIN",
+      "GRANADA": "SPAIN",
+      "CORDOVA": "SPAIN",
+      "SALAMANCA": "SPAIN",
+      "CADIZ": "SPAIN",
+      "CHERSON": "BYZANTINUM",
+      "STONE_BELT": null,
+      "UDMURTIA": null,
+      "BULGAR": null,
+      "CHEREMISSIA": null,
+      "MAURETANIA": null,
+      "KUTAMIA": null,
+      "VYATICHIA": "RUSSIA",
+      "SEVERYANA": null,
+      "MORDVINIA": null,
+      "WEST_EUXINE_SEA": null,
+      "EAST_EUXINE_SEA": null,
+      "AEGEAN_SEA": null,
+      "CILICIAN_SEA": null,
+      "SEA_OF_TYRE": null,
+      "EGYPTIAN_SEA": null,
+      "IONIAN_SEA": null,
+      "ILLYRIAN_SEA": null,
+      "TYRRHENIAN_SEA": null,
+      "LIBYAN_SEA": null,
+      "STRAITS_OF_JEBEL_TARIK": null,
+      "BALEARIC_SEA": null,
+      "LIGURIAN_SEA": null,
+      "SEA_OF_TANGIERS": null,
+      "SEA_OF_WORMS": null,
+      "KOTOKO": null,
+      "KONGO": null,
+      "NAMIB": null,
+      "IFRIQIYA": null,
+      "TAHERT": null,
+      "TKANAREN": null,
+      "TAKRUR_SEA": null,
+      "BARGHAWATA": null,
+      "SIJILMASSA": null,
+      "SANHAJA": null,
+      "TRIPOLITANIA": "EGYPT",
+      "BARCA": "EGYPT",
+      "FAZZAN": "EGYPT",
+      "ASSODE": null,
+      "KANEM": null,
+      "ZAWILA": null,
+      "DAJU": null,
+      "ALEXANDRIA": "EGYPT",
+      "AL_QATTA_I": "EGYPT",
+      "NORTH_RED_SEA": null,
+      "BERENICE": null,
+      "MAKURAN": null,
+      "BASHKORTOSTAN": null,
+      "ATIL": "KHAZARIA",
+      "NORTH_KHAZAR_SEA": null,
+      "SOUTH_KHAZAR_SEA": null,
+      "SARKEL": "KHAZARIA",
+      "TAMANTARKA": "KHAZARIA",
+      "ABKHAZIA": "KHAZARIA",
+      "BALANJAR": "KHAZARIA",
+      "DERBENT": "KHAZARIA",
+      "GEORGIA": null,
+      "BUCCELLARIA": "BYZANTINUM",
+      "ATTALIA": "BYZANTINUM",
+      "CAPPADOCIA": "BYZANTINUM",
+      "DAMASCUS": null,
+      "KAKHETI": null,
+      "ARMENIA": null,
+      "MOSUL": "ARABIA",
+      "BAGHDAD": "ARABIA",
+      "AZERBAIJAN": null,
+      "GHUZZ": null,
+      "ARDEBIL": "ARABIA",
+      "ALIDISTAN": null,
+      "URGENCH": "TURAN",
+      "KIPCHAK": null,
+      "ISFAHAN": "ARABIA",
+      "KHORASAN": null,
+      "KYRGYZSTAN": null,
+      "KYZYL_KUM": "TURAN",
+      "QARLUK": "TURAN",
+      "ORDU_BALYK": null,
+      "KHITAI": null,
+      "CHANGCHENG": "CHINA",
+      "YANJING": "CHINA",
+      "SILLA": null,
+      "YELLOW_SEA": null,
+      "SEA_OF_NIHON": null,
+      "UYGHURSTAN": null,
+      "SAMARKAND": "TURAN",
+      "BUKHARA": "TURAN",
+      "SOGDIA": null,
+      "WESTERN_SEA": null,
+      "SOUTH_OCEAN_SEA": null,
+      "ANTIPODEAN_SEA": null,
+      "GOKOMERE_SEA": null,
+      "ZIMBABWE": null,
+      "AWLIL": "WAGADU",
+      "AWDAGOST": "WAGADU",
+      "KUMBI_SALEH": "WAGADU",
+      "WALATA": "WAGADU",
+      "BURE": "WAGADU",
+      "NIORE": "WAGADU",
+      "KANGABA": null,
+      "BASSIKINU": "WAGADU",
+      "TIRAQQA": "WAGADU",
+      "JENNE_JENO": null,
+      "LUBA": null,
+      "RHAPTA": null,
+      "AZANIA": "AXUM",
+      "MALAO": "AXUM",
+      "ZEILA": "AXUM",
+      "ADULIS": "AXUM",
+      "MEROE": "AXUM",
+      "SUDD": "AXUM",
+      "LUO": "AXUM",
+      "ROHA": "AXUM",
+      "AXUM": "AXUM",
+      "MENUTHIAN_SEA": null,
+      "GULF_OF_ADEN": null,
+      "PHEBOL": null,
+      "MAHILAKA": null,
+      "SOCOTRA": null,
+      "YEMEN": null,
+      "MECCA": null,
+      "JERUSALEM": "EGYPT",
+      "NEFUD": "ARABIA",
+      "OMAN": "ARABIA",
+      "BASRA": "ARABIA",
+      "SIJISTAN": null,
+      "HERAT": "TURAN",
+      "BALKH": null,
+      "MANSURAH": null,
+      "ARABIAN_SEA": null,
+      "MALABAR_SEA": null,
+      "KASHMIR": null,
+      "SHAHIYA": "INDIA",
+      "INDRAPRASTHA": "INDIA",
+      "KANNAUJ": "INDIA",
+      "NEPAL": "INDIA",
+      "TIBET": null,
+      "AMDO": null,
+      "CHANG_AN": "CHINA",
+      "HENAN": "CHINA",
+      "NANJING": "CHINA",
+      "EASTERN_SEA": null,
+      "SAIKAIDO": null,
+      "LUSONG_SEA": null,
+      "SEA_OF_TEPANGA": null,
+      "SEA_OF_CHAM": null,
+      "JAVA_SEA": null,
+      "KARIMATA_STRAITS": null,
+      "SOUTHERN_SEA": null,
+      "MINANG_SEA": null,
+      "ANDAMAN_SEA": null,
+      "COROMANDEL_BAY": null,
+      "SERENDIB": null,
+      "CHOLA": null,
+      "RASTRAKUTA": null,
+      "UJJAIN": "INDIA",
+      "CHALUKYA": null,
+      "VARANASI": "INDIA",
+      "PALA": "INDIA",
+      "PAGAN": null,
+      "NANZHAO": null,
+      "SICHUAN": "CHINA",
+      "JIANGXI": "CHINA",
+      "GUANGZHOU": "CHINA",
+      "ANNAM": null,
+      "CHAMPA": null,
+      "KAMBUJA": null,
+      "DVARAVATI": null,
+      "CAHAYA": "SRIVIJAYA",
+      "JAMBI": "SRIVIJAYA",
+      "PALEMBANG": "SRIVIJAYA",
+      "KALIMANTAN": "SRIVIJAYA",
+      "SABAH": "SRIVIJAYA",
+      "BUTUAN": null,
+      "SAAMILAND": null,
+      "VELETIA": null,
+      "ROME": null,
+      "PECHENEGA": null,
+      "BALHAE": null,
+      "SOUTH_RED_SEA": null
+    },
+    "source_ids": {
+      "munster": 1,
+      "dublin": 2,
+      "icelandic_sea": 3,
+      "caledonia": 4,
+      "jorvik": 5,
+      "jorvik/ec": 6,
+      "jorvik/wc": 7,
+      "wales": 8,
+      "welsh_sea": 9,
+      "wessex": 10,
+      "north_german_sea": 11,
+      "south_german_sea": 12,
+      "brittish_channel": 13,
+      "north_ocean_sea": 14,
+      "norway": 15,
+      "uppland": 16,
+      "viken": 17,
+      "gottland": 18,
+      "scania": 19,
+      "kattegat": 20,
+      "abodrite_sea": 21,
+      "lettish_sea": 22,
+      "finnish_sea": 23,
+      "white_sea": 24,
+      "karelia": 25,
+      "esteland": 26,
+      "livonia": 27,
+      "borussia": 28,
+      "pomerania": 29,
+      "jelling": 30,
+      "bremen": 31,
+      "friesland": 32,
+      "novgorod": 33,
+      "lothairingia": 34,
+      "paris": 35,
+      "brittany": 36,
+      "aquitaine": 37,
+      "bjarmaland": 38,
+      "kornia": 39,
+      "yugra": 40,
+      "tunguz": 41,
+      "merkit": 42,
+      "saxony": 43,
+      "polania": 44,
+      "mazovia": 45,
+      "dregovichia": 46,
+      "smolensk": 47,
+      "cantabric_sea": 48,
+      "franconia": 49,
+      "swabia": 50,
+      "bavaria": 51,
+      "moravia": 52,
+      "rostov": 53,
+      "krivichia": 54,
+      "kiev": 55,
+      "volhynia": 56,
+      "vlacha": 57,
+      "onoguria": 58,
+      "slavonia": 59,
+      "macedonia": 60,
+      "thrace": 61,
+      "constantinople": 62,
+      "dalmatia": 63,
+      "epirus": 64,
+      "aquileia": 65,
+      "spoleto": 66,
+      "taranto": 67,
+      "salerno": 68,
+      "lombardy": 69,
+      "helvetia": 70,
+      "upper_burgundy": 71,
+      "autun": 72,
+      "narbonne": 73,
+      "lower_burgundy": 74,
+      "toulouse": 75,
+      "gascony": 76,
+      "spanish_march": 77,
+      "valencia": 78,
+      "corsica": 79,
+      "sardinia": 80,
+      "sicily": 81,
+      "crete": 82,
+      "cyprus": 83,
+      "pamplona": 84,
+      "asturias": 85,
+      "galicia": 86,
+      "zaragoza": 87,
+      "toledo": 88,
+      "granada": 89,
+      "cordova": 90,
+      "salamanca": 91,
+      "cadiz": 92,
+      "cherson": 93,
+      "stone_belt": 94,
+      "udmurtia": 95,
+      "bulgar": 96,
+      "cheremissia": 97,
+      "mauretania": 98,
+      "kutamia": 99,
+      "vyatichia": 100,
+      "severyana": 101,
+      "mordvinia": 102,
+      "west_euxine_sea": 103,
+      "east_euxine_sea": 104,
+      "aegean_sea": 105,
+      "cilician_sea": 106,
+      "sea_of_tyre": 107,
+      "egyptian_sea": 108,
+      "ionian_sea": 109,
+      "illyrian_sea": 110,
+      "tyrrhenian_sea": 111,
+      "libyan_sea": 112,
+      "straits_of_jebel_tarik": 113,
+      "balearic_sea": 114,
+      "ligurian_sea": 115,
+      "sea_of_tangiers": 116,
+      "sea_of_worms": 117,
+      "kotoko": 118,
+      "kongo": 119,
+      "namib": 120,
+      "ifriqiya": 121,
+      "tahert": 122,
+      "tkanaren": 123,
+      "takrur_sea": 124,
+      "barghawata": 125,
+      "sijilmassa": 126,
+      "sanhaja": 127,
+      "tripolitania": 128,
+      "barca": 129,
+      "fazzan": 130,
+      "assode": 131,
+      "kanem": 132,
+      "zawila": 133,
+      "daju": 134,
+      "alexandria": 135,
+      "al_qatta_i": 136,
+      "north_red_sea": 137,
+      "berenice": 138,
+      "makuran": 139,
+      "bashkortostan": 140,
+      "atil": 141,
+      "north_khazar_sea": 142,
+      "south_khazar_sea": 143,
+      "sarkel": 144,
+      "tamantarka": 145,
+      "abkhazia": 146,
+      "balanjar": 147,
+      "derbent": 148,
+      "georgia": 149,
+      "buccellaria": 150,
+      "attalia": 151,
+      "cappadocia": 152,
+      "damascus": 153,
+      "kakheti": 154,
+      "armenia": 155,
+      "mosul": 156,
+      "baghdad": 157,
+      "azerbaijan": 158,
+      "ghuzz": 159,
+      "ardebil": 160,
+      "alidistan": 161,
+      "urgench": 162,
+      "kipchak": 163,
+      "isfahan": 164,
+      "khorasan": 165,
+      "kyrgyzstan": 166,
+      "kyzyl_kum": 167,
+      "qarluk": 168,
+      "ordu_balyk": 169,
+      "khitai": 170,
+      "changcheng": 171,
+      "yanjing": 172,
+      "silla": 173,
+      "yellow_sea": 174,
+      "sea_of_nihon": 175,
+      "uyghurstan": 176,
+      "samarkand": 177,
+      "bukhara": 178,
+      "sogdia": 179,
+      "western_sea": 180,
+      "south_ocean_sea": 181,
+      "antipodean_sea": 182,
+      "gokomere_sea": 183,
+      "zimbabwe": 184,
+      "awlil": 185,
+      "awdagost": 186,
+      "kumbi_saleh": 187,
+      "walata": 188,
+      "bure": 189,
+      "niore": 190,
+      "kangaba": 191,
+      "bassikinu": 192,
+      "tiraqqa": 193,
+      "jenne_jeno": 194,
+      "luba": 195,
+      "rhapta": 196,
+      "azania": 197,
+      "malao": 198,
+      "zeila": 199,
+      "adulis": 200,
+      "meroe": 201,
+      "sudd": 202,
+      "luo": 203,
+      "roha": 204,
+      "axum": 205,
+      "menuthian_sea": 206,
+      "gulf_of_aden": 207,
+      "phebol": 208,
+      "mahilaka": 209,
+      "socotra": 210,
+      "yemen": 211,
+      "mecca": 212,
+      "jerusalem": 213,
+      "nefud": 214,
+      "oman": 215,
+      "basra": 216,
+      "sijistan": 217,
+      "herat": 218,
+      "balkh": 219,
+      "mansurah": 220,
+      "arabian_sea": 221,
+      "malabar_sea": 222,
+      "kashmir": 223,
+      "shahiya": 224,
+      "indraprastha": 225,
+      "kannauj": 226,
+      "nepal": 227,
+      "tibet": 228,
+      "amdo": 229,
+      "chang_an": 230,
+      "henan": 231,
+      "nanjing": 232,
+      "eastern_sea": 233,
+      "saikaido": 234,
+      "lusong_sea": 235,
+      "sea_of_tepanga": 236,
+      "sea_of_cham": 237,
+      "java_sea": 238,
+      "karimata_straits": 239,
+      "southern_sea": 240,
+      "minang_sea": 241,
+      "andaman_sea": 242,
+      "coromandel_bay": 243,
+      "serendib": 244,
+      "chola": 245,
+      "rastrakuta": 246,
+      "ujjain": 247,
+      "chalukya": 248,
+      "varanasi": 249,
+      "pala": 250,
+      "pagan": 251,
+      "nanzhao": 252,
+      "sichuan": 253,
+      "jiangxi": 254,
+      "guangzhou": 255,
+      "annam": 256,
+      "champa": 257,
+      "kambuja": 258,
+      "dvaravati": 259,
+      "cahaya": 260,
+      "jambi": 261,
+      "palembang": 262,
+      "kalimantan": 263,
+      "sabah": 264,
+      "butuan": 265,
+      "saamiland": 266,
+      "saamiland/nc": 267,
+      "saamiland/sc": 268,
+      "veletia": 269,
+      "veletia/nc": 270,
+      "veletia/wc": 271,
+      "rome": 272,
+      "rome/wc": 273,
+      "rome/ec": 274,
+      "pechenega": 275,
+      "pechenega/ec": 276,
+      "pechenega/wc": 277,
+      "balhae": 278,
+      "balhae/ec": 279,
+      "balhae/sc": 280,
+      "south_red_sea": 281
+    },
+    "decorations": [
+      {
+        "name": "arabia",
+        "country": "arabia",
+        "position": [
+          2132,
+          37,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "byzantium",
+        "country": "byzantinum",
+        "position": [
+          2132,
+          54,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "china",
+        "country": "china",
+        "position": [
+          2132,
+          69,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "egypt",
+        "country": "egypt",
+        "position": [
+          2133,
+          103,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "france",
+        "country": "france",
+        "position": [
+          2133,
+          117,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "germany",
+        "country": "germany",
+        "position": [
+          2133,
+          132,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "khazaria",
+        "country": "khazaria",
+        "position": [
+          2330,
+          37,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "neutral",
+        "country": null,
+        "position": [
+          2330,
+          53,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "russia",
+        "country": "russia",
+        "position": [
+          2330,
+          70,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "spanyards",
+        "country": "spain",
+        "position": [
+          2329,
+          85,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "srivijaya",
+        "country": "srivijaya",
+        "position": [
+          2330,
+          116,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "axum",
+        "country": "axum",
+        "position": [
+          2330,
+          148,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "denmark",
+        "country": "denmark",
+        "position": [
+          2133,
+          85,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "india",
+        "country": "india",
+        "position": [
+          2133,
+          148,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "turan",
+        "country": "turan",
+        "position": [
+          2330,
+          101,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "wagadu",
+        "country": "wagadu",
+        "position": [
+          2330,
+          132,
+          0,
+          0
+        ]
+      }
+    ],
+    "raw_territories": 297,
+    "raw_borders": 815,
+    "country_colors": {
+      "neutral": [
+        226,
+        198,
+        158
+      ],
+      "ARABIA": [
+        239,
+        196,
+        228
+      ],
+      "AXUM": [
+        121,
+        175,
+        198
+      ],
+      "BYZANTINUM": [
+        164,
+        196,
+        153
+      ],
+      "CHINA": [
+        160,
+        138,
+        117
+      ],
+      "DENMARK": [
+        196,
+        143,
+        133
+      ],
+      "EGYPT": [
+        234,
+        234,
+        175
+      ],
+      "FRANCE": [
+        168,
+        126,
+        159
+      ],
+      "GERMANY": [
+        64,
+        108,
+        128
+      ],
+      "KHAZARIA": [
+        206,
+        153,
+        103
+      ],
+      "RUSSIA": [
+        115,
+        113,
+        14
+      ],
+      "SPAIN": [
+        114,
+        146,
+        103
+      ],
+      "TURAN": [
+        120,
+        120,
+        120
+      ],
+      "SRIVIJAYA": [
+        140,
+        186,
+        28
+      ],
+      "WAGADU": [
+        10,
+        122,
+        124
+      ],
+      "INDIA": [
+        222,
+        91,
+        91
+      ]
+    },
+    "map_size": [
+      2500,
+      2000
+    ],
+    "small_map_size": null
+  },
+  "provenance": {
+    "repository": "https://github.com/Sleepcap/vDiplomacy",
+    "revision": "72c81f0dd73bedccc11f13a750dfcc62f580549a",
+    "directory": "variants/KnownWorld_901",
+    "variant_version": "3.0",
+    "license": "AGPL-3.0-or-later",
+    "sha256": {
+      "upstream/cache/.htaccess": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "upstream/classes/adjudicatorPreGame.php": "ecc815945686569f0757abc66dadf35b87a018dfb0938ce4568052f3ded6776a",
+      "upstream/classes/Chatbox.php": "5c5604bbf7907ef3c7612863e2116cb1ad0c4da8df082fb410e2e768370177a4",
+      "upstream/classes/drawMap.php": "3ef11642c233c8650c8d4f96f7d329d09db06b5f074a713685090f8b01a45359",
+      "upstream/classes/OrderArchiv.php": "4a5f04c1d0ee04d4bb6e4c71f5b7f103dd343d82cc179e11481b615b10a661a2",
+      "upstream/classes/OrderInterface.php": "a5c1b203a8bb4b4367899d1745428c65d66048c23f1b45f9b6b9489b7076d5df",
+      "upstream/classes/panelGameBoard.php": "1644ad60912bc22ada2b5e019d79f1ed51e3e6f95d42744af31a531349a2bc3a",
+      "upstream/classes/processGame.php": "5985f5db4d4adc72b8a37b0d49653e00c235ba8c032d2516cac5e53ade6675a4",
+      "upstream/classes/processMembers.php": "d94c30110f09b0d66dac71b21109cfdbed6482f5e01721e077c308acea001601",
+      "upstream/classes/processOrderBuilds.php": "cc5cf678ee58cc4ff54d4ff802d334cf638e29e05959f9e90947334ad8b7ff5c",
+      "upstream/classes/processOrderDiplomacy.php": "5ec47bdbd33753965ebafd2bab08b12d6ec70f20b2d39d37a374b73133908f15",
+      "upstream/classes/userOrderBuilds.php": "d03b6abb3ab9ad428edb7cde8458f0375d449b96e6864e478b51ae06abe86b75",
+      "upstream/classes/userOrderDiplomacy.php": "796e14a4a2eea719370345c28ac31eb3e3f9766fe8501315c563a7aae212f5cf",
+      "upstream/install.php": "d34fdbfe91d44ed6dfa5935c8ea5d93387a5b214e74f9b9d5b453a5dd19ed48c",
+      "upstream/interactiveMap/IA_BuildIcon_Army.png": "bba1b7eac6fd42aad238b2126c2848961ba708b92cc110da20f5a9eea11c32ec",
+      "upstream/interactiveMap/IA_BuildIcon_Fleet.png": "4ee7c89d7ef6664318f8e370ef0738c12cf5dbd05d837778ce21fcfe9386bad6",
+      "upstream/interactiveMap/IA_smallmap.png": "dc083468cc5b5d5a50d5a095d0473ba50113976f9d65887f5dcb571133c9afd4",
+      "upstream/interactiveMap/IA_transform.js": "bf4e7f522e73020c41c66ca44352e8360fd014a7c826f87a0874b7628ccfc580",
+      "upstream/interactiveMap/IA_transform.png": "5572c74811f751df95f0ac051d3e5510294e48312272bf51036221a8151b3bf3",
+      "upstream/interactiveMap/interactiveMap.php": "a24ce5810addc168377be2ec2d566c6ff20c95519c1955a336d8360d2add889e",
+      "upstream/resources/army.png": "e34c3f72beade2843f8861d89722d4901dea4051ea0686c52d7b1c8709721636",
+      "upstream/resources/buildanywhere.js": "96fc372cb51a37e2d4ee04dffa1b711626ebf269a7817ab1eaae42e5ebbd829e",
+      "upstream/resources/fleet.png": "18f0d81ccd93e12f1bfa0e3a2536a3e04fdd6a8bfca93ccc157961be978520b8",
+      "upstream/resources/iconscorrect.js": "1dc9a041195d4be057b214ce007b53dd6b2e7e21d236afbb6dc82bf4f4b82b73",
+      "upstream/resources/map.png": "b37ceea0d87fa853f360ade18dbc3f4445ec33ac40a0f12fe4a98ba5a2eddca5",
+      "upstream/resources/mapNames.png": "610393f7767978b2e84c9442353c8e8441614b3bb30ff590b6f7d42f42157c72",
+      "upstream/resources/sampleMap.png": "ef8aa874916b50b858f0cebd1dcecfdf03b4ad26849190be2673bff7ec74baa5",
+      "upstream/resources/style.css": "eda844b7a32bfb6193a4f1ccfd9ff45ee34f8392ecbb46b7eb1be8c4a6a5b4ac",
+      "upstream/resources/transform.js": "748714a806369d5d20ceb50c4bac142cc29e337e96b6f6cd7d50edc4a610aed1",
+      "upstream/rules.html": "5ae833b3f6dd5202c960c2279145f5e8ab3f0b06d4e6caa322ead70d33fe2416",
+      "upstream/variant.php": "4129c908b9ae880ca78f41099ba8b6beb89066672ef4cace250558dbc9fd7cb6",
+      "AGPL-3.0.txt": "c9ac3fe0829d6d6abdc80c1b1622990ccf1cf9f4e9c33c69e96b6836ae92924b",
+      "upstream-engine-install.php": "4f91a7a0b960fa17fd30fbffb1349bcd66c5e84bfaca37d188a3c3443ab17f22"
+    },
+    "code_version": "1.2",
+    "author": "David E. Cohen",
+    "adapter": "Kaner406 & Oliver Auth"
+  }
+}

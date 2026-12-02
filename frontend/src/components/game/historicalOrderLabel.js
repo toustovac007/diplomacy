@@ -13,5 +13,6 @@ export default function historicalOrderLabel(order) {
     }
     if (order.order_type === "convoy") return `${prefix} C A ${order.convoyed_origin} → ${order.convoy_target_code}`;
     if (order.order_type === "hold") return `${prefix} HOLD`;
+    if (order.order_type === "transform") return `${prefix} TRANSFORM ${order.transform_to === "army" ? "A" : "F"}`;
     return `${prefix}${order.order_type === "retreat" ? " RETREAT" : order.via_convoy ? " VIA CONVOY" : ""} → ${target}`;
 }

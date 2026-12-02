@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model
 from django.db import connection, OperationalError, transaction
 from django.db.models import F
 from django.utils import timezone
-from rest_framework.exceptions import APIException, Throttled
+from rest_framework.exceptions import APIException, Throttled, PermissionDenied, ValidationError
 
 from apps.games.models import Game, GamePlayer
 from apps.users.tokens import reserve_stake
@@ -33,6 +33,17 @@ def create_game(creator, validated_data):
                 # Acquire SQLite's write lock before reading the quota.
                 users.filter(pk=creator.pk).update(last_game_created_at=F("last_game_created_at"))
             user = users.select_for_update().get(pk=creator.pk)
+            from apps.maps.definitions.catalog import get_map
+            from apps.maps.installation import install_variant
+            key = validated_data.get("map_key", "standard")
+            board = get_map(key)
+            if key != "standard" and not user.is_premium:
+                raise PermissionDenied("Variantní hry může zakládat pouze prémiový účet.")
+            capacity = validated_data.get("max_players", len(board.countries))
+            if not 2 <= capacity <= len(board.countries):
+                raise ValidationError({"max_players": f"Tato mapa podporuje 2 až {len(board.countries)} hráčů."})
+            validated_data["max_players"] = capacity
+            install_variant(key)
             owned = Game.objects.filter(creator=user)
             if owned.filter(status__in=["waiting", "active"]).count() >= settings.GAME_MAX_OPEN_CREATED:
                 raise CreatorGameLimit(

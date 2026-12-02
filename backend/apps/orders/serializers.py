@@ -143,6 +143,7 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
 
         fields = (
+            "transform_to",
             "via_convoy", "convoyed_unit_id", "convoy_target",
             "convoyed_origin", "convoy_target_code",
             "id",
@@ -215,7 +216,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 }
             )
 
-        if unit.owner.user_id != request.user.id:
+        if unit.owner_id is None or unit.owner.user_id != request.user.id:
             raise serializers.ValidationError(
                 {
                     "unit_id":
@@ -270,6 +271,27 @@ class OrderSerializer(serializers.ModelSerializer):
             "support_target_coast_code"
         )
 
+        if order_type == "transform":
+            kind = attrs.get("transform_to")
+            province = unit.province
+            if not game.map_definition.rules.can_transform(terrain=province.province_type,
+                    supply_center=province.is_supply_center, unit_type=unit.unit_type,
+                    target_type=kind, attacked=False):
+                raise serializers.ValidationError({"order_type": "Tato jednotka se zde podle pravidel mapy nemůže přeměnit."})
+            if target_code or supported_unit_id or support_target_code:
+                raise serializers.ValidationError("Přeměna probíhá na místě a neobsahuje pohyb ani podporu.")
+            coast = None
+            if kind == "fleet" and province.coasts.exists():
+                coast = province.coasts.filter(code=target_coast_code).first()
+                if coast is None:
+                    raise serializers.ValidationError({"target_coast_code": "Vyber pobřeží pro novou flotilu."})
+            elif target_coast_code:
+                raise serializers.ValidationError({"target_coast_code": "Tato přeměna nepoužívá konkrétní pobřeží."})
+            attrs["_target_coast"] = coast
+            return attrs
+        if attrs.get("transform_to"):
+            raise serializers.ValidationError({"transform_to": "Typ přeměny patří jen k rozkazu TRANSFORM."})
+
         # =========================
         # HOLD
         # =========================
@@ -318,6 +340,7 @@ class OrderSerializer(serializers.ModelSerializer):
 
             try:
                 target_province = Province.objects.get(
+                    map_key=game.map_key,
                     code=target_code.upper()
                 )
 
@@ -446,6 +469,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 try:
                     support_target_province = (
                         Province.objects.get(
+                    map_key=game.map_key,
                             code=
                             support_target_code.upper()
                         )
@@ -550,7 +574,7 @@ class OrderSerializer(serializers.ModelSerializer):
             except Unit.DoesNotExist:
                 raise serializers.ValidationError({"convoyed_unit_id": "Konvojovaná jednotka v této hře neexistuje."})
             try:
-                destination = Province.objects.get(code=attrs.get("convoy_target", "").upper())
+                destination = Province.objects.get(map_key=game.map_key, code=attrs.get("convoy_target", "").upper())
             except Province.DoesNotExist:
                 raise serializers.ValidationError({"convoy_target": "Cílová provincie neexistuje."})
             if not can_army_convoy(army, destination):
@@ -646,6 +670,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 phase=phase,
                 unit=unit,
                 defaults={
+                    "transform_to": validated_data.get("transform_to", ""),
                     "via_convoy": validated_data.get("via_convoy", False),
                     "convoyed_unit": convoyed_unit,
                     "convoyed_origin_province": convoyed_unit.province if convoyed_unit else None,
@@ -823,6 +848,7 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
 
         try:
             target_province = Province.objects.get(
+                    map_key=game.map_key,
                 code=target_code.upper()
             )
 
@@ -1091,6 +1117,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
 
             try:
                 province = Province.objects.get(
+                    map_key=game.map_key,
                     code=province_code.upper()
                 )
 

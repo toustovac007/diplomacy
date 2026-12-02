@@ -260,6 +260,7 @@ class LifecycleMigrationTests(TransactionTestCase):
         executor = MigrationExecutor(connection)
         latest = executor.loader.graph.leaf_nodes()
         before = [("games", "0014_game_scoring_game_token_pot_game_token_stake_and_more"),
+                  ("maps", "0001_initial"),
                   ("users", "0005_user_last_token_refill_at_user_token_refill_due_at_and_more"),
                   ("orders", "0006_convoy_orders")]
         executor.migrate(before)

@@ -16,3 +16,11 @@ with transaction.atomic():
         call_command("seed_map")
     else:
         print("Existing map data preserved; automatic seeding skipped.")
+
+from apps.maps.definitions.catalog import MAP_CHOICES
+from apps.maps.installation import install_variant
+
+for key, _ in MAP_CHOICES:
+    if key != "standard":
+        install_variant(key)
+print("Variant maps installed without changing existing games or standard geography.")

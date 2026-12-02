@@ -134,12 +134,19 @@ class BundleTests(TestCase):
                 self.assertEqual(sum(node.attrib["data-country"] == "neutral" for node in markers),
                                  len(board.neutral_centers))
 
-    def test_all_variants_remain_unavailable_to_production_and_not_in_docker_context(self):
+    def test_runtime_definitions_match_source_bundles_and_source_artwork_stays_out_of_docker(self):
         for key in INVENTORY:
-            load_variant(key)
-            with self.assertRaises(ValueError):
-                get_map(key)
-        self.assertEqual(available_maps(), (STANDARD_MAP,))
+            original, production = load_variant(key), get_map(key)
+            def location(value):
+                province, slash, coast = value.partition("/")
+                return province.upper() + (slash + coast if slash else "")
+            self.assertEqual(production.province_codes, {code.upper() for code in original.province_codes})
+            self.assertEqual(production.rules, original.rules)
+            self.assertEqual(production.edges, tuple((location(a), location(b), units) for a, b, units in original.edges))
+            self.assertEqual(production.starting_units, tuple((country.upper() if country else None, kind, code.upper(), coast)
+                for country, kind, code, coast in original.starting_units))
+            self.assertEqual(production.initial_owners, tuple((code.upper(), country.upper()) for code, country in original.initial_owners))
+        self.assertEqual({board.key for board in available_maps()}, set(INVENTORY) | {STANDARD_MAP.key})
         dockerignore = Path(__file__).resolve().parents[3] / ".dockerignore"
         self.assertIn("apps/maps/experimental", dockerignore.read_text(encoding="utf-8").splitlines())
         self.assertFalse((Path(__file__).resolve().parents[4] / "frontend/public/maps/ancient_mediterranean.svg").exists())

@@ -3,12 +3,13 @@ import api from "../../services/api";
 import { COUNTRY_COLORS } from "./countryColors";
 import "./countryDraft.css";
 
-const countries = [
+const standardCountries = [
     ["AUS", "Rakousko-Uhersko"], ["ENG", "Anglie"], ["FRA", "Francie"],
     ["GER", "Německo"], ["ITA", "Itálie"], ["RUS", "Rusko"], ["TUR", "Turecko"],
 ];
 
 export default function CountryDraft({ game, disabled, onSaved }) {
+    const countries = game.map_info?.countries?.map(({code, name}) => [code, name]) ?? standardCountries;
     const [order, setOrder] = useState(() => game.country_preferences ?? countries.map(([code]) => code));
     const [saved, setSaved] = useState(game.country_preferences ?? null);
     const [saving, setSaving] = useState(false);
@@ -52,12 +53,12 @@ export default function CountryDraft({ game, disabled, onSaved }) {
 
     return <form className="country-draft" onSubmit={save} aria-labelledby="country-draft-title">
         <h2 id="country-draft-title">Draftování národů</h2>
-        <p id="country-draft-help">Přetáhni národy do svého pořadí, nebo použij šipky. 1 = chci nejvíc, 7 = chci nejméně.</p>
+        <p id="country-draft-help">Přetáhni národy do svého pořadí, nebo použij šipky. 1 = chci nejvíc, {countries.length} = chci nejméně.</p>
         <div className="country-draft-axis" aria-hidden="true"><span>Chci nejvíc</span><span>Chci nejméně</span></div>
         <ol className="country-draft-list" ref={list} aria-describedby="country-draft-help">
             {order.map((code, index) => {
                 const name = countries.find(([id]) => id === code)[1];
-                return <li key={code} data-country={code} style={{ "--country-color": COUNTRY_COLORS[code] }}
+                return <li key={code} data-country={code} style={{ "--country-color": COUNTRY_COLORS[code] ?? "var(--app-gold)" }}
                     draggable={!locked} onDragStart={(event) => {
                         dragged.current = code;
                         event.dataTransfer.setData("text/plain", code);
@@ -74,7 +75,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
                         aria-label={`${name}, priorita ${index + 1}. Šipkami vlevo a vpravo změň pořadí.`}
                         onKeyDown={(event) => {
                             const target = event.key === "ArrowLeft" ? index - 1 : event.key === "ArrowRight" ? index + 1
-                                : event.key === "Home" ? 0 : event.key === "End" ? 6 : null;
+                                : event.key === "Home" ? 0 : event.key === "End" ? order.length - 1 : null;
                             if (target === null) return;
                             event.preventDefault();
                             move(code, target);
@@ -82,7 +83,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
                     <div className="country-draft-arrows">
                         <button type="button" disabled={locked || index === 0} aria-label={`Posunout ${name} doleva`}
                             onClick={() => move(code, index - 1)}>←</button>
-                        <button type="button" disabled={locked || index === 6} aria-label={`Posunout ${name} doprava`}
+                        <button type="button" disabled={locked || index === order.length - 1} aria-label={`Posunout ${name} doprava`}
                             onClick={() => move(code, index + 1)}>→</button>
                     </div>
                 </li>;

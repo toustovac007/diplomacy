@@ -1,0 +1,5523 @@
+{
+  "map": {
+    "key": "empire4",
+    "name": "Fall of the American Empire IV",
+    "countries": [
+      [
+        "BRITISH_COLUMBIA",
+        "British-Columbia"
+      ],
+      [
+        "CALIFORNIA",
+        "California"
+      ],
+      [
+        "FLORIDA",
+        "Florida"
+      ],
+      [
+        "HEARTLAND",
+        "Heartland"
+      ],
+      [
+        "MEXICO",
+        "Mexico"
+      ],
+      [
+        "NEW_YORK",
+        "New-York"
+      ],
+      [
+        "PERU",
+        "Peru"
+      ],
+      [
+        "QUEBEC",
+        "Quebec"
+      ],
+      [
+        "TEXAS",
+        "Texas"
+      ],
+      [
+        "CUBA",
+        "Cuba"
+      ]
+    ],
+    "provinces": [
+      [
+        "ANCHORAGE",
+        "Anchorage",
+        "coastal",
+        true,
+        "BRITISH_COLUMBIA"
+      ],
+      [
+        "YUKON",
+        "Yukon",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CALGARY",
+        "Calgary",
+        "inland",
+        true,
+        "BRITISH_COLUMBIA"
+      ],
+      [
+        "NORTHERN_BC",
+        "Northern BC",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "VANCOUVER",
+        "Vancouver",
+        "coastal",
+        true,
+        "BRITISH_COLUMBIA"
+      ],
+      [
+        "ABITIBI",
+        "Abitibi",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "UNGAVA",
+        "Ungava",
+        "coastal",
+        true,
+        "QUEBEC"
+      ],
+      [
+        "COTE_NORD",
+        "Cote-Nord",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "QUEBEC",
+        "Quebec",
+        "coastal",
+        true,
+        "QUEBEC"
+      ],
+      [
+        "MONTREAL",
+        "Montreal",
+        "coastal",
+        true,
+        "QUEBEC"
+      ],
+      [
+        "BEAUCE",
+        "Beauce",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GASPESIE",
+        "Gaspesie",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SAN_FRANCISCO",
+        "San Francisco",
+        "coastal",
+        true,
+        "CALIFORNIA"
+      ],
+      [
+        "LOS_ANGELES",
+        "Los Angeles",
+        "coastal",
+        true,
+        "CALIFORNIA"
+      ],
+      [
+        "SAN_DIEGO",
+        "San Diego",
+        "coastal",
+        true,
+        "CALIFORNIA"
+      ],
+      [
+        "DALLAS",
+        "Dallas",
+        "inland",
+        true,
+        "TEXAS"
+      ],
+      [
+        "HOUSTON",
+        "Houston",
+        "coastal",
+        true,
+        "TEXAS"
+      ],
+      [
+        "SAN_ANTONIO",
+        "San Antonio",
+        "coastal",
+        true,
+        "TEXAS"
+      ],
+      [
+        "WEST_TEXAS",
+        "West Texas",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MINNEAPOLIS",
+        "Minneapolis",
+        "coastal",
+        true,
+        "HEARTLAND"
+      ],
+      [
+        "IOWA",
+        "Iowa",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "INDIANA",
+        "Indiana",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CHICAGO",
+        "Chicago",
+        "coastal",
+        true,
+        "HEARTLAND"
+      ],
+      [
+        "MILWAUKEE",
+        "Milwaukee",
+        "coastal",
+        true,
+        "HEARTLAND"
+      ],
+      [
+        "WEST_PENNSYLVANIA",
+        "West Pennsylvania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NEW_YORK_STATE",
+        "New York State",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NEW_YORK_CITY",
+        "New York City",
+        "coastal",
+        true,
+        "NEW_YORK"
+      ],
+      [
+        "NEW_JERSEY",
+        "New Jersey",
+        "coastal",
+        true,
+        "NEW_YORK"
+      ],
+      [
+        "PHILADELPHIA",
+        "Philadelphia",
+        "inland",
+        true,
+        "NEW_YORK"
+      ],
+      [
+        "FLORIDA_PANHANDLE",
+        "Florida Panhandle",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "JACKSONVILLE",
+        "Jacksonville",
+        "coastal",
+        true,
+        "FLORIDA"
+      ],
+      [
+        "MIAMI",
+        "Miami",
+        "coastal",
+        true,
+        "FLORIDA"
+      ],
+      [
+        "TAMPA",
+        "Tampa",
+        "coastal",
+        true,
+        "FLORIDA"
+      ],
+      [
+        "HAVANA",
+        "Havana",
+        "coastal",
+        true,
+        "CUBA"
+      ],
+      [
+        "HOLGUIN",
+        "Holguin",
+        "coastal",
+        true,
+        "CUBA"
+      ],
+      [
+        "KINGSTON",
+        "Kingston",
+        "coastal",
+        true,
+        "CUBA"
+      ],
+      [
+        "CAMAGUEY",
+        "Camaguey",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GUADALAJARA",
+        "Guadalajara",
+        "coastal",
+        true,
+        "MEXICO"
+      ],
+      [
+        "POTOSI",
+        "Potosi",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VERACRUZ",
+        "Veracruz",
+        "coastal",
+        true,
+        "MEXICO"
+      ],
+      [
+        "MEXICO",
+        "Mexico",
+        "inland",
+        true,
+        "MEXICO"
+      ],
+      [
+        "GUERRERO",
+        "Guerrero",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "OAXACA",
+        "Oaxaca",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ANTIOQUIA",
+        "Antioquia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GUAJIRA",
+        "Guajira",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VICHADA",
+        "Vichada",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "BOGOTA",
+        "Bogota",
+        "inland",
+        true,
+        "PERU"
+      ],
+      [
+        "LIMA",
+        "Lima",
+        "coastal",
+        true,
+        "PERU"
+      ],
+      [
+        "ECUADOR",
+        "Ecuador",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CALI",
+        "Cali",
+        "coastal",
+        true,
+        "PERU"
+      ],
+      [
+        "NORTH_WEST_TERRITORIES",
+        "North West Territories",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NUNAVUT",
+        "Nunavut",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MANITOBA",
+        "Manitoba",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SASKATCHEWAN",
+        "Saskatchewan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "NORTHERN_ONTARIO",
+        "Northern Ontario",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "WESTERN_ONTARIO",
+        "Western Ontario",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ONTARIO",
+        "Ontario",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LABRADOR",
+        "Labrador",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NOVA_SCOTIA",
+        "Nova Scotia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NEWFOUNDLAND",
+        "Newfoundland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "WASHINGTON",
+        "Washington",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "OREGON",
+        "Oregon",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "IDAHO",
+        "Idaho",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ARIZONA",
+        "Arizona",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "UTAH",
+        "Utah",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "NEVADA",
+        "Nevada",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "NEW_MEXICO",
+        "New Mexico",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "COLORADO",
+        "Colorado",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "WYOMING",
+        "Wyoming",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MONTANA",
+        "Montana",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "OKLAHOMA",
+        "Oklahoma",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KANSAS",
+        "Kansas",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "NEBRASKA",
+        "Nebraska",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "DAKOTAS",
+        "Dakotas",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MISSOURI",
+        "Missouri",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ARKANSAS",
+        "Arkansas",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "LOUISIANA",
+        "Louisiana",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LAKE_ONTARIO",
+        "Lake Ontario",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "UPPER_PENINSULA",
+        "Upper Peninsula",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MICHIGAN",
+        "Michigan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "LAKE_MICHIGAN",
+        "Lake Michigan",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LAKE_SUPERIOR",
+        "Lake Superior",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LAKE_HURON",
+        "Lake Huron",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LAKE_ERIE",
+        "Lake Erie",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "OHIO",
+        "Ohio",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "MAINE",
+        "Maine",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VERMONT",
+        "Vermont",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MASSACHUSETTS",
+        "Massachusetts",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "WASHINGTON_DC",
+        "Washington DC",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "VIRGINIA",
+        "Virginia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "WEST_VIRGINIA",
+        "West Virginia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "KENTUCKY",
+        "Kentucky",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TENNESSEE",
+        "Tennessee",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "DEEP_SOUTH",
+        "Deep South",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GEORGIA",
+        "Georgia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SOUTH_CAROLINA",
+        "South Carolina",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NORTH_CAROLINA",
+        "North Carolina",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "HAITI",
+        "Haiti",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "DOMINICAN_REPUBLIC",
+        "Dominican Republic",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "Baja California",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CHIHUAHUA",
+        "Chihuahua",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "COAHUILA",
+        "Coahuila",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "NUEVO_LEON",
+        "Nuevo Leon",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "DURANGO",
+        "Durango",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CHIAPAS",
+        "Chiapas",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TABASCO",
+        "Tabasco",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "YUCATAN",
+        "Yucatan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "EL_SALVADOR",
+        "El Salvador",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "PANAMA",
+        "Panama",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "VENEZUELA",
+        "Venezuela",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "HAWAII",
+        "Hawaii",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "GREENLAND",
+        "Greenland",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BERING_SEA",
+        "Bering Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "Arctic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BEAUFORT_SEA",
+        "Beaufort Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "HUDSON_BAY",
+        "Hudson Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BAFFIN_BAY",
+        "Baffin Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_LABRADOR",
+        "Sea of Labrador",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "NORTH_ATLANTIC_OCEAN",
+        "North Atlantic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "Gulf of St-Lawrence",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MASSACHUSETTS_BAY",
+        "Massachusetts Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MID_ATLANTIC_OCEAN",
+        "Mid Atlantic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CHESAPEAKE_BAY",
+        "Chesapeake Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CAPE_MAY",
+        "Cape May",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_SARGASSO",
+        "Sea of Sargasso",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "Bermuda Triangle",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EAST_COAST",
+        "East Coast",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "STRAITS_OF_FLORIDA",
+        "Straits of Florida",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "East Caribbean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LESSER_ANTILLES",
+        "Lesser Antilles",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "APALACHEE_BAY",
+        "Apalachee Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "Gulf of Mexico",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "Gulf of Campeche",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "STRAITS_OF_YUCATAN",
+        "Straits of Yucatan",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_HONDURAS",
+        "Gulf of Honduras",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CAYMAN_TRENCH",
+        "Cayman Trench",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "WEST_CARIBBEAN_SEA",
+        "West Caribbean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_CARIBBEAN_SEA",
+        "South Caribbean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_MOSQUITOS",
+        "Gulf of Mosquitos",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "NORTH_PACIFIC_OCEAN",
+        "North Pacific Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "Gulf of Alaska",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "QUEEN_CHARLOTTE_SOUND",
+        "Queen Charlotte Sound",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "Straits of Juan de Fuca",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "WEST_COAST",
+        "West Coast",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MID_PACIFIC_OCEAN",
+        "Mid Pacific Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_SANTA_CATALINA",
+        "Gulf of Santa Catalina",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_WEST_PACIFIC_OCEAN",
+        "South West Pacific Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "Coast of Mexico",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_CALIFORNIA",
+        "Gulf of California",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_TEHUANTEPEC",
+        "Gulf of Tehuantepec",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_PACIFIC_OCEAN",
+        "South Pacific Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GALAPAGOS",
+        "Galapagos",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_GUAYAQUIL",
+        "Gulf of Guayaquil",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_PANAMA",
+        "Gulf of Panama",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CORONADO_BAY",
+        "Coronado Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_FONSECA",
+        "Gulf of Fonseca",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "NEW_BRUNSWICK",
+        "New Brunswick",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "HONDURAS",
+        "Honduras",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NICARAGUA",
+        "Nicaragua",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "COSTA_RICA",
+        "Costa Rica",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GUATEMALA",
+        "Guatemala",
+        "coastal",
+        true,
+        null
+      ]
+    ],
+    "coasts": [
+      [
+        "MILWAUKEE",
+        "nc"
+      ],
+      [
+        "MILWAUKEE",
+        "ec"
+      ],
+      [
+        "CAMAGUEY",
+        "nc"
+      ],
+      [
+        "CAMAGUEY",
+        "sc"
+      ],
+      [
+        "CALI",
+        "nc"
+      ],
+      [
+        "CALI",
+        "sc"
+      ],
+      [
+        "NEW_BRUNSWICK",
+        "nc"
+      ],
+      [
+        "NEW_BRUNSWICK",
+        "sc"
+      ],
+      [
+        "HONDURAS",
+        "nc"
+      ],
+      [
+        "HONDURAS",
+        "sc"
+      ],
+      [
+        "NICARAGUA",
+        "ec"
+      ],
+      [
+        "NICARAGUA",
+        "wc"
+      ],
+      [
+        "COSTA_RICA",
+        "nc"
+      ],
+      [
+        "COSTA_RICA",
+        "sc"
+      ],
+      [
+        "GUATEMALA",
+        "sc"
+      ],
+      [
+        "GUATEMALA",
+        "ec"
+      ]
+    ],
+    "edges": [
+      [
+        "ABITIBI",
+        "HUDSON_BAY",
+        "F"
+      ],
+      [
+        "ABITIBI",
+        "MONTREAL",
+        "A"
+      ],
+      [
+        "ABITIBI",
+        "NORTHERN_ONTARIO",
+        "AF"
+      ],
+      [
+        "ABITIBI",
+        "QUEBEC",
+        "A"
+      ],
+      [
+        "ABITIBI",
+        "UNGAVA",
+        "AF"
+      ],
+      [
+        "ANCHORAGE",
+        "ARCTIC_OCEAN",
+        "F"
+      ],
+      [
+        "ANCHORAGE",
+        "BEAUFORT_SEA",
+        "F"
+      ],
+      [
+        "ANCHORAGE",
+        "BERING_SEA",
+        "F"
+      ],
+      [
+        "ANCHORAGE",
+        "GULF_OF_ALASKA",
+        "F"
+      ],
+      [
+        "ANCHORAGE",
+        "NORTHERN_BC",
+        "A"
+      ],
+      [
+        "ANCHORAGE",
+        "QUEEN_CHARLOTTE_SOUND",
+        "F"
+      ],
+      [
+        "ANCHORAGE",
+        "VANCOUVER",
+        "AF"
+      ],
+      [
+        "ANCHORAGE",
+        "YUKON",
+        "AF"
+      ],
+      [
+        "ANTIOQUIA",
+        "BOGOTA",
+        "A"
+      ],
+      [
+        "ANTIOQUIA",
+        "CALI",
+        "A"
+      ],
+      [
+        "ANTIOQUIA",
+        "CALI/nc",
+        "F"
+      ],
+      [
+        "ANTIOQUIA",
+        "GUAJIRA",
+        "AF"
+      ],
+      [
+        "ANTIOQUIA",
+        "SOUTH_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "ANTIOQUIA",
+        "VICHADA",
+        "A"
+      ],
+      [
+        "APALACHEE_BAY",
+        "DEEP_SOUTH",
+        "F"
+      ],
+      [
+        "APALACHEE_BAY",
+        "FLORIDA_PANHANDLE",
+        "F"
+      ],
+      [
+        "APALACHEE_BAY",
+        "GULF_OF_MEXICO",
+        "F"
+      ],
+      [
+        "APALACHEE_BAY",
+        "LOUISIANA",
+        "F"
+      ],
+      [
+        "APALACHEE_BAY",
+        "MIAMI",
+        "F"
+      ],
+      [
+        "APALACHEE_BAY",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "APALACHEE_BAY",
+        "TAMPA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "BAFFIN_BAY",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "BEAUFORT_SEA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "BERING_SEA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "GREENLAND",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "NORTH_WEST_TERRITORIES",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "NUNAVUT",
+        "F"
+      ],
+      [
+        "ARIZONA",
+        "BAJA_CALIFORNIA",
+        "A"
+      ],
+      [
+        "ARIZONA",
+        "CHIHUAHUA",
+        "A"
+      ],
+      [
+        "ARIZONA",
+        "COLORADO",
+        "A"
+      ],
+      [
+        "ARIZONA",
+        "NEVADA",
+        "A"
+      ],
+      [
+        "ARIZONA",
+        "NEW_MEXICO",
+        "A"
+      ],
+      [
+        "ARIZONA",
+        "SAN_DIEGO",
+        "A"
+      ],
+      [
+        "ARIZONA",
+        "UTAH",
+        "A"
+      ],
+      [
+        "ARKANSAS",
+        "DALLAS",
+        "A"
+      ],
+      [
+        "ARKANSAS",
+        "DEEP_SOUTH",
+        "AF"
+      ],
+      [
+        "ARKANSAS",
+        "LOUISIANA",
+        "AF"
+      ],
+      [
+        "ARKANSAS",
+        "MISSOURI",
+        "AF"
+      ],
+      [
+        "ARKANSAS",
+        "OKLAHOMA",
+        "A"
+      ],
+      [
+        "ARKANSAS",
+        "TENNESSEE",
+        "AF"
+      ],
+      [
+        "BAFFIN_BAY",
+        "GREENLAND",
+        "F"
+      ],
+      [
+        "BAFFIN_BAY",
+        "NUNAVUT",
+        "F"
+      ],
+      [
+        "BAFFIN_BAY",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "CHIHUAHUA",
+        "AF"
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "GULF_OF_CALIFORNIA",
+        "F"
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "GULF_OF_SANTA_CATALINA",
+        "F"
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "MID_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "NORTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "BAJA_CALIFORNIA",
+        "SAN_DIEGO",
+        "AF"
+      ],
+      [
+        "BEAUCE",
+        "GASPESIE",
+        "AF"
+      ],
+      [
+        "BEAUCE",
+        "MAINE",
+        "A"
+      ],
+      [
+        "BEAUCE",
+        "MONTREAL",
+        "AF"
+      ],
+      [
+        "BEAUCE",
+        "NEW_YORK_STATE",
+        "AF"
+      ],
+      [
+        "BEAUCE",
+        "ONTARIO",
+        "AF"
+      ],
+      [
+        "BEAUCE",
+        "QUEBEC",
+        "AF"
+      ],
+      [
+        "BEAUCE",
+        "VERMONT",
+        "A"
+      ],
+      [
+        "BEAUFORT_SEA",
+        "NORTH_WEST_TERRITORIES",
+        "F"
+      ],
+      [
+        "BEAUFORT_SEA",
+        "NUNAVUT",
+        "F"
+      ],
+      [
+        "BEAUFORT_SEA",
+        "YUKON",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "GULF_OF_ALASKA",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "CAMAGUEY/nc",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "CAPE_MAY",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "CAYMAN_TRENCH",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "DOMINICAN_REPUBLIC",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "EAST_COAST",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "HAITI",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "HOLGUIN",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "MID_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "SEA_OF_SARGASSO",
+        "F"
+      ],
+      [
+        "BERMUDA_TRIANGLE",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "BOGOTA",
+        "CALI",
+        "A"
+      ],
+      [
+        "BOGOTA",
+        "ECUADOR",
+        "A"
+      ],
+      [
+        "BOGOTA",
+        "LIMA",
+        "A"
+      ],
+      [
+        "BOGOTA",
+        "VICHADA",
+        "A"
+      ],
+      [
+        "CALGARY",
+        "MONTANA",
+        "A"
+      ],
+      [
+        "CALGARY",
+        "NORTH_WEST_TERRITORIES",
+        "A"
+      ],
+      [
+        "CALGARY",
+        "NORTHERN_BC",
+        "A"
+      ],
+      [
+        "CALGARY",
+        "SASKATCHEWAN",
+        "A"
+      ],
+      [
+        "CALGARY",
+        "VANCOUVER",
+        "A"
+      ],
+      [
+        "CALI",
+        "ECUADOR",
+        "A"
+      ],
+      [
+        "CALI",
+        "PANAMA",
+        "A"
+      ],
+      [
+        "CALI/nc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "CALI/nc",
+        "SOUTH_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "CALI/sc",
+        "ECUADOR",
+        "F"
+      ],
+      [
+        "CALI/sc",
+        "GULF_OF_GUAYAQUIL",
+        "F"
+      ],
+      [
+        "CALI/sc",
+        "GULF_OF_PANAMA",
+        "F"
+      ],
+      [
+        "CALI/sc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "CAMAGUEY",
+        "HAVANA",
+        "A"
+      ],
+      [
+        "CAMAGUEY",
+        "HOLGUIN",
+        "A"
+      ],
+      [
+        "CAMAGUEY/nc",
+        "HAVANA",
+        "F"
+      ],
+      [
+        "CAMAGUEY/nc",
+        "HOLGUIN",
+        "F"
+      ],
+      [
+        "CAMAGUEY/nc",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "CAMAGUEY/sc",
+        "CAYMAN_TRENCH",
+        "F"
+      ],
+      [
+        "CAMAGUEY/sc",
+        "HAVANA",
+        "F"
+      ],
+      [
+        "CAMAGUEY/sc",
+        "HOLGUIN",
+        "F"
+      ],
+      [
+        "CAMAGUEY/sc",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "CHESAPEAKE_BAY",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "EAST_COAST",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "MASSACHUSETTS",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "MASSACHUSETTS_BAY",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "MID_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "NEW_JERSEY",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "NEW_YORK_CITY",
+        "F"
+      ],
+      [
+        "CAPE_MAY",
+        "WASHINGTON_DC",
+        "F"
+      ],
+      [
+        "CAYMAN_TRENCH",
+        "EAST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "CAYMAN_TRENCH",
+        "HAITI",
+        "F"
+      ],
+      [
+        "CAYMAN_TRENCH",
+        "HOLGUIN",
+        "F"
+      ],
+      [
+        "CAYMAN_TRENCH",
+        "KINGSTON",
+        "F"
+      ],
+      [
+        "CAYMAN_TRENCH",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "CHESAPEAKE_BAY",
+        "EAST_COAST",
+        "F"
+      ],
+      [
+        "CHESAPEAKE_BAY",
+        "NORTH_CAROLINA",
+        "F"
+      ],
+      [
+        "CHESAPEAKE_BAY",
+        "VIRGINIA",
+        "F"
+      ],
+      [
+        "CHESAPEAKE_BAY",
+        "WASHINGTON_DC",
+        "F"
+      ],
+      [
+        "CHIAPAS",
+        "GUATEMALA",
+        "A"
+      ],
+      [
+        "CHIAPAS",
+        "GUATEMALA/sc",
+        "F"
+      ],
+      [
+        "CHIAPAS",
+        "GULF_OF_TEHUANTEPEC",
+        "F"
+      ],
+      [
+        "CHIAPAS",
+        "OAXACA",
+        "AF"
+      ],
+      [
+        "CHIAPAS",
+        "TABASCO",
+        "A"
+      ],
+      [
+        "CHIAPAS",
+        "VERACRUZ",
+        "A"
+      ],
+      [
+        "CHICAGO",
+        "INDIANA",
+        "AF"
+      ],
+      [
+        "CHICAGO",
+        "IOWA",
+        "A"
+      ],
+      [
+        "CHICAGO",
+        "KENTUCKY",
+        "AF"
+      ],
+      [
+        "CHICAGO",
+        "LAKE_MICHIGAN",
+        "F"
+      ],
+      [
+        "CHICAGO",
+        "MILWAUKEE",
+        "A"
+      ],
+      [
+        "CHICAGO",
+        "MILWAUKEE/ec",
+        "F"
+      ],
+      [
+        "CHICAGO",
+        "MISSOURI",
+        "AF"
+      ],
+      [
+        "CHIHUAHUA",
+        "COAHUILA",
+        "A"
+      ],
+      [
+        "CHIHUAHUA",
+        "DURANGO",
+        "AF"
+      ],
+      [
+        "CHIHUAHUA",
+        "GULF_OF_CALIFORNIA",
+        "F"
+      ],
+      [
+        "CHIHUAHUA",
+        "NEW_MEXICO",
+        "A"
+      ],
+      [
+        "CHIHUAHUA",
+        "WEST_TEXAS",
+        "A"
+      ],
+      [
+        "COAHUILA",
+        "DURANGO",
+        "A"
+      ],
+      [
+        "COAHUILA",
+        "NUEVO_LEON",
+        "A"
+      ],
+      [
+        "COAHUILA",
+        "POTOSI",
+        "A"
+      ],
+      [
+        "COAHUILA",
+        "SAN_ANTONIO",
+        "A"
+      ],
+      [
+        "COAHUILA",
+        "WEST_TEXAS",
+        "A"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "EL_SALVADOR",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GALAPAGOS",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GUADALAJARA",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GUATEMALA/sc",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GUERRERO",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GULF_OF_CALIFORNIA",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GULF_OF_FONSECA",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "GULF_OF_TEHUANTEPEC",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "MID_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "OAXACA",
+        "F"
+      ],
+      [
+        "COAST_OF_MEXICO",
+        "SOUTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "COLORADO",
+        "KANSAS",
+        "A"
+      ],
+      [
+        "COLORADO",
+        "NEBRASKA",
+        "A"
+      ],
+      [
+        "COLORADO",
+        "NEW_MEXICO",
+        "A"
+      ],
+      [
+        "COLORADO",
+        "OKLAHOMA",
+        "A"
+      ],
+      [
+        "COLORADO",
+        "UTAH",
+        "A"
+      ],
+      [
+        "COLORADO",
+        "WYOMING",
+        "A"
+      ],
+      [
+        "CORONADO_BAY",
+        "COSTA_RICA/sc",
+        "F"
+      ],
+      [
+        "CORONADO_BAY",
+        "GULF_OF_FONSECA",
+        "F"
+      ],
+      [
+        "CORONADO_BAY",
+        "GULF_OF_GUAYAQUIL",
+        "F"
+      ],
+      [
+        "CORONADO_BAY",
+        "GULF_OF_PANAMA",
+        "F"
+      ],
+      [
+        "CORONADO_BAY",
+        "NICARAGUA/wc",
+        "F"
+      ],
+      [
+        "CORONADO_BAY",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "COSTA_RICA",
+        "NICARAGUA",
+        "A"
+      ],
+      [
+        "COSTA_RICA",
+        "PANAMA",
+        "A"
+      ],
+      [
+        "COSTA_RICA/nc",
+        "GULF_OF_MOSQUITOS",
+        "F"
+      ],
+      [
+        "COSTA_RICA/nc",
+        "NICARAGUA/ec",
+        "F"
+      ],
+      [
+        "COSTA_RICA/nc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "COSTA_RICA/sc",
+        "NICARAGUA/wc",
+        "F"
+      ],
+      [
+        "COSTA_RICA/sc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "COTE_NORD",
+        "GULF_OF_ST_LAWRENCE",
+        "F"
+      ],
+      [
+        "COTE_NORD",
+        "LABRADOR",
+        "AF"
+      ],
+      [
+        "COTE_NORD",
+        "QUEBEC",
+        "AF"
+      ],
+      [
+        "COTE_NORD",
+        "UNGAVA",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "IOWA",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "MANITOBA",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "MINNEAPOLIS",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "MONTANA",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "NEBRASKA",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "SASKATCHEWAN",
+        "A"
+      ],
+      [
+        "DAKOTAS",
+        "WYOMING",
+        "A"
+      ],
+      [
+        "DALLAS",
+        "HOUSTON",
+        "A"
+      ],
+      [
+        "DALLAS",
+        "LOUISIANA",
+        "A"
+      ],
+      [
+        "DALLAS",
+        "NEW_MEXICO",
+        "A"
+      ],
+      [
+        "DALLAS",
+        "OKLAHOMA",
+        "A"
+      ],
+      [
+        "DALLAS",
+        "SAN_ANTONIO",
+        "A"
+      ],
+      [
+        "DALLAS",
+        "WEST_TEXAS",
+        "A"
+      ],
+      [
+        "DEEP_SOUTH",
+        "FLORIDA_PANHANDLE",
+        "AF"
+      ],
+      [
+        "DEEP_SOUTH",
+        "GEORGIA",
+        "A"
+      ],
+      [
+        "DEEP_SOUTH",
+        "LOUISIANA",
+        "AF"
+      ],
+      [
+        "DEEP_SOUTH",
+        "TENNESSEE",
+        "AF"
+      ],
+      [
+        "DOMINICAN_REPUBLIC",
+        "EAST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "DOMINICAN_REPUBLIC",
+        "HAITI",
+        "AF"
+      ],
+      [
+        "DOMINICAN_REPUBLIC",
+        "LESSER_ANTILLES",
+        "F"
+      ],
+      [
+        "DOMINICAN_REPUBLIC",
+        "SEA_OF_SARGASSO",
+        "F"
+      ],
+      [
+        "DURANGO",
+        "GUADALAJARA",
+        "AF"
+      ],
+      [
+        "DURANGO",
+        "GULF_OF_CALIFORNIA",
+        "F"
+      ],
+      [
+        "DURANGO",
+        "POTOSI",
+        "A"
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "HAITI",
+        "F"
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "KINGSTON",
+        "F"
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "LESSER_ANTILLES",
+        "F"
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "SOUTH_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "VENEZUELA",
+        "F"
+      ],
+      [
+        "EAST_CARIBBEAN_SEA",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "EAST_COAST",
+        "GEORGIA",
+        "F"
+      ],
+      [
+        "EAST_COAST",
+        "JACKSONVILLE",
+        "F"
+      ],
+      [
+        "EAST_COAST",
+        "MIAMI",
+        "F"
+      ],
+      [
+        "EAST_COAST",
+        "NORTH_CAROLINA",
+        "F"
+      ],
+      [
+        "EAST_COAST",
+        "SOUTH_CAROLINA",
+        "F"
+      ],
+      [
+        "EAST_COAST",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "ECUADOR",
+        "GULF_OF_GUAYAQUIL",
+        "F"
+      ],
+      [
+        "ECUADOR",
+        "LIMA",
+        "AF"
+      ],
+      [
+        "EL_SALVADOR",
+        "GUATEMALA",
+        "A"
+      ],
+      [
+        "EL_SALVADOR",
+        "GUATEMALA/sc",
+        "F"
+      ],
+      [
+        "EL_SALVADOR",
+        "GULF_OF_FONSECA",
+        "F"
+      ],
+      [
+        "EL_SALVADOR",
+        "HONDURAS",
+        "A"
+      ],
+      [
+        "EL_SALVADOR",
+        "HONDURAS/sc",
+        "F"
+      ],
+      [
+        "FLORIDA_PANHANDLE",
+        "GEORGIA",
+        "A"
+      ],
+      [
+        "FLORIDA_PANHANDLE",
+        "JACKSONVILLE",
+        "A"
+      ],
+      [
+        "FLORIDA_PANHANDLE",
+        "TAMPA",
+        "AF"
+      ],
+      [
+        "GALAPAGOS",
+        "GULF_OF_FONSECA",
+        "F"
+      ],
+      [
+        "GALAPAGOS",
+        "GULF_OF_GUAYAQUIL",
+        "F"
+      ],
+      [
+        "GALAPAGOS",
+        "LIMA",
+        "F"
+      ],
+      [
+        "GALAPAGOS",
+        "SOUTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "GASPESIE",
+        "GULF_OF_ST_LAWRENCE",
+        "F"
+      ],
+      [
+        "GASPESIE",
+        "MAINE",
+        "A"
+      ],
+      [
+        "GASPESIE",
+        "NEW_BRUNSWICK",
+        "A"
+      ],
+      [
+        "GASPESIE",
+        "NEW_BRUNSWICK/nc",
+        "F"
+      ],
+      [
+        "GASPESIE",
+        "QUEBEC",
+        "AF"
+      ],
+      [
+        "GEORGIA",
+        "JACKSONVILLE",
+        "AF"
+      ],
+      [
+        "GEORGIA",
+        "NORTH_CAROLINA",
+        "A"
+      ],
+      [
+        "GEORGIA",
+        "SOUTH_CAROLINA",
+        "AF"
+      ],
+      [
+        "GEORGIA",
+        "TENNESSEE",
+        "A"
+      ],
+      [
+        "GREENLAND",
+        "NORTH_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "GREENLAND",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "GUADALAJARA",
+        "GUERRERO",
+        "AF"
+      ],
+      [
+        "GUADALAJARA",
+        "GULF_OF_CALIFORNIA",
+        "F"
+      ],
+      [
+        "GUADALAJARA",
+        "MEXICO",
+        "A"
+      ],
+      [
+        "GUADALAJARA",
+        "POTOSI",
+        "A"
+      ],
+      [
+        "GUAJIRA",
+        "SOUTH_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "GUAJIRA",
+        "VENEZUELA",
+        "AF"
+      ],
+      [
+        "GUAJIRA",
+        "VICHADA",
+        "A"
+      ],
+      [
+        "GUATEMALA",
+        "HONDURAS",
+        "A"
+      ],
+      [
+        "GUATEMALA",
+        "TABASCO",
+        "A"
+      ],
+      [
+        "GUATEMALA",
+        "YUCATAN",
+        "A"
+      ],
+      [
+        "GUATEMALA/ec",
+        "GULF_OF_HONDURAS",
+        "F"
+      ],
+      [
+        "GUATEMALA/ec",
+        "HONDURAS/nc",
+        "F"
+      ],
+      [
+        "GUATEMALA/ec",
+        "YUCATAN",
+        "F"
+      ],
+      [
+        "GUATEMALA/sc",
+        "GULF_OF_TEHUANTEPEC",
+        "F"
+      ],
+      [
+        "GUERRERO",
+        "MEXICO",
+        "A"
+      ],
+      [
+        "GUERRERO",
+        "OAXACA",
+        "AF"
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "NORTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "QUEEN_CHARLOTTE_SOUND",
+        "F"
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "F"
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "GULF_OF_CALIFORNIA",
+        "MID_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "GULF_OF_MEXICO",
+        "F"
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "NUEVO_LEON",
+        "F"
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "POTOSI",
+        "F"
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "TABASCO",
+        "F"
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "VERACRUZ",
+        "F"
+      ],
+      [
+        "GULF_OF_CAMPECHE",
+        "YUCATAN",
+        "F"
+      ],
+      [
+        "GULF_OF_FONSECA",
+        "GULF_OF_GUAYAQUIL",
+        "F"
+      ],
+      [
+        "GULF_OF_FONSECA",
+        "HONDURAS/sc",
+        "F"
+      ],
+      [
+        "GULF_OF_FONSECA",
+        "NICARAGUA/wc",
+        "F"
+      ],
+      [
+        "GULF_OF_GUAYAQUIL",
+        "GULF_OF_PANAMA",
+        "F"
+      ],
+      [
+        "GULF_OF_GUAYAQUIL",
+        "LIMA",
+        "F"
+      ],
+      [
+        "GULF_OF_HONDURAS",
+        "HONDURAS/nc",
+        "F"
+      ],
+      [
+        "GULF_OF_HONDURAS",
+        "STRAITS_OF_YUCATAN",
+        "F"
+      ],
+      [
+        "GULF_OF_HONDURAS",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_HONDURAS",
+        "YUCATAN",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "HOUSTON",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "LOUISIANA",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "NUEVO_LEON",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "SAN_ANTONIO",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "STRAITS_OF_YUCATAN",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "YUCATAN",
+        "F"
+      ],
+      [
+        "GULF_OF_MOSQUITOS",
+        "NICARAGUA/ec",
+        "F"
+      ],
+      [
+        "GULF_OF_MOSQUITOS",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "GULF_OF_MOSQUITOS",
+        "SOUTH_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_MOSQUITOS",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_PANAMA",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "GULF_OF_SANTA_CATALINA",
+        "LOS_ANGELES",
+        "F"
+      ],
+      [
+        "GULF_OF_SANTA_CATALINA",
+        "NORTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "GULF_OF_SANTA_CATALINA",
+        "SAN_DIEGO",
+        "F"
+      ],
+      [
+        "GULF_OF_SANTA_CATALINA",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "LABRADOR",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "NEW_BRUNSWICK/nc",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "NEWFOUNDLAND",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "NORTH_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "NOVA_SCOTIA",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "QUEBEC",
+        "F"
+      ],
+      [
+        "GULF_OF_ST_LAWRENCE",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "GULF_OF_TEHUANTEPEC",
+        "OAXACA",
+        "F"
+      ],
+      [
+        "HAVANA",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "HAVANA",
+        "STRAITS_OF_YUCATAN",
+        "F"
+      ],
+      [
+        "HAVANA",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "HAWAII",
+        "MID_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "HAWAII",
+        "NORTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "HAWAII",
+        "SOUTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "HAWAII",
+        "SOUTH_WEST_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "HONDURAS",
+        "NICARAGUA",
+        "A"
+      ],
+      [
+        "HONDURAS/nc",
+        "NICARAGUA/ec",
+        "F"
+      ],
+      [
+        "HONDURAS/nc",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "HONDURAS/sc",
+        "NICARAGUA/wc",
+        "F"
+      ],
+      [
+        "HOUSTON",
+        "LOUISIANA",
+        "AF"
+      ],
+      [
+        "HOUSTON",
+        "SAN_ANTONIO",
+        "AF"
+      ],
+      [
+        "HUDSON_BAY",
+        "MANITOBA",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "NORTHERN_ONTARIO",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "NUNAVUT",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "UNGAVA",
+        "F"
+      ],
+      [
+        "IDAHO",
+        "MONTANA",
+        "A"
+      ],
+      [
+        "IDAHO",
+        "NEVADA",
+        "A"
+      ],
+      [
+        "IDAHO",
+        "OREGON",
+        "A"
+      ],
+      [
+        "IDAHO",
+        "UTAH",
+        "A"
+      ],
+      [
+        "IDAHO",
+        "VANCOUVER",
+        "A"
+      ],
+      [
+        "IDAHO",
+        "WASHINGTON",
+        "A"
+      ],
+      [
+        "IDAHO",
+        "WYOMING",
+        "A"
+      ],
+      [
+        "INDIANA",
+        "KENTUCKY",
+        "A"
+      ],
+      [
+        "INDIANA",
+        "LAKE_MICHIGAN",
+        "F"
+      ],
+      [
+        "INDIANA",
+        "MICHIGAN",
+        "AF"
+      ],
+      [
+        "INDIANA",
+        "OHIO",
+        "A"
+      ],
+      [
+        "IOWA",
+        "MILWAUKEE",
+        "A"
+      ],
+      [
+        "IOWA",
+        "MINNEAPOLIS",
+        "A"
+      ],
+      [
+        "IOWA",
+        "MISSOURI",
+        "A"
+      ],
+      [
+        "IOWA",
+        "NEBRASKA",
+        "A"
+      ],
+      [
+        "JACKSONVILLE",
+        "MIAMI",
+        "AF"
+      ],
+      [
+        "JACKSONVILLE",
+        "TAMPA",
+        "A"
+      ],
+      [
+        "KANSAS",
+        "MISSOURI",
+        "A"
+      ],
+      [
+        "KANSAS",
+        "NEBRASKA",
+        "A"
+      ],
+      [
+        "KANSAS",
+        "OKLAHOMA",
+        "A"
+      ],
+      [
+        "KENTUCKY",
+        "MISSOURI",
+        "AF"
+      ],
+      [
+        "KENTUCKY",
+        "OHIO",
+        "A"
+      ],
+      [
+        "KENTUCKY",
+        "TENNESSEE",
+        "AF"
+      ],
+      [
+        "KENTUCKY",
+        "VIRGINIA",
+        "A"
+      ],
+      [
+        "KENTUCKY",
+        "WEST_VIRGINIA",
+        "A"
+      ],
+      [
+        "KINGSTON",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "LABRADOR",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "LABRADOR",
+        "UNGAVA",
+        "AF"
+      ],
+      [
+        "LAKE_ERIE",
+        "MICHIGAN",
+        "F"
+      ],
+      [
+        "LAKE_ERIE",
+        "NEW_YORK_STATE",
+        "F"
+      ],
+      [
+        "LAKE_ERIE",
+        "OHIO",
+        "F"
+      ],
+      [
+        "LAKE_ERIE",
+        "ONTARIO",
+        "F"
+      ],
+      [
+        "LAKE_ERIE",
+        "WEST_PENNSYLVANIA",
+        "F"
+      ],
+      [
+        "LAKE_HURON",
+        "LAKE_MICHIGAN",
+        "F"
+      ],
+      [
+        "LAKE_HURON",
+        "MICHIGAN",
+        "F"
+      ],
+      [
+        "LAKE_HURON",
+        "ONTARIO",
+        "F"
+      ],
+      [
+        "LAKE_HURON",
+        "UPPER_PENINSULA",
+        "F"
+      ],
+      [
+        "LAKE_MICHIGAN",
+        "MICHIGAN",
+        "F"
+      ],
+      [
+        "LAKE_MICHIGAN",
+        "MILWAUKEE/ec",
+        "F"
+      ],
+      [
+        "LAKE_MICHIGAN",
+        "UPPER_PENINSULA",
+        "F"
+      ],
+      [
+        "LAKE_ONTARIO",
+        "NEW_YORK_STATE",
+        "F"
+      ],
+      [
+        "LAKE_ONTARIO",
+        "ONTARIO",
+        "F"
+      ],
+      [
+        "LAKE_SUPERIOR",
+        "MILWAUKEE/nc",
+        "F"
+      ],
+      [
+        "LAKE_SUPERIOR",
+        "MINNEAPOLIS",
+        "F"
+      ],
+      [
+        "LAKE_SUPERIOR",
+        "ONTARIO",
+        "F"
+      ],
+      [
+        "LAKE_SUPERIOR",
+        "UPPER_PENINSULA",
+        "F"
+      ],
+      [
+        "LAKE_SUPERIOR",
+        "WESTERN_ONTARIO",
+        "F"
+      ],
+      [
+        "LESSER_ANTILLES",
+        "SEA_OF_SARGASSO",
+        "F"
+      ],
+      [
+        "LESSER_ANTILLES",
+        "VENEZUELA",
+        "F"
+      ],
+      [
+        "LOS_ANGELES",
+        "NEVADA",
+        "A"
+      ],
+      [
+        "LOS_ANGELES",
+        "SAN_DIEGO",
+        "AF"
+      ],
+      [
+        "LOS_ANGELES",
+        "SAN_FRANCISCO",
+        "AF"
+      ],
+      [
+        "LOS_ANGELES",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "MAINE",
+        "MASSACHUSETTS_BAY",
+        "F"
+      ],
+      [
+        "MAINE",
+        "NEW_BRUNSWICK",
+        "A"
+      ],
+      [
+        "MAINE",
+        "NEW_BRUNSWICK/sc",
+        "F"
+      ],
+      [
+        "MAINE",
+        "VERMONT",
+        "AF"
+      ],
+      [
+        "MANITOBA",
+        "MINNEAPOLIS",
+        "A"
+      ],
+      [
+        "MANITOBA",
+        "NORTHERN_ONTARIO",
+        "AF"
+      ],
+      [
+        "MANITOBA",
+        "NUNAVUT",
+        "AF"
+      ],
+      [
+        "MANITOBA",
+        "SASKATCHEWAN",
+        "A"
+      ],
+      [
+        "MANITOBA",
+        "WESTERN_ONTARIO",
+        "A"
+      ],
+      [
+        "MASSACHUSETTS",
+        "MASSACHUSETTS_BAY",
+        "F"
+      ],
+      [
+        "MASSACHUSETTS",
+        "NEW_YORK_CITY",
+        "AF"
+      ],
+      [
+        "MASSACHUSETTS",
+        "NEW_YORK_STATE",
+        "A"
+      ],
+      [
+        "MASSACHUSETTS",
+        "VERMONT",
+        "AF"
+      ],
+      [
+        "MASSACHUSETTS_BAY",
+        "MID_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "MASSACHUSETTS_BAY",
+        "NEW_BRUNSWICK/sc",
+        "F"
+      ],
+      [
+        "MASSACHUSETTS_BAY",
+        "NORTH_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "MASSACHUSETTS_BAY",
+        "NOVA_SCOTIA",
+        "F"
+      ],
+      [
+        "MASSACHUSETTS_BAY",
+        "VERMONT",
+        "F"
+      ],
+      [
+        "MEXICO",
+        "OAXACA",
+        "A"
+      ],
+      [
+        "MEXICO",
+        "POTOSI",
+        "A"
+      ],
+      [
+        "MEXICO",
+        "VERACRUZ",
+        "A"
+      ],
+      [
+        "MIAMI",
+        "STRAITS_OF_FLORIDA",
+        "F"
+      ],
+      [
+        "MIAMI",
+        "TAMPA",
+        "AF"
+      ],
+      [
+        "MICHIGAN",
+        "OHIO",
+        "AF"
+      ],
+      [
+        "MICHIGAN",
+        "ONTARIO",
+        "AF"
+      ],
+      [
+        "MICHIGAN",
+        "UPPER_PENINSULA",
+        "AF"
+      ],
+      [
+        "MID_ATLANTIC_OCEAN",
+        "NORTH_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "MID_ATLANTIC_OCEAN",
+        "SEA_OF_SARGASSO",
+        "F"
+      ],
+      [
+        "MID_PACIFIC_OCEAN",
+        "NORTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "MID_PACIFIC_OCEAN",
+        "SOUTH_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "MILWAUKEE",
+        "MINNEAPOLIS",
+        "A"
+      ],
+      [
+        "MILWAUKEE",
+        "UPPER_PENINSULA",
+        "A"
+      ],
+      [
+        "MILWAUKEE/ec",
+        "UPPER_PENINSULA",
+        "F"
+      ],
+      [
+        "MILWAUKEE/nc",
+        "MINNEAPOLIS",
+        "F"
+      ],
+      [
+        "MILWAUKEE/nc",
+        "UPPER_PENINSULA",
+        "F"
+      ],
+      [
+        "MINNEAPOLIS",
+        "WESTERN_ONTARIO",
+        "AF"
+      ],
+      [
+        "MISSOURI",
+        "NEBRASKA",
+        "A"
+      ],
+      [
+        "MISSOURI",
+        "OKLAHOMA",
+        "A"
+      ],
+      [
+        "MISSOURI",
+        "TENNESSEE",
+        "AF"
+      ],
+      [
+        "MONTANA",
+        "SASKATCHEWAN",
+        "A"
+      ],
+      [
+        "MONTANA",
+        "VANCOUVER",
+        "A"
+      ],
+      [
+        "MONTANA",
+        "WYOMING",
+        "A"
+      ],
+      [
+        "MONTREAL",
+        "NORTHERN_ONTARIO",
+        "A"
+      ],
+      [
+        "MONTREAL",
+        "ONTARIO",
+        "AF"
+      ],
+      [
+        "MONTREAL",
+        "QUEBEC",
+        "AF"
+      ],
+      [
+        "NEBRASKA",
+        "WYOMING",
+        "A"
+      ],
+      [
+        "NEVADA",
+        "OREGON",
+        "A"
+      ],
+      [
+        "NEVADA",
+        "SAN_DIEGO",
+        "A"
+      ],
+      [
+        "NEVADA",
+        "SAN_FRANCISCO",
+        "A"
+      ],
+      [
+        "NEVADA",
+        "UTAH",
+        "A"
+      ],
+      [
+        "NEW_BRUNSWICK",
+        "NOVA_SCOTIA",
+        "A"
+      ],
+      [
+        "NEW_BRUNSWICK/nc",
+        "NOVA_SCOTIA",
+        "F"
+      ],
+      [
+        "NEW_BRUNSWICK/sc",
+        "NOVA_SCOTIA",
+        "F"
+      ],
+      [
+        "NEW_JERSEY",
+        "NEW_YORK_CITY",
+        "AF"
+      ],
+      [
+        "NEW_JERSEY",
+        "PHILADELPHIA",
+        "A"
+      ],
+      [
+        "NEW_JERSEY",
+        "WASHINGTON_DC",
+        "AF"
+      ],
+      [
+        "NEW_MEXICO",
+        "OKLAHOMA",
+        "A"
+      ],
+      [
+        "NEW_MEXICO",
+        "WEST_TEXAS",
+        "A"
+      ],
+      [
+        "NEW_YORK_CITY",
+        "NEW_YORK_STATE",
+        "AF"
+      ],
+      [
+        "NEW_YORK_CITY",
+        "PHILADELPHIA",
+        "A"
+      ],
+      [
+        "NEW_YORK_STATE",
+        "ONTARIO",
+        "AF"
+      ],
+      [
+        "NEW_YORK_STATE",
+        "PHILADELPHIA",
+        "A"
+      ],
+      [
+        "NEW_YORK_STATE",
+        "VERMONT",
+        "A"
+      ],
+      [
+        "NEW_YORK_STATE",
+        "WEST_PENNSYLVANIA",
+        "AF"
+      ],
+      [
+        "NEWFOUNDLAND",
+        "NORTH_ATLANTIC_OCEAN",
+        "F"
+      ],
+      [
+        "NEWFOUNDLAND",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "NICARAGUA/ec",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "NORTH_ATLANTIC_OCEAN",
+        "NOVA_SCOTIA",
+        "F"
+      ],
+      [
+        "NORTH_ATLANTIC_OCEAN",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "NORTH_CAROLINA",
+        "SOUTH_CAROLINA",
+        "AF"
+      ],
+      [
+        "NORTH_CAROLINA",
+        "TENNESSEE",
+        "A"
+      ],
+      [
+        "NORTH_CAROLINA",
+        "VIRGINIA",
+        "AF"
+      ],
+      [
+        "NORTH_PACIFIC_OCEAN",
+        "SOUTH_WEST_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "NORTH_PACIFIC_OCEAN",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "NORTH_WEST_TERRITORIES",
+        "NORTHERN_BC",
+        "A"
+      ],
+      [
+        "NORTH_WEST_TERRITORIES",
+        "NUNAVUT",
+        "AF"
+      ],
+      [
+        "NORTH_WEST_TERRITORIES",
+        "SASKATCHEWAN",
+        "A"
+      ],
+      [
+        "NORTH_WEST_TERRITORIES",
+        "YUKON",
+        "AF"
+      ],
+      [
+        "NORTHERN_BC",
+        "VANCOUVER",
+        "A"
+      ],
+      [
+        "NORTHERN_BC",
+        "YUKON",
+        "A"
+      ],
+      [
+        "NORTHERN_ONTARIO",
+        "ONTARIO",
+        "A"
+      ],
+      [
+        "NORTHERN_ONTARIO",
+        "WESTERN_ONTARIO",
+        "A"
+      ],
+      [
+        "NUEVO_LEON",
+        "POTOSI",
+        "AF"
+      ],
+      [
+        "NUEVO_LEON",
+        "SAN_ANTONIO",
+        "AF"
+      ],
+      [
+        "NUNAVUT",
+        "SASKATCHEWAN",
+        "A"
+      ],
+      [
+        "NUNAVUT",
+        "SEA_OF_LABRADOR",
+        "F"
+      ],
+      [
+        "NUNAVUT",
+        "UNGAVA",
+        "AF"
+      ],
+      [
+        "OAXACA",
+        "VERACRUZ",
+        "A"
+      ],
+      [
+        "OHIO",
+        "WEST_PENNSYLVANIA",
+        "AF"
+      ],
+      [
+        "OHIO",
+        "WEST_VIRGINIA",
+        "A"
+      ],
+      [
+        "ONTARIO",
+        "UPPER_PENINSULA",
+        "AF"
+      ],
+      [
+        "ONTARIO",
+        "WESTERN_ONTARIO",
+        "AF"
+      ],
+      [
+        "OREGON",
+        "SAN_FRANCISCO",
+        "AF"
+      ],
+      [
+        "OREGON",
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "F"
+      ],
+      [
+        "OREGON",
+        "WASHINGTON",
+        "AF"
+      ],
+      [
+        "OREGON",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "PANAMA",
+        "SOUTH_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "PHILADELPHIA",
+        "WASHINGTON_DC",
+        "A"
+      ],
+      [
+        "PHILADELPHIA",
+        "WEST_PENNSYLVANIA",
+        "A"
+      ],
+      [
+        "POTOSI",
+        "VERACRUZ",
+        "AF"
+      ],
+      [
+        "QUEBEC",
+        "UNGAVA",
+        "A"
+      ],
+      [
+        "QUEEN_CHARLOTTE_SOUND",
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "F"
+      ],
+      [
+        "QUEEN_CHARLOTTE_SOUND",
+        "VANCOUVER",
+        "F"
+      ],
+      [
+        "SAN_ANTONIO",
+        "WEST_TEXAS",
+        "A"
+      ],
+      [
+        "SAN_FRANCISCO",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "SEA_OF_LABRADOR",
+        "UNGAVA",
+        "F"
+      ],
+      [
+        "SOUTH_CARIBBEAN_SEA",
+        "VENEZUELA",
+        "F"
+      ],
+      [
+        "SOUTH_CARIBBEAN_SEA",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "SOUTH_PACIFIC_OCEAN",
+        "SOUTH_WEST_PACIFIC_OCEAN",
+        "F"
+      ],
+      [
+        "STRAITS_OF_FLORIDA",
+        "STRAITS_OF_YUCATAN",
+        "F"
+      ],
+      [
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "VANCOUVER",
+        "F"
+      ],
+      [
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "WASHINGTON",
+        "F"
+      ],
+      [
+        "STRAITS_OF_JUAN_DE_FUCA",
+        "WEST_COAST",
+        "F"
+      ],
+      [
+        "STRAITS_OF_YUCATAN",
+        "WEST_CARIBBEAN_SEA",
+        "F"
+      ],
+      [
+        "STRAITS_OF_YUCATAN",
+        "YUCATAN",
+        "F"
+      ],
+      [
+        "TABASCO",
+        "VERACRUZ",
+        "AF"
+      ],
+      [
+        "TABASCO",
+        "YUCATAN",
+        "AF"
+      ],
+      [
+        "TENNESSEE",
+        "VIRGINIA",
+        "A"
+      ],
+      [
+        "UTAH",
+        "WYOMING",
+        "A"
+      ],
+      [
+        "VANCOUVER",
+        "WASHINGTON",
+        "AF"
+      ],
+      [
+        "VENEZUELA",
+        "VICHADA",
+        "A"
+      ],
+      [
+        "VIRGINIA",
+        "WASHINGTON_DC",
+        "AF"
+      ],
+      [
+        "VIRGINIA",
+        "WEST_VIRGINIA",
+        "A"
+      ],
+      [
+        "WASHINGTON_DC",
+        "WEST_PENNSYLVANIA",
+        "A"
+      ],
+      [
+        "WASHINGTON_DC",
+        "WEST_VIRGINIA",
+        "A"
+      ],
+      [
+        "WEST_PENNSYLVANIA",
+        "WEST_VIRGINIA",
+        "A"
+      ]
+    ],
+    "starting_units": [
+      [
+        "BRITISH_COLUMBIA",
+        "fleet",
+        "ANCHORAGE",
+        null
+      ],
+      [
+        "BRITISH_COLUMBIA",
+        "army",
+        "CALGARY",
+        null
+      ],
+      [
+        "BRITISH_COLUMBIA",
+        "army",
+        "VANCOUVER",
+        null
+      ],
+      [
+        "CALIFORNIA",
+        "fleet",
+        "SAN_DIEGO",
+        null
+      ],
+      [
+        "CALIFORNIA",
+        "army",
+        "LOS_ANGELES",
+        null
+      ],
+      [
+        "CALIFORNIA",
+        "army",
+        "SAN_FRANCISCO",
+        null
+      ],
+      [
+        "MEXICO",
+        "army",
+        "VERACRUZ",
+        null
+      ],
+      [
+        "MEXICO",
+        "army",
+        "MEXICO",
+        null
+      ],
+      [
+        "MEXICO",
+        "fleet",
+        "GUADALAJARA",
+        null
+      ],
+      [
+        "FLORIDA",
+        "fleet",
+        "MIAMI",
+        null
+      ],
+      [
+        "FLORIDA",
+        "army",
+        "TAMPA",
+        null
+      ],
+      [
+        "FLORIDA",
+        "army",
+        "JACKSONVILLE",
+        null
+      ],
+      [
+        "HEARTLAND",
+        "army",
+        "CHICAGO",
+        null
+      ],
+      [
+        "HEARTLAND",
+        "army",
+        "MILWAUKEE",
+        null
+      ],
+      [
+        "HEARTLAND",
+        "army",
+        "MINNEAPOLIS",
+        null
+      ],
+      [
+        "NEW_YORK",
+        "army",
+        "NEW_JERSEY",
+        null
+      ],
+      [
+        "NEW_YORK",
+        "army",
+        "PHILADELPHIA",
+        null
+      ],
+      [
+        "NEW_YORK",
+        "fleet",
+        "NEW_YORK_CITY",
+        null
+      ],
+      [
+        "QUEBEC",
+        "army",
+        "MONTREAL",
+        null
+      ],
+      [
+        "QUEBEC",
+        "fleet",
+        "QUEBEC",
+        null
+      ],
+      [
+        "QUEBEC",
+        "fleet",
+        "UNGAVA",
+        null
+      ],
+      [
+        "PERU",
+        "army",
+        "BOGOTA",
+        null
+      ],
+      [
+        "PERU",
+        "fleet",
+        "LIMA",
+        null
+      ],
+      [
+        "PERU",
+        "fleet",
+        "CALI",
+        "nc"
+      ],
+      [
+        "TEXAS",
+        "army",
+        "DALLAS",
+        null
+      ],
+      [
+        "TEXAS",
+        "fleet",
+        "HOUSTON",
+        null
+      ],
+      [
+        "TEXAS",
+        "army",
+        "SAN_ANTONIO",
+        null
+      ],
+      [
+        "CUBA",
+        "fleet",
+        "HAVANA",
+        null
+      ],
+      [
+        "CUBA",
+        "army",
+        "HOLGUIN",
+        null
+      ],
+      [
+        "CUBA",
+        "fleet",
+        "KINGSTON",
+        null
+      ]
+    ],
+    "rules": {
+      "solo_centers": 34,
+      "build_anywhere": false,
+      "neutral_armies": false,
+      "transform_units": false
+    },
+    "initial_year": 1999,
+    "initial_owners": [
+      [
+        "ANCHORAGE",
+        "BRITISH_COLUMBIA"
+      ],
+      [
+        "CALGARY",
+        "BRITISH_COLUMBIA"
+      ],
+      [
+        "VANCOUVER",
+        "BRITISH_COLUMBIA"
+      ],
+      [
+        "UNGAVA",
+        "QUEBEC"
+      ],
+      [
+        "QUEBEC",
+        "QUEBEC"
+      ],
+      [
+        "MONTREAL",
+        "QUEBEC"
+      ],
+      [
+        "SAN_FRANCISCO",
+        "CALIFORNIA"
+      ],
+      [
+        "LOS_ANGELES",
+        "CALIFORNIA"
+      ],
+      [
+        "SAN_DIEGO",
+        "CALIFORNIA"
+      ],
+      [
+        "DALLAS",
+        "TEXAS"
+      ],
+      [
+        "HOUSTON",
+        "TEXAS"
+      ],
+      [
+        "SAN_ANTONIO",
+        "TEXAS"
+      ],
+      [
+        "MINNEAPOLIS",
+        "HEARTLAND"
+      ],
+      [
+        "CHICAGO",
+        "HEARTLAND"
+      ],
+      [
+        "MILWAUKEE",
+        "HEARTLAND"
+      ],
+      [
+        "NEW_YORK_CITY",
+        "NEW_YORK"
+      ],
+      [
+        "NEW_JERSEY",
+        "NEW_YORK"
+      ],
+      [
+        "PHILADELPHIA",
+        "NEW_YORK"
+      ],
+      [
+        "JACKSONVILLE",
+        "FLORIDA"
+      ],
+      [
+        "MIAMI",
+        "FLORIDA"
+      ],
+      [
+        "TAMPA",
+        "FLORIDA"
+      ],
+      [
+        "HAVANA",
+        "CUBA"
+      ],
+      [
+        "HOLGUIN",
+        "CUBA"
+      ],
+      [
+        "KINGSTON",
+        "CUBA"
+      ],
+      [
+        "GUADALAJARA",
+        "MEXICO"
+      ],
+      [
+        "VERACRUZ",
+        "MEXICO"
+      ],
+      [
+        "MEXICO",
+        "MEXICO"
+      ],
+      [
+        "BOGOTA",
+        "PERU"
+      ],
+      [
+        "LIMA",
+        "PERU"
+      ],
+      [
+        "CALI",
+        "PERU"
+      ]
+    ]
+  },
+  "geometry": {
+    "positions": {
+      "ANCHORAGE": [
+        290,
+        270,
+        140,
+        125
+      ],
+      "YUKON": [
+        384,
+        380,
+        192,
+        185
+      ],
+      "CALGARY": [
+        530,
+        616,
+        265,
+        309
+      ],
+      "NORTHERN_BC": [
+        422,
+        510,
+        211,
+        272
+      ],
+      "VANCOUVER": [
+        426,
+        638,
+        220,
+        332
+      ],
+      "ABITIBI": [
+        982,
+        675,
+        491,
+        336
+      ],
+      "UNGAVA": [
+        985,
+        540,
+        495,
+        270
+      ],
+      "COTE_NORD": [
+        1065,
+        595,
+        536,
+        295
+      ],
+      "QUEBEC": [
+        1040,
+        675,
+        518,
+        339
+      ],
+      "MONTREAL": [
+        1030,
+        710,
+        509,
+        357
+      ],
+      "BEAUCE": [
+        1073,
+        708,
+        538,
+        355
+      ],
+      "GASPESIE": [
+        1105,
+        630,
+        553,
+        315
+      ],
+      "SAN_FRANCISCO": [
+        360,
+        880,
+        180,
+        442
+      ],
+      "LOS_ANGELES": [
+        360,
+        952,
+        185,
+        476
+      ],
+      "SAN_DIEGO": [
+        411,
+        1009,
+        210,
+        500
+      ],
+      "DALLAS": [
+        770,
+        1040,
+        385,
+        520
+      ],
+      "HOUSTON": [
+        780,
+        1090,
+        397,
+        546
+      ],
+      "SAN_ANTONIO": [
+        745,
+        1125,
+        368,
+        560
+      ],
+      "WEST_TEXAS": [
+        675,
+        1065,
+        337,
+        533
+      ],
+      "MINNEAPOLIS": [
+        768,
+        770,
+        387,
+        408
+      ],
+      "IOWA": [
+        790,
+        855,
+        395,
+        436
+      ],
+      "INDIANA": [
+        910,
+        875,
+        455,
+        435
+      ],
+      "CHICAGO": [
+        868,
+        899,
+        436,
+        452
+      ],
+      "MILWAUKEE": [
+        837,
+        815,
+        418,
+        410
+      ],
+      "MILWAUKEE/nc": [
+        818,
+        765,
+        409,
+        388
+      ],
+      "MILWAUKEE/ec": [
+        863,
+        824,
+        434,
+        412
+      ],
+      "WEST_PENNSYLVANIA": [
+        1020,
+        830,
+        509,
+        415
+      ],
+      "NEW_YORK_STATE": [
+        1045,
+        782,
+        520,
+        392
+      ],
+      "NEW_YORK_CITY": [
+        1090,
+        788,
+        544,
+        393
+      ],
+      "NEW_JERSEY": [
+        1088,
+        818,
+        544,
+        409
+      ],
+      "PHILADELPHIA": [
+        1048,
+        810,
+        522,
+        414
+      ],
+      "FLORIDA_PANHANDLE": [
+        978,
+        1049,
+        493,
+        524
+      ],
+      "JACKSONVILLE": [
+        1048,
+        1048,
+        524,
+        524
+      ],
+      "MIAMI": [
+        1058,
+        1088,
+        528,
+        545
+      ],
+      "TAMPA": [
+        1023,
+        1058,
+        512,
+        531
+      ],
+      "HAVANA": [
+        1060,
+        1165,
+        538,
+        580
+      ],
+      "HOLGUIN": [
+        1184,
+        1155,
+        592,
+        579
+      ],
+      "KINGSTON": [
+        1194,
+        1204,
+        597,
+        602
+      ],
+      "CAMAGUEY": [
+        1135,
+        1156,
+        565,
+        579
+      ],
+      "CAMAGUEY/nc": [
+        1142,
+        1144,
+        571,
+        572
+      ],
+      "CAMAGUEY/sc": [
+        1142,
+        1164,
+        569,
+        584
+      ],
+      "GUADALAJARA": [
+        625,
+        1260,
+        310,
+        631
+      ],
+      "POTOSI": [
+        700,
+        1220,
+        344,
+        608
+      ],
+      "VERACRUZ": [
+        780,
+        1280,
+        394,
+        639
+      ],
+      "MEXICO": [
+        722,
+        1280,
+        363,
+        640
+      ],
+      "GUERRERO": [
+        680,
+        1298,
+        340,
+        649
+      ],
+      "OAXACA": [
+        748,
+        1320,
+        375,
+        660
+      ],
+      "ANTIOQUIA": [
+        1280,
+        1350,
+        642,
+        672
+      ],
+      "GUAJIRA": [
+        1306,
+        1294,
+        653,
+        647
+      ],
+      "VICHADA": [
+        1378,
+        1360,
+        689,
+        682
+      ],
+      "BOGOTA": [
+        1364,
+        1410,
+        684,
+        703
+      ],
+      "LIMA": [
+        1352,
+        1525,
+        674,
+        765
+      ],
+      "ECUADOR": [
+        1245,
+        1520,
+        628,
+        760
+      ],
+      "CALI": [
+        1280,
+        1420,
+        640,
+        710
+      ],
+      "CALI/nc": [
+        1256,
+        1358,
+        628,
+        679
+      ],
+      "CALI/sc": [
+        1270,
+        1420,
+        635,
+        710
+      ],
+      "NORTH_WEST_TERRITORIES": [
+        470,
+        390,
+        235,
+        195
+      ],
+      "NUNAVUT": [
+        712,
+        385,
+        356,
+        190
+      ],
+      "MANITOBA": [
+        724,
+        615,
+        362,
+        295
+      ],
+      "SASKATCHEWAN": [
+        624,
+        665,
+        312,
+        315
+      ],
+      "NORTHERN_ONTARIO": [
+        866,
+        600,
+        445,
+        330
+      ],
+      "WESTERN_ONTARIO": [
+        805,
+        685,
+        403,
+        362
+      ],
+      "ONTARIO": [
+        980,
+        745,
+        465,
+        366
+      ],
+      "LABRADOR": [
+        1125,
+        478,
+        559,
+        255
+      ],
+      "NOVA_SCOTIA": [
+        1175,
+        663,
+        587,
+        330
+      ],
+      "NEWFOUNDLAND": [
+        1222,
+        532,
+        611,
+        278
+      ],
+      "WASHINGTON": [
+        410,
+        742,
+        211,
+        360
+      ],
+      "OREGON": [
+        410,
+        785,
+        205,
+        394
+      ],
+      "IDAHO": [
+        485,
+        815,
+        240,
+        407
+      ],
+      "ARIZONA": [
+        508,
+        1005,
+        254,
+        505
+      ],
+      "UTAH": [
+        518,
+        920,
+        259,
+        460
+      ],
+      "NEVADA": [
+        438,
+        900,
+        219,
+        450
+      ],
+      "NEW_MEXICO": [
+        604,
+        1000,
+        302,
+        518
+      ],
+      "COLORADO": [
+        610,
+        920,
+        300,
+        458
+      ],
+      "WYOMING": [
+        590,
+        855,
+        295,
+        420
+      ],
+      "MONTANA": [
+        560,
+        775,
+        280,
+        388
+      ],
+      "OKLAHOMA": [
+        750,
+        1000,
+        375,
+        500
+      ],
+      "KANSAS": [
+        750,
+        925,
+        380,
+        462
+      ],
+      "NEBRASKA": [
+        725,
+        885,
+        352,
+        447
+      ],
+      "DAKOTAS": [
+        696,
+        805,
+        348,
+        405
+      ],
+      "MISSOURI": [
+        818,
+        916,
+        408,
+        458
+      ],
+      "ARKANSAS": [
+        830,
+        1000,
+        415,
+        491
+      ],
+      "LOUISIANA": [
+        836,
+        1055,
+        419,
+        525
+      ],
+      "LAKE_ONTARIO": [
+        1014,
+        776,
+        509,
+        388
+      ],
+      "UPPER_PENINSULA": [
+        875,
+        765,
+        437,
+        382
+      ],
+      "MICHIGAN": [
+        924,
+        802,
+        460,
+        398
+      ],
+      "LAKE_MICHIGAN": [
+        885,
+        810,
+        443,
+        406
+      ],
+      "LAKE_SUPERIOR": [
+        868,
+        740,
+        437,
+        370
+      ],
+      "LAKE_HURON": [
+        938,
+        768,
+        469,
+        384
+      ],
+      "LAKE_ERIE": [
+        968,
+        822,
+        492,
+        405
+      ],
+      "OHIO": [
+        962,
+        855,
+        482,
+        436
+      ],
+      "MAINE": [
+        1118,
+        692,
+        560,
+        348
+      ],
+      "VERMONT": [
+        1080,
+        730,
+        540,
+        366
+      ],
+      "MASSACHUSETTS": [
+        1100,
+        768,
+        555,
+        384
+      ],
+      "WASHINGTON_DC": [
+        1070,
+        850,
+        540,
+        429
+      ],
+      "VIRGINIA": [
+        1048,
+        880,
+        524,
+        440
+      ],
+      "WEST_VIRGINIA": [
+        997,
+        888,
+        498,
+        447
+      ],
+      "KENTUCKY": [
+        950,
+        905,
+        472,
+        462
+      ],
+      "TENNESSEE": [
+        950,
+        950,
+        473,
+        477
+      ],
+      "DEEP_SOUTH": [
+        912,
+        1005,
+        467,
+        505
+      ],
+      "GEORGIA": [
+        1002,
+        998,
+        499,
+        498
+      ],
+      "SOUTH_CAROLINA": [
+        1036,
+        972,
+        517,
+        489
+      ],
+      "NORTH_CAROLINA": [
+        1065,
+        928,
+        535,
+        464
+      ],
+      "HAITI": [
+        1270,
+        1142,
+        635,
+        571
+      ],
+      "DOMINICAN_REPUBLIC": [
+        1330,
+        1126,
+        665,
+        563
+      ],
+      "BAJA_CALIFORNIA": [
+        449,
+        1116,
+        227,
+        558
+      ],
+      "CHIHUAHUA": [
+        560,
+        1100,
+        276,
+        565
+      ],
+      "COAHUILA": [
+        668,
+        1145,
+        334,
+        578
+      ],
+      "NUEVO_LEON": [
+        745,
+        1185,
+        374,
+        591
+      ],
+      "DURANGO": [
+        590,
+        1175,
+        300,
+        585
+      ],
+      "CHIAPAS": [
+        847,
+        1320,
+        419,
+        661
+      ],
+      "TABASCO": [
+        882,
+        1290,
+        439,
+        643
+      ],
+      "YUCATAN": [
+        944,
+        1242,
+        462,
+        632
+      ],
+      "EL_SALVADOR": [
+        968,
+        1348,
+        484,
+        674
+      ],
+      "PANAMA": [
+        1164,
+        1386,
+        582,
+        693
+      ],
+      "VENEZUELA": [
+        1373,
+        1278,
+        687,
+        640
+      ],
+      "HAWAII": [
+        186,
+        1308,
+        93,
+        654
+      ],
+      "GREENLAND": [
+        1000,
+        100,
+        531,
+        75
+      ],
+      "BERING_SEA": [
+        78,
+        160,
+        39,
+        100
+      ],
+      "ARCTIC_OCEAN": [
+        412,
+        118,
+        206,
+        59
+      ],
+      "BEAUFORT_SEA": [
+        472,
+        220,
+        236,
+        105
+      ],
+      "HUDSON_BAY": [
+        834,
+        510,
+        417,
+        245
+      ],
+      "BAFFIN_BAY": [
+        905,
+        194,
+        440,
+        95
+      ],
+      "SEA_OF_LABRADOR": [
+        1108,
+        374,
+        554,
+        175
+      ],
+      "NORTH_ATLANTIC_OCEAN": [
+        1310,
+        400,
+        650,
+        200
+      ],
+      "GULF_OF_ST_LAWRENCE": [
+        1165,
+        610,
+        595,
+        291
+      ],
+      "MASSACHUSETTS_BAY": [
+        1220,
+        715,
+        610,
+        363
+      ],
+      "MID_ATLANTIC_OCEAN": [
+        1350,
+        770,
+        670,
+        380
+      ],
+      "CHESAPEAKE_BAY": [
+        1180,
+        905,
+        590,
+        453
+      ],
+      "CAPE_MAY": [
+        1180,
+        820,
+        597,
+        410
+      ],
+      "SEA_OF_SARGASSO": [
+        1350,
+        945,
+        680,
+        475
+      ],
+      "BERMUDA_TRIANGLE": [
+        1260,
+        1048,
+        630,
+        515
+      ],
+      "EAST_COAST": [
+        1130,
+        985,
+        571,
+        485
+      ],
+      "STRAITS_OF_FLORIDA": [
+        1105,
+        1115,
+        555,
+        558
+      ],
+      "EAST_CARIBBEAN_SEA": [
+        1280,
+        1190,
+        635,
+        597
+      ],
+      "LESSER_ANTILLES": [
+        1364,
+        1150,
+        685,
+        573
+      ],
+      "APALACHEE_BAY": [
+        950,
+        1085,
+        488,
+        555
+      ],
+      "GULF_OF_MEXICO": [
+        864,
+        1155,
+        430,
+        573
+      ],
+      "GULF_OF_CAMPECHE": [
+        800,
+        1235,
+        400,
+        618
+      ],
+      "STRAITS_OF_YUCATAN": [
+        1009,
+        1175,
+        505,
+        584
+      ],
+      "GULF_OF_HONDURAS": [
+        1008,
+        1250,
+        500,
+        641
+      ],
+      "CAYMAN_TRENCH": [
+        1220,
+        1178,
+        611,
+        590
+      ],
+      "WEST_CARIBBEAN_SEA": [
+        1118,
+        1245,
+        563,
+        640
+      ],
+      "SOUTH_CARIBBEAN_SEA": [
+        1250,
+        1275,
+        625,
+        637
+      ],
+      "GULF_OF_MOSQUITOS": [
+        1144,
+        1330,
+        572,
+        665
+      ],
+      "NORTH_PACIFIC_OCEAN": [
+        130,
+        940,
+        65,
+        460
+      ],
+      "GULF_OF_ALASKA": [
+        130,
+        490,
+        78,
+        241
+      ],
+      "QUEEN_CHARLOTTE_SOUND": [
+        270,
+        580,
+        135,
+        300
+      ],
+      "STRAITS_OF_JUAN_DE_FUCA": [
+        314,
+        702,
+        157,
+        330
+      ],
+      "WEST_COAST": [
+        280,
+        855,
+        140,
+        435
+      ],
+      "MID_PACIFIC_OCEAN": [
+        410,
+        1280,
+        200,
+        625
+      ],
+      "GULF_OF_SANTA_CATALINA": [
+        354,
+        1010,
+        179,
+        499
+      ],
+      "SOUTH_WEST_PACIFIC_OCEAN": [
+        140,
+        1440,
+        50,
+        710
+      ],
+      "COAST_OF_MEXICO": [
+        680,
+        1370,
+        340,
+        680
+      ],
+      "GULF_OF_CALIFORNIA": [
+        540,
+        1225,
+        270,
+        603
+      ],
+      "GULF_OF_TEHUANTEPEC": [
+        825,
+        1363,
+        425,
+        686
+      ],
+      "SOUTH_PACIFIC_OCEAN": [
+        550,
+        1490,
+        280,
+        740
+      ],
+      "GALAPAGOS": [
+        1020,
+        1520,
+        505,
+        760
+      ],
+      "GULF_OF_GUAYAQUIL": [
+        1130,
+        1470,
+        580,
+        755
+      ],
+      "GULF_OF_PANAMA": [
+        1210,
+        1405,
+        607,
+        697
+      ],
+      "CORONADO_BAY": [
+        1075,
+        1433,
+        536,
+        717
+      ],
+      "GULF_OF_FONSECA": [
+        978,
+        1390,
+        489,
+        690
+      ],
+      "NEW_BRUNSWICK": [
+        1130,
+        650,
+        565,
+        324
+      ],
+      "NEW_BRUNSWICK/nc": [
+        1142,
+        636,
+        571,
+        318
+      ],
+      "NEW_BRUNSWICK/sc": [
+        1140,
+        676,
+        574,
+        338
+      ],
+      "HONDURAS": [
+        1022,
+        1312,
+        511,
+        656
+      ],
+      "HONDURAS/nc": [
+        1000,
+        1305,
+        520,
+        645
+      ],
+      "HONDURAS/sc": [
+        995,
+        1345,
+        498,
+        674
+      ],
+      "NICARAGUA": [
+        1060,
+        1330,
+        530,
+        662
+      ],
+      "NICARAGUA/ec": [
+        1078,
+        1322,
+        540,
+        661
+      ],
+      "NICARAGUA/wc": [
+        1020,
+        1360,
+        510,
+        681
+      ],
+      "COSTA_RICA": [
+        1097,
+        1382,
+        545,
+        691
+      ],
+      "COSTA_RICA/nc": [
+        1100,
+        1368,
+        549,
+        682
+      ],
+      "COSTA_RICA/sc": [
+        1100,
+        1395,
+        531,
+        697
+      ],
+      "GUATEMALA": [
+        945,
+        1298,
+        470,
+        650
+      ],
+      "GUATEMALA/sc": [
+        926,
+        1350,
+        463,
+        675
+      ],
+      "GUATEMALA/ec": [
+        965,
+        1298,
+        484,
+        645
+      ]
+    },
+    "initial_control": {
+      "ANCHORAGE": "BRITISH_COLUMBIA",
+      "YUKON": "BRITISH_COLUMBIA",
+      "CALGARY": "BRITISH_COLUMBIA",
+      "NORTHERN_BC": "BRITISH_COLUMBIA",
+      "VANCOUVER": "BRITISH_COLUMBIA",
+      "ABITIBI": "QUEBEC",
+      "UNGAVA": "QUEBEC",
+      "COTE_NORD": "QUEBEC",
+      "QUEBEC": "QUEBEC",
+      "MONTREAL": "QUEBEC",
+      "BEAUCE": "QUEBEC",
+      "GASPESIE": "QUEBEC",
+      "SAN_FRANCISCO": "CALIFORNIA",
+      "LOS_ANGELES": "CALIFORNIA",
+      "SAN_DIEGO": "CALIFORNIA",
+      "DALLAS": "TEXAS",
+      "HOUSTON": "TEXAS",
+      "SAN_ANTONIO": "TEXAS",
+      "WEST_TEXAS": "TEXAS",
+      "MINNEAPOLIS": "HEARTLAND",
+      "IOWA": "HEARTLAND",
+      "INDIANA": "HEARTLAND",
+      "CHICAGO": "HEARTLAND",
+      "MILWAUKEE": "HEARTLAND",
+      "WEST_PENNSYLVANIA": "NEW_YORK",
+      "NEW_YORK_STATE": "NEW_YORK",
+      "NEW_YORK_CITY": "NEW_YORK",
+      "NEW_JERSEY": "NEW_YORK",
+      "PHILADELPHIA": "NEW_YORK",
+      "FLORIDA_PANHANDLE": "FLORIDA",
+      "JACKSONVILLE": "FLORIDA",
+      "MIAMI": "FLORIDA",
+      "TAMPA": "FLORIDA",
+      "HAVANA": "CUBA",
+      "HOLGUIN": "CUBA",
+      "KINGSTON": "CUBA",
+      "CAMAGUEY": "CUBA",
+      "GUADALAJARA": "MEXICO",
+      "POTOSI": "MEXICO",
+      "VERACRUZ": "MEXICO",
+      "MEXICO": "MEXICO",
+      "GUERRERO": "MEXICO",
+      "OAXACA": "MEXICO",
+      "ANTIOQUIA": "PERU",
+      "GUAJIRA": "PERU",
+      "VICHADA": "PERU",
+      "BOGOTA": "PERU",
+      "LIMA": "PERU",
+      "ECUADOR": "PERU",
+      "CALI": "PERU",
+      "NORTH_WEST_TERRITORIES": null,
+      "NUNAVUT": null,
+      "MANITOBA": null,
+      "SASKATCHEWAN": null,
+      "NORTHERN_ONTARIO": null,
+      "WESTERN_ONTARIO": null,
+      "ONTARIO": null,
+      "LABRADOR": null,
+      "NOVA_SCOTIA": null,
+      "NEWFOUNDLAND": null,
+      "WASHINGTON": null,
+      "OREGON": null,
+      "IDAHO": null,
+      "ARIZONA": null,
+      "UTAH": null,
+      "NEVADA": null,
+      "NEW_MEXICO": null,
+      "COLORADO": null,
+      "WYOMING": null,
+      "MONTANA": null,
+      "OKLAHOMA": null,
+      "KANSAS": null,
+      "NEBRASKA": null,
+      "DAKOTAS": null,
+      "MISSOURI": null,
+      "ARKANSAS": null,
+      "LOUISIANA": null,
+      "LAKE_ONTARIO": null,
+      "UPPER_PENINSULA": null,
+      "MICHIGAN": null,
+      "LAKE_MICHIGAN": null,
+      "LAKE_SUPERIOR": null,
+      "LAKE_HURON": null,
+      "LAKE_ERIE": null,
+      "OHIO": null,
+      "MAINE": null,
+      "VERMONT": null,
+      "MASSACHUSETTS": null,
+      "WASHINGTON_DC": null,
+      "VIRGINIA": null,
+      "WEST_VIRGINIA": null,
+      "KENTUCKY": null,
+      "TENNESSEE": null,
+      "DEEP_SOUTH": null,
+      "GEORGIA": null,
+      "SOUTH_CAROLINA": null,
+      "NORTH_CAROLINA": null,
+      "HAITI": null,
+      "DOMINICAN_REPUBLIC": null,
+      "BAJA_CALIFORNIA": null,
+      "CHIHUAHUA": null,
+      "COAHUILA": null,
+      "NUEVO_LEON": null,
+      "DURANGO": null,
+      "CHIAPAS": null,
+      "TABASCO": null,
+      "YUCATAN": null,
+      "EL_SALVADOR": null,
+      "PANAMA": null,
+      "VENEZUELA": null,
+      "HAWAII": null,
+      "GREENLAND": null,
+      "BERING_SEA": null,
+      "ARCTIC_OCEAN": null,
+      "BEAUFORT_SEA": null,
+      "HUDSON_BAY": null,
+      "BAFFIN_BAY": null,
+      "SEA_OF_LABRADOR": null,
+      "NORTH_ATLANTIC_OCEAN": null,
+      "GULF_OF_ST_LAWRENCE": null,
+      "MASSACHUSETTS_BAY": null,
+      "MID_ATLANTIC_OCEAN": null,
+      "CHESAPEAKE_BAY": null,
+      "CAPE_MAY": null,
+      "SEA_OF_SARGASSO": null,
+      "BERMUDA_TRIANGLE": null,
+      "EAST_COAST": null,
+      "STRAITS_OF_FLORIDA": null,
+      "EAST_CARIBBEAN_SEA": null,
+      "LESSER_ANTILLES": null,
+      "APALACHEE_BAY": null,
+      "GULF_OF_MEXICO": null,
+      "GULF_OF_CAMPECHE": null,
+      "STRAITS_OF_YUCATAN": null,
+      "GULF_OF_HONDURAS": null,
+      "CAYMAN_TRENCH": null,
+      "WEST_CARIBBEAN_SEA": null,
+      "SOUTH_CARIBBEAN_SEA": null,
+      "GULF_OF_MOSQUITOS": null,
+      "NORTH_PACIFIC_OCEAN": null,
+      "GULF_OF_ALASKA": null,
+      "QUEEN_CHARLOTTE_SOUND": null,
+      "STRAITS_OF_JUAN_DE_FUCA": null,
+      "WEST_COAST": null,
+      "MID_PACIFIC_OCEAN": null,
+      "GULF_OF_SANTA_CATALINA": null,
+      "SOUTH_WEST_PACIFIC_OCEAN": null,
+      "COAST_OF_MEXICO": null,
+      "GULF_OF_CALIFORNIA": null,
+      "GULF_OF_TEHUANTEPEC": null,
+      "SOUTH_PACIFIC_OCEAN": null,
+      "GALAPAGOS": null,
+      "GULF_OF_GUAYAQUIL": null,
+      "GULF_OF_PANAMA": null,
+      "CORONADO_BAY": null,
+      "GULF_OF_FONSECA": null,
+      "NEW_BRUNSWICK": null,
+      "HONDURAS": null,
+      "NICARAGUA": null,
+      "COSTA_RICA": null,
+      "GUATEMALA": null
+    },
+    "source_ids": {
+      "anchorage": 1,
+      "yukon": 2,
+      "calgary": 3,
+      "northern_bc": 4,
+      "vancouver": 5,
+      "abitibi": 6,
+      "ungava": 7,
+      "cote_nord": 8,
+      "quebec": 9,
+      "montreal": 10,
+      "beauce": 11,
+      "gaspesie": 12,
+      "san_francisco": 13,
+      "los_angeles": 14,
+      "san_diego": 15,
+      "dallas": 16,
+      "houston": 17,
+      "san_antonio": 18,
+      "west_texas": 19,
+      "minneapolis": 20,
+      "iowa": 21,
+      "indiana": 22,
+      "chicago": 23,
+      "milwaukee": 24,
+      "milwaukee/nc": 25,
+      "milwaukee/ec": 26,
+      "west_pennsylvania": 27,
+      "new_york_state": 28,
+      "new_york_city": 29,
+      "new_jersey": 30,
+      "philadelphia": 31,
+      "florida_panhandle": 32,
+      "jacksonville": 33,
+      "miami": 34,
+      "tampa": 35,
+      "havana": 36,
+      "holguin": 37,
+      "kingston": 38,
+      "camaguey": 39,
+      "camaguey/nc": 40,
+      "camaguey/sc": 41,
+      "guadalajara": 42,
+      "potosi": 43,
+      "veracruz": 44,
+      "mexico": 45,
+      "guerrero": 46,
+      "oaxaca": 47,
+      "antioquia": 48,
+      "guajira": 49,
+      "vichada": 50,
+      "bogota": 51,
+      "lima": 52,
+      "ecuador": 53,
+      "cali": 54,
+      "cali/nc": 55,
+      "cali/sc": 56,
+      "north_west_territories": 57,
+      "nunavut": 58,
+      "manitoba": 59,
+      "saskatchewan": 60,
+      "northern_ontario": 61,
+      "western_ontario": 62,
+      "ontario": 63,
+      "labrador": 64,
+      "nova_scotia": 65,
+      "newfoundland": 66,
+      "washington": 67,
+      "oregon": 68,
+      "idaho": 69,
+      "arizona": 70,
+      "utah": 71,
+      "nevada": 72,
+      "new_mexico": 73,
+      "colorado": 74,
+      "wyoming": 75,
+      "montana": 76,
+      "oklahoma": 77,
+      "kansas": 78,
+      "nebraska": 79,
+      "dakotas": 80,
+      "missouri": 81,
+      "arkansas": 82,
+      "louisiana": 83,
+      "lake_ontario": 84,
+      "upper_peninsula": 85,
+      "michigan": 86,
+      "lake_michigan": 87,
+      "lake_superior": 88,
+      "lake_huron": 89,
+      "lake_erie": 90,
+      "ohio": 91,
+      "maine": 92,
+      "vermont": 93,
+      "massachusetts": 94,
+      "washington_dc": 95,
+      "virginia": 96,
+      "west_virginia": 97,
+      "kentucky": 98,
+      "tennessee": 99,
+      "deep_south": 100,
+      "georgia": 101,
+      "south_carolina": 102,
+      "north_carolina": 103,
+      "haiti": 104,
+      "dominican_republic": 105,
+      "baja_california": 106,
+      "chihuahua": 107,
+      "coahuila": 108,
+      "nuevo_leon": 109,
+      "durango": 110,
+      "chiapas": 111,
+      "tabasco": 112,
+      "yucatan": 113,
+      "el_salvador": 114,
+      "panama": 115,
+      "venezuela": 116,
+      "hawaii": 117,
+      "greenland": 118,
+      "bering_sea": 119,
+      "arctic_ocean": 120,
+      "beaufort_sea": 121,
+      "hudson_bay": 122,
+      "baffin_bay": 123,
+      "sea_of_labrador": 124,
+      "north_atlantic_ocean": 125,
+      "gulf_of_st_lawrence": 126,
+      "massachusetts_bay": 127,
+      "mid_atlantic_ocean": 128,
+      "chesapeake_bay": 129,
+      "cape_may": 130,
+      "sea_of_sargasso": 131,
+      "bermuda_triangle": 132,
+      "east_coast": 133,
+      "straits_of_florida": 134,
+      "east_caribbean_sea": 135,
+      "lesser_antilles": 136,
+      "apalachee_bay": 137,
+      "gulf_of_mexico": 138,
+      "gulf_of_campeche": 139,
+      "straits_of_yucatan": 140,
+      "gulf_of_honduras": 141,
+      "cayman_trench": 142,
+      "west_caribbean_sea": 143,
+      "south_caribbean_sea": 144,
+      "gulf_of_mosquitos": 145,
+      "north_pacific_ocean": 146,
+      "gulf_of_alaska": 147,
+      "queen_charlotte_sound": 148,
+      "straits_of_juan_de_fuca": 149,
+      "west_coast": 150,
+      "mid_pacific_ocean": 151,
+      "gulf_of_santa_catalina": 152,
+      "south_west_pacific_ocean": 153,
+      "coast_of_mexico": 154,
+      "gulf_of_california": 155,
+      "gulf_of_tehuantepec": 156,
+      "south_pacific_ocean": 157,
+      "galapagos": 158,
+      "gulf_of_guayaquil": 159,
+      "gulf_of_panama": 160,
+      "coronado_bay": 161,
+      "gulf_of_fonseca": 162,
+      "new_brunswick": 163,
+      "new_brunswick/nc": 164,
+      "new_brunswick/sc": 165,
+      "honduras": 166,
+      "honduras/nc": 167,
+      "honduras/sc": 168,
+      "nicaragua": 169,
+      "nicaragua/ec": 170,
+      "nicaragua/wc": 171,
+      "costa_rica": 172,
+      "costa_rica/nc": 173,
+      "costa_rica/sc": 174,
+      "guatemala": 175,
+      "guatemala/sc": 176,
+      "guatemala/ec": 177
+    },
+    "decorations": [],
+    "raw_territories": 177,
+    "raw_borders": 493,
+    "country_colors": {
+      "neutral": [
+        226,
+        198,
+        158
+      ],
+      "BRITISH_COLUMBIA": [
+        234,
+        234,
+        175
+      ],
+      "CALIFORNIA": [
+        196,
+        143,
+        133
+      ],
+      "FLORIDA": [
+        206,
+        153,
+        103
+      ],
+      "HEARTLAND": [
+        64,
+        108,
+        128
+      ],
+      "MEXICO": [
+        164,
+        196,
+        153
+      ],
+      "NEW_YORK": [
+        168,
+        126,
+        159
+      ],
+      "PERU": [
+        239,
+        196,
+        228
+      ],
+      "QUEBEC": [
+        114,
+        146,
+        103
+      ],
+      "TEXAS": [
+        132,
+        130,
+        132
+      ],
+      "CUBA": [
+        121,
+        175,
+        198
+      ]
+    },
+    "map_size": [
+      1400,
+      1600
+    ],
+    "small_map_size": [
+      700,
+      800
+    ]
+  },
+  "provenance": {
+    "repository": "https://github.com/kestasjk/webDiplomacy",
+    "revision": "25fdcc7068510cef7e0a1ed4f3c9baaf9c86ba58",
+    "directory": "variants/Empire4",
+    "variant_version": "1.7",
+    "license": "AGPL-3.0-or-later",
+    "sha256": {
+      "upstream/classes/adjudicatorPreGame.php": "5421cfe666a5fbd8d2c5026ef97c951c5262f4d52d0e18f850afaf52c547cc76",
+      "upstream/classes/drawMap.php": "f3bc9e7e62ba0791f7ac12c1dd4208d622ac82d54a4edd171c537bd1ddc709c4",
+      "upstream/install.php": "59130d5bc4acd131aa480d8dde98ad850e927e116572a3e00130a0b4f2fee592",
+      "upstream/resources/darkMode/style.css": "5b91be222c17be4ba5aef49a146d056ad6e211585a1d3d5436e0947a05034edc",
+      "upstream/resources/map.png": "633f9b517d0a9297f6a06d1b15ee50802d6cb66843b4c89331e95a98f8ab7bb7",
+      "upstream/resources/mapNames.png": "7b9ec4b11a4138b95b79a95d6cf5974f312c0d5d70c902b0c7f7d27d5fd2bf33",
+      "upstream/resources/smallmap.png": "3dda493866bb7bc663dc93e13655c33ebd01767de703eb68d4b013b3732881d5",
+      "upstream/resources/smallmapNames.png": "550fe7b63520a98c1bbb0375f5c935cc428d1eb23f6b46e1ccf2ae6239d5ec64",
+      "upstream/resources/style.css": "6f80627754ec3a67721c8e5e0ef955efd371033aaeb04e34c1d3323b71b40b95",
+      "upstream/resources/style_old.css": "d55b2c6541bd517d14b84203718f1ebe71ce03eeeb2d3ebae59e72d884ea64a0",
+      "upstream/rules.html": "7873a3f18bf041cd2567bde39d1eafac2f1ee6fd4add56daa1165e5a9bb4bba4",
+      "upstream/variant.php": "e4a32ececba1662868a44d136e42531c85ea820feca3bb6c66e3e8264bdc488d",
+      "AGPL-3.0.txt": "63aa2618c653c6130e18a8d83eaad7477cbe1a884b528926c2c1fab8802f08ef",
+      "upstream-engine-install.php": "6d6b7a520100607af4edfc18c738ab626e2cb7c0ff073114f428bc27f81f4fbe"
+    },
+    "code_version": "1.7.3",
+    "author": "Vincent Mous",
+    "adapter": "Carey Jensen / Oliver Auth"
+  }
+}

@@ -9,7 +9,8 @@ def order_snapshot(order):
     unit = order.unit
     return {
         "id": order.pk, "saved_unit_id": order.unit_id,
-        "player_id": unit.owner_id, "country": unit.owner.country,
+        "player_id": unit.owner_id, "country": unit.owner.country if unit.owner_id else None,
+        "transform_to": order.transform_to,
         "unit_type": unit.unit_type, "order_type": order.order_type,
         "origin": code(order.origin_province), "origin_coast_code": code(order.origin_coast),
         "target_code": code(order.target_province), "saved_target_coast": code(order.target_coast),

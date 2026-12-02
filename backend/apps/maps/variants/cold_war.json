@@ -1,0 +1,3103 @@
+{
+  "map": {
+    "key": "cold_war",
+    "name": "Cold War",
+    "countries": [
+      [
+        "USSR",
+        "USSR"
+      ],
+      [
+        "NATO",
+        "NATO"
+      ]
+    ],
+    "provinces": [
+      [
+        "WEST_PACIFIC",
+        "West Pacific",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EAST_PACIFIC",
+        "East Pacific",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BERING_SEA",
+        "Bering Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "JAPAN",
+        "Japan",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PHILIPPINES",
+        "Philippines",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "INDONESIA",
+        "Indonesia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ALASKA",
+        "Alaska",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "KAMCHATKA",
+        "Kamchatka",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "WEST_CANADA",
+        "West Canada",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VLADIVOSTOK",
+        "Vladivostok",
+        "coastal",
+        true,
+        "USSR"
+      ],
+      [
+        "MANCHURIA",
+        "Manchuria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SEOUL",
+        "Seoul",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SHANGHAI",
+        "Shanghai",
+        "coastal",
+        true,
+        "USSR"
+      ],
+      [
+        "NORTH_VIETNAM",
+        "North Vietnam",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SOUTH_EAST_ASIA",
+        "South East Asia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BANGLADESH",
+        "Bangladesh",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "INDIA",
+        "India",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SIBERIA",
+        "Siberia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "URALS",
+        "Urals",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MONGOLIA",
+        "Mongolia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "YELLOW_SEA",
+        "Yellow Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SOUTH_CHINA_SEA",
+        "South China Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BAY_OF_BENGAL",
+        "Bay of Bengal",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "INDIAN_OCEAN",
+        "Indian Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "Arctic Ocean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GREENLAND",
+        "Greenland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NORWEGIAN_SEA",
+        "Norwegian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "WEST_CHINA",
+        "West China",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "LOS_ANGELES",
+        "Los Angeles",
+        "coastal",
+        true,
+        "NATO"
+      ],
+      [
+        "MIDWEST",
+        "Midwest",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SOUTHWEST",
+        "Southwest",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "FLORIDA",
+        "Florida",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TORONTO",
+        "Toronto",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NEW_YORK",
+        "New York",
+        "coastal",
+        true,
+        "NATO"
+      ],
+      [
+        "QUEBEC",
+        "Quebec",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MEXICO",
+        "Mexico",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "WEST_ATLANTIC",
+        "West Atlantic",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EAST_ATLANTIC",
+        "East Atlantic",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "PANAMA",
+        "Panama",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BRAZIL",
+        "Brazil",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SPAIN",
+        "Spain",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "EAST_AFRICA",
+        "East Africa",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "EGYPT",
+        "Egypt",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PARIS",
+        "Paris",
+        "coastal",
+        true,
+        "NATO"
+      ],
+      [
+        "LONDON",
+        "London",
+        "coastal",
+        true,
+        "NATO"
+      ],
+      [
+        "NORTH_AFRICA",
+        "North Africa",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "COLOMBIA",
+        "Colombia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "LIBYA",
+        "Libya",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "TUNIS",
+        "Tunis",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ITALY",
+        "Italy",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ARABIA",
+        "Arabia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "PAKISTAN",
+        "Pakistan",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "AFGHANISTAN",
+        "Afghanistan",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "IRAN",
+        "Iran",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CAUCASUS",
+        "Caucasus",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MOSCOW",
+        "Moscow",
+        "inland",
+        true,
+        "USSR"
+      ],
+      [
+        "LENINGRAD",
+        "Leningrad",
+        "coastal",
+        true,
+        "USSR"
+      ],
+      [
+        "SWEDEN",
+        "Sweden",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NORWAY",
+        "Norway",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "UKRAINE",
+        "Ukraine",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "YUGOSLAVIA",
+        "Yugoslavia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "GREECE",
+        "Greece",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ALBANIA",
+        "Albania",
+        "coastal",
+        true,
+        "USSR"
+      ],
+      [
+        "IRAQ",
+        "Iraq",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ISTANBUL",
+        "Istanbul",
+        "coastal",
+        true,
+        "NATO"
+      ],
+      [
+        "ARMENIA",
+        "Armenia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "LEVANT",
+        "Levant",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "EAST_GERMANY",
+        "East Germany",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "WEST_GERMANY",
+        "West Germany",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "DENMARK",
+        "Denmark",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VENEZUELA",
+        "Venezuela",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CENTRAL_AMERICA",
+        "Central America",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "HAVANA",
+        "Havana",
+        "coastal",
+        true,
+        "USSR"
+      ],
+      [
+        "SAIGON",
+        "Saigon",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "Gulf of Mexico",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "Caribbean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ARABIAN_SEA",
+        "Arabian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "RED_SEA",
+        "Red Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BLACK_SEA",
+        "Black Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "East Mediterranean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BALTIC_SEA",
+        "Baltic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "NORTH_SEA",
+        "North Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "IONIAN_SEA",
+        "Ionian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "WEST_MEDITERRANEAN",
+        "West Mediterranean",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "FINLAND",
+        "Finland",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "NORTH_KOREA",
+        "North Korea",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "HUDSON_BAY",
+        "Hudson Bay",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SEA_OF_JAPAN",
+        "Sea of Japan",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "Gulf of Alaska",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "AUSTRALIA",
+        "Australia",
+        "coastal",
+        true,
+        "NATO"
+      ]
+    ],
+    "coasts": [
+      [
+        "CENTRAL_AMERICA",
+        "wc"
+      ],
+      [
+        "CENTRAL_AMERICA",
+        "ec"
+      ],
+      [
+        "MEXICO",
+        "wc"
+      ],
+      [
+        "MEXICO",
+        "ec"
+      ],
+      [
+        "WEST_CANADA",
+        "wc"
+      ],
+      [
+        "WEST_CANADA",
+        "nc"
+      ],
+      [
+        "PARIS",
+        "nc"
+      ],
+      [
+        "PARIS",
+        "sc"
+      ],
+      [
+        "LENINGRAD",
+        "nc"
+      ],
+      [
+        "LENINGRAD",
+        "sc"
+      ],
+      [
+        "NORTH_KOREA",
+        "ec"
+      ],
+      [
+        "NORTH_KOREA",
+        "wc"
+      ],
+      [
+        "COLOMBIA",
+        "nc"
+      ],
+      [
+        "COLOMBIA",
+        "wc"
+      ]
+    ],
+    "edges": [
+      [
+        "AFGHANISTAN",
+        "IRAN",
+        "A"
+      ],
+      [
+        "AFGHANISTAN",
+        "PAKISTAN",
+        "A"
+      ],
+      [
+        "AFGHANISTAN",
+        "URALS",
+        "A"
+      ],
+      [
+        "ALASKA",
+        "ARCTIC_OCEAN",
+        "F"
+      ],
+      [
+        "ALASKA",
+        "BERING_SEA",
+        "F"
+      ],
+      [
+        "ALASKA",
+        "GULF_OF_ALASKA",
+        "F"
+      ],
+      [
+        "ALASKA",
+        "WEST_CANADA",
+        "A"
+      ],
+      [
+        "ALASKA",
+        "WEST_CANADA/nc",
+        "F"
+      ],
+      [
+        "ALASKA",
+        "WEST_CANADA/wc",
+        "F"
+      ],
+      [
+        "ALBANIA",
+        "GREECE",
+        "AF"
+      ],
+      [
+        "ALBANIA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "ALBANIA",
+        "YUGOSLAVIA",
+        "AF"
+      ],
+      [
+        "ARABIA",
+        "ARABIAN_SEA",
+        "F"
+      ],
+      [
+        "ARABIA",
+        "EGYPT",
+        "AF"
+      ],
+      [
+        "ARABIA",
+        "IRAQ",
+        "AF"
+      ],
+      [
+        "ARABIA",
+        "LEVANT",
+        "A"
+      ],
+      [
+        "ARABIA",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "INDIA",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "INDIAN_OCEAN",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "IRAN",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "IRAQ",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "PAKISTAN",
+        "F"
+      ],
+      [
+        "ARABIAN_SEA",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "BERING_SEA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "GREENLAND",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "HUDSON_BAY",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "KAMCHATKA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "SIBERIA",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "URALS",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "ARCTIC_OCEAN",
+        "WEST_CANADA/nc",
+        "F"
+      ],
+      [
+        "ARMENIA",
+        "BLACK_SEA",
+        "F"
+      ],
+      [
+        "ARMENIA",
+        "CAUCASUS",
+        "AF"
+      ],
+      [
+        "ARMENIA",
+        "IRAN",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "IRAQ",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "ISTANBUL",
+        "AF"
+      ],
+      [
+        "ARMENIA",
+        "LEVANT",
+        "A"
+      ],
+      [
+        "AUSTRALIA",
+        "INDIAN_OCEAN",
+        "F"
+      ],
+      [
+        "AUSTRALIA",
+        "INDONESIA",
+        "AF"
+      ],
+      [
+        "AUSTRALIA",
+        "WEST_PACIFIC",
+        "F"
+      ],
+      [
+        "BALTIC_SEA",
+        "DENMARK",
+        "F"
+      ],
+      [
+        "BALTIC_SEA",
+        "EAST_GERMANY",
+        "F"
+      ],
+      [
+        "BALTIC_SEA",
+        "FINLAND",
+        "F"
+      ],
+      [
+        "BALTIC_SEA",
+        "LENINGRAD/sc",
+        "F"
+      ],
+      [
+        "BALTIC_SEA",
+        "SWEDEN",
+        "F"
+      ],
+      [
+        "BANGLADESH",
+        "BAY_OF_BENGAL",
+        "F"
+      ],
+      [
+        "BANGLADESH",
+        "INDIA",
+        "AF"
+      ],
+      [
+        "BANGLADESH",
+        "SHANGHAI",
+        "A"
+      ],
+      [
+        "BANGLADESH",
+        "SOUTH_EAST_ASIA",
+        "AF"
+      ],
+      [
+        "BANGLADESH",
+        "WEST_CHINA",
+        "A"
+      ],
+      [
+        "BAY_OF_BENGAL",
+        "INDIA",
+        "F"
+      ],
+      [
+        "BAY_OF_BENGAL",
+        "INDIAN_OCEAN",
+        "F"
+      ],
+      [
+        "BAY_OF_BENGAL",
+        "INDONESIA",
+        "F"
+      ],
+      [
+        "BAY_OF_BENGAL",
+        "SOUTH_CHINA_SEA",
+        "F"
+      ],
+      [
+        "BAY_OF_BENGAL",
+        "SOUTH_EAST_ASIA",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "EAST_PACIFIC",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "GULF_OF_ALASKA",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "JAPAN",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "KAMCHATKA",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "SEA_OF_JAPAN",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "VLADIVOSTOK",
+        "F"
+      ],
+      [
+        "BERING_SEA",
+        "WEST_PACIFIC",
+        "F"
+      ],
+      [
+        "BLACK_SEA",
+        "CAUCASUS",
+        "F"
+      ],
+      [
+        "BLACK_SEA",
+        "ISTANBUL",
+        "F"
+      ],
+      [
+        "BLACK_SEA",
+        "UKRAINE",
+        "F"
+      ],
+      [
+        "BRAZIL",
+        "COLOMBIA",
+        "A"
+      ],
+      [
+        "BRAZIL",
+        "VENEZUELA",
+        "AF"
+      ],
+      [
+        "BRAZIL",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "CENTRAL_AMERICA/ec",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "COLOMBIA/nc",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "FLORIDA",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "GULF_OF_MEXICO",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "HAVANA",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "MEXICO/ec",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "VENEZUELA",
+        "F"
+      ],
+      [
+        "CARIBBEAN_SEA",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "CAUCASUS",
+        "IRAN",
+        "A"
+      ],
+      [
+        "CAUCASUS",
+        "MOSCOW",
+        "A"
+      ],
+      [
+        "CAUCASUS",
+        "UKRAINE",
+        "AF"
+      ],
+      [
+        "CAUCASUS",
+        "URALS",
+        "A"
+      ],
+      [
+        "CENTRAL_AMERICA",
+        "MEXICO",
+        "A"
+      ],
+      [
+        "CENTRAL_AMERICA",
+        "PANAMA",
+        "A"
+      ],
+      [
+        "CENTRAL_AMERICA/ec",
+        "MEXICO/ec",
+        "F"
+      ],
+      [
+        "CENTRAL_AMERICA/ec",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "CENTRAL_AMERICA/wc",
+        "EAST_PACIFIC",
+        "F"
+      ],
+      [
+        "CENTRAL_AMERICA/wc",
+        "MEXICO/wc",
+        "F"
+      ],
+      [
+        "CENTRAL_AMERICA/wc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "COLOMBIA",
+        "PANAMA",
+        "A"
+      ],
+      [
+        "COLOMBIA",
+        "VENEZUELA",
+        "A"
+      ],
+      [
+        "COLOMBIA/nc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "COLOMBIA/nc",
+        "VENEZUELA",
+        "F"
+      ],
+      [
+        "COLOMBIA/wc",
+        "EAST_PACIFIC",
+        "F"
+      ],
+      [
+        "COLOMBIA/wc",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "DENMARK",
+        "EAST_GERMANY",
+        "AF"
+      ],
+      [
+        "DENMARK",
+        "NORTH_SEA",
+        "F"
+      ],
+      [
+        "DENMARK",
+        "SWEDEN",
+        "AF"
+      ],
+      [
+        "DENMARK",
+        "WEST_GERMANY",
+        "AF"
+      ],
+      [
+        "EAST_AFRICA",
+        "EGYPT",
+        "AF"
+      ],
+      [
+        "EAST_AFRICA",
+        "INDIAN_OCEAN",
+        "F"
+      ],
+      [
+        "EAST_AFRICA",
+        "LIBYA",
+        "A"
+      ],
+      [
+        "EAST_AFRICA",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "LONDON",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "NORTH_AFRICA",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "NORTH_SEA",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "PARIS/nc",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "SPAIN",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "EAST_ATLANTIC",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "EAST_GERMANY",
+        "LENINGRAD",
+        "A"
+      ],
+      [
+        "EAST_GERMANY",
+        "LENINGRAD/sc",
+        "F"
+      ],
+      [
+        "EAST_GERMANY",
+        "MOSCOW",
+        "A"
+      ],
+      [
+        "EAST_GERMANY",
+        "UKRAINE",
+        "A"
+      ],
+      [
+        "EAST_GERMANY",
+        "WEST_GERMANY",
+        "A"
+      ],
+      [
+        "EAST_GERMANY",
+        "YUGOSLAVIA",
+        "A"
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "EGYPT",
+        "F"
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "GREECE",
+        "F"
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "ISTANBUL",
+        "F"
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "LEVANT",
+        "F"
+      ],
+      [
+        "EAST_MEDITERRANEAN",
+        "LIBYA",
+        "F"
+      ],
+      [
+        "EAST_PACIFIC",
+        "GULF_OF_ALASKA",
+        "F"
+      ],
+      [
+        "EAST_PACIFIC",
+        "LOS_ANGELES",
+        "F"
+      ],
+      [
+        "EAST_PACIFIC",
+        "MEXICO/wc",
+        "F"
+      ],
+      [
+        "EAST_PACIFIC",
+        "PANAMA",
+        "F"
+      ],
+      [
+        "EAST_PACIFIC",
+        "WEST_PACIFIC",
+        "F"
+      ],
+      [
+        "EGYPT",
+        "LEVANT",
+        "AF"
+      ],
+      [
+        "EGYPT",
+        "LIBYA",
+        "AF"
+      ],
+      [
+        "EGYPT",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "FINLAND",
+        "LENINGRAD",
+        "A"
+      ],
+      [
+        "FINLAND",
+        "LENINGRAD/sc",
+        "F"
+      ],
+      [
+        "FINLAND",
+        "NORWAY",
+        "A"
+      ],
+      [
+        "FINLAND",
+        "SWEDEN",
+        "AF"
+      ],
+      [
+        "FLORIDA",
+        "GULF_OF_MEXICO",
+        "F"
+      ],
+      [
+        "FLORIDA",
+        "MIDWEST",
+        "A"
+      ],
+      [
+        "FLORIDA",
+        "NEW_YORK",
+        "AF"
+      ],
+      [
+        "FLORIDA",
+        "SOUTHWEST",
+        "AF"
+      ],
+      [
+        "FLORIDA",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "GREECE",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "GREECE",
+        "ISTANBUL",
+        "AF"
+      ],
+      [
+        "GREECE",
+        "UKRAINE",
+        "A"
+      ],
+      [
+        "GREECE",
+        "YUGOSLAVIA",
+        "A"
+      ],
+      [
+        "GREENLAND",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "GREENLAND",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "LOS_ANGELES",
+        "F"
+      ],
+      [
+        "GULF_OF_ALASKA",
+        "WEST_CANADA/wc",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "HAVANA",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "MEXICO/ec",
+        "F"
+      ],
+      [
+        "GULF_OF_MEXICO",
+        "SOUTHWEST",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "QUEBEC",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "TORONTO",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "HUDSON_BAY",
+        "WEST_CANADA/nc",
+        "F"
+      ],
+      [
+        "INDIA",
+        "INDIAN_OCEAN",
+        "F"
+      ],
+      [
+        "INDIA",
+        "PAKISTAN",
+        "AF"
+      ],
+      [
+        "INDIAN_OCEAN",
+        "INDONESIA",
+        "F"
+      ],
+      [
+        "INDIAN_OCEAN",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "INDONESIA",
+        "PHILIPPINES",
+        "AF"
+      ],
+      [
+        "INDONESIA",
+        "SOUTH_CHINA_SEA",
+        "F"
+      ],
+      [
+        "INDONESIA",
+        "WEST_PACIFIC",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "ITALY",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "LIBYA",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "TUNIS",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "YUGOSLAVIA",
+        "F"
+      ],
+      [
+        "IRAN",
+        "IRAQ",
+        "AF"
+      ],
+      [
+        "IRAN",
+        "PAKISTAN",
+        "AF"
+      ],
+      [
+        "IRAN",
+        "URALS",
+        "A"
+      ],
+      [
+        "IRAQ",
+        "LEVANT",
+        "A"
+      ],
+      [
+        "ISTANBUL",
+        "LEVANT",
+        "AF"
+      ],
+      [
+        "ISTANBUL",
+        "UKRAINE",
+        "AF"
+      ],
+      [
+        "ITALY",
+        "PARIS",
+        "A"
+      ],
+      [
+        "ITALY",
+        "PARIS/sc",
+        "F"
+      ],
+      [
+        "ITALY",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "ITALY",
+        "YUGOSLAVIA",
+        "AF"
+      ],
+      [
+        "JAPAN",
+        "SEA_OF_JAPAN",
+        "F"
+      ],
+      [
+        "JAPAN",
+        "WEST_PACIFIC",
+        "F"
+      ],
+      [
+        "JAPAN",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "KAMCHATKA",
+        "SIBERIA",
+        "AF"
+      ],
+      [
+        "KAMCHATKA",
+        "VLADIVOSTOK",
+        "AF"
+      ],
+      [
+        "LENINGRAD",
+        "MOSCOW",
+        "A"
+      ],
+      [
+        "LENINGRAD",
+        "NORWAY",
+        "A"
+      ],
+      [
+        "LENINGRAD",
+        "URALS",
+        "A"
+      ],
+      [
+        "LENINGRAD/nc",
+        "NORWAY",
+        "F"
+      ],
+      [
+        "LENINGRAD/nc",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "LENINGRAD/nc",
+        "URALS",
+        "F"
+      ],
+      [
+        "LIBYA",
+        "NORTH_AFRICA",
+        "A"
+      ],
+      [
+        "LIBYA",
+        "TUNIS",
+        "AF"
+      ],
+      [
+        "LONDON",
+        "NORTH_SEA",
+        "F"
+      ],
+      [
+        "LONDON",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "LOS_ANGELES",
+        "MEXICO",
+        "A"
+      ],
+      [
+        "LOS_ANGELES",
+        "MEXICO/wc",
+        "F"
+      ],
+      [
+        "LOS_ANGELES",
+        "MIDWEST",
+        "A"
+      ],
+      [
+        "LOS_ANGELES",
+        "SOUTHWEST",
+        "A"
+      ],
+      [
+        "LOS_ANGELES",
+        "WEST_CANADA",
+        "A"
+      ],
+      [
+        "LOS_ANGELES",
+        "WEST_CANADA/wc",
+        "F"
+      ],
+      [
+        "MANCHURIA",
+        "MONGOLIA",
+        "A"
+      ],
+      [
+        "MANCHURIA",
+        "NORTH_KOREA",
+        "A"
+      ],
+      [
+        "MANCHURIA",
+        "NORTH_KOREA/wc",
+        "F"
+      ],
+      [
+        "MANCHURIA",
+        "SHANGHAI",
+        "AF"
+      ],
+      [
+        "MANCHURIA",
+        "SIBERIA",
+        "A"
+      ],
+      [
+        "MANCHURIA",
+        "VLADIVOSTOK",
+        "A"
+      ],
+      [
+        "MANCHURIA",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "MEXICO",
+        "SOUTHWEST",
+        "A"
+      ],
+      [
+        "MEXICO/ec",
+        "SOUTHWEST",
+        "F"
+      ],
+      [
+        "MIDWEST",
+        "NEW_YORK",
+        "A"
+      ],
+      [
+        "MIDWEST",
+        "SOUTHWEST",
+        "A"
+      ],
+      [
+        "MIDWEST",
+        "TORONTO",
+        "A"
+      ],
+      [
+        "MIDWEST",
+        "WEST_CANADA",
+        "A"
+      ],
+      [
+        "MONGOLIA",
+        "SHANGHAI",
+        "A"
+      ],
+      [
+        "MONGOLIA",
+        "SIBERIA",
+        "A"
+      ],
+      [
+        "MONGOLIA",
+        "WEST_CHINA",
+        "A"
+      ],
+      [
+        "MOSCOW",
+        "UKRAINE",
+        "A"
+      ],
+      [
+        "MOSCOW",
+        "URALS",
+        "A"
+      ],
+      [
+        "NEW_YORK",
+        "QUEBEC",
+        "AF"
+      ],
+      [
+        "NEW_YORK",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "NORTH_AFRICA",
+        "TUNIS",
+        "AF"
+      ],
+      [
+        "NORTH_AFRICA",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "NORTH_KOREA",
+        "SEOUL",
+        "A"
+      ],
+      [
+        "NORTH_KOREA",
+        "VLADIVOSTOK",
+        "A"
+      ],
+      [
+        "NORTH_KOREA/ec",
+        "SEA_OF_JAPAN",
+        "F"
+      ],
+      [
+        "NORTH_KOREA/ec",
+        "SEOUL",
+        "F"
+      ],
+      [
+        "NORTH_KOREA/ec",
+        "VLADIVOSTOK",
+        "F"
+      ],
+      [
+        "NORTH_KOREA/wc",
+        "SEOUL",
+        "F"
+      ],
+      [
+        "NORTH_KOREA/wc",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "NORTH_SEA",
+        "NORWAY",
+        "F"
+      ],
+      [
+        "NORTH_SEA",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "NORTH_SEA",
+        "PARIS/nc",
+        "F"
+      ],
+      [
+        "NORTH_SEA",
+        "SWEDEN",
+        "F"
+      ],
+      [
+        "NORTH_SEA",
+        "WEST_GERMANY",
+        "F"
+      ],
+      [
+        "NORTH_VIETNAM",
+        "SAIGON",
+        "AF"
+      ],
+      [
+        "NORTH_VIETNAM",
+        "SHANGHAI",
+        "AF"
+      ],
+      [
+        "NORTH_VIETNAM",
+        "SOUTH_CHINA_SEA",
+        "F"
+      ],
+      [
+        "NORTH_VIETNAM",
+        "SOUTH_EAST_ASIA",
+        "A"
+      ],
+      [
+        "NORWAY",
+        "NORWEGIAN_SEA",
+        "F"
+      ],
+      [
+        "NORWAY",
+        "SWEDEN",
+        "AF"
+      ],
+      [
+        "NORWEGIAN_SEA",
+        "URALS",
+        "F"
+      ],
+      [
+        "NORWEGIAN_SEA",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "PAKISTAN",
+        "URALS",
+        "A"
+      ],
+      [
+        "PAKISTAN",
+        "WEST_CHINA",
+        "A"
+      ],
+      [
+        "PARIS",
+        "SPAIN",
+        "A"
+      ],
+      [
+        "PARIS",
+        "WEST_GERMANY",
+        "A"
+      ],
+      [
+        "PARIS/nc",
+        "SPAIN",
+        "F"
+      ],
+      [
+        "PARIS/nc",
+        "WEST_GERMANY",
+        "F"
+      ],
+      [
+        "PARIS/sc",
+        "SPAIN",
+        "F"
+      ],
+      [
+        "PARIS/sc",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "PHILIPPINES",
+        "SOUTH_CHINA_SEA",
+        "F"
+      ],
+      [
+        "PHILIPPINES",
+        "WEST_PACIFIC",
+        "F"
+      ],
+      [
+        "PHILIPPINES",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "QUEBEC",
+        "TORONTO",
+        "AF"
+      ],
+      [
+        "QUEBEC",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "SAIGON",
+        "SOUTH_CHINA_SEA",
+        "F"
+      ],
+      [
+        "SAIGON",
+        "SOUTH_EAST_ASIA",
+        "AF"
+      ],
+      [
+        "SEA_OF_JAPAN",
+        "SEOUL",
+        "F"
+      ],
+      [
+        "SEA_OF_JAPAN",
+        "VLADIVOSTOK",
+        "F"
+      ],
+      [
+        "SEA_OF_JAPAN",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "SEOUL",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "SHANGHAI",
+        "SOUTH_CHINA_SEA",
+        "F"
+      ],
+      [
+        "SHANGHAI",
+        "SOUTH_EAST_ASIA",
+        "A"
+      ],
+      [
+        "SHANGHAI",
+        "WEST_CHINA",
+        "A"
+      ],
+      [
+        "SHANGHAI",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "SIBERIA",
+        "URALS",
+        "AF"
+      ],
+      [
+        "SIBERIA",
+        "VLADIVOSTOK",
+        "A"
+      ],
+      [
+        "SIBERIA",
+        "WEST_CHINA",
+        "A"
+      ],
+      [
+        "SOUTH_CHINA_SEA",
+        "SOUTH_EAST_ASIA",
+        "F"
+      ],
+      [
+        "SOUTH_CHINA_SEA",
+        "YELLOW_SEA",
+        "F"
+      ],
+      [
+        "SPAIN",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "TORONTO",
+        "WEST_CANADA",
+        "A"
+      ],
+      [
+        "TORONTO",
+        "WEST_CANADA/nc",
+        "F"
+      ],
+      [
+        "TUNIS",
+        "WEST_MEDITERRANEAN",
+        "F"
+      ],
+      [
+        "UKRAINE",
+        "YUGOSLAVIA",
+        "A"
+      ],
+      [
+        "URALS",
+        "WEST_CHINA",
+        "A"
+      ],
+      [
+        "VENEZUELA",
+        "WEST_ATLANTIC",
+        "F"
+      ],
+      [
+        "WEST_GERMANY",
+        "YUGOSLAVIA",
+        "A"
+      ],
+      [
+        "WEST_PACIFIC",
+        "YELLOW_SEA",
+        "F"
+      ]
+    ],
+    "starting_units": [
+      [
+        "USSR",
+        "army",
+        "MOSCOW",
+        null
+      ],
+      [
+        "USSR",
+        "fleet",
+        "LENINGRAD",
+        "sc"
+      ],
+      [
+        "USSR",
+        "fleet",
+        "ALBANIA",
+        null
+      ],
+      [
+        "USSR",
+        "fleet",
+        "HAVANA",
+        null
+      ],
+      [
+        "USSR",
+        "army",
+        "SHANGHAI",
+        null
+      ],
+      [
+        "USSR",
+        "army",
+        "VLADIVOSTOK",
+        null
+      ],
+      [
+        "NATO",
+        "army",
+        "NEW_YORK",
+        null
+      ],
+      [
+        "NATO",
+        "army",
+        "LOS_ANGELES",
+        null
+      ],
+      [
+        "NATO",
+        "army",
+        "PARIS",
+        null
+      ],
+      [
+        "NATO",
+        "fleet",
+        "LONDON",
+        null
+      ],
+      [
+        "NATO",
+        "fleet",
+        "ISTANBUL",
+        null
+      ],
+      [
+        "NATO",
+        "fleet",
+        "AUSTRALIA",
+        null
+      ]
+    ],
+    "rules": {
+      "solo_centers": 17,
+      "build_anywhere": false,
+      "neutral_armies": false,
+      "transform_units": false
+    },
+    "initial_year": 1960,
+    "initial_owners": [
+      [
+        "VLADIVOSTOK",
+        "USSR"
+      ],
+      [
+        "SHANGHAI",
+        "USSR"
+      ],
+      [
+        "LOS_ANGELES",
+        "NATO"
+      ],
+      [
+        "NEW_YORK",
+        "NATO"
+      ],
+      [
+        "PARIS",
+        "NATO"
+      ],
+      [
+        "LONDON",
+        "NATO"
+      ],
+      [
+        "MOSCOW",
+        "USSR"
+      ],
+      [
+        "LENINGRAD",
+        "USSR"
+      ],
+      [
+        "ALBANIA",
+        "USSR"
+      ],
+      [
+        "ISTANBUL",
+        "NATO"
+      ],
+      [
+        "HAVANA",
+        "USSR"
+      ],
+      [
+        "AUSTRALIA",
+        "NATO"
+      ]
+    ]
+  },
+  "geometry": {
+    "positions": {
+      "WEST_PACIFIC": [
+        804,
+        30,
+        423,
+        19
+      ],
+      "EAST_PACIFIC": [
+        240,
+        79,
+        75,
+        68
+      ],
+      "BERING_SEA": [
+        653,
+        116,
+        380,
+        79
+      ],
+      "JAPAN": [
+        811,
+        114,
+        514,
+        81
+      ],
+      "PHILIPPINES": [
+        1040,
+        90,
+        648,
+        57
+      ],
+      "INDONESIA": [
+        1152,
+        140,
+        705,
+        93
+      ],
+      "ALASKA": [
+        513,
+        202,
+        323,
+        139
+      ],
+      "KAMCHATKA": [
+        655,
+        207,
+        422,
+        162
+      ],
+      "WEST_CANADA": [
+        402,
+        248,
+        235,
+        182
+      ],
+      "VLADIVOSTOK": [
+        776,
+        206,
+        486,
+        121
+      ],
+      "MANCHURIA": [
+        839,
+        191,
+        514,
+        133
+      ],
+      "SEOUL": [
+        885,
+        154,
+        547,
+        110
+      ],
+      "SHANGHAI": [
+        976,
+        209,
+        604,
+        143
+      ],
+      "NORTH_VIETNAM": [
+        1062,
+        245,
+        649,
+        170
+      ],
+      "SOUTH_EAST_ASIA": [
+        1096,
+        284,
+        670,
+        183
+      ],
+      "BANGLADESH": [
+        1039,
+        339,
+        638,
+        217
+      ],
+      "INDIA": [
+        1049,
+        426,
+        662,
+        274
+      ],
+      "SIBERIA": [
+        766,
+        299,
+        491,
+        231
+      ],
+      "URALS": [
+        809,
+        437,
+        481,
+        279
+      ],
+      "MONGOLIA": [
+        883,
+        311,
+        544,
+        183
+      ],
+      "YELLOW_SEA": [
+        944,
+        101,
+        590,
+        80
+      ],
+      "SOUTH_CHINA_SEA": [
+        1090,
+        179,
+        677,
+        127
+      ],
+      "BAY_OF_BENGAL": [
+        1134,
+        345,
+        677,
+        227
+      ],
+      "INDIAN_OCEAN": [
+        1167,
+        554,
+        736,
+        388
+      ],
+      "ARCTIC_OCEAN": [
+        588,
+        300,
+        393,
+        200
+      ],
+      "GREENLAND": [
+        520,
+        422,
+        332,
+        269
+      ],
+      "NORWEGIAN_SEA": [
+        584,
+        459,
+        361,
+        315
+      ],
+      "WEST_CHINA": [
+        947,
+        344,
+        596,
+        205
+      ],
+      "LOS_ANGELES": [
+        291,
+        205,
+        197,
+        137
+      ],
+      "MIDWEST": [
+        268,
+        316,
+        174,
+        228
+      ],
+      "SOUTHWEST": [
+        218,
+        258,
+        140,
+        185
+      ],
+      "FLORIDA": [
+        193,
+        375,
+        146,
+        256
+      ],
+      "TORONTO": [
+        313,
+        387,
+        208,
+        244
+      ],
+      "NEW_YORK": [
+        256,
+        420,
+        181,
+        289
+      ],
+      "QUEBEC": [
+        339,
+        415,
+        201,
+        276
+      ],
+      "MEXICO": [
+        150,
+        259,
+        113,
+        167
+      ],
+      "WEST_ATLANTIC": [
+        248,
+        594,
+        162,
+        355
+      ],
+      "EAST_ATLANTIC": [
+        439,
+        630,
+        275,
+        381
+      ],
+      "PANAMA": [
+        25,
+        445,
+        36,
+        280
+      ],
+      "BRAZIL": [
+        28,
+        649,
+        24,
+        415
+      ],
+      "SPAIN": [
+        560,
+        652,
+        350,
+        407
+      ],
+      "EAST_AFRICA": [
+        995,
+        715,
+        531,
+        451
+      ],
+      "EGYPT": [
+        797,
+        689,
+        486,
+        432
+      ],
+      "PARIS": [
+        606,
+        625,
+        368,
+        387
+      ],
+      "LONDON": [
+        582,
+        581,
+        361,
+        370
+      ],
+      "NORTH_AFRICA": [
+        614,
+        701,
+        342,
+        450
+      ],
+      "COLOMBIA": [
+        18,
+        521,
+        27,
+        333
+      ],
+      "LIBYA": [
+        743,
+        712,
+        467,
+        443
+      ],
+      "TUNIS": [
+        654,
+        706,
+        409,
+        431
+      ],
+      "ITALY": [
+        664,
+        641,
+        405,
+        396
+      ],
+      "ARABIA": [
+        922,
+        630,
+        548,
+        409
+      ],
+      "PAKISTAN": [
+        983,
+        485,
+        608,
+        316
+      ],
+      "AFGHANISTAN": [
+        944,
+        483,
+        583,
+        321
+      ],
+      "IRAN": [
+        920,
+        551,
+        545,
+        362
+      ],
+      "CAUCASUS": [
+        802,
+        537,
+        497,
+        337
+      ],
+      "MOSCOW": [
+        753,
+        539,
+        472,
+        339
+      ],
+      "LENINGRAD": [
+        708,
+        515,
+        443,
+        333
+      ],
+      "SWEDEN": [
+        642,
+        506,
+        400,
+        328
+      ],
+      "NORWAY": [
+        620,
+        538,
+        392,
+        330
+      ],
+      "UKRAINE": [
+        727,
+        591,
+        446,
+        372
+      ],
+      "YUGOSLAVIA": [
+        677,
+        624,
+        421,
+        389
+      ],
+      "GREECE": [
+        727,
+        655,
+        452,
+        408
+      ],
+      "ALBANIA": [
+        707,
+        644,
+        434,
+        395
+      ],
+      "IRAQ": [
+        855,
+        601,
+        527,
+        376
+      ],
+      "ISTANBUL": [
+        786,
+        609,
+        470,
+        396
+      ],
+      "ARMENIA": [
+        820,
+        590,
+        507,
+        374
+      ],
+      "LEVANT": [
+        826,
+        623,
+        512,
+        384
+      ],
+      "EAST_GERMANY": [
+        663,
+        582,
+        412,
+        363
+      ],
+      "WEST_GERMANY": [
+        626,
+        592,
+        385,
+        373
+      ],
+      "DENMARK": [
+        629,
+        569,
+        394,
+        352
+      ],
+      "VENEZUELA": [
+        66,
+        558,
+        58,
+        350
+      ],
+      "CENTRAL_AMERICA": [
+        65,
+        376,
+        55,
+        240
+      ],
+      "HAVANA": [
+        126,
+        440,
+        92,
+        273
+      ],
+      "SAIGON": [
+        1095,
+        204,
+        672,
+        143
+      ],
+      "GULF_OF_MEXICO": [
+        142,
+        383,
+        88,
+        218
+      ],
+      "CARIBBEAN_SEA": [
+        70,
+        466,
+        67,
+        304
+      ],
+      "ARABIAN_SEA": [
+        1043,
+        527,
+        637,
+        372
+      ],
+      "RED_SEA": [
+        993,
+        667,
+        540,
+        426
+      ],
+      "BLACK_SEA": [
+        760,
+        601,
+        488,
+        367
+      ],
+      "EAST_MEDITERRANEAN": [
+        776,
+        665,
+        472,
+        417
+      ],
+      "BALTIC_SEA": [
+        663,
+        552,
+        416,
+        340
+      ],
+      "NORTH_SEA": [
+        594,
+        547,
+        372,
+        339
+      ],
+      "IONIAN_SEA": [
+        703,
+        683,
+        428,
+        427
+      ],
+      "WEST_MEDITERRANEAN": [
+        650,
+        667,
+        377,
+        418
+      ],
+      "FINLAND": [
+        671,
+        513,
+        420,
+        324
+      ],
+      "CENTRAL_AMERICA/wc": [
+        63,
+        364,
+        40,
+        255
+      ],
+      "CENTRAL_AMERICA/ec": [
+        70,
+        377,
+        64,
+        254
+      ],
+      "MEXICO/wc": [
+        135,
+        257,
+        89,
+        166
+      ],
+      "MEXICO/ec": [
+        101,
+        304,
+        84,
+        197
+      ],
+      "WEST_CANADA/wc": [
+        383,
+        227,
+        251,
+        148
+      ],
+      "WEST_CANADA/nc": [
+        471,
+        267,
+        297,
+        181
+      ],
+      "PARIS/nc": [
+        589,
+        614,
+        361,
+        385
+      ],
+      "PARIS/sc": [
+        621,
+        642,
+        380,
+        401
+      ],
+      "LENINGRAD/nc": [
+        679,
+        469,
+        424,
+        296
+      ],
+      "LENINGRAD/sc": [
+        679,
+        553,
+        423,
+        343
+      ],
+      "NORTH_KOREA": [
+        866,
+        172,
+        535,
+        116
+      ],
+      "NORTH_KOREA/ec": [
+        863,
+        168,
+        532,
+        115
+      ],
+      "NORTH_KOREA/wc": [
+        877,
+        175,
+        544,
+        120
+      ],
+      "COLOMBIA/nc": [
+        37,
+        509,
+        51,
+        309
+      ],
+      "COLOMBIA/wc": [
+        7,
+        479,
+        10,
+        300
+      ],
+      "HUDSON_BAY": [
+        381,
+        356,
+        236,
+        248
+      ],
+      "SEA_OF_JAPAN": [
+        824,
+        145,
+        508,
+        103
+      ],
+      "GULF_OF_ALASKA": [
+        413,
+        142,
+        286,
+        111
+      ],
+      "AUSTRALIA": [
+        1196,
+        13,
+        744,
+        11
+      ]
+    },
+    "initial_control": {
+      "WEST_PACIFIC": null,
+      "EAST_PACIFIC": null,
+      "BERING_SEA": null,
+      "JAPAN": null,
+      "PHILIPPINES": "NATO",
+      "INDONESIA": null,
+      "ALASKA": null,
+      "KAMCHATKA": "USSR",
+      "WEST_CANADA": "NATO",
+      "VLADIVOSTOK": "USSR",
+      "MANCHURIA": "USSR",
+      "SEOUL": null,
+      "SHANGHAI": "USSR",
+      "NORTH_VIETNAM": "USSR",
+      "SOUTH_EAST_ASIA": null,
+      "BANGLADESH": null,
+      "INDIA": null,
+      "SIBERIA": "USSR",
+      "URALS": "USSR",
+      "MONGOLIA": "USSR",
+      "YELLOW_SEA": null,
+      "SOUTH_CHINA_SEA": null,
+      "BAY_OF_BENGAL": null,
+      "INDIAN_OCEAN": null,
+      "ARCTIC_OCEAN": null,
+      "GREENLAND": "NATO",
+      "NORWEGIAN_SEA": null,
+      "WEST_CHINA": "USSR",
+      "LOS_ANGELES": "NATO",
+      "MIDWEST": "NATO",
+      "SOUTHWEST": "NATO",
+      "FLORIDA": "NATO",
+      "TORONTO": null,
+      "NEW_YORK": "NATO",
+      "QUEBEC": "NATO",
+      "MEXICO": null,
+      "WEST_ATLANTIC": null,
+      "EAST_ATLANTIC": null,
+      "PANAMA": null,
+      "BRAZIL": null,
+      "SPAIN": "NATO",
+      "EAST_AFRICA": null,
+      "EGYPT": null,
+      "PARIS": "NATO",
+      "LONDON": "NATO",
+      "NORTH_AFRICA": null,
+      "COLOMBIA": null,
+      "LIBYA": null,
+      "TUNIS": null,
+      "ITALY": "NATO",
+      "ARABIA": null,
+      "PAKISTAN": "NATO",
+      "AFGHANISTAN": null,
+      "IRAN": null,
+      "CAUCASUS": "USSR",
+      "MOSCOW": "USSR",
+      "LENINGRAD": "USSR",
+      "SWEDEN": null,
+      "NORWAY": "NATO",
+      "UKRAINE": "USSR",
+      "YUGOSLAVIA": null,
+      "GREECE": "NATO",
+      "ALBANIA": "USSR",
+      "IRAQ": "NATO",
+      "ISTANBUL": "NATO",
+      "ARMENIA": "NATO",
+      "LEVANT": null,
+      "EAST_GERMANY": null,
+      "WEST_GERMANY": null,
+      "DENMARK": "NATO",
+      "VENEZUELA": null,
+      "CENTRAL_AMERICA": null,
+      "HAVANA": "USSR",
+      "SAIGON": null,
+      "GULF_OF_MEXICO": null,
+      "CARIBBEAN_SEA": null,
+      "ARABIAN_SEA": null,
+      "RED_SEA": null,
+      "BLACK_SEA": null,
+      "EAST_MEDITERRANEAN": null,
+      "BALTIC_SEA": null,
+      "NORTH_SEA": null,
+      "IONIAN_SEA": null,
+      "WEST_MEDITERRANEAN": null,
+      "FINLAND": null,
+      "NORTH_KOREA": null,
+      "HUDSON_BAY": null,
+      "SEA_OF_JAPAN": null,
+      "GULF_OF_ALASKA": null,
+      "AUSTRALIA": "NATO"
+    },
+    "source_ids": {
+      "west_pacific": 1,
+      "east_pacific": 2,
+      "bering_sea": 3,
+      "japan": 4,
+      "philippines": 5,
+      "indonesia": 6,
+      "alaska": 7,
+      "kamchatka": 8,
+      "west_canada": 9,
+      "vladivostok": 10,
+      "manchuria": 11,
+      "seoul": 12,
+      "shanghai": 13,
+      "north_vietnam": 14,
+      "south_east_asia": 15,
+      "bangladesh": 16,
+      "india": 17,
+      "siberia": 18,
+      "urals": 19,
+      "mongolia": 20,
+      "yellow_sea": 21,
+      "south_china_sea": 22,
+      "bay_of_bengal": 23,
+      "indian_ocean": 24,
+      "arctic_ocean": 25,
+      "greenland": 26,
+      "norwegian_sea": 27,
+      "west_china": 28,
+      "los_angeles": 29,
+      "midwest": 30,
+      "southwest": 31,
+      "florida": 32,
+      "toronto": 33,
+      "new_york": 34,
+      "quebec": 35,
+      "mexico": 36,
+      "west_atlantic": 37,
+      "east_atlantic": 38,
+      "panama": 39,
+      "brazil": 40,
+      "spain": 41,
+      "east_africa": 42,
+      "egypt": 43,
+      "paris": 44,
+      "london": 45,
+      "north_africa": 46,
+      "colombia": 47,
+      "libya": 48,
+      "tunis": 49,
+      "italy": 50,
+      "arabia": 51,
+      "pakistan": 52,
+      "afghanistan": 53,
+      "iran": 54,
+      "caucasus": 55,
+      "moscow": 56,
+      "leningrad": 57,
+      "sweden": 58,
+      "norway": 59,
+      "ukraine": 60,
+      "yugoslavia": 61,
+      "greece": 62,
+      "albania": 63,
+      "iraq": 64,
+      "istanbul": 65,
+      "armenia": 66,
+      "levant": 67,
+      "east_germany": 68,
+      "west_germany": 69,
+      "denmark": 70,
+      "venezuela": 71,
+      "central_america": 72,
+      "havana": 73,
+      "saigon": 74,
+      "gulf_of_mexico": 75,
+      "caribbean_sea": 76,
+      "arabian_sea": 77,
+      "red_sea": 78,
+      "black_sea": 79,
+      "east_mediterranean": 80,
+      "baltic_sea": 81,
+      "north_sea": 82,
+      "ionian_sea": 83,
+      "west_mediterranean": 84,
+      "finland": 85,
+      "central_america/wc": 86,
+      "central_america/ec": 87,
+      "mexico/wc": 88,
+      "mexico/ec": 89,
+      "west_canada/wc": 90,
+      "west_canada/nc": 91,
+      "paris/nc": 92,
+      "paris/sc": 93,
+      "leningrad/nc": 94,
+      "leningrad/sc": 95,
+      "north_korea": 96,
+      "north_korea/ec": 97,
+      "north_korea/wc": 98,
+      "colombia/nc": 99,
+      "colombia/wc": 100,
+      "hudson_bay": 101,
+      "sea_of_japan": 102,
+      "gulf_of_alaska": 103,
+      "australia": 104
+    },
+    "decorations": [],
+    "raw_territories": 104,
+    "raw_borders": 277,
+    "country_colors": {
+      "neutral": [
+        226,
+        198,
+        158
+      ],
+      "USSR": [
+        160,
+        1,
+        31
+      ],
+      "NATO": [
+        1,
+        92,
+        135
+      ]
+    },
+    "map_size": [
+      1248,
+      739
+    ],
+    "small_map_size": [
+      780,
+      462
+    ]
+  },
+  "provenance": {
+    "repository": "https://github.com/kestasjk/webDiplomacy",
+    "revision": "25fdcc7068510cef7e0a1ed4f3c9baaf9c86ba58",
+    "directory": "variants/ColdWar",
+    "variant_version": "1",
+    "license": "AGPL-3.0-or-later",
+    "sha256": {
+      "upstream/classes/adjudicatorPreGame.php": "4d0111d439aef9b767357f33f07b659d7a255ad0dfd557a9a41088595463cefd",
+      "upstream/classes/drawMap.php": "88e971277f5bbb00cbec09dcbfa84413c9d5b1a3a8de937fa9cf6731b4cc9302",
+      "upstream/install.php": "bb98b73a5fce89558a38ae3ed8b6963ca07e57f0faf4e483445f4bfa185b9576",
+      "upstream/resources/darkMode/style.css": "24e6dda8f03600645a5e043357bff5a171c76f94fd1d8c2aaaeca98bdbb1f5ea",
+      "upstream/resources/map.png": "26739a7b44bfdde7e1fcf65dc564e8847f719910e00b6ac41e153c66decf8811",
+      "upstream/resources/mapNames.png": "5e00587dd03084c66e99a66637f5665455056a8c283ac4e73a9ed278dd3cc4c4",
+      "upstream/resources/smallmap.png": "394a5619099a224b75f650bce4badfcc9fdc294b741b1062a24acaa6adccda50",
+      "upstream/resources/smallmapNames.png": "57382aecb2eb27e365640f8a1c393ba14a0012d8485325968973091a7173c4b9",
+      "upstream/resources/style.css": "78224c38451737d5d78e032c5e6ad46a557ad53b7decb8fe870ad676dc8aabb0",
+      "upstream/rules.html": "8f42bc523cddcbe10a458c6a3858783892b7f88178e7b490cc988c5d7ff01f61",
+      "upstream/variant.php": "fc9d852e9081282e39b780aa0b1dcd5ada701df852868d07d65c3f9e5eaa042e",
+      "AGPL-3.0.txt": "63aa2618c653c6130e18a8d83eaad7477cbe1a884b528926c2c1fab8802f08ef",
+      "upstream-engine-install.php": "6d6b7a520100607af4edfc18c738ab626e2cb7c0ff073114f428bc27f81f4fbe"
+    },
+    "code_version": "1.0.6",
+    "author": null,
+    "adapter": "Firehawk & Safari"
+  }
+}

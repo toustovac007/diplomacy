@@ -8,7 +8,7 @@ from apps.orders.services.adjustments import get_adjustment_delta, get_remaining
 
 def required_player_ids(phase):
     if phase.phase_type == "movement":
-        return set(phase.game.units.filter(is_dislodged=False).values_list("owner_id", flat=True))
+        return set(phase.game.units.filter(is_dislodged=False, owner__isnull=False).values_list("owner_id", flat=True))
     if phase.phase_type == "adjustment":
         return {p.pk for p in phase.game.players.all() if get_adjustment_delta(p) != 0}
     return set()

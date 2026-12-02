@@ -23,7 +23,7 @@ import {
     cancelAdjustmentOrder,
 } from "../services/orders";
 
-import GameMap from "../components/game/GameMap";
+import GameMap from "../components/game/GameBoard";
 import GameSettingsSummary from "../components/game/GameSettingsSummary";
 import VictorySummary from "../components/game/VictorySummary";
 import GameChat from "../components/game/GameChat";
@@ -444,7 +444,7 @@ if (draftOrderType === "move" || draftOrderType === "retreat") {
     setCoastSelection(null);
 
     const coastOptions =
-        MULTI_COASTS[provinceCode];
+        (game.map_info?.coasts ?? MULTI_COASTS)[provinceCode];
 
     if (
         selectedUnit.unit_type === "fleet" &&
@@ -503,7 +503,7 @@ if (
     setMapTarget(provinceCode);
 
     const coastOptions =
-        MULTI_COASTS[provinceCode];
+        (game.map_info?.coasts ?? MULTI_COASTS)[provinceCode];
 
     if (
         supportedUnit.unit_type === "fleet" &&
@@ -534,6 +534,10 @@ if (
 
 const handleCoastSelect = async (coastCode) => {
         if (ordersLocked) return;
+    if (coastSelection?.mode === "transform" && selectedUnit) {
+        await saveMapOrder({unit_id: selectedUnit.id, order_type: "transform", transform_to: "fleet", target_coast_code: coastCode});
+        return;
+    }
     if (isAdjustment && coastSelection?.mode === "build") {
         await saveMapOrder({
             order_type: "build", unit_type: "fleet",
@@ -616,6 +620,16 @@ const handleCoastSelect = async (coastCode) => {
         }
 
         if (game.current_phase.phase_type !== "movement") return;
+        if (orderType === "transform" && game.map_info?.transform_units) {
+            const kind = selectedUnit.unit_type === "army" ? "fleet" : "army";
+            const options = game.map_info.coasts?.[selectedUnit.province];
+            if (kind === "fleet" && options?.length) {
+                setCoastSelection({mode: "transform", provinceCode: selectedUnit.province, options});
+            } else {
+                await saveMapOrder({unit_id: selectedUnit.id, order_type: "transform", transform_to: kind});
+            }
+            return;
+        }
         if (orderType === "move-convoy" && selectedUnit.unit_type === "army" && selectedUnit.province_type === "coastal") {
             setDraftOrderType("move-convoy");
             return;
@@ -1047,7 +1061,7 @@ const handleCoastSelect = async (coastCode) => {
                     <section className="final-map-section" aria-labelledby="final-map-title">
                         <h3 id="final-map-title">Konečný stav mapy</h3>
                         {previousOrdersPanel}
-                        <GameMap showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []} phaseType="finished" units={game.units ?? []}
+                        <GameMap mapKey={game.map_key} mapInfo={game.map_info} showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []} phaseType="finished" units={game.units ?? []}
                             supplyCenters={game.supply_centers ?? []} />
                     </section>
                 </section>
@@ -1178,6 +1192,8 @@ const handleCoastSelect = async (coastCode) => {
                             {previousOrdersPanel}
                             <div className="focus-map-area" hidden={focusMode && narrowFocus && focusPane === "chat"}>
                             <GameMap
+                                mapKey={game.map_key}
+                                mapInfo={game.map_info}
                                 focusMode={focusMode}
                                 ordersLocked={ordersLocked}
                                 showHistoricalOrders={showPreviousOrders}
@@ -1253,6 +1269,7 @@ const handleCoastSelect = async (coastCode) => {
 
                                             return (
                                                 <OrderPanel
+                                                    mapInfo={game.map_info}
                                                     ordersLocked={ordersLocked}
                                                     key={unit.id}
                                                     gameId={gameId}
@@ -1315,7 +1332,7 @@ const handleCoastSelect = async (coastCode) => {
             </section>}
             {hasTabs && currentPlayer && <section className="game-tab-panel" role="tabpanel" id="game-panel-history"
                 aria-labelledby="game-tab-history" hidden={activeTab !== "history"} tabIndex={0}>
-                {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status} gameId={game.id} embedded />}
+                {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status} gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded />}
             </section>}
         </div>
     );

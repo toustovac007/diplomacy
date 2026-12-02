@@ -13,7 +13,7 @@ SOLO_VICTORY_SUPPLY_CENTERS = STANDARD_RULES.solo_centers
 
 def find_solo_winner(game):
     for player in game.players.order_by("pk"):
-        if get_supply_center_count(player) >= SOLO_VICTORY_SUPPLY_CENTERS:
+        if get_supply_center_count(player) >= game.map_definition.rules.solo_centers:
             return player
     return None
 

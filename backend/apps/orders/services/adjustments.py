@@ -4,7 +4,6 @@ from apps.games.models import (
     Unit,
 )
 from apps.maps.models import Province
-from apps.maps.definitions.standard import RULES as STANDARD_RULES
 
 from collections import deque
 
@@ -46,13 +45,15 @@ def get_buildable_home_centers(player):
             game=player.game,
             owner=player,
             province__is_supply_center=True,
-            province__home_country__code=player.country,
         )
         .values_list(
             "province_id",
             flat=True,
         )
     )
+
+    if not player.game.map_definition.rules.build_anywhere:
+        owned_home_center_ids = owned_home_center_ids.filter(province__home_country__code=player.country)
 
     occupied_ids = (
         Unit.objects
@@ -104,7 +105,7 @@ def can_build_unit(
         return False
 
     # Musí jít o domácí centrum daného státu.
-    if not STANDARD_RULES.can_build_at(
+    if not province.is_supply_center or province.map_key != player.game.map_key or not player.game.map_definition.rules.can_build_at(
         player.country, province.home_country.code if province.home_country else None,
     ):
         return False
@@ -519,6 +520,8 @@ def resolve_adjustment_phase(
     # 4. UZAVŘEME WINTER
     # =====================================
 
+    from apps.games.services.variant_rules import rebuild_neutrals
+    rebuild_neutrals(phase.game)
     save_snapshot(phase, snapshots)
     phase.status = "resolved"
     phase.resolved_at = timezone.now()

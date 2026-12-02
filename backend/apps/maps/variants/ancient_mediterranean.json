@@ -1,0 +1,2565 @@
+{
+  "map": {
+    "key": "ancient_mediterranean",
+    "name": "The Ancient Mediterranean",
+    "countries": [
+      [
+        "CARTHAGE",
+        "Carthage"
+      ],
+      [
+        "EGYPT",
+        "Egypt"
+      ],
+      [
+        "GREECE",
+        "Greece"
+      ],
+      [
+        "PERSIA",
+        "Persia"
+      ],
+      [
+        "ROME",
+        "Rome"
+      ]
+    ],
+    "provinces": [
+      [
+        "LUSITANIA",
+        "Lusitania",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "TARRACONENSIS",
+        "Tarraconensis",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SAGUNTUM",
+        "Saguntum",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "GAUL",
+        "Gaul",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "MASSILIA",
+        "Massilia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "RHAETIA",
+        "Rhaetia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ETRURIA",
+        "Etruria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VENETIA",
+        "Venetia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ROMA",
+        "Roma",
+        "coastal",
+        true,
+        "ROME"
+      ],
+      [
+        "RAVENNA",
+        "Ravenna",
+        "coastal",
+        true,
+        "ROME"
+      ],
+      [
+        "NEAPOLIS",
+        "Neapolis",
+        "coastal",
+        true,
+        "ROME"
+      ],
+      [
+        "APULIA",
+        "Apulia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "VINDOBONA",
+        "Vindobona",
+        "inland",
+        true,
+        null
+      ],
+      [
+        "DALMATIA",
+        "Dalmatia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ILLYRIA",
+        "Illyria",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SARMATIA",
+        "Sarmatia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "DACIA",
+        "Dacia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CHERSONESUS",
+        "Chersonesus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "EPIRUS",
+        "Epirus",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MACEDONIA",
+        "Macedonia",
+        "coastal",
+        true,
+        "GREECE"
+      ],
+      [
+        "ATHENS",
+        "Athens",
+        "coastal",
+        true,
+        "GREECE"
+      ],
+      [
+        "SPARTA",
+        "Sparta",
+        "coastal",
+        true,
+        "GREECE"
+      ],
+      [
+        "BYZANTIUM",
+        "Byzantium",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "BITHYNIA",
+        "Bithynia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SINOPE",
+        "Sinope",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "MILETUS",
+        "Miletus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "GALATIA",
+        "Galatia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ISAURIA",
+        "Isauria",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "CAPPADOCIA",
+        "Cappadocia",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "ARMENIA",
+        "Armenia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "ANTIOCH",
+        "Antioch",
+        "coastal",
+        true,
+        "PERSIA"
+      ],
+      [
+        "DAMASCUS",
+        "Damascus",
+        "inland",
+        true,
+        "PERSIA"
+      ],
+      [
+        "SIDON",
+        "Sidon",
+        "coastal",
+        true,
+        "PERSIA"
+      ],
+      [
+        "TYRE",
+        "Tyre",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "ARABIA",
+        "Arabia",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "JERUSALEM",
+        "Jerusalem",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PETRA",
+        "Petra",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "NABATEA",
+        "Nabatea",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SINAI",
+        "Sinai",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "THEBES",
+        "Thebes",
+        "coastal",
+        true,
+        "EGYPT"
+      ],
+      [
+        "BAYUDA",
+        "Bayuda",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "MEMPHIS",
+        "Memphis",
+        "coastal",
+        true,
+        "EGYPT"
+      ],
+      [
+        "ALEXANDRIA",
+        "Alexandria",
+        "coastal",
+        true,
+        "EGYPT"
+      ],
+      [
+        "CYRENE",
+        "Cyrene",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "MARMARICA",
+        "Marmarica",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "LEPTIS",
+        "Leptis",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "PHAZANIA",
+        "Phazania",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "SAHARA",
+        "Sahara",
+        "inland",
+        false,
+        null
+      ],
+      [
+        "NUMIDIA",
+        "Numidia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "THAPSUS",
+        "Thapsus",
+        "coastal",
+        true,
+        "CARTHAGE"
+      ],
+      [
+        "CARTHAGE",
+        "Carthage",
+        "coastal",
+        true,
+        "CARTHAGE"
+      ],
+      [
+        "CIRTA",
+        "Cirta",
+        "inland",
+        true,
+        "CARTHAGE"
+      ],
+      [
+        "MAURETANIA",
+        "Mauretania",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "BALEARES",
+        "Baleares",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "SARDINIA",
+        "Sardinia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CORSICA",
+        "Corsica",
+        "coastal",
+        false,
+        null
+      ],
+      [
+        "SICILIA",
+        "Sicilia",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CRETE",
+        "Crete",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "CYPRUS",
+        "Cyprus",
+        "coastal",
+        true,
+        null
+      ],
+      [
+        "IBERIAN_SEA",
+        "Iberian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BERBER_SEA",
+        "Berber Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LIGURIAN_SEA",
+        "Ligurian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "TYRRHENEAN_SEA",
+        "Tyrrhenean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "PUNIC_SEA",
+        "Punic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "Gulf of Tacape",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "AUSONIAN_SEA",
+        "Ausonian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "ADRIATIC_SEA",
+        "Adriatic Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "IONIAN_SEA",
+        "Ionian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MESSENIAN_SEA",
+        "Messenian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "LIBYAN_SEA",
+        "Libyan Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_SYRTIS",
+        "Gulf of Syrtis",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "AEGEAN_SEA",
+        "Aegean Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "BLACK_SEA",
+        "Black Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "Egyptian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "MINOAN_SEA",
+        "Minoan Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "Cilician Strait",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "SYRIAN_SEA",
+        "Syrian Sea",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "GULF_OF_PELUSIUM",
+        "Gulf of Pelusium",
+        "sea",
+        false,
+        null
+      ],
+      [
+        "RED_SEA",
+        "Red Sea",
+        "sea",
+        false,
+        null
+      ]
+    ],
+    "coasts": [],
+    "edges": [
+      [
+        "ADRIATIC_SEA",
+        "APULIA",
+        "F"
+      ],
+      [
+        "ADRIATIC_SEA",
+        "DALMATIA",
+        "F"
+      ],
+      [
+        "ADRIATIC_SEA",
+        "EPIRUS",
+        "F"
+      ],
+      [
+        "ADRIATIC_SEA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "ADRIATIC_SEA",
+        "RAVENNA",
+        "F"
+      ],
+      [
+        "ADRIATIC_SEA",
+        "VENETIA",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "ATHENS",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "BYZANTIUM",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "CRETE",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "MACEDONIA",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "MESSENIAN_SEA",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "MILETUS",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "MINOAN_SEA",
+        "F"
+      ],
+      [
+        "AEGEAN_SEA",
+        "SPARTA",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "CYRENE",
+        "AF"
+      ],
+      [
+        "ALEXANDRIA",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "GULF_OF_PELUSIUM",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "ALEXANDRIA",
+        "MEMPHIS",
+        "AF"
+      ],
+      [
+        "ALEXANDRIA",
+        "SINAI",
+        "AF"
+      ],
+      [
+        "ALEXANDRIA",
+        "THEBES",
+        "AF"
+      ],
+      [
+        "ANTIOCH",
+        "CAPPADOCIA",
+        "AF"
+      ],
+      [
+        "ANTIOCH",
+        "CILICIAN_STRAIT",
+        "F"
+      ],
+      [
+        "ANTIOCH",
+        "DAMASCUS",
+        "A"
+      ],
+      [
+        "ANTIOCH",
+        "SIDON",
+        "AF"
+      ],
+      [
+        "APULIA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "APULIA",
+        "NEAPOLIS",
+        "AF"
+      ],
+      [
+        "APULIA",
+        "RAVENNA",
+        "AF"
+      ],
+      [
+        "APULIA",
+        "ROMA",
+        "A"
+      ],
+      [
+        "ARABIA",
+        "DAMASCUS",
+        "A"
+      ],
+      [
+        "ARABIA",
+        "JERUSALEM",
+        "A"
+      ],
+      [
+        "ARABIA",
+        "NABATEA",
+        "A"
+      ],
+      [
+        "ARABIA",
+        "SIDON",
+        "A"
+      ],
+      [
+        "ARABIA",
+        "TYRE",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "CAPPADOCIA",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "CHERSONESUS",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "DAMASCUS",
+        "A"
+      ],
+      [
+        "ARMENIA",
+        "SINOPE",
+        "A"
+      ],
+      [
+        "ATHENS",
+        "EPIRUS",
+        "AF"
+      ],
+      [
+        "ATHENS",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "ATHENS",
+        "MACEDONIA",
+        "AF"
+      ],
+      [
+        "ATHENS",
+        "SPARTA",
+        "AF"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "GULF_OF_TACAPE",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "MESSENIAN_SEA",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "NEAPOLIS",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "PUNIC_SEA",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "SICILIA",
+        "F"
+      ],
+      [
+        "AUSONIAN_SEA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "BALEARES",
+        "BERBER_SEA",
+        "F"
+      ],
+      [
+        "BALEARES",
+        "LIGURIAN_SEA",
+        "F"
+      ],
+      [
+        "BALEARES",
+        "SAGUNTUM",
+        "F"
+      ],
+      [
+        "BALEARES",
+        "TARRACONENSIS",
+        "F"
+      ],
+      [
+        "BAYUDA",
+        "MARMARICA",
+        "A"
+      ],
+      [
+        "BAYUDA",
+        "MEMPHIS",
+        "AF"
+      ],
+      [
+        "BAYUDA",
+        "PHAZANIA",
+        "A"
+      ],
+      [
+        "BAYUDA",
+        "SAHARA",
+        "A"
+      ],
+      [
+        "BAYUDA",
+        "THEBES",
+        "AF"
+      ],
+      [
+        "BERBER_SEA",
+        "CARTHAGE",
+        "F"
+      ],
+      [
+        "BERBER_SEA",
+        "IBERIAN_SEA",
+        "F"
+      ],
+      [
+        "BERBER_SEA",
+        "LIGURIAN_SEA",
+        "F"
+      ],
+      [
+        "BERBER_SEA",
+        "MAURETANIA",
+        "F"
+      ],
+      [
+        "BERBER_SEA",
+        "PUNIC_SEA",
+        "F"
+      ],
+      [
+        "BERBER_SEA",
+        "SAGUNTUM",
+        "F"
+      ],
+      [
+        "BERBER_SEA",
+        "SARDINIA",
+        "F"
+      ],
+      [
+        "BITHYNIA",
+        "BLACK_SEA",
+        "F"
+      ],
+      [
+        "BITHYNIA",
+        "BYZANTIUM",
+        "AF"
+      ],
+      [
+        "BITHYNIA",
+        "GALATIA",
+        "A"
+      ],
+      [
+        "BITHYNIA",
+        "SINOPE",
+        "AF"
+      ],
+      [
+        "BLACK_SEA",
+        "BYZANTIUM",
+        "F"
+      ],
+      [
+        "BLACK_SEA",
+        "CHERSONESUS",
+        "F"
+      ],
+      [
+        "BLACK_SEA",
+        "DACIA",
+        "F"
+      ],
+      [
+        "BLACK_SEA",
+        "SINOPE",
+        "F"
+      ],
+      [
+        "BYZANTIUM",
+        "DACIA",
+        "AF"
+      ],
+      [
+        "BYZANTIUM",
+        "GALATIA",
+        "A"
+      ],
+      [
+        "BYZANTIUM",
+        "MACEDONIA",
+        "AF"
+      ],
+      [
+        "BYZANTIUM",
+        "MILETUS",
+        "AF"
+      ],
+      [
+        "CAPPADOCIA",
+        "CILICIAN_STRAIT",
+        "F"
+      ],
+      [
+        "CAPPADOCIA",
+        "DAMASCUS",
+        "A"
+      ],
+      [
+        "CAPPADOCIA",
+        "GALATIA",
+        "A"
+      ],
+      [
+        "CAPPADOCIA",
+        "ISAURIA",
+        "AF"
+      ],
+      [
+        "CAPPADOCIA",
+        "SINOPE",
+        "A"
+      ],
+      [
+        "CARTHAGE",
+        "CIRTA",
+        "A"
+      ],
+      [
+        "CARTHAGE",
+        "MAURETANIA",
+        "AF"
+      ],
+      [
+        "CARTHAGE",
+        "PUNIC_SEA",
+        "F"
+      ],
+      [
+        "CARTHAGE",
+        "THAPSUS",
+        "AF"
+      ],
+      [
+        "CHERSONESUS",
+        "DACIA",
+        "AF"
+      ],
+      [
+        "CHERSONESUS",
+        "SARMATIA",
+        "A"
+      ],
+      [
+        "CHERSONESUS",
+        "SINOPE",
+        "AF"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "CYPRUS",
+        "F"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "ISAURIA",
+        "F"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "MILETUS",
+        "F"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "MINOAN_SEA",
+        "F"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "SIDON",
+        "F"
+      ],
+      [
+        "CILICIAN_STRAIT",
+        "SYRIAN_SEA",
+        "F"
+      ],
+      [
+        "CIRTA",
+        "MAURETANIA",
+        "A"
+      ],
+      [
+        "CIRTA",
+        "NUMIDIA",
+        "A"
+      ],
+      [
+        "CIRTA",
+        "PHAZANIA",
+        "A"
+      ],
+      [
+        "CIRTA",
+        "SAHARA",
+        "A"
+      ],
+      [
+        "CIRTA",
+        "THAPSUS",
+        "A"
+      ],
+      [
+        "CORSICA",
+        "LIGURIAN_SEA",
+        "F"
+      ],
+      [
+        "CORSICA",
+        "SARDINIA",
+        "AF"
+      ],
+      [
+        "CORSICA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "CRETE",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "CRETE",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "CRETE",
+        "MESSENIAN_SEA",
+        "F"
+      ],
+      [
+        "CRETE",
+        "MINOAN_SEA",
+        "F"
+      ],
+      [
+        "CYPRUS",
+        "EGYPTIAN_SEA",
+        "F"
+      ],
+      [
+        "CYPRUS",
+        "SYRIAN_SEA",
+        "F"
+      ],
+      [
+        "CYRENE",
+        "GULF_OF_SYRTIS",
+        "F"
+      ],
+      [
+        "CYRENE",
+        "LEPTIS",
+        "AF"
+      ],
+      [
+        "CYRENE",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "CYRENE",
+        "MARMARICA",
+        "A"
+      ],
+      [
+        "CYRENE",
+        "MEMPHIS",
+        "A"
+      ],
+      [
+        "DACIA",
+        "ILLYRIA",
+        "A"
+      ],
+      [
+        "DACIA",
+        "MACEDONIA",
+        "A"
+      ],
+      [
+        "DACIA",
+        "SARMATIA",
+        "A"
+      ],
+      [
+        "DALMATIA",
+        "EPIRUS",
+        "AF"
+      ],
+      [
+        "DALMATIA",
+        "ILLYRIA",
+        "A"
+      ],
+      [
+        "DALMATIA",
+        "VENETIA",
+        "AF"
+      ],
+      [
+        "DALMATIA",
+        "VINDOBONA",
+        "A"
+      ],
+      [
+        "DAMASCUS",
+        "SIDON",
+        "A"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "GULF_OF_PELUSIUM",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "MINOAN_SEA",
+        "F"
+      ],
+      [
+        "EGYPTIAN_SEA",
+        "SYRIAN_SEA",
+        "F"
+      ],
+      [
+        "EPIRUS",
+        "ILLYRIA",
+        "A"
+      ],
+      [
+        "EPIRUS",
+        "IONIAN_SEA",
+        "F"
+      ],
+      [
+        "EPIRUS",
+        "MACEDONIA",
+        "A"
+      ],
+      [
+        "ETRURIA",
+        "LIGURIAN_SEA",
+        "F"
+      ],
+      [
+        "ETRURIA",
+        "MASSILIA",
+        "AF"
+      ],
+      [
+        "ETRURIA",
+        "RAVENNA",
+        "A"
+      ],
+      [
+        "ETRURIA",
+        "RHAETIA",
+        "A"
+      ],
+      [
+        "ETRURIA",
+        "ROMA",
+        "AF"
+      ],
+      [
+        "ETRURIA",
+        "VENETIA",
+        "A"
+      ],
+      [
+        "GALATIA",
+        "ISAURIA",
+        "A"
+      ],
+      [
+        "GALATIA",
+        "MILETUS",
+        "A"
+      ],
+      [
+        "GALATIA",
+        "SINOPE",
+        "A"
+      ],
+      [
+        "GAUL",
+        "LUSITANIA",
+        "A"
+      ],
+      [
+        "GAUL",
+        "MASSILIA",
+        "A"
+      ],
+      [
+        "GAUL",
+        "RHAETIA",
+        "A"
+      ],
+      [
+        "GAUL",
+        "TARRACONENSIS",
+        "A"
+      ],
+      [
+        "GULF_OF_PELUSIUM",
+        "JERUSALEM",
+        "F"
+      ],
+      [
+        "GULF_OF_PELUSIUM",
+        "SINAI",
+        "F"
+      ],
+      [
+        "GULF_OF_PELUSIUM",
+        "SYRIAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_PELUSIUM",
+        "THEBES",
+        "F"
+      ],
+      [
+        "GULF_OF_SYRTIS",
+        "GULF_OF_TACAPE",
+        "F"
+      ],
+      [
+        "GULF_OF_SYRTIS",
+        "LEPTIS",
+        "F"
+      ],
+      [
+        "GULF_OF_SYRTIS",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "LEPTIS",
+        "F"
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "LIBYAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "MESSENIAN_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "NUMIDIA",
+        "F"
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "PUNIC_SEA",
+        "F"
+      ],
+      [
+        "GULF_OF_TACAPE",
+        "THAPSUS",
+        "F"
+      ],
+      [
+        "IBERIAN_SEA",
+        "MAURETANIA",
+        "F"
+      ],
+      [
+        "IBERIAN_SEA",
+        "SAGUNTUM",
+        "F"
+      ],
+      [
+        "ILLYRIA",
+        "MACEDONIA",
+        "A"
+      ],
+      [
+        "ILLYRIA",
+        "SARMATIA",
+        "A"
+      ],
+      [
+        "ILLYRIA",
+        "VINDOBONA",
+        "A"
+      ],
+      [
+        "IONIAN_SEA",
+        "MESSENIAN_SEA",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "NEAPOLIS",
+        "F"
+      ],
+      [
+        "IONIAN_SEA",
+        "SPARTA",
+        "F"
+      ],
+      [
+        "ISAURIA",
+        "MILETUS",
+        "AF"
+      ],
+      [
+        "JERUSALEM",
+        "NABATEA",
+        "A"
+      ],
+      [
+        "JERUSALEM",
+        "PETRA",
+        "A"
+      ],
+      [
+        "JERUSALEM",
+        "SINAI",
+        "AF"
+      ],
+      [
+        "JERUSALEM",
+        "SYRIAN_SEA",
+        "F"
+      ],
+      [
+        "JERUSALEM",
+        "TYRE",
+        "AF"
+      ],
+      [
+        "LEPTIS",
+        "MARMARICA",
+        "A"
+      ],
+      [
+        "LEPTIS",
+        "NUMIDIA",
+        "AF"
+      ],
+      [
+        "LEPTIS",
+        "PHAZANIA",
+        "A"
+      ],
+      [
+        "LIBYAN_SEA",
+        "MESSENIAN_SEA",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "MASSILIA",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "ROMA",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "SARDINIA",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "TARRACONENSIS",
+        "F"
+      ],
+      [
+        "LIGURIAN_SEA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "LUSITANIA",
+        "SAGUNTUM",
+        "A"
+      ],
+      [
+        "LUSITANIA",
+        "TARRACONENSIS",
+        "A"
+      ],
+      [
+        "MARMARICA",
+        "MEMPHIS",
+        "A"
+      ],
+      [
+        "MARMARICA",
+        "PHAZANIA",
+        "A"
+      ],
+      [
+        "MASSILIA",
+        "RHAETIA",
+        "A"
+      ],
+      [
+        "MASSILIA",
+        "TARRACONENSIS",
+        "AF"
+      ],
+      [
+        "MAURETANIA",
+        "SAGUNTUM",
+        "AF"
+      ],
+      [
+        "MAURETANIA",
+        "SAHARA",
+        "A"
+      ],
+      [
+        "MEMPHIS",
+        "THEBES",
+        "AF"
+      ],
+      [
+        "MESSENIAN_SEA",
+        "SPARTA",
+        "F"
+      ],
+      [
+        "MILETUS",
+        "MINOAN_SEA",
+        "F"
+      ],
+      [
+        "NABATEA",
+        "PETRA",
+        "AF"
+      ],
+      [
+        "NABATEA",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "NEAPOLIS",
+        "ROMA",
+        "AF"
+      ],
+      [
+        "NEAPOLIS",
+        "SICILIA",
+        "AF"
+      ],
+      [
+        "NEAPOLIS",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "NUMIDIA",
+        "PHAZANIA",
+        "A"
+      ],
+      [
+        "NUMIDIA",
+        "THAPSUS",
+        "AF"
+      ],
+      [
+        "PETRA",
+        "RED_SEA",
+        "F"
+      ],
+      [
+        "PETRA",
+        "SINAI",
+        "AF"
+      ],
+      [
+        "PHAZANIA",
+        "SAHARA",
+        "A"
+      ],
+      [
+        "PUNIC_SEA",
+        "SARDINIA",
+        "F"
+      ],
+      [
+        "PUNIC_SEA",
+        "SICILIA",
+        "F"
+      ],
+      [
+        "PUNIC_SEA",
+        "THAPSUS",
+        "F"
+      ],
+      [
+        "PUNIC_SEA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "RAVENNA",
+        "ROMA",
+        "A"
+      ],
+      [
+        "RAVENNA",
+        "VENETIA",
+        "AF"
+      ],
+      [
+        "RED_SEA",
+        "SINAI",
+        "F"
+      ],
+      [
+        "RED_SEA",
+        "THEBES",
+        "F"
+      ],
+      [
+        "RHAETIA",
+        "SARMATIA",
+        "A"
+      ],
+      [
+        "RHAETIA",
+        "VENETIA",
+        "A"
+      ],
+      [
+        "RHAETIA",
+        "VINDOBONA",
+        "A"
+      ],
+      [
+        "ROMA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "SAGUNTUM",
+        "TARRACONENSIS",
+        "AF"
+      ],
+      [
+        "SARDINIA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "SARMATIA",
+        "VINDOBONA",
+        "A"
+      ],
+      [
+        "SICILIA",
+        "TYRRHENEAN_SEA",
+        "F"
+      ],
+      [
+        "SIDON",
+        "SYRIAN_SEA",
+        "F"
+      ],
+      [
+        "SIDON",
+        "TYRE",
+        "AF"
+      ],
+      [
+        "SINAI",
+        "THEBES",
+        "AF"
+      ],
+      [
+        "SYRIAN_SEA",
+        "TYRE",
+        "F"
+      ],
+      [
+        "VENETIA",
+        "VINDOBONA",
+        "A"
+      ]
+    ],
+    "starting_units": [
+      [
+        "CARTHAGE",
+        "fleet",
+        "THAPSUS",
+        null
+      ],
+      [
+        "CARTHAGE",
+        "army",
+        "CIRTA",
+        null
+      ],
+      [
+        "CARTHAGE",
+        "army",
+        "CARTHAGE",
+        null
+      ],
+      [
+        "EGYPT",
+        "fleet",
+        "ALEXANDRIA",
+        null
+      ],
+      [
+        "EGYPT",
+        "army",
+        "MEMPHIS",
+        null
+      ],
+      [
+        "EGYPT",
+        "army",
+        "THEBES",
+        null
+      ],
+      [
+        "GREECE",
+        "fleet",
+        "SPARTA",
+        null
+      ],
+      [
+        "GREECE",
+        "army",
+        "ATHENS",
+        null
+      ],
+      [
+        "GREECE",
+        "army",
+        "MACEDONIA",
+        null
+      ],
+      [
+        "PERSIA",
+        "fleet",
+        "SIDON",
+        null
+      ],
+      [
+        "PERSIA",
+        "army",
+        "ANTIOCH",
+        null
+      ],
+      [
+        "PERSIA",
+        "army",
+        "DAMASCUS",
+        null
+      ],
+      [
+        "ROME",
+        "fleet",
+        "NEAPOLIS",
+        null
+      ],
+      [
+        "ROME",
+        "army",
+        "ROMA",
+        null
+      ],
+      [
+        "ROME",
+        "army",
+        "RAVENNA",
+        null
+      ]
+    ],
+    "rules": {
+      "solo_centers": 18,
+      "build_anywhere": false,
+      "neutral_armies": false,
+      "transform_units": false
+    },
+    "initial_year": 1,
+    "initial_owners": [
+      [
+        "ROMA",
+        "ROME"
+      ],
+      [
+        "RAVENNA",
+        "ROME"
+      ],
+      [
+        "NEAPOLIS",
+        "ROME"
+      ],
+      [
+        "MACEDONIA",
+        "GREECE"
+      ],
+      [
+        "ATHENS",
+        "GREECE"
+      ],
+      [
+        "SPARTA",
+        "GREECE"
+      ],
+      [
+        "ANTIOCH",
+        "PERSIA"
+      ],
+      [
+        "DAMASCUS",
+        "PERSIA"
+      ],
+      [
+        "SIDON",
+        "PERSIA"
+      ],
+      [
+        "THEBES",
+        "EGYPT"
+      ],
+      [
+        "MEMPHIS",
+        "EGYPT"
+      ],
+      [
+        "ALEXANDRIA",
+        "EGYPT"
+      ],
+      [
+        "THAPSUS",
+        "CARTHAGE"
+      ],
+      [
+        "CARTHAGE",
+        "CARTHAGE"
+      ],
+      [
+        "CIRTA",
+        "CARTHAGE"
+      ]
+    ]
+  },
+  "geometry": {
+    "positions": {
+      "LUSITANIA": [
+        40,
+        280,
+        20,
+        135
+      ],
+      "TARRACONENSIS": [
+        165,
+        280,
+        80,
+        130
+      ],
+      "SAGUNTUM": [
+        75,
+        380,
+        65,
+        177
+      ],
+      "GAUL": [
+        250,
+        120,
+        120,
+        45
+      ],
+      "MASSILIA": [
+        327,
+        182,
+        165,
+        93
+      ],
+      "RHAETIA": [
+        440,
+        80,
+        205,
+        45
+      ],
+      "ETRURIA": [
+        405,
+        165,
+        190,
+        85
+      ],
+      "VENETIA": [
+        470,
+        130,
+        233,
+        65
+      ],
+      "ROMA": [
+        475,
+        248,
+        216,
+        110
+      ],
+      "RAVENNA": [
+        481,
+        190,
+        239,
+        105
+      ],
+      "NEAPOLIS": [
+        566,
+        322,
+        280,
+        172
+      ],
+      "APULIA": [
+        560,
+        271,
+        264,
+        132
+      ],
+      "VINDOBONA": [
+        530,
+        80,
+        258,
+        47
+      ],
+      "DALMATIA": [
+        594,
+        200,
+        280,
+        95
+      ],
+      "ILLYRIA": [
+        710,
+        227,
+        323,
+        98
+      ],
+      "SARMATIA": [
+        685,
+        65,
+        320,
+        25
+      ],
+      "DACIA": [
+        800,
+        187,
+        385,
+        90
+      ],
+      "CHERSONESUS": [
+        990,
+        58,
+        452,
+        42
+      ],
+      "EPIRUS": [
+        695,
+        335,
+        330,
+        165
+      ],
+      "MACEDONIA": [
+        760,
+        295,
+        370,
+        155
+      ],
+      "ATHENS": [
+        750,
+        373,
+        355,
+        174
+      ],
+      "SPARTA": [
+        757,
+        423,
+        365,
+        202
+      ],
+      "BYZANTIUM": [
+        905,
+        315,
+        415,
+        159
+      ],
+      "BITHYNIA": [
+        990,
+        257,
+        457,
+        129
+      ],
+      "SINOPE": [
+        1095,
+        248,
+        527,
+        111
+      ],
+      "MILETUS": [
+        920,
+        390,
+        430,
+        192
+      ],
+      "GALATIA": [
+        1010,
+        322,
+        470,
+        150
+      ],
+      "ISAURIA": [
+        1025,
+        392,
+        485,
+        196
+      ],
+      "CAPPADOCIA": [
+        1100,
+        340,
+        520,
+        164
+      ],
+      "ARMENIA": [
+        1240,
+        270,
+        580,
+        135
+      ],
+      "ANTIOCH": [
+        1160,
+        400,
+        547,
+        185
+      ],
+      "DAMASCUS": [
+        1250,
+        390,
+        585,
+        195
+      ],
+      "SIDON": [
+        1162,
+        451,
+        555,
+        220
+      ],
+      "TYRE": [
+        1163,
+        503,
+        550,
+        235
+      ],
+      "ARABIA": [
+        1230,
+        514,
+        585,
+        240
+      ],
+      "JERUSALEM": [
+        1145,
+        560,
+        540,
+        274
+      ],
+      "PETRA": [
+        1168,
+        632,
+        550,
+        311
+      ],
+      "NABATEA": [
+        1240,
+        650,
+        585,
+        310
+      ],
+      "SINAI": [
+        1105,
+        600,
+        520,
+        282
+      ],
+      "THEBES": [
+        1107,
+        720,
+        525,
+        350
+      ],
+      "BAYUDA": [
+        860,
+        780,
+        420,
+        365
+      ],
+      "MEMPHIS": [
+        960,
+        715,
+        460,
+        328
+      ],
+      "ALEXANDRIA": [
+        940,
+        630,
+        440,
+        295
+      ],
+      "CYRENE": [
+        760,
+        630,
+        365,
+        293
+      ],
+      "MARMARICA": [
+        730,
+        730,
+        355,
+        335
+      ],
+      "LEPTIS": [
+        530,
+        638,
+        270,
+        310
+      ],
+      "PHAZANIA": [
+        480,
+        680,
+        245,
+        330
+      ],
+      "SAHARA": [
+        260,
+        650,
+        135,
+        298
+      ],
+      "NUMIDIA": [
+        428,
+        590,
+        205,
+        274
+      ],
+      "THAPSUS": [
+        400,
+        525,
+        187,
+        245
+      ],
+      "CARTHAGE": [
+        365,
+        460,
+        175,
+        215
+      ],
+      "CIRTA": [
+        312,
+        532,
+        148,
+        255
+      ],
+      "MAURETANIA": [
+        125,
+        525,
+        70,
+        245
+      ],
+      "BALEARES": [
+        252,
+        335,
+        111,
+        155
+      ],
+      "SARDINIA": [
+        398,
+        340,
+        188,
+        155
+      ],
+      "CORSICA": [
+        400,
+        270,
+        190,
+        125
+      ],
+      "SICILIA": [
+        530,
+        422,
+        250,
+        197
+      ],
+      "CRETE": [
+        835,
+        493,
+        394,
+        233
+      ],
+      "CYPRUS": [
+        1045,
+        481,
+        492,
+        229
+      ],
+      "IBERIAN_SEA": [
+        145,
+        440,
+        78,
+        210
+      ],
+      "BERBER_SEA": [
+        275,
+        395,
+        140,
+        175
+      ],
+      "LIGURIAN_SEA": [
+        340,
+        255,
+        170,
+        120
+      ],
+      "TYRRHENEAN_SEA": [
+        490,
+        330,
+        240,
+        170
+      ],
+      "PUNIC_SEA": [
+        420,
+        405,
+        220,
+        210
+      ],
+      "GULF_OF_TACAPE": [
+        530,
+        550,
+        250,
+        275
+      ],
+      "AUSONIAN_SEA": [
+        590,
+        475,
+        280,
+        215
+      ],
+      "ADRIATIC_SEA": [
+        575,
+        249,
+        260,
+        110
+      ],
+      "IONIAN_SEA": [
+        650,
+        380,
+        307,
+        172
+      ],
+      "MESSENIAN_SEA": [
+        720,
+        475,
+        335,
+        217
+      ],
+      "LIBYAN_SEA": [
+        750,
+        550,
+        330,
+        260
+      ],
+      "GULF_OF_SYRTIS": [
+        660,
+        620,
+        315,
+        310
+      ],
+      "AEGEAN_SEA": [
+        840,
+        430,
+        392,
+        193
+      ],
+      "BLACK_SEA": [
+        1000,
+        190,
+        445,
+        90
+      ],
+      "EGYPTIAN_SEA": [
+        940,
+        550,
+        440,
+        255
+      ],
+      "MINOAN_SEA": [
+        920,
+        465,
+        425,
+        226
+      ],
+      "CILICIAN_STRAIT": [
+        1085,
+        437,
+        510,
+        205
+      ],
+      "SYRIAN_SEA": [
+        1080,
+        510,
+        510,
+        235
+      ],
+      "GULF_OF_PELUSIUM": [
+        1060,
+        560,
+        512,
+        268
+      ],
+      "RED_SEA": [
+        1190,
+        745,
+        550,
+        340
+      ]
+    },
+    "initial_control": {
+      "LUSITANIA": null,
+      "TARRACONENSIS": null,
+      "SAGUNTUM": null,
+      "GAUL": null,
+      "MASSILIA": null,
+      "RHAETIA": null,
+      "ETRURIA": null,
+      "VENETIA": null,
+      "ROMA": "ROME",
+      "RAVENNA": "ROME",
+      "NEAPOLIS": "ROME",
+      "APULIA": null,
+      "VINDOBONA": null,
+      "DALMATIA": null,
+      "ILLYRIA": null,
+      "SARMATIA": null,
+      "DACIA": null,
+      "CHERSONESUS": null,
+      "EPIRUS": null,
+      "MACEDONIA": "GREECE",
+      "ATHENS": "GREECE",
+      "SPARTA": "GREECE",
+      "BYZANTIUM": null,
+      "BITHYNIA": null,
+      "SINOPE": null,
+      "MILETUS": null,
+      "GALATIA": null,
+      "ISAURIA": null,
+      "CAPPADOCIA": null,
+      "ARMENIA": null,
+      "ANTIOCH": "PERSIA",
+      "DAMASCUS": "PERSIA",
+      "SIDON": "PERSIA",
+      "TYRE": null,
+      "ARABIA": null,
+      "JERUSALEM": null,
+      "PETRA": null,
+      "NABATEA": null,
+      "SINAI": null,
+      "THEBES": "EGYPT",
+      "BAYUDA": null,
+      "MEMPHIS": "EGYPT",
+      "ALEXANDRIA": "EGYPT",
+      "CYRENE": null,
+      "MARMARICA": null,
+      "LEPTIS": null,
+      "PHAZANIA": null,
+      "SAHARA": null,
+      "NUMIDIA": null,
+      "THAPSUS": "CARTHAGE",
+      "CARTHAGE": "CARTHAGE",
+      "CIRTA": "CARTHAGE",
+      "MAURETANIA": null,
+      "BALEARES": null,
+      "SARDINIA": null,
+      "CORSICA": null,
+      "SICILIA": null,
+      "CRETE": null,
+      "CYPRUS": null,
+      "IBERIAN_SEA": null,
+      "BERBER_SEA": null,
+      "LIGURIAN_SEA": null,
+      "TYRRHENEAN_SEA": null,
+      "PUNIC_SEA": null,
+      "GULF_OF_TACAPE": null,
+      "AUSONIAN_SEA": null,
+      "ADRIATIC_SEA": null,
+      "IONIAN_SEA": null,
+      "MESSENIAN_SEA": null,
+      "LIBYAN_SEA": null,
+      "GULF_OF_SYRTIS": null,
+      "AEGEAN_SEA": null,
+      "BLACK_SEA": null,
+      "EGYPTIAN_SEA": null,
+      "MINOAN_SEA": null,
+      "CILICIAN_STRAIT": null,
+      "SYRIAN_SEA": null,
+      "GULF_OF_PELUSIUM": null,
+      "RED_SEA": null
+    },
+    "source_ids": {
+      "lusitania": 1,
+      "tarraconensis": 2,
+      "saguntum": 3,
+      "gaul": 4,
+      "massilia": 5,
+      "rhaetia": 6,
+      "etruria": 7,
+      "venetia": 8,
+      "roma": 9,
+      "ravenna": 10,
+      "neapolis": 11,
+      "apulia": 12,
+      "vindobona": 13,
+      "dalmatia": 14,
+      "illyria": 15,
+      "sarmatia": 16,
+      "dacia": 17,
+      "chersonesus": 18,
+      "epirus": 19,
+      "macedonia": 20,
+      "athens": 21,
+      "sparta": 22,
+      "byzantium": 23,
+      "bithynia": 24,
+      "sinope": 25,
+      "miletus": 26,
+      "galatia": 27,
+      "isauria": 28,
+      "cappadocia": 29,
+      "armenia": 30,
+      "antioch": 31,
+      "damascus": 32,
+      "sidon": 33,
+      "tyre": 34,
+      "arabia": 35,
+      "jerusalem": 36,
+      "petra": 37,
+      "nabatea": 38,
+      "sinai": 39,
+      "thebes": 40,
+      "bayuda": 41,
+      "memphis": 42,
+      "alexandria": 43,
+      "cyrene": 44,
+      "marmarica": 45,
+      "leptis": 46,
+      "phazania": 47,
+      "sahara": 48,
+      "numidia": 49,
+      "thapsus": 50,
+      "carthage": 51,
+      "cirta": 52,
+      "mauretania": 53,
+      "baleares": 54,
+      "sardinia": 55,
+      "corsica": 56,
+      "sicilia": 57,
+      "crete": 58,
+      "cyprus": 59,
+      "iberian_sea": 60,
+      "berber_sea": 61,
+      "ligurian_sea": 62,
+      "tyrrhenean_sea": 63,
+      "punic_sea": 64,
+      "gulf_of_tacape": 65,
+      "ausonian_sea": 66,
+      "adriatic_sea": 67,
+      "ionian_sea": 68,
+      "messenian_sea": 69,
+      "libyan_sea": 70,
+      "gulf_of_syrtis": 71,
+      "aegean_sea": 72,
+      "black_sea": 73,
+      "egyptian_sea": 74,
+      "minoan_sea": 75,
+      "cilician_strait": 76,
+      "syrian_sea": 77,
+      "gulf_of_pelusium": 78,
+      "red_sea": 79
+    },
+    "decorations": [],
+    "raw_territories": 79,
+    "raw_borders": 222,
+    "country_colors": {
+      "neutral": [
+        226,
+        198,
+        158
+      ],
+      "CARTHAGE": [
+        121,
+        175,
+        198
+      ],
+      "EGYPT": [
+        234,
+        234,
+        175
+      ],
+      "GREECE": [
+        164,
+        196,
+        153
+      ],
+      "PERSIA": [
+        168,
+        126,
+        159
+      ],
+      "ROME": [
+        196,
+        143,
+        133
+      ]
+    },
+    "map_size": [
+      1300,
+      835
+    ],
+    "small_map_size": [
+      612,
+      393
+    ]
+  },
+  "provenance": {
+    "repository": "https://github.com/kestasjk/webDiplomacy",
+    "revision": "25fdcc7068510cef7e0a1ed4f3c9baaf9c86ba58",
+    "directory": "variants/AncMed",
+    "variant_version": "1.7",
+    "license": "AGPL-3.0-or-later",
+    "sha256": {
+      "upstream/classes/adjudicatorPreGame.php": "8c9cfc4385c3cd4ef8fd68455983f9c73603ff9737d1927048352d763f10e5fe",
+      "upstream/classes/drawMap.php": "680b78edf71ead23213bc8606b32338c3b09dbc4291632ff1433ccab515ef9ee",
+      "upstream/install.php": "05cbc4c2cf9c7b8f48819fafed78ccadaaec8969743c337dcf12046d729657b0",
+      "upstream/resources/darkMode/style.css": "bf556aa8574a7556512f2bcbafa08f5834159ce440e5d80e734179379b7e26e3",
+      "upstream/resources/map.png": "a20b38209f4ce111d8af58aed7d944a39936791ea071f1d608cd0af819eca395",
+      "upstream/resources/mapNames.png": "06c1a99a1eaf4a66ef26123f7ebf4b852792325beb81a560fc2dad4183b96553",
+      "upstream/resources/smallmap.png": "6be055f4533668414186c27afcffcdadb39063cb917d0d2fa394926c1a576ecd",
+      "upstream/resources/smallmapNames.png": "6caff79ae0494153cc6a6b5dc81de9cde9d335b89125cf0daa23535e08b0068d",
+      "upstream/resources/style.css": "84043278ede94517a5d0ccd90426ca1e03c5e3697fc3aaae631f2ee93f49b169",
+      "upstream/rules.html": "43b0260e8becbcb2a5f2b06f4b84e2da6185b7c5a80a6f77e293a1727636aeda",
+      "upstream/variant.php": "4cf2c41a0c4508744111eaafb5814673f20ef3df8d5a8f9884f202c273d27aab",
+      "AGPL-3.0.txt": "63aa2618c653c6130e18a8d83eaad7477cbe1a884b528926c2c1fab8802f08ef",
+      "upstream-engine-install.php": "6d6b7a520100607af4edfc18c738ab626e2cb7c0ff073114f428bc27f81f4fbe"
+    },
+    "code_version": null,
+    "author": "Don Hessong",
+    "adapter": "Oliver Auth"
+  }
+}

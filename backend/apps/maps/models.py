@@ -1,22 +1,31 @@
 from django.db import models
 
 
+class MapInstallation(models.Model):
+    key = models.CharField(max_length=32, primary_key=True)
+    fingerprint = models.CharField(max_length=64, blank=True)
+
+
 class Country(models.Model):
+    map_key = models.CharField(max_length=32, default="standard", db_index=True)
     code = models.CharField(
-        max_length=3,
-        unique=True,
+        max_length=64,
     )
 
     name = models.CharField(
-        max_length=50,
-        unique=True,
+        max_length=128,
     )
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["map_key", "code"], name="country_map_code_unique"),
+                       models.UniqueConstraint(fields=["map_key", "name"], name="country_map_name_unique")]
 
     def __str__(self):
         return self.name
 
 
 class Province(models.Model):
+    map_key = models.CharField(max_length=32, default="standard", db_index=True)
     TYPE_CHOICES = [
         ("inland", "Vnitrozemí"),
         ("coastal", "Pobřeží"),
@@ -24,13 +33,11 @@ class Province(models.Model):
     ]
 
     code = models.CharField(
-        max_length=3,
-        unique=True,
+        max_length=64,
     )
 
     name = models.CharField(
-        max_length=50,
-        unique=True,
+        max_length=128,
     )
 
     province_type = models.CharField(
@@ -49,6 +56,10 @@ class Province(models.Model):
         blank=True,
         related_name="home_provinces",
     )
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["map_key", "code"], name="province_map_code_unique"),
+                       models.UniqueConstraint(fields=["map_key", "name"], name="province_map_name_unique")]
 
     def __str__(self):
         return self.name

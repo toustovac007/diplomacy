@@ -16,9 +16,12 @@ class Order(models.Model):
         ("move", "Pohyb"),
         ("support", "Podpora"),
         ("convoy", "Konvoj"),
+        ("transform", "Přeměna jednotky"),
         ("retreat", "Ústup"),
         ("disband", "Rozpuštění"),
     ]
+    transform_to = models.CharField(max_length=10, blank=True, default="",
+                                    choices=[("army", "Armáda"), ("fleet", "Flotila")])
     RESULT_CHOICES = [
         ("pending", "Čeká na vyhodnocení"),
         ("success", "Úspěch"),

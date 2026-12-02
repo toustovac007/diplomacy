@@ -12,21 +12,21 @@ def initialize_supply_centers(game):
         for player in GamePlayer.objects.filter(
             game=game
         )
+        if player.country is not None
     }
 
     supply_centers = (
         Province.objects
-        .filter(is_supply_center=True)
+        .filter(map_key=game.map_key, is_supply_center=True)
         .select_related("home_country")
     )
 
+    initial_owners = dict(game.map_definition.initial_owners)
     for province in supply_centers:
         owner = None
 
-        if province.home_country:
-            owner = players.get(
-                province.home_country.code
-            )
+        owner = players.get(initial_owners.get(province.code,
+            province.home_country.code if province.home_country else None))
 
         SupplyCenterOwnership.objects.get_or_create(
             game=game,

@@ -7,6 +7,7 @@ import ConfirmGameDeletion from "./ConfirmGameDeletion";
 import CountryDraft from "./CountryDraft";
 import { SCORING_LABELS } from "../tokens/tokenRules";
 import "./waitingLobby.css";
+import MapRules from "./MapRules";
 
 export default function WaitingLobby({ game, username, onLogout, onStart, starting, onDelete, deleting, error, message, refreshError, onPreferencesSaved }) {
     const [copyMessage, setCopyMessage] = useState("");
@@ -22,6 +23,7 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
     };
     const settings = [
         ["Zakladatel", game.creator],
+        ["Mapa", game.map_info?.name ?? "Standard Diplomacy"],
         ["Viditelnost", game.is_public ? "Veřejná" : "Soukromá"],
         ["Komunikace", game.gunboat ? "Gunboat – bez chatu" : "Chat povolen"],
         ["Přidělení národů", game.country_draft ? "Podle preferencí" : "Náhodně"],
@@ -54,6 +56,7 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
                                 {player.username === game.creator && <span>Zakladatel</span>}
                                 {player.username === username && <span>Ty</span>}
                                 {player.country_name && <span>{player.country_name}</span>}
+                                {player.token_stake != null && <span>Vklad: {player.token_stake} tokenů</span>}
                                 {game.country_draft && <span>{player.preferences_submitted ? "Preference uloženy" : "Čeká na preference"}</span>}
                             </div>
                         </li>)}
@@ -87,6 +90,8 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
                     </section>}
                     <section className="waiting-lobby__card" aria-labelledby="lobby-settings-title">
                         <h2 id="lobby-settings-title">Nastavení hry</h2>
+                        {game.map_key && game.map_key !== "standard" && <p>Basic účty platí dvojnásobek základního vkladu. Premium účty platí základní vklad.</p>}
+                        <MapRules map={game.map_info} />
                         <dl className="waiting-lobby__settings">
                             {settings.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                         </dl>

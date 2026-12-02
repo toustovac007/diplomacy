@@ -17,7 +17,12 @@ from apps.games.models import GameStake
 from .models import TokenEntry
 
 TOKEN_MINIMUM = 300
+PREMIUM_TOKEN_MINIMUM = 500
 REFILL_COOLDOWN = timedelta(days=2)
+
+
+def token_minimum(user):
+    return PREMIUM_TOKEN_MINIMUM if user.is_premium else TOKEN_MINIMUM
 
 
 class InsufficientTokens(APIException):
@@ -37,7 +42,7 @@ def account_balances():
 def wallet_snapshot(user_id):
     user = account_balances().get(pk=user_id)
     return {"available": user.tokens_available, "frozen": user.tokens_frozen,
-            "total": user.tokens_total, "minimum": TOKEN_MINIMUM,
+            "total": user.tokens_total, "minimum": token_minimum(user),
             "refill_due_at": user.token_refill_due_at,
             "last_refill_at": user.last_token_refill_at}
 
@@ -52,24 +57,29 @@ def frozen_tokens(user_id):
         total=Coalesce(Sum("amount"), 0))['total']
 
 
+def required_stake(game, user):
+    return game.token_stake * (2 if game.map_key != "standard" and not user.is_premium else 1)
+
+
 def reserve_stake(game, player, *, locked_user=None):
     """Caller holds the game lock (or just created it) inside atomic()."""
     user = locked_user or lock_users([player.user_id])[player.user_id]
-    if user.tokens_available < game.token_stake:
+    amount = required_stake(game, user)
+    if user.tokens_available < amount:
         raise InsufficientTokens()
     # One-to-one prevents a second debit for the same membership.
-    GameStake.objects.create(player=player, amount=game.token_stake)
-    user.tokens_available -= game.token_stake
+    GameStake.objects.create(player=player, amount=amount)
+    user.tokens_available -= amount
     user.save(update_fields=["tokens_available"])
-    game.token_pot += game.token_stake
+    game.token_pot += amount
     game.save(update_fields=["token_pot"])
     TokenEntry.objects.create(user=user, game=game, kind="stake",
-                              available_delta=-game.token_stake, frozen_delta=game.token_stake)
+                              available_delta=-amount, frozen_delta=amount)
 
 
 def refill_or_schedule(user, now):
     """User is locked; called after settlement or for a previously queued refill."""
-    missing = TOKEN_MINIMUM - user.tokens_available - frozen_tokens(user.pk)
+    missing = token_minimum(user) - user.tokens_available - frozen_tokens(user.pk)
     due = user.last_token_refill_at + REFILL_COOLDOWN if user.last_token_refill_at else now
     if missing <= 0:
         user.token_refill_due_at = None

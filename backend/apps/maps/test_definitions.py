@@ -124,12 +124,15 @@ class VariantRuleProfileTests(TestCase):
             "known_world_901": (15, 55), "modern2": (10, 33),
         })
 
-    def test_profiles_are_not_selectable_as_game_maps(self):
-        self.assertEqual(available_maps(), (STANDARD_MAP,))
+    def test_production_catalog_contains_only_the_five_prepared_variants_and_standard(self):
+        self.assertEqual({board.key for board in available_maps()}, {"standard"} | {profile.key for profile in PROFILES})
         self.assertIs(get_map(), STANDARD_MAP)
         for profile in PROFILES:
-            with self.subTest(profile=profile.key), self.assertRaises(ValueError):
-                get_map(profile.key)
+            with self.subTest(profile=profile.key):
+                self.assertEqual(get_map(profile.key).rules, profile.rules)
+                self.assertEqual(len(get_map(profile.key).countries), profile.players)
+        with self.assertRaises(ValueError):
+            get_map("../../not-a-map")
 
     def test_original_and_build_anywhere_rules_are_separate(self):
         for profile in PROFILES:

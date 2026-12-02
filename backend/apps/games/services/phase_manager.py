@@ -117,7 +117,8 @@ def create_next_after_retreat(phase):
         if finish_if_inactive(game, phase):
             return None
 
-        if all(get_adjustment_delta(player) == 0 for player in game.players.all()):
+        from .variant_rules import neutral_rebuild_provinces
+        if all(get_adjustment_delta(player) == 0 for player in game.players.all()) and not neutral_rebuild_provinces(game).exists():
             return create_phase(
                 game=game,
                 sequence=next_sequence,

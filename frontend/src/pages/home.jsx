@@ -10,8 +10,10 @@ import Leaderboard from "../components/Leaderboard";
 import useTokenWallet from "../hooks/useTokenWallet";
 import { TokenRefillNotice } from "../components/tokens/WalletBalance";
 import { TOKEN_STAKES } from "../components/tokens/tokenRules";
+import MapRules from "../components/game/MapRules";
 
 const defaultSettings = {
+    map_key: "standard",
     max_players: 7,
     is_public: true,
     gunboat: false,
@@ -81,6 +83,15 @@ function Home() {
 
     const [name, setName] = useState("");
     const [settings, setSettings] = useState(defaultSettings);
+    const [maps, setMaps] = useState([{key: "standard", name: "Standard Diplomacy", max_players: 7}]);
+    const [mapError, setMapError] = useState("");
+    const selectedMap = maps.find(map => map.key === settings.map_key) ?? maps[0];
+    useEffect(() => {
+        let current = true;
+        api.get("games/maps/").then(({data}) => {if (current) {setMaps(data); setMapError("");}})
+            .catch(() => {if (current) setMapError("Variantní mapy se nepodařilo načíst. Standardní mapa je dostupná.");});
+        return () => {current = false;};
+    }, []);
     const [inviteCode, setInviteCode] = useState("");
 
     const [error, setError] = useState("");
@@ -211,7 +222,7 @@ function Home() {
     };
 
     return (
-        <DashboardShell username={user?.username} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
+        <DashboardShell username={user?.username} accountType={user?.account_type} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
         <main className="home-page">
             <header className="home-header">
                 <div><p className="dashboard-eyebrow">VELITELSTVÍ</p><h1>{selectedTitle}</h1>
@@ -232,6 +243,21 @@ function Home() {
                     <summary>+ Vytvořit hru</summary>
             <form className="dashboard-create-form" onSubmit={handleCreateGame}>
                 <div>
+                    <label htmlFor="map-key">Mapa</label>
+                    <select id="map-key" value={settings.map_key} onChange={event => {
+                        const map = maps.find(item => item.key === event.target.value);
+                        setSettings({...settings, map_key: map.key, max_players: map.max_players});
+                    }}>
+                        {maps.map(map => <option key={map.key} value={map.key}
+                            disabled={map.key !== "standard" && (user?.account_type !== "premium" || !map.can_create)}>
+                            {map.name} ({map.max_players} hráčů){map.key !== "standard" && user?.account_type !== "premium" ? " · Premium" : ""}
+                        </option>)}
+                    </select>
+                    <small className="token-form-help">Variantní hry zakládají pouze premium účty. Basic se může připojit za dvojnásobný vklad.</small>
+                    {mapError && <p role="status">{mapError}</p>}
+                    <MapRules map={selectedMap.solo_centers ? selectedMap : null} />
+                </div>
+                <div>
                     <label htmlFor="game-name">Název hry</label>
                     <br />
 
@@ -250,7 +276,7 @@ function Home() {
                     <label htmlFor="max-players">Počet hráčů</label>{" "}
                     <select id="max-players" value={settings.max_players}
                         onChange={(event) => setSettings({ ...settings, max_players: Number(event.target.value) })}>
-                        {[2, 3, 4, 5, 6, 7].map((count) => <option key={count} value={count}>{count}</option>)}
+                        {Array.from({length: selectedMap.max_players - 1}, (_, index) => index + 2).map((count) => <option key={count} value={count}>{count}</option>)}
                     </select>
                 </div>
                 <div>
@@ -284,7 +310,7 @@ function Home() {
                         onChange={(event) => setSettings({ ...settings, gunboat: event.target.checked })} /> Gunboat – bez chatu</label>
                     <label><input id="country-draft" type="checkbox" checked={settings.country_draft}
                         onChange={(event) => setSettings({ ...settings, country_draft: event.target.checked })} /> Draftování národů</label>
-                    <small>U draftu hráči v lobby seřadí všech sedm národů podle svých preferencí.</small>
+                    <small>U draftu hráči v lobby seřadí všech {selectedMap.max_players} národů této mapy podle svých preferencí.</small>
                 </fieldset>
                 <p className="token-form-help">Sázka se zmrazí při založení i připojení. U DSS a SoS získá sólový vítěz celý bank.</p>
                 {durationFields.map(([field, label, values]) => <div key={field}>
@@ -305,6 +331,7 @@ function Home() {
                 <details className="home-action-panel" ref={invitePanel}>
                     <summary>Připojit se pomocí pozvánky</summary>
             <form onSubmit={handleJoinByCode}>
+                <p className="token-form-help">Ve variantní hře platí basic účet dvojnásobný vklad. Premium účet platí základní vklad.</p>
                 <label htmlFor="invite-code">Kód pozvánky</label>{" "}
                 <input id="invite-code" value={inviteCode} required
                     onChange={(event) => setInviteCode(event.target.value)} />{" "}

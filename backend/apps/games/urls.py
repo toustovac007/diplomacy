@@ -1,5 +1,6 @@
 from django.urls import path
 from .draft_views import CountryPreferencesView
+from .views import MapCatalogView
 
 from .views import GameListCreateView,PublicGameListView,JoinGameView,StartGameView,GameDetailView,JoinByCodeView
 from .draw_views import CurrentDrawView, CreateDrawView, VoteDrawView, CancelDrawView
@@ -9,6 +10,7 @@ from .history_views import GameHistoryView
 from .readiness_views import PhaseReadinessView
 
 urlpatterns = [
+    path("maps/", MapCatalogView.as_view(), name="game-map-catalog"),
     path("<int:game_id>/country-preferences/", CountryPreferencesView.as_view(), name="country-preferences"),
     path("<int:game_id>/readiness/", PhaseReadinessView.as_view(), name="game-readiness"),
     path("<int:game_id>/history/", GameHistoryView.as_view(), name="game-history"),

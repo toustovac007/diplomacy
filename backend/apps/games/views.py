@@ -40,6 +40,15 @@ class GameListCreateView(generics.ListCreateAPIView):
         )
 
 
+class MapCatalogView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        from apps.maps.definitions.catalog import MAP_CHOICES, map_summary
+        return Response([{**map_summary(key), "can_create": key == "standard" or request.user.is_premium}
+                         for key, _ in MAP_CHOICES])
+
+
 class PublicGameListView(generics.ListAPIView):
     serializer_class = PublicGameSerializer
     permission_classes = [IsAuthenticated]
@@ -169,10 +178,7 @@ class StartGameView(APIView):
         if len(players) > game.max_players:
             return Response({"detail": "Počet hráčů přesahuje kapacitu hry."}, status=status.HTTP_400_BAD_REQUEST)
 
-        available_countries = [
-            country[0]
-            for country in GamePlayer.COUNTRY_CHOICES
-        ]
+        available_countries = [code for code, _ in game.map_definition.countries]
 
         assigned_countries = assign_drafted_countries(players) if game.country_draft else random.sample(
             available_countries,
@@ -196,7 +202,7 @@ class StartGameView(APIView):
         create_phase(
             game=game,
             sequence=1,
-            year=1901,
+            year=game.map_definition.initial_year,
             season="spring",
             phase_type="movement",
         )

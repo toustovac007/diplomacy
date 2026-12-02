@@ -1,8 +1,4 @@
-"""Rule profiles for the complete, offline experimental map bundles.
-
-Geography, source snapshots and SVG previews live under apps.maps.experimental.
-No profile is registered in the production catalog, API, seed or frontend.
-"""
+"""Canonical variant profiles shared by pinned source bundles and production maps."""
 from dataclasses import dataclass
 
 from .schema import RuleSet

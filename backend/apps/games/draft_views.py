@@ -11,11 +11,11 @@ from .services.country_draft import valid_preferences
 
 
 class CountryPreferencesSerializer(serializers.Serializer):
-    preferences = serializers.ListField(child=serializers.CharField(), min_length=7, max_length=7)
+    preferences = serializers.ListField(child=serializers.CharField(), min_length=2, max_length=15)
 
     def validate_preferences(self, value):
-        if not valid_preferences(value):
-            raise serializers.ValidationError("Seřaď všech sedm národů právě jednou.")
+        if not valid_preferences(value, self.context.get("game")):
+            raise serializers.ValidationError("Seřaď všechny národy této mapy právě jednou.")
         return value
 
 
@@ -33,13 +33,13 @@ class CountryPreferencesView(APIView):
     def get(self, request, game_id):
         player = self.player(request, game_id)
         return Response({"preferences": player.country_preferences,
-                         "submitted": valid_preferences(player.country_preferences)})
+                         "submitted": valid_preferences(player.country_preferences, player.game)})
 
     @transaction.atomic
     def put(self, request, game_id):
         # Same game-row lock as start/join/delete: a saved draft cannot race the start.
         player = self.player(request, game_id, lock=True)
-        serializer = CountryPreferencesSerializer(data=request.data)
+        serializer = CountryPreferencesSerializer(data=request.data, context={"game": player.game})
         serializer.is_valid(raise_exception=True)
         player.country_preferences = serializer.validated_data["preferences"]
         player.save(update_fields=["country_preferences"])

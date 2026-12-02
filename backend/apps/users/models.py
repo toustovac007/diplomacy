@@ -6,14 +6,29 @@ from django.utils import timezone
 
 
 class User(AbstractUser):
+    class AccountType(models.TextChoices):
+        BASIC = "basic", "Basic"
+        PREMIUM = "premium", "Premium"
+
     NEW_USERNAME_MAX_LENGTH = 32
     email = models.EmailField(unique=True)
+    account_type = models.CharField(max_length=7, choices=AccountType.choices, default=AccountType.BASIC)
     last_game_created_at = models.DateTimeField(null=True, blank=True, editable=False)
     tokens_available = models.PositiveBigIntegerField(default=1000, editable=False)
     last_token_refill_at = models.DateTimeField(null=True, blank=True, editable=False)
     token_refill_due_at = models.DateTimeField(null=True, blank=True, db_index=True, editable=False)
     email_verified_at = models.DateTimeField(null=True, blank=True)
     email_verified_for = models.EmailField(blank=True, default="")
+
+    class Meta(AbstractUser.Meta):
+        constraints = [
+            models.CheckConstraint(condition=models.Q(account_type__in=("basic", "premium")),
+                                   name="user_account_type_valid"),
+        ]
+
+    @property
+    def is_premium(self):
+        return self.account_type == self.AccountType.PREMIUM
 
     @property
     def is_email_verified(self):

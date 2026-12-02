@@ -69,6 +69,7 @@ class MeView(APIView):
         return Response({
             "username": request.user.username,
             "email": request.user.email,
+            "account_type": request.user.account_type,
         })
 
 

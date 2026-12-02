@@ -55,6 +55,9 @@
 .token-ranking .ranking-current { background: #293b48; }
 .dashboard-user { grid-column: 3; justify-self: end; justify-content: flex-end; gap: 12px; max-width: 100%; flex-wrap: wrap; }
 .dashboard-username { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-account-type { padding: 2px 7px; border: 1px solid var(--app-gold); border-radius: 5px; color: #e2c794; font-size: .7rem; }
+.map-rules { margin-top: 10px; font-size: .8rem; line-height: 1.5; }
+.map-rules p { margin: 8px 0; }
 .dashboard-user > button { flex-shrink: 0; white-space: nowrap; }
 .dashboard-shell .home-page { max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 28px 64px; }
 .dashboard-shell .home-header h1 { color: var(--app-surface); font-family: Georgia, serif; }

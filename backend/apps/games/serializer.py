@@ -19,7 +19,7 @@ class GamePlayerSerializer(serializers.ModelSerializer):
 
     def get_preferences_submitted(self, player):
         from .services.country_draft import valid_preferences
-        return valid_preferences(player.country_preferences)
+        return valid_preferences(player.country_preferences, player.game)
 
     token_stake = serializers.IntegerField(source="token_reservation.amount", read_only=True, default=None)
     token_status = serializers.CharField(source="token_reservation.status", read_only=True, default=None)
@@ -77,22 +77,26 @@ class GamePhaseSerializer(serializers.ModelSerializer):
 
 
 class UnitSerializer(serializers.ModelSerializer):
+    is_supply_center = serializers.BooleanField(source="province.is_supply_center", read_only=True)
     province_type = serializers.CharField(source="province.province_type", read_only=True)
     is_dislodged = serializers.BooleanField(read_only=True)
 
     owner_username = serializers.CharField(
         source="owner.user.username",
         read_only=True,
+        default=None,
     )
 
     country = serializers.CharField(
         source="owner.country",
         read_only=True,
+        default=None,
     )
 
     country_name = serializers.CharField(
         source="owner.get_country_display",
         read_only=True,
+        default="Neutrální armáda",
     )
 
     province = serializers.CharField(
@@ -135,6 +139,7 @@ class UnitSerializer(serializers.ModelSerializer):
             "province_name",
             "province_code",
             "province_type",
+            "is_supply_center",
             "coast",
         )
 
@@ -169,6 +174,18 @@ class SupplyCenterOwnershipSerializer(serializers.ModelSerializer):
 
 
 class GameSerializer(serializers.ModelSerializer):
+    map_info = serializers.SerializerMethodField()
+    join_token_stake = serializers.SerializerMethodField()
+
+    def get_map_info(self, game):
+        from apps.maps.definitions.catalog import map_summary
+        return map_summary(game.map_key)
+
+    def get_join_token_stake(self, game):
+        from apps.users.tokens import required_stake
+        request = self.context.get("request")
+        return required_stake(game, request.user) if request and request.user.is_authenticated else game.token_stake
+
     waiting_expires_at = serializers.SerializerMethodField()
     token_pot_remaining = serializers.SerializerMethodField()
 
@@ -242,6 +259,7 @@ class GameSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "name",
+            "map_key", "map_info", "join_token_stake",
             "creator",
             "status",
             "turn_duration_minutes",
@@ -302,12 +320,16 @@ class GameSerializer(serializers.ModelSerializer):
 
 
 class PublicGameSerializer(serializers.ModelSerializer):
+    map_info = serializers.SerializerMethodField()
+    join_token_stake = serializers.SerializerMethodField()
+    get_map_info = GameSerializer.get_map_info
+    get_join_token_stake = GameSerializer.get_join_token_stake
     creator = serializers.CharField(source="creator.username", read_only=True)
     players = GamePlayerSerializer(many=True, read_only=True)
 
     class Meta:
         model = Game
-        fields = ("id", "name", "creator", "status", "players", "max_players", "is_public",
+        fields = ("id", "name", "map_key", "map_info", "join_token_stake", "creator", "status", "players", "max_players", "is_public",
                   "movement_duration_minutes", "retreat_duration_minutes", "adjustment_duration_minutes",
                   "token_stake", "scoring", "token_pot", "gunboat", "country_draft")
 

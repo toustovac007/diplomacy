@@ -107,8 +107,8 @@ def _evaluate_battles(units, orders, active_convoys):
 
             # Vlastní stát si svou podporu necutne.
             if (
-                attack.unit.owner.country
-                == support.unit.owner.country
+                attack.unit.owner_id
+                == support.unit.owner_id
             ):
                 continue
 
@@ -294,8 +294,8 @@ def _evaluate_battles(units, orders, active_convoys):
             if our_strength > their_strength:
                 # Vlastní jednotku nelze vytlačit.
                 if (
-                    occupant.owner.country
-                    == order.unit.owner.country
+                    occupant.owner_id
+                    == order.unit.owner_id
                 ):
                     states[order.id] = False
                     reasons[order.id] = (
@@ -353,8 +353,8 @@ def _evaluate_battles(units, orders, active_convoys):
 
         # Nesmíme vytlačit vlastní jednotku.
         if (
-            occupant.owner.country
-            == order.unit.owner.country
+            occupant.owner_id
+            == order.unit.owner_id
         ):
             states[order.id] = False
             reasons[order.id] = (
@@ -399,7 +399,7 @@ def _evaluate_battles(units, orders, active_convoys):
                     )
                 )
 
-        elif order.order_type == "hold":
+        elif order.order_type in ("hold", "transform"):
             if order.unit_id in dislodged_by:
                 order.result = "failed"
                 order.result_reason = (
@@ -561,6 +561,17 @@ def resolve_movement_phase(phase):
     )
 
     successful_moves, dislodged_by = _resolve_convoys(units, orders)
+    attacked = {order.target_province_id for order in orders if order.order_type == "move"
+                and (not order.via_convoy or order.result_reason not in {"no_convoy_route", "convoy_disrupted", "convoy_paradox"})}
+    transformed_units = []
+    for order in orders:
+        if order.order_type != "transform":
+            continue
+        if order.origin_province_id in attacked or order.unit_id in dislodged_by:
+            order.result, order.result_reason = "failed", "transform_attacked"
+        else:
+            order.result, order.result_reason = "success", "transform"
+            transformed_units.append(order)
     save_snapshot(phase, [order_snapshot(order) for order in orders])
 
     Order.objects.bulk_update(
@@ -586,6 +597,9 @@ def resolve_movement_phase(phase):
             if unit.id == unit_id
         )
 
+        if unit.owner_id is None:
+            unit.delete()
+            continue
         unit.is_dislodged = True
 
         unit.dislodged_from = (
@@ -650,6 +664,12 @@ def resolve_movement_phase(phase):
     # =========================================
     # 11. UZAVŘENÍ FÁZE
     # =========================================
+
+    for order in transformed_units:
+        unit = order.unit
+        unit.unit_type = order.transform_to
+        unit.coast = order.target_coast
+        unit.save(update_fields=["unit_type", "coast"])
 
     phase.status = "resolved"
     phase.resolved_at = timezone.now()

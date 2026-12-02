@@ -8,6 +8,7 @@ function OrderPanel({
     allUnits,
     existingOrder,
     onOrderSaved,
+    mapInfo,
     ordersLocked = false,
 }) {
 
@@ -21,6 +22,8 @@ function OrderPanel({
 
     const [orderType, setOrderType] = useState("hold");
     const [target, setTarget] = useState("");
+    const [transformCoast, setTransformCoast] = useState("");
+    const transformCoasts = mapInfo?.coasts?.[unit.province] ?? [];
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -29,6 +32,7 @@ function OrderPanel({
 
 
 useEffect(() => {
+    setTransformCoast(existingOrder?.saved_target_coast ?? "");
     setViaConvoy(existingOrder?.order_type === "move" && existingOrder.via_convoy === true);
     setConvoyedUnitId(existingOrder?.convoyed_unit_id?.toString() ?? "");
     setConvoyTarget(existingOrder?.convoy_target_code ?? "");
@@ -86,6 +90,14 @@ useEffect(() => {
             unit_id: unit.id,
             order_type: orderType,
         };
+
+        if (orderType === "transform") {
+            data.transform_to = unit.unit_type === "army" ? "fleet" : "army";
+            if (data.transform_to === "fleet" && transformCoasts.length) {
+                if (!transformCoast) {setError("Vyber pobřeží pro novou flotilu."); return;}
+                data.target_coast_code = transformCoast;
+            }
+        }
 
         if (orderType === "move") {
             const cleanedTarget = target
@@ -207,6 +219,14 @@ useEffect(() => {
             <form onSubmit={handleSubmit}>
                 <fieldset disabled={ordersLocked} style={{ border: 0, padding: 0, margin: 0 }}>
                 <div>
+                    {mapInfo?.transform_units && unit.is_supply_center && unit.province_type === "coastal" && <label>
+                        <input type="radio" name={`order-${unit.id}`} value="transform" checked={orderType === "transform"}
+                            onChange={() => setOrderType("transform")} /> Přeměna {unit.unit_type === "army" ? "A → F" : "F → A"}
+                    </label>}
+                    {orderType === "transform" && unit.unit_type === "army" && transformCoasts.length > 0 && <label>Pobřeží nové flotily
+                        <select value={transformCoast} onChange={event => setTransformCoast(event.target.value)}>
+                            <option value="">Vyber pobřeží</option>{transformCoasts.map(coast => <option key={coast} value={coast}>{coast.toUpperCase()}</option>)}
+                        </select></label>}
                     <label>
                         <input
                             type="radio"

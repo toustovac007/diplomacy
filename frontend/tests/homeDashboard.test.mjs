@@ -34,10 +34,13 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
     let wallet = {available: 1000, frozen: 200, total: 1200, minimum: 300, refill_due_at: null};
     let nextWallet;
     const preferences = Object.fromEntries(['email_phase_started', 'email_deadline_reminder', 'email_chat_message', 'email_draw_events', 'email_game_finished'].map((field) => [field, true]));
-    globalThis.__homeTest = { logout() {}, api: {
+    globalThis.__homeTest = {user: {username:'france', account_type:'basic'}, logout() {}, api: {
         async get(url) {
             calls.push(['GET', url]);
             if (url === 'games/') return { data: [...own] };
+            if (url === 'games/maps/') return {data: [{key:'standard', name:'Standard Diplomacy', max_players:7, can_create:true},
+                {key:'cold_war', name:'Cold War', max_players:2, can_create:globalThis.__homeTest.user.account_type === 'premium'},
+                {key:'known_world_901', name:'Known World 901', max_players:15, can_create:globalThis.__homeTest.user.account_type === 'premium'}]};
             if (url === 'games/public/') return { data: [...joinable] };
             if (url === 'users/tokens/') return { data: {...wallet} };
             if (url === 'users/ranking/') return { data: [
@@ -70,7 +73,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         const bundle = await build({ logLevel: 'silent', plugins: [{ name: 'home-boundaries', enforce: 'pre', load(id) {
             const path = id.replaceAll('\\', '/');
             if (path.endsWith('/services/api.js')) return 'export default globalThis.__homeTest.api; export const getSessionVersion = () => 1;';
-            if (path.endsWith('/context/AuthContext.jsx')) return 'export const useAuth = () => ({user: {username: "france"}, logout: globalThis.__homeTest.logout});';
+            if (path.endsWith('/context/AuthContext.jsx')) return 'export const useAuth = () => ({user: globalThis.__homeTest.user, logout: globalThis.__homeTest.logout});';
         } }], build: { write: false, minify: false, lib: { entry, formats: ['es'] },
             rolldownOptions: { external: (id) => /^(react|react-dom|react-router-dom)(\/|$)/.test(id) } } });
         const file = resolve(dir, 'home.mjs');
@@ -96,7 +99,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const node = document.getElementById(id); node.value = value;
             node.dispatchEvent(new window.Event('change', { bubbles: true }));
         });
-        const gameGets = () => calls.filter(([method, url]) => method === 'GET' && url.startsWith('games/')).length;
+        const gameGets = () => calls.filter(([method, url]) => method === 'GET' && ['games/', 'games/public/'].includes(url)).length;
         await render();
         await t.test('five navbar views, separate public view, keyboard navigation and no filter fetches', async () => {
             assert.equal(document.querySelectorAll('[role=tab]').length, 0);
@@ -201,7 +204,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             failCreate = false;
             await submit(form);
             assert.deepEqual(calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2], {
-                name: 'Private creation', max_players: 3, is_public: false,
+                name: 'Private creation', map_key: 'standard', max_players: 3, is_public: false,
                 token_stake: 100, scoring: 'dss', gunboat: false, country_draft: false,
                 movement_duration_minutes: 360, retreat_duration_minutes: 60, adjustment_duration_minutes: 1440,
             });
@@ -339,6 +342,33 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(rows[1].textContent, /france \(Ty\)/);
             assert.equal(rows[1].className, 'ranking-current');
             assert.equal(document.querySelector('nav a[href="/ranking"]').getAttribute('aria-current'), 'page');
+        });
+        await t.test('premium map selection changes player capacity, submits selected map and resets; basic sees double stake', async () => {
+            wallet = {available:1000, frozen:0, total:1000, minimum:500, refill_due_at:null};
+            globalThis.__homeTest.user = {username:'france', account_type:'premium'};
+            await render();
+            assert.equal(document.querySelector('#map-key option[value="known_world_901"]').disabled, false);
+            await select('map-key', 'known_world_901');
+            assert.equal(document.getElementById('max-players').value, '15');
+            assert.equal(document.querySelectorAll('#max-players option').length, 14);
+            await select('map-key', 'cold_war');
+            assert.equal(document.getElementById('max-players').value, '2');
+            assert.equal(document.querySelectorAll('#max-players option').length, 1);
+            await input('game-name', 'Variant creation');
+            await submit(document.getElementById('game-name').closest('form'));
+            const payload = calls.filter(([method,url]) => method === 'POST' && url === 'games/').at(-1)[2];
+            assert.equal(payload.map_key, 'cold_war');
+            assert.equal(payload.max_players, 2);
+            assert.equal(document.getElementById('map-key').value, 'standard');
+            assert.equal(document.getElementById('max-players').value, '7');
+            globalThis.__homeTest.user = {username:'france', account_type:'basic'};
+            wallet = {...wallet, available:300, total:300, minimum:300};
+            joinable = [make(301,'waiting',{creator:'other',players:[],map_key:'cold_war',map_info:{name:'Cold War'},token_stake:200,join_token_stake:400})];
+            await render('/?view=public');
+            assert.equal(document.querySelector('#map-key option[value="cold_war"]').disabled, true);
+            assert.equal(document.querySelector('#home-panel-public button').disabled, true);
+            assert.match(panel('public').textContent, /400 tokenů/);
+            assert.match(panel('public').textContent, /dvojnásobný vklad/);
         });
     } finally {
         console.error = originalError;

@@ -6,6 +6,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 
 from apps.maps.models import Province, Coast
+from apps.maps.definitions.catalog import MAP_CHOICES, get_map
 
 
 class Game(models.Model):
@@ -16,6 +17,12 @@ class Game(models.Model):
         ("active", "Probíhá"),
         ("finished", "Dokončena"),
     ]
+
+    map_key = models.CharField(max_length=32, choices=MAP_CHOICES, default="standard")
+
+    @property
+    def map_definition(self):
+        return get_map(self.map_key)
 
     name = models.CharField(
         max_length=100,
@@ -40,7 +47,7 @@ class Game(models.Model):
 
     max_players = models.PositiveIntegerField(
         default=7,
-        validators=[MinValueValidator(2), MaxValueValidator(7)],
+        validators=[MinValueValidator(2), MaxValueValidator(15)],
     )
 
     is_public = models.BooleanField(default=True)
@@ -107,12 +114,14 @@ class GamePlayer(models.Model):
     )
 
     country = models.CharField(
-        max_length=20,
-        choices=COUNTRY_CHOICES,
+        max_length=64,
         null=True,
         blank=True,
     )
     country_preferences = models.JSONField(null=True, blank=True, default=None)
+
+    def get_country_display(self):
+        return dict(self.game.map_definition.countries).get(self.country, self.country)
 
     joined_at = models.DateTimeField(
         auto_now_add=True,
@@ -265,6 +274,8 @@ class Unit(models.Model):
         GamePlayer,
         on_delete=models.CASCADE,
         related_name="units",
+        null=True,
+        blank=True,
     )
 
     unit_type = models.CharField(
@@ -306,6 +317,11 @@ class Unit(models.Model):
     )
 
     def clean(self):
+        if self.game_id and self.province_id and self.province.map_key != self.game.map_key:
+            raise ValidationError("Provincie nepatří k mapě této hry.")
+        if self.owner_id is None and (not self.game_id or not self.game.map_definition.rules.neutral_armies
+                                     or self.unit_type != "army"):
+            raise ValidationError("Neutrální armády jsou povoleny jen pravidly příslušné mapy.")
         # ---------------------------------
         # Jedna jednotka na jednu provincii
         # ---------------------------------
@@ -404,7 +420,7 @@ class Unit(models.Model):
 
         return (
             f"{unit_letter} {location} "
-            f"({self.owner.get_country_display()})"
+            f"({self.owner.get_country_display() if self.owner else 'Neutrální armáda'})"
         )
 
 

@@ -10,7 +10,7 @@ const views = [
     ["ranking", "Žebříček", "/ranking"],
 ];
 
-export default function DashboardShell({ username, onLogout, headquarters = false, activeView = "active", wallet, walletError, children }) {
+export default function DashboardShell({ username, accountType, onLogout, headquarters = false, activeView = "active", wallet, walletError, children }) {
     return <div className="dashboard-shell">
         <header className="dashboard-navbar">
             <div className="dashboard-navbar__inner">
@@ -33,6 +33,8 @@ export default function DashboardShell({ username, onLogout, headquarters = fals
                         }}>{label}</Link>)}
                 </nav>}
                 <div className="dashboard-user">
+                    {accountType && <span className="dashboard-account-type" title={`Záchytná síť: ${accountType === "premium" ? 500 : 300} tokenů`}>
+                        {accountType === "premium" ? "Premium" : "Basic"}</span>}
                     {headquarters && <WalletBalance wallet={wallet} error={walletError} />}
                     <span className="dashboard-username" title={username}>{username}</span><button type="button" onClick={onLogout}>Odhlásit se</button>
                 </div>

@@ -8,12 +8,16 @@ export default function HomeGameCard({ game, variant, currentUsername, available
     const phase = game.current_phase;
     const finished = variant === "finished";
     const waiting = variant === "waiting" || variant === "join";
-    const affordable = availableTokens != null && availableTokens >= (game.token_stake ?? 100);
+    const joinStake = game.join_token_stake ?? game.token_stake ?? 100;
+    const affordable = availableTokens != null && availableTokens >= joinStake;
     return <article className={`home-game-card home-game-card--${variant}`}>
         <div className="home-game-card__header">
             <h3>{game.name}</h3>
             <GameStatusBadge status={game.status} />
         </div>
+        {game.map_key && game.map_key !== "standard" && <p>{game.map_info?.name ?? game.map_key}</p>}
+        {variant === "join" && <p>Tvůj vklad: <strong>{joinStake} tokenů</strong>
+            {joinStake > (game.token_stake ?? 100) && <> · Basic účet: dvojnásobný vklad ve variantní hře.</>}</p>}
         {(game.gunboat || game.country_draft) && <p className="home-game-modes">
             {game.gunboat && <span>Gunboat</span>}{game.country_draft && <span>Draft národů</span>}
         </p>}
