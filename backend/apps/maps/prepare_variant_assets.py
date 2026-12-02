@@ -6,6 +6,7 @@ import json
 from array import array
 from collections import defaultdict
 from html import escape
+from math import cos, radians, sin
 from pathlib import Path
 from textwrap import wrap
 
@@ -16,6 +17,7 @@ from .variant_geometry import join_raster_gaps, province_paths
 
 SEA = "#c5dfea"
 LAND = "#f8ebd7"
+PARCHMENT = "#f6ead3"
 NEUTRAL_CENTER = "#e6dfb3"
 # Start with hues from the standard board and add colors for larger variants.
 POWER_COLORS = (
@@ -142,6 +144,54 @@ def province_label(code, name, terrain, label, positions, labels, size, occupied
     return f'<text x="{cx}" y="{cy}" font-size="{font}"{water_style}>{spans}</text>'
 
 
+def atlas_decorations(labels, width, height):
+    """Populate only the paper in the two cut-out corners of Known World."""
+    compass_x, compass_y = width - 179, 187
+    title_x, title_y = 140, height - 79
+    for left, top, right, bottom in (
+        (compass_x - 120, compass_y - 120, compass_x + 120, compass_y + 120),
+        (title_x - 120, title_y - 36, title_x + 120, title_y + 15),
+    ):
+        if any(any(labels[y * width + left:y * width + right]) for y in range(top, bottom)):
+            raise ValueError("Atlas decoration intersects a playable region")
+
+    ink, bronze = "#4d2d1f", "#9d6633"
+    lines = [
+        '<g data-map-decoration="known-world" aria-hidden="true" pointer-events="none">',
+        f'<g data-compass-rose="" transform="translate({compass_x} {compass_y})">',
+        f'<circle r="116" fill="#fffdf5" stroke="{ink}" stroke-width="2.5"/>',
+        f'<circle r="110" fill="none" stroke="#c28a4b" stroke-width="4"/>',
+        f'<circle r="101" fill="none" stroke="{bronze}" stroke-width="1"/>',
+        f'<circle r="71" fill="none" stroke="{bronze}" opacity=".55"/>',
+    ]
+    for angle in range(0, 360, 10):
+        tick = 7 if angle % 30 == 0 else 3
+        lines.append(f'<path d="M0 -100v{tick}" transform="rotate({angle})" stroke="{bronze}"/>')
+    for angle in range(0, 360, 45):
+        if angle % 90:
+            lines.append(f'<path d="M0 -54 8 0 0 9 -8 0Z" fill="#d4ae77" stroke="{bronze}" transform="rotate({angle})"/>')
+        else:
+            lines.append(f'<g transform="rotate({angle})"><path d="M0 -74 -13 0 0 14Z" fill="#b46c37"/>'
+                         f'<path d="M0 -74 13 0 0 14Z" fill="{ink}"/></g>')
+    lines.append(f'<circle r="5" fill="#fffdf5" stroke="{ink}" stroke-width="2"/>')
+    for index, direction in enumerate("NESW"):
+        angle = radians(index * 90)
+        x, y = round(86 * sin(angle)), round(-86 * cos(angle))
+        lines.append(f'<text x="{x}" y="{y + 6}" text-anchor="middle" fill="{ink}" '
+                     f'font-family="Georgia, serif" font-weight="bold" font-size="16">{direction}</text>')
+    lines += [
+        '</g>',
+        f'<g data-map-wordmark="" transform="translate({title_x} {title_y})">',
+        f'<text fill="{ink}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" '
+        'font-size="29" letter-spacing="2.3">DIPLOMACY</text>',
+        f'<path d="M-110 -28H-8m16 0H110M-110 12H-8m16 0H110" fill="none" stroke="{bronze}" stroke-width="1.5"/>',
+        f'<path d="M0 -32l5 4-5 4-5-4zM0 8l5 4-5 4-5-4z" fill="{bronze}"/>',
+        '</g>',
+        '</g>',
+    ]
+    return lines
+
+
 def write_svg(key, document, destination, source):
     from PIL import Image
 
@@ -161,12 +211,11 @@ def write_svg(key, document, destination, source):
         raise ValueError(f"{key}: incomplete province geometry")
 
     scale = ARTWORK_SCALE[key]
-    margin = 90
     colors = {code: color for (code, _), color in zip(board["countries"], POWER_COLORS, strict=False)}
     if len(colors) != len(board["countries"]):
         raise ValueError(f"{key}: insufficient distinct power colors")
     lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-margin} {-margin} {width * scale + 2 * margin:g} {height * scale + 2 * margin:g}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width * scale:g} {height * scale:g}">',
         f'<title>{escape(board["name"])}</title>',
         '<metadata>',
         '<desc>' + escape(json.dumps(document["provenance"])) + '</desc>',
@@ -177,7 +226,9 @@ def write_svg(key, document, destination, source):
     lines += ['</PROVINCE_DATA>', '<POWER_COLORS>']
     for code, color in colors.items():
         lines.append(f'<POWER code="{escape(code)}" color="{color}" supply="{soften(color)}"/>')
-    lines += ['</POWER_COLORS>', '</metadata>', f'<g transform="scale({scale})">']
+    lines += ['</POWER_COLORS>', '</metadata>', f'<g transform="scale({scale})">',
+              f'<rect data-map-parchment="" width="{width}" height="{height}" '
+              f'fill="{PARCHMENT}" pointer-events="none"/>']
     for region, d in paths.items():
         if region > len(provinces):
             fill = SEA if region == lakes else "#49443e"
@@ -226,7 +277,10 @@ def write_svg(key, document, destination, source):
     occupied = []
     for index, (code, name, terrain, _, _) in enumerate(provinces, 1):
         lines.append(province_label(code, name, terrain, index, positions, labels, image.size, occupied))
-    lines += ['</g>', '</g>', '</svg>']
+    lines.append('</g>')
+    if key == "known_world_901":
+        lines.extend(atlas_decorations(labels, width, height))
+    lines += ['</g>', '</svg>']
     destination.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 

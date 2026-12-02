@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COUNTRY_COLORS } from "./countryColors";
 import useMapViewport from "./useMapViewport";
+import { addMapSheet } from "./mapSheet";
 
 
 
@@ -360,7 +361,7 @@ function GameMap({
 
         async function loadSvg() {
             try {
-                const response = await fetch(mapUrl, { signal: controller.signal });
+                const response = await fetch(`${mapUrl}?v=${import.meta.env.MAP_ASSET_REVISION}`, { signal: controller.signal, cache: "no-cache" });
 
                 if (!response.ok) {
                     throw new Error(
@@ -394,7 +395,7 @@ function GameMap({
                 root.removeAttribute("width");
                 root.removeAttribute("height");
 
-                root.removeAttribute("style");
+                addMapSheet(root, { clipArtwork: !variant, id: `map-artwork-${markerPrefix}` });
                 root.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
                 const positions = {};
@@ -495,7 +496,7 @@ function GameMap({
         loadSvg();
 
         return () => controller.abort();
-    }, [mapUrl, variant]);
+    }, [mapUrl, markerPrefix, variant]);
 
 
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -90 5805 4680">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5625 4500">
 <title>Known World 901</title>
 <metadata>
 <desc>{&quot;repository&quot;: &quot;https://github.com/Sleepcap/vDiplomacy&quot;, &quot;revision&quot;: &quot;72c81f0dd73bedccc11f13a750dfcc62f580549a&quot;, &quot;directory&quot;: &quot;variants/KnownWorld_901&quot;, &quot;variant_version&quot;: &quot;3.0&quot;, &quot;license&quot;: &quot;AGPL-3.0-or-later&quot;, &quot;sha256&quot;: {&quot;upstream/cache/.htaccess&quot;: &quot;7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6&quot;, &quot;upstream/classes/adjudicatorPreGame.php&quot;: &quot;ecc815945686569f0757abc66dadf35b87a018dfb0938ce4568052f3ded6776a&quot;, &quot;upstream/classes/Chatbox.php&quot;: &quot;5c5604bbf7907ef3c7612863e2116cb1ad0c4da8df082fb410e2e768370177a4&quot;, &quot;upstream/classes/drawMap.php&quot;: &quot;3ef11642c233c8650c8d4f96f7d329d09db06b5f074a713685090f8b01a45359&quot;, &quot;upstream/classes/OrderArchiv.php&quot;: &quot;4a5f04c1d0ee04d4bb6e4c71f5b7f103dd343d82cc179e11481b615b10a661a2&quot;, &quot;upstream/classes/OrderInterface.php&quot;: &quot;a5c1b203a8bb4b4367899d1745428c65d66048c23f1b45f9b6b9489b7076d5df&quot;, &quot;upstream/classes/panelGameBoard.php&quot;: &quot;1644ad60912bc22ada2b5e019d79f1ed51e3e6f95d42744af31a531349a2bc3a&quot;, &quot;upstream/classes/processGame.php&quot;: &quot;5985f5db4d4adc72b8a37b0d49653e00c235ba8c032d2516cac5e53ade6675a4&quot;, &quot;upstream/classes/processMembers.php&quot;: &quot;d94c30110f09b0d66dac71b21109cfdbed6482f5e01721e077c308acea001601&quot;, &quot;upstream/classes/processOrderBuilds.php&quot;: &quot;cc5cf678ee58cc4ff54d4ff802d334cf638e29e05959f9e90947334ad8b7ff5c&quot;, &quot;upstream/classes/processOrderDiplomacy.php&quot;: &quot;5ec47bdbd33753965ebafd2bab08b12d6ec70f20b2d39d37a374b73133908f15&quot;, &quot;upstream/classes/userOrderBuilds.php&quot;: &quot;d03b6abb3ab9ad428edb7cde8458f0375d449b96e6864e478b51ae06abe86b75&quot;, &quot;upstream/classes/userOrderDiplomacy.php&quot;: &quot;796e14a4a2eea719370345c28ac31eb3e3f9766fe8501315c563a7aae212f5cf&quot;, &quot;upstream/install.php&quot;: &quot;d34fdbfe91d44ed6dfa5935c8ea5d93387a5b214e74f9b9d5b453a5dd19ed48c&quot;, &quot;upstream/interactiveMap/IA_BuildIcon_Army.png&quot;: &quot;bba1b7eac6fd42aad238b2126c2848961ba708b92cc110da20f5a9eea11c32ec&quot;, &quot;upstream/interactiveMap/IA_BuildIcon_Fleet.png&quot;: &quot;4ee7c89d7ef6664318f8e370ef0738c12cf5dbd05d837778ce21fcfe9386bad6&quot;, &quot;upstream/interactiveMap/IA_smallmap.png&quot;: &quot;dc083468cc5b5d5a50d5a095d0473ba50113976f9d65887f5dcb571133c9afd4&quot;, &quot;upstream/interactiveMap/IA_transform.js&quot;: &quot;bf4e7f522e73020c41c66ca44352e8360fd014a7c826f87a0874b7628ccfc580&quot;, &quot;upstream/interactiveMap/IA_transform.png&quot;: &quot;5572c74811f751df95f0ac051d3e5510294e48312272bf51036221a8151b3bf3&quot;, &quot;upstream/interactiveMap/interactiveMap.php&quot;: &quot;a24ce5810addc168377be2ec2d566c6ff20c95519c1955a336d8360d2add889e&quot;, &quot;upstream/resources/army.png&quot;: &quot;e34c3f72beade2843f8861d89722d4901dea4051ea0686c52d7b1c8709721636&quot;, &quot;upstream/resources/buildanywhere.js&quot;: &quot;96fc372cb51a37e2d4ee04dffa1b711626ebf269a7817ab1eaae42e5ebbd829e&quot;, &quot;upstream/resources/fleet.png&quot;: &quot;18f0d81ccd93e12f1bfa0e3a2536a3e04fdd6a8bfca93ccc157961be978520b8&quot;, &quot;upstream/resources/iconscorrect.js&quot;: &quot;1dc9a041195d4be057b214ce007b53dd6b2e7e21d236afbb6dc82bf4f4b82b73&quot;, &quot;upstream/resources/map.png&quot;: &quot;b37ceea0d87fa853f360ade18dbc3f4445ec33ac40a0f12fe4a98ba5a2eddca5&quot;, &quot;upstream/resources/mapNames.png&quot;: &quot;610393f7767978b2e84c9442353c8e8441614b3bb30ff590b6f7d42f42157c72&quot;, &quot;upstream/resources/sampleMap.png&quot;: &quot;ef8aa874916b50b858f0cebd1dcecfdf03b4ad26849190be2673bff7ec74baa5&quot;, &quot;upstream/resources/style.css&quot;: &quot;eda844b7a32bfb6193a4f1ccfd9ff45ee34f8392ecbb46b7eb1be8c4a6a5b4ac&quot;, &quot;upstream/resources/transform.js&quot;: &quot;748714a806369d5d20ceb50c4bac142cc29e337e96b6f6cd7d50edc4a610aed1&quot;, &quot;upstream/rules.html&quot;: &quot;5ae833b3f6dd5202c960c2279145f5e8ab3f0b06d4e6caa322ead70d33fe2416&quot;, &quot;upstream/variant.php&quot;: &quot;4129c908b9ae880ca78f41099ba8b6beb89066672ef4cace250558dbc9fd7cb6&quot;, &quot;AGPL-3.0.txt&quot;: &quot;c9ac3fe0829d6d6abdc80c1b1622990ccf1cf9f4e9c33c69e96b6836ae92924b&quot;, &quot;upstream-engine-install.php&quot;: &quot;4f91a7a0b960fa17fd30fbffb1349bcd66c5e84bfaca37d188a3c3443ab17f22&quot;}, &quot;code_version&quot;: &quot;1.2&quot;, &quot;author&quot;: &quot;David E. Cohen&quot;, &quot;adapter&quot;: &quot;Kaner406 &amp; Oliver Auth&quot;}</desc>
@@ -304,6 +304,7 @@
 </POWER_COLORS>
 </metadata>
 <g transform="scale(2.25)">
+<rect data-map-parchment="" width="2500" height="2000" fill="#f6ead3" pointer-events="none"/>
 <path d="M832 731L833.54 731.77Q834 732 834 733.15L834 735.85Q834 737 833.31 737.46L831.69 738.54Q831 739 831 739.69L831 741.31Q831 742 829.85 742L827.15 742Q826 742 825.77 742.46L825.23 743.54Q825 744 823.16 744L818.84 744Q817 744 816.31 743.31L814.69 741.69Q814 741 812.16 741.23L807.84 741.77Q806 742 806 741.54L806 740.46Q806 740 806.69 739.77L808.31 739.23Q809 739 812.2 739L822.8 739Q826 739 827.38 737.62L830.62 734.38Q832 733 832 732.54L832 731Z" fill="#c5dfea" fill-rule="evenodd" pointer-events="none"/>
 <g id="ProvinceLayer" fill-rule="evenodd">
 <path id="_munster" data-province="MUNSTER" data-terrain="coastal" data-center="false" d="M215 429L217.31 426.69Q218 426 218.92 425.77L221.08 425.23Q222 425 222 424.31L222 422.69Q222 422 225.2 422L234.8 422Q238 422 238 420.16L238 415.84Q238 414 238.92 413.31L241.08 411.69Q242 411 242.46 409.39L243.54 405.61Q244 404 245.61 404L251 404L250.23 410.93Q250 413 252.03 415.48L256.97 421.52Q259 424 259 425.15L259 427.85Q259 429 258.31 430.15L256.69 432.85Q256 434 256 435.61L256 439.39Q256 441 255.54 441.46L254.46 442.54Q254 443 254.15 446.2L254.85 461.8Q255 465 254.77 465.92L254.23 468.08Q254 469 252.85 469.46L250.15 470.54Q249 471 248.54 471.92L247.46 474.08Q247 475 247 478.2L247 490L240.84 490.77Q239 491 237.85 492.38L235.15 495.62Q234 497 233.54 497L232.46 497Q232 497 232 496.54L232 495.46Q232 495 230.62 495.46L227.38 496.54Q226 497 226 496.54L226 495.46Q226 495 225.08 495L222.92 495Q222 495 222 494.08L222 491.92Q222 491 220.62 491.46L217.38 492.54Q216 493 216 491.62L216 488.38Q216 487 215.54 487L214.46 487Q214 487 214 485.16L214 480.84Q214 479 213.54 479L212.46 479Q212 479 212 476.93L212 472.07Q212 470 212.46 469.77L213.54 469.23Q214 469 214 468.31L214 466.69Q214 466 215.84 465.77L220.16 465.23Q222 465 222.46 463.16L223.54 458.84Q224 457 223.54 457L222.46 457Q222 457 222 455.62L222 452.38Q222 451 220.62 451L217.38 451Q216 451 216 448.93L216 444.07Q216 442 216.69 441.31L218.31 439.69Q219 439 219 438.08L219 435.92Q219 435 218.31 435L216.69 435Q216 435 215.77 433.62L215 429Z" fill="#f8ebd7"><title>Munster</title></path>
@@ -962,6 +963,68 @@
 <text x="923" y="580" font-size="13"><tspan x="923" dy="0">Pechenega</tspan></text>
 <text x="2377" y="762" font-size="13"><tspan x="2377" dy="0">Balhae</tspan></text>
 <text x="1036" y="1263" font-size="10" fill="#2b5266" font-style="italic"><tspan x="1036" dy="0">SRS</tspan></text>
+</g>
+<g data-map-decoration="known-world" aria-hidden="true" pointer-events="none">
+<g data-compass-rose="" transform="translate(2321 187)">
+<circle r="116" fill="#fffdf5" stroke="#4d2d1f" stroke-width="2.5"/>
+<circle r="110" fill="none" stroke="#c28a4b" stroke-width="4"/>
+<circle r="101" fill="none" stroke="#9d6633" stroke-width="1"/>
+<circle r="71" fill="none" stroke="#9d6633" opacity=".55"/>
+<path d="M0 -100v7" transform="rotate(0)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(10)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(20)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(30)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(40)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(50)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(60)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(70)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(80)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(90)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(100)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(110)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(120)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(130)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(140)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(150)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(160)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(170)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(180)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(190)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(200)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(210)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(220)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(230)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(240)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(250)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(260)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(270)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(280)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(290)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(300)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(310)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(320)" stroke="#9d6633"/>
+<path d="M0 -100v7" transform="rotate(330)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(340)" stroke="#9d6633"/>
+<path d="M0 -100v3" transform="rotate(350)" stroke="#9d6633"/>
+<g transform="rotate(0)"><path d="M0 -74 -13 0 0 14Z" fill="#b46c37"/><path d="M0 -74 13 0 0 14Z" fill="#4d2d1f"/></g>
+<path d="M0 -54 8 0 0 9 -8 0Z" fill="#d4ae77" stroke="#9d6633" transform="rotate(45)"/>
+<g transform="rotate(90)"><path d="M0 -74 -13 0 0 14Z" fill="#b46c37"/><path d="M0 -74 13 0 0 14Z" fill="#4d2d1f"/></g>
+<path d="M0 -54 8 0 0 9 -8 0Z" fill="#d4ae77" stroke="#9d6633" transform="rotate(135)"/>
+<g transform="rotate(180)"><path d="M0 -74 -13 0 0 14Z" fill="#b46c37"/><path d="M0 -74 13 0 0 14Z" fill="#4d2d1f"/></g>
+<path d="M0 -54 8 0 0 9 -8 0Z" fill="#d4ae77" stroke="#9d6633" transform="rotate(225)"/>
+<g transform="rotate(270)"><path d="M0 -74 -13 0 0 14Z" fill="#b46c37"/><path d="M0 -74 13 0 0 14Z" fill="#4d2d1f"/></g>
+<path d="M0 -54 8 0 0 9 -8 0Z" fill="#d4ae77" stroke="#9d6633" transform="rotate(315)"/>
+<circle r="5" fill="#fffdf5" stroke="#4d2d1f" stroke-width="2"/>
+<text x="0" y="-80" text-anchor="middle" fill="#4d2d1f" font-family="Georgia, serif" font-weight="bold" font-size="16">N</text>
+<text x="86" y="6" text-anchor="middle" fill="#4d2d1f" font-family="Georgia, serif" font-weight="bold" font-size="16">E</text>
+<text x="0" y="92" text-anchor="middle" fill="#4d2d1f" font-family="Georgia, serif" font-weight="bold" font-size="16">S</text>
+<text x="-86" y="6" text-anchor="middle" fill="#4d2d1f" font-family="Georgia, serif" font-weight="bold" font-size="16">W</text>
+</g>
+<g data-map-wordmark="" transform="translate(140 1921)">
+<text fill="#4d2d1f" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="29" letter-spacing="2.3">DIPLOMACY</text>
+<path d="M-110 -28H-8m16 0H110M-110 12H-8m16 0H110" fill="none" stroke="#9d6633" stroke-width="1.5"/>
+<path d="M0 -32l5 4-5 4-5-4zM0 8l5 4-5 4-5-4z" fill="#9d6633"/>
+</g>
 </g>
 </g>
 </svg>

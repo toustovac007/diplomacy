@@ -17,9 +17,12 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
     const {createRoot} = await import('react-dom/client');
     const originalFetch = globalThis.fetch;
     let pending = [];
-    globalThis.fetch = (url) => {
-        assert.match(url, /^\/maps\/variants\/[a-z_0-9]+\.svg$/);
-        const request = readFile(resolve('public' + url), 'utf8').then(text => ({ok:true, text:async()=>text}));
+    globalThis.fetch = (url, options) => {
+        const [path, query] = url.split('?');
+        assert.match(path, /^\/maps\/variants\/[a-z_0-9]+\.svg$/);
+        assert.match(query, /^v=[0-9a-f]{12}$/);
+        assert.equal(options.cache, 'no-cache');
+        const request = readFile(resolve('public' + path), 'utf8').then(text => ({ok:true, text:async()=>text}));
         pending.push(request);
         return request;
     };
@@ -66,12 +69,27 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     new Set(map.provinces.filter(row => row[3]).map(([code]) => code)));
                 assert.ok(centers.every(marker => marker.children.length === 2 &&
                     marker.querySelector('circle[fill="#14110f"]') && marker.querySelector('circle[fill="none"][stroke="#14110f"]')));
-                assert.equal(svg.querySelector(':scope > rect'), null, 'transparent space surrounds the paper');
+                const frame = svg.querySelector('[data-map-sheet]');
+                assert.equal(frame.querySelectorAll('rect[stroke]').length, 3);
+                assert.equal(frame.getAttribute('pointer-events'), 'none');
+                const parchment = svg.querySelector('[data-map-parchment]');
+                assert.equal(parchment.getAttribute('fill'), '#f6ead3');
+                assert.equal(parchment.getAttribute('pointer-events'), 'none');
+                const decoration = svg.querySelector('[data-map-decoration]');
+                if (key === 'known_world_901') {
+                    assert.equal(decoration.getAttribute('pointer-events'), 'none');
+                    assert.ok(decoration.querySelector('[data-compass-rose]'));
+                    assert.equal(decoration.querySelector('[data-map-wordmark] text').textContent, 'DIPLOMACY');
+                } else {
+                    assert.equal(decoration, null);
+                }
                 assert.match(svg.querySelector('#BorderLayer path[data-border="sea"]').getAttribute('d'), /Q/, 'shared maritime curves');
                 assert.equal(svg.querySelector('#ProvinceLayer').hasAttribute('stroke'), false, 'fills do not each stroke their own border');
 
                 const ordinary = targets.find(node => node.dataset.center === 'false' && node.dataset.terrain !== 'sea');
                 const supply = targets.find(node => node.dataset.center === 'true');
+                const neutral = targets.find(node => node.dataset.center === 'true' && node.getAttribute('fill') === '#e6dfb3');
+                assert.ok(neutral && ordinary.getAttribute('fill') === '#f8ebd7', 'neutral centers and land have distinct shades');
                 await render({supplyCenters: [
                     {province_code: ordinary.dataset.province, owner_country: map.countries[0][0]},
                     {province_code: supply.dataset.province, owner_country: map.countries[0][0]},
@@ -80,7 +98,7 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 assert.ok(supply.style.fill);
                 assert.equal(svg.querySelectorAll('#ReactUnitLayer > g').length, units.length);
 
-                const [x, y, width, height] = svg.getAttribute('viewBox').split(' ').map(Number);
+                const [x, y, width, height] = svg.getAttribute('data-full-view').split(' ').map(Number);
                 const canvas = svg.parentElement;
                 svg.getBoundingClientRect = () => ({left:30, top:50, width:900, height:700});
                 const view = () => svg.getAttribute('viewBox').split(' ').map(Number);
@@ -90,6 +108,9 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 };
                 const assertNear = (actual, expected) => actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < .001));
                 const slider = document.querySelector('.game-map-toolbar input');
+                assert.equal(slider.value, '108');
+                assertNear(view().slice(2), [width / 1.08, height / 1.08]);
+                assertNear(viewCenter(), [x + width / 2, y + height / 2]);
                 const zoomTo = async (value) => {
                     await act(async () => {
                         Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(slider, value);
@@ -178,6 +199,20 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     await render({coastSelection:null});
                     await click(document.querySelector('.game-map-toolbar button'));
                     assertNear(view(), [x, y, width, height]);
+
+                    // A widescreen focus viewport follows its own aspect ratio
+                    // instead of retaining letterbox strips around the SVG.
+                    Object.defineProperties(svg, {clientWidth: {value: 1600}, clientHeight: {value: 900}});
+                    await render({selectedUnit: null, selectedTarget: null});
+                    await zoomTo('250');
+                    const [left, top, visibleWidth, visibleHeight] = view();
+                    assertNear([visibleWidth / visibleHeight], [1600 / 900]);
+                    const sheet = frame.querySelector('rect');
+                    const paperLeft = Number(sheet.getAttribute('x'));
+                    const paperTop = Number(sheet.getAttribute('y'));
+                    assert.ok(left > paperLeft && top > paperTop);
+                    assert.ok(left + visibleWidth < paperLeft + Number(sheet.getAttribute('width')));
+                    assert.ok(top + visibleHeight < paperTop + Number(sheet.getAttribute('height')));
                 }
                 assert.equal(svg.querySelector(`[data-unit-id="${unit.id}"] > circle`).getAttribute('stroke'), '#ffffff');
 

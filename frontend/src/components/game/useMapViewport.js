@@ -1,37 +1,54 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { readMapViewBox } from "./mapSheet";
 
 const MIN_ZOOM = 1;
+const INITIAL_ZOOM = 1.08;
 const MAX_ZOOM = 4;
 const PAN_OVERHANG = .065;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+const centerOf = ({ x, y, width, height }) => ({ x: x + width / 2, y: y + height / 2 });
+
+function drawView(camera, scale, center) {
+    const { bounds, svg, container } = camera;
+    // The camera fills the viewport in focus mode too. Wood is only visible
+    // where the view actually extends outside the sheet.
+    const aspect = svg.clientWidth && svg.clientHeight
+        ? svg.clientWidth / svg.clientHeight
+        : bounds.width / bounds.height;
+    const width = Math.max(bounds.width, bounds.height * aspect) / scale;
+    const height = width / aspect;
+    const x = clamp(center.x, bounds.x, bounds.x + bounds.width) - width / 2;
+    const y = clamp(center.y, bounds.y, bounds.y + bounds.height) - height / 2;
+    camera.view = { x, y, width, height, scale };
+    svg.setAttribute("viewBox", [x, y, width, height].join(" "));
+    container.toggleAttribute("data-zoomed", scale > INITIAL_ZOOM);
+}
+
 export default function useMapViewport(containerRef, svgMarkup) {
     const camera = useRef(null);
-    const [zoom, setZoom] = useState(MIN_ZOOM);
+    const [zoom, setZoom] = useState(INITIAL_ZOOM);
 
     const showView = useCallback((scale, center) => {
-        const current = camera.current;
-        if (!current) return;
-
-        const { bounds, svg, container } = current;
-        const width = bounds.width / scale;
-        const height = bounds.height / scale;
-        const x = clamp(center.x, bounds.x, bounds.x + bounds.width) - width / 2;
-        const y = clamp(center.y, bounds.y, bounds.y + bounds.height) - height / 2;
-        current.view = { x, y, width, height, scale };
-        svg.setAttribute("viewBox", [x, y, width, height].join(" "));
-        container.toggleAttribute("data-zoomed", scale > MIN_ZOOM);
+        if (!camera.current) return;
+        drawView(camera.current, scale, center);
         setZoom(scale);
     }, []);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const container = containerRef.current;
         const svg = svgMarkup && container?.querySelector("svg");
         if (!svg) return;
 
-        const [x, y, width, height] = svg.getAttribute("viewBox").trim().split(/[ ,]+/).map(Number);
-        const bounds = { x, y, width, height };
-        camera.current = { svg, container, bounds, view: { ...bounds, scale: MIN_ZOOM } };
+        const bounds = readMapViewBox(svg.getAttribute("data-full-view"));
+        const activeCamera = { svg, container, bounds };
+        camera.current = activeCamera;
+        drawView(activeCamera, INITIAL_ZOOM, centerOf(bounds));
+        const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
+            const { view } = activeCamera;
+            drawView(activeCamera, view.scale, centerOf(view));
+        }) : null;
+        observer?.observe(svg);
 
         let drag = null;
         let suppressClick = false;
@@ -51,7 +68,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
             const factor = 1 - view.scale / scale;
             event.preventDefault();
             showView(scale, scale === MIN_ZOOM
-                ? { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }
+                ? centerOf(bounds)
                 : { x: view.x + view.width / 2 + dx * factor, y: view.y + view.height / 2 + dy * factor });
 
         }
@@ -60,7 +77,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
             suppressClick = false;
             const { view } = camera.current;
             const touch = event.pointerType === "touch";
-            const canPan = touch ? event.button === 0 && view.scale > MIN_ZOOM : event.button === 2;
+            const canPan = touch ? event.button === 0 && view.scale > INITIAL_ZOOM : event.button === 2;
             if (!event.isPrimary || !canPan) return;
             const pixels = pixelsPerUnit(view, svg.getBoundingClientRect());
             if (!pixels) return;
@@ -129,6 +146,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
         container.addEventListener("lostpointercapture", endDrag);
         container.addEventListener("click", stopDragClick, true);
         return () => {
+            observer?.disconnect();
             container.removeEventListener("wheel", wheel);
             container.removeEventListener("contextmenu", onContextMenu);
             container.removeEventListener("pointerdown", pointerDown);
@@ -147,7 +165,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
     function setSliderZoom(percent, position) {
         const bounds = camera.current?.bounds;
         if (!bounds) return;
-        const center = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+        const center = centerOf(bounds);
         showView(percent / 100, percent === 100 ? center : position ?? center);
     }
 
