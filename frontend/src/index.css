@@ -221,6 +221,8 @@ code {
   margin: 0 auto;
   box-sizing: border-box;
   overflow: hidden;
+}
+.game-map-canvas[data-map-overview] {
   background-color: #53392a;
   background-image:
     radial-gradient(ellipse at 38% 30%, #e1ad762b 0%, transparent 62%, #150c0866 100%),
@@ -233,6 +235,8 @@ code {
   display: block;
   width: 100%;
   height: auto;
+}
+.game-map-canvas[data-map-overview] > svg {
   filter: drop-shadow(0 3px 4px #1e130db3);
 }
 .game-map-toolbar { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; }

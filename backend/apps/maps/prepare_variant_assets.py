@@ -17,7 +17,6 @@ from .variant_geometry import join_raster_gaps, province_paths
 
 SEA = "#c5dfea"
 LAND = "#f8ebd7"
-PARCHMENT = "#f6ead3"
 NEUTRAL_CENTER = "#e6dfb3"
 # Start with hues from the standard board and add colors for larger variants.
 POWER_COLORS = (
@@ -226,9 +225,16 @@ def write_svg(key, document, destination, source):
     lines += ['</PROVINCE_DATA>', '<POWER_COLORS>']
     for code, color in colors.items():
         lines.append(f'<POWER code="{escape(code)}" color="{color}" supply="{soften(color)}"/>')
-    lines += ['</POWER_COLORS>', '</metadata>', f'<g transform="scale({scale})">',
+    hatch_id = f"{key}-outside-playable-area"
+    lines += ['</POWER_COLORS>', '</metadata>',
+              '<defs>',
+              f'<pattern id="{hatch_id}" width="12" height="12" patternUnits="userSpaceOnUse">',
+              f'<rect width="12" height="12" fill="{NEUTRAL_CENTER}"/>',
+              '<path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" fill="none" stroke="#95844e" stroke-opacity=".3"/>',
+              '</pattern>', '</defs>',
+              f'<g transform="scale({scale})">',
               f'<rect data-map-parchment="" width="{width}" height="{height}" '
-              f'fill="{PARCHMENT}" pointer-events="none"/>']
+              f'fill="url(#{hatch_id})" aria-hidden="true" pointer-events="none"/>']
     for region, d in paths.items():
         if region > len(provinces):
             fill = SEA if region == lakes else "#49443e"

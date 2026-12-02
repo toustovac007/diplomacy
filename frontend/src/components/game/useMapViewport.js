@@ -11,8 +11,7 @@ const centerOf = ({ x, y, width, height }) => ({ x: x + width / 2, y: y + height
 
 function drawView(camera, scale, center) {
     const { bounds, svg, container } = camera;
-    // The camera fills the viewport in focus mode too. Wood is only visible
-    // where the view actually extends outside the sheet.
+    // Fit the camera to the actual viewport, including wide focus mode.
     const aspect = svg.clientWidth && svg.clientHeight
         ? svg.clientWidth / svg.clientHeight
         : bounds.width / bounds.height;
@@ -22,6 +21,7 @@ function drawView(camera, scale, center) {
     const y = clamp(center.y, bounds.y, bounds.y + bounds.height) - height / 2;
     camera.view = { x, y, width, height, scale };
     svg.setAttribute("viewBox", [x, y, width, height].join(" "));
+    container.toggleAttribute("data-map-overview", scale === MIN_ZOOM);
     container.toggleAttribute("data-zoomed", scale > INITIAL_ZOOM);
 }
 
@@ -156,6 +156,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
             container.removeEventListener("pointercancel", endDrag);
             container.removeEventListener("lostpointercapture", endDrag);
             container.removeEventListener("click", stopDragClick, true);
+            container.removeAttribute("data-map-overview");
             container.removeAttribute("data-zoomed");
             container.removeAttribute("data-panning");
             camera.current = null;

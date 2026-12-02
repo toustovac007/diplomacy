@@ -73,7 +73,10 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 assert.equal(frame.querySelectorAll('rect[stroke]').length, 3);
                 assert.equal(frame.getAttribute('pointer-events'), 'none');
                 const parchment = svg.querySelector('[data-map-parchment]');
-                assert.equal(parchment.getAttribute('fill'), '#f6ead3');
+                const hatching = svg.querySelector(`pattern[id="${key}-outside-playable-area"]`);
+                assert.equal(parchment.getAttribute('fill'), `url(#${hatching.id})`);
+                assert.equal(hatching.querySelector('rect').getAttribute('fill'), '#e6dfb3');
+                assert.ok(hatching.querySelector('path[stroke]'));
                 assert.equal(parchment.getAttribute('pointer-events'), 'none');
                 const decoration = svg.querySelector('[data-map-decoration]');
                 if (key === 'known_world_901') {
@@ -109,6 +112,7 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 const assertNear = (actual, expected) => actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < .001));
                 const slider = document.querySelector('.game-map-toolbar input');
                 assert.equal(slider.value, '108');
+                assert.equal(canvas.hasAttribute('data-map-overview'), false);
                 assertNear(view().slice(2), [width / 1.08, height / 1.08]);
                 assertNear(viewCenter(), [x + width / 2, y + height / 2]);
                 const zoomTo = async (value) => {
@@ -124,6 +128,8 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     assertNear(viewCenter(), [x + width / 2, y + height / 2]);
                     await click(document.querySelector('.game-map-toolbar button'));
 
+                    assert.equal(canvas.hasAttribute('data-map-overview'), true);
+
                     const coordinatesAtCursor = () => {
                         const [, , w, h] = view();
                         const pixels = Math.min(900 / w, 700 / h);
@@ -136,6 +142,7 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     })));
                     assert.ok(view()[2] < width);
                     assertNear(coordinatesAtCursor(), beforeZoom);
+                    assert.equal(canvas.hasAttribute('data-map-overview'), false);
                     await click(document.querySelector('.game-map-toolbar button'));
 
                     canvas.setPointerCapture = () => {};
