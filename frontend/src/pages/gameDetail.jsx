@@ -28,6 +28,7 @@ import GameSettingsSummary from "../components/game/GameSettingsSummary";
 import VictorySummary from "../components/game/VictorySummary";
 import GameChat from "../components/game/GameChat";
 import DrawProposalPanel from "../components/game/DrawProposalPanel";
+import "./gameDetail.css";
 
 const MULTI_COASTS = {
     SPA: ["nc", "sc"],
@@ -872,28 +873,33 @@ const handleCoastSelect = async (coastCode) => {
             refreshError={lobbyRefreshError?.gameId === gameId ? lobbyRefreshError.message : ""} />;
     }
 
-    const previousOrdersPanel = (
-        <section>
-            <button type="button" onClick={togglePreviousOrders}>
-                {showPreviousOrders ? "Skrýt poslední rozkazy" : "Zobrazit poslední rozkazy"}
-            </button>
-            {showPreviousOrders && <>
-                {history.loading && <p>Načítání posledních rozkazů...</p>}
-                {history.error && <p role="alert">{history.error}</p>}
-                {history.data && (!history.data.history_available
-                    ? <p>Pro předchozí fázi nejsou historická data k dispozici.</p>
-                    : <>
-                        <h3>Poslední vyhodnocená fáze: {history.data.phase.season_name} {history.data.phase.year} — {history.data.phase.phase_type_name}</h3>
-                        <p>Historický náhled — mapa je pouze ke čtení.</p>
-                        <ul>{history.data.orders.map((order, index) => <li key={`${order.id}-${index}`}
-                            style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
-                            {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order)}
-                            {order.result === "failed" && ` — ${order.result_reason}`}
-                        </li>)}</ul>
-                    </>)}
-            </>}
+    const previousOrdersButton = (
+        <button type="button" onClick={togglePreviousOrders} aria-expanded={showPreviousOrders}
+            aria-controls={showPreviousOrders ? "game-previous-orders" : undefined}>
+            {showPreviousOrders ? "Skrýt poslední rozkazy" : "Zobrazit poslední rozkazy"}
+        </button>
+    );
+    const previousOrdersPanel = showPreviousOrders && (
+        <section id="game-previous-orders" className="game-card game-previous-orders" aria-label="Poslední rozkazy">
+            {history.loading && <p>Načítání posledních rozkazů...</p>}
+            {history.error && <p role="alert">{history.error}</p>}
+            {history.data && (!history.data.history_available
+                ? <p>Pro předchozí fázi nejsou historická data k dispozici.</p>
+                : <>
+                    <h3>Poslední vyhodnocená fáze: {history.data.phase.season_name} {history.data.phase.year} — {history.data.phase.phase_type_name}</h3>
+                    <p>Historický náhled — mapa je pouze ke čtení.</p>
+                    <ul>{history.data.orders.map((order, index) => <li key={`${order.id}-${index}`}
+                        style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
+                        {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order)}
+                        {order.result === "failed" && ` — ${order.result_reason}`}
+                    </li>)}</ul>
+                </>)}
         </section>
     );
+    const gameNotices = (error || message) && <div className="game-notices">
+        {error && <p role="alert">{error}</p>}
+        {message && <p role="status">{message}</p>}
+    </div>;
 
     const currentPlayer = game.players.find(
     (player) => player.username === user?.username
@@ -1031,39 +1037,38 @@ const handleCoastSelect = async (coastCode) => {
                 </div>
                 <button type="button" ref={focusExitRef} onClick={() => setFocusGameId(null)}>Ukončit herní režim</button>
             </div>
-            <header className="game-header">
-                <Link to="/">← Zpět na moje hry</Link>
-                <h1>{game.name}</h1>
-                {hasTabs && <div className="game-header-meta">
-                    {game.status === "finished" ? <span>Dokončena{game.finished_at && " · " + new Date(game.finished_at).toLocaleString("cs-CZ")}</span>
-                        : <span>{currentPlayer?.country_name}{game.current_phase && " · " + game.current_phase.season_name + " " + game.current_phase.year + " · " + game.current_phase.phase_type_name}</span>}
-                    <span>Hráči: {game.players.length}/{game.max_players}</span>
+            <header className="game-header" hidden={focusMode}>
+                <Link className="game-back-link" to="/">← Zpět na moje hry</Link>
+                <div className="game-header-main">
+                    <h1>{game.name}</h1>
+                    {game.status === "active" && game.current_phase &&
+                        <button className="game-expand-map" type="button" ref={focusEntryRef}
+                            onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>
+                            Mapa na celou obrazovku
+                        </button>}
+                </div>
+                {hasTabs && <div className="game-tabs" role="tablist" aria-label="Sekce hry">
+                    {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab"
+                        disabled={tab.disabled} title={tab.disabled ? "Gunboat – chat je vypnutý" : undefined}
+                        className="game-tab" id={"game-tab-" + tab.id} aria-controls={tab.disabled ? undefined : "game-panel-" + tab.id}
+                        aria-selected={activeTab === tab.id} tabIndex={activeTab === tab.id ? 0 : -1}
+                        onKeyDown={(event) => tabKeyDown(event, index)} onClick={() => selectTab(tab.id)}>
+                        {tab.label}{tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge" aria-label={unreadCount + " nepřečtených zpráv"}>{unreadCount}</span>}
+                    </button>)}
                 </div>}
             </header>
-            {error && <p role="alert">{error}</p>}
-            {message && <p role="status">{message}</p>}
-            {hasTabs ? <details className="game-info-details"><summary>Informace o hře</summary>{gameInfo}</details> : gameInfo}
-            {hasTabs && <div className="game-tabs" role="tablist" aria-label="Sekce hry">
-                {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab"
-                    disabled={tab.disabled} title={tab.disabled ? "Gunboat – chat je vypnutý" : undefined}
-                    className="game-tab" id={"game-tab-" + tab.id} aria-controls={tab.disabled ? undefined : "game-panel-" + tab.id}
-                    aria-selected={activeTab === tab.id} tabIndex={activeTab === tab.id ? 0 : -1}
-                    onKeyDown={(event) => tabKeyDown(event, index)} onClick={() => selectTab(tab.id)}>
-                    {tab.label}{tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge" aria-label={unreadCount + " nepřečtených zpráv"}>{unreadCount}</span>}
-                </button>)}
-            </div>}
 
             {hasTabs && <section className="game-tab-panel" role="tabpanel" id="game-panel-game"
                 aria-labelledby={focusMode ? undefined : "game-tab-game"} hidden={activeTab !== "game"} tabIndex={focusMode ? -1 : 0}>
             {game.status === "finished" && (
                 <section className="victory-screen">
-                    <VictorySummary game={game} />
-                    <section className="final-map-section" aria-labelledby="final-map-title">
-                        <h3 id="final-map-title">Konečný stav mapy</h3>
+                    <section className="final-map-section" aria-label="Konečný stav mapy">
+                        <GameMap mapKey={game.map_key} mapInfo={game.map_info} toolbarActions={previousOrdersButton}
+                            showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []}
+                            phaseType="finished" units={game.units ?? []} supplyCenters={game.supply_centers ?? []} />
                         {previousOrdersPanel}
-                        <GameMap mapKey={game.map_key} mapInfo={game.map_info} showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []} phaseType="finished" units={game.units ?? []}
-                            supplyCenters={game.supply_centers ?? []} />
                     </section>
+                    <VictorySummary game={game} />
                 </section>
             )}
 
@@ -1071,59 +1076,75 @@ const handleCoastSelect = async (coastCode) => {
                 <>
                     {game.current_phase ? (
                         <div className="active-game-content">
-                            <section className="game-phase-card">
-                                <h2>{game.current_phase.season_name} {game.current_phase.year} — {game.current_phase.phase_type_name}</h2>
-                                {currentPlayer && <p>Tvůj stát: <strong>{currentPlayer.country_name} ({currentPlayer.country})</strong></p>}
-                                <p>Deadline: <strong>{new Date(game.current_phase.deadline).toLocaleString("cs-CZ")}</strong></p>
-                                <p>Stav fáze: {game.current_phase.status}</p>
-                                <button type="button" ref={focusEntryRef} onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>Mapa na celou obrazovku</button>
-                            {game.manual_resolve_allowed === true && (
-                                <button
-                                    type="button"
-                                    onClick={handleResolvePhase}
-                                    disabled={resolving || adjustmentSaving}
-                                >
-                                    {resolving
-                                        ? "Vyhodnocuji..."
-                                        : "Vyhodnotit fázi nyní"}
-                                </button>
-                            )}
-
-                            </section>
-                            {currentPlayer && <PhaseReadinessPanel
-                                key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
-                                gameId={game.id} phaseId={game.current_phase.id} orders={orders}
-                                onChange={handleReadinessChange} onPhaseChange={loadGame} />}
-                            {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id} gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
-                            <details className="game-unit-details"><summary>Moje jednotky ({myUnits.length})</summary>
-
-                            {myUnits.length > 0 ? (
-                                <ul>
-                                    {myUnits.map((unit) => (
-                                        <li key={unit.id}>
-                                            <strong>
-                                                {unit.unit_type === "army"
-                                                    ? "A"
-                                                    : "F"}
-                                            </strong>
-                                            {" "}
-                                            {unit.province_name}
-
-                                            {unit.coast &&
-                                                ` (${unit.coast.toUpperCase()})`
-                                            }
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : (
-                                <p>Nemáš žádné jednotky.</p>
-                            )}
-
-
-                            </details>
+                            <div className="focus-map-area" hidden={focusMode && narrowFocus && focusPane === "chat"}>
+                                <GameMap
+                                    mapKey={game.map_key}
+                                    mapInfo={game.map_info}
+                                    focusMode={focusMode}
+                                    toolbarActions={!focusMode && previousOrdersButton}
+                                    ordersLocked={ordersLocked}
+                                    showHistoricalOrders={showPreviousOrders}
+                                    historicalOrders={history?.data?.orders ?? []}
+                                    onBuildTypeSelect={handleBuild}
+                                    buildableCenters={buildableCenters}
+                                    phaseType={game.current_phase.phase_type}
+                                    units={game.units}
+                                    myUnits={orderableUnits}
+                                    orders={orders}
+                                    supplyCenters={game.supply_centers ?? []}
+                                    selectedUnit={selectedUnit}
+                                    supportedUnit={supportedUnit}
+                                    convoyedUnit={convoyedUnit}
+                                    selectedTarget={mapTarget}
+                                    draftOrderType={draftOrderType}
+                                    coastSelection={coastSelection}
+                                    onSelectUnit={(unit) => {
+                                        if (ordersLocked || (isAdjustment && adjustmentSaving)) return;
+                                        setSelectedUnit(unit);
+                                        setSupportedUnit(null);
+                                        setConvoyedUnit(null);
+                                        setMapTarget("");
+                                        setDraftOrderType(null);
+                                        setCoastSelection(null);
+                                        setMapOrderError("");
+                                        setMapOrderMessage("");
+                                    }}
+                                    onOrderTypeSelect={handleMapOrderType}
+                                    onSupportModeSelect={handleSupportModeSelect}
+                                    onProvinceClick={handleMapProvinceClick}
+                                    onCoastSelect={handleCoastSelect}
+                                />
+                                {!focusMode && <div className="game-map-feedback">{mapFeedback}</div>}
+                            </div>
+                            {!focusMode && previousOrdersPanel}
+                            <div className="game-command-grid" hidden={focusMode}>
+                                <section className="game-card game-phase-card">
+                                    <h2>{game.current_phase.season_name} {game.current_phase.year} — {game.current_phase.phase_type_name}</h2>
+                                    <dl className="game-phase-facts">
+                                        {currentPlayer && <div><dt>Tvůj stát</dt>
+                                            <dd>{currentPlayer.country_name} ({currentPlayer.country})</dd></div>}
+                                        <div><dt>Uzávěrka</dt><dd>{game.current_phase.deadline
+                                            ? <time dateTime={game.current_phase.deadline}>
+                                                {new Date(game.current_phase.deadline).toLocaleString("cs-CZ")}
+                                            </time> : "—"}</dd></div>
+                                        <div><dt>Stav fáze</dt><dd>{game.current_phase.status === "open" ? "Probíhá"
+                                            : game.current_phase.status === "resolved" ? "Vyhodnoceno" : game.current_phase.status}</dd></div>
+                                    </dl>
+                                    {game.manual_resolve_allowed === true && (
+                                        <button type="button" onClick={handleResolvePhase} disabled={resolving || adjustmentSaving}>
+                                            {resolving ? "Vyhodnocuji..." : "Vyhodnotit fázi nyní"}
+                                        </button>
+                                    )}
+                                    {gameNotices}
+                                </section>
+                                {currentPlayer && <PhaseReadinessPanel
+                                    key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
+                                    gameId={game.id} phaseId={game.current_phase.id} orders={orders}
+                                    onChange={handleReadinessChange} onPhaseChange={loadGame} />}
+                            </div>
 
                             {isAdjustment && (
-                                <section>
+                                <section className="game-card game-special-orders">
                                     <h3>Zimní úpravy</h3>
                                     {ordersLoading && <p>Načítání zimních úprav...</p>}
                                     {adjustmentStatus && <>
@@ -1153,7 +1174,7 @@ const handleCoastSelect = async (coastCode) => {
                             )}
 
                             {isRetreat && (
-                                <section>
+                                <section className="game-card game-special-orders">
                                     <h3>Ústupy vytlačených jednotek</h3>
                                     <p>Vyber jednotku na mapě nebo níže. R = ústup, D = rozpuštění.
                                         Jednotka bez rozkazu bude při vyhodnocení automaticky rozpuštěna.</p>
@@ -1189,69 +1210,6 @@ const handleCoastSelect = async (coastCode) => {
                                 </section>
                             )}
 
-                            {previousOrdersPanel}
-                            <div className="focus-map-area" hidden={focusMode && narrowFocus && focusPane === "chat"}>
-                            <GameMap
-                                mapKey={game.map_key}
-                                mapInfo={game.map_info}
-                                focusMode={focusMode}
-                                ordersLocked={ordersLocked}
-                                showHistoricalOrders={showPreviousOrders}
-                                historicalOrders={history?.data?.orders ?? []}
-                                onBuildTypeSelect={handleBuild}
-                                buildableCenters={buildableCenters}
-                                phaseType={game.current_phase.phase_type}
-                                units={game.units}
-                                myUnits={orderableUnits}
-                                orders={orders}
-                                supplyCenters={
-                                    game.supply_centers ?? []
-                                }
-
-                                selectedUnit={selectedUnit}
-                                supportedUnit={supportedUnit}
-                                convoyedUnit={convoyedUnit}
-                                selectedTarget={mapTarget}
-                                draftOrderType={draftOrderType}
-
-                                coastSelection={coastSelection}
-
-                                onSelectUnit={(unit) => {
-                                    if (ordersLocked) return;
-                                    if (isAdjustment && adjustmentSaving) return;
-                                    setSelectedUnit(unit);
-
-                                    setSupportedUnit(null);
-
-                                    setConvoyedUnit(null);
-                                    setMapTarget("");
-                                    setDraftOrderType(null);
-                                    setCoastSelection(null);
-
-                                    setMapOrderError("");
-                                    setMapOrderMessage("");
-                                }}
-
-                                onOrderTypeSelect={
-                                    handleMapOrderType
-                                }
-
-                                onSupportModeSelect={
-                                    handleSupportModeSelect
-                                }
-
-                                onProvinceClick={
-                                    handleMapProvinceClick
-                                }
-
-                                onCoastSelect={
-                                    handleCoastSelect
-                                }
-                            />
-
-
-                            {!focusMode && mapFeedback}
-                            </div>
                             <div className="game-secondary-panels" hidden={focusMode}>
                             {game.current_phase?.phase_type === "movement" && (
                                 <details className="game-secondary-panel game-manual-orders">
@@ -1315,6 +1273,20 @@ const handleCoastSelect = async (coastCode) => {
                                 </details>
                             </div>
 
+                            <div className="game-options-grid" hidden={focusMode}>
+                                <details className="game-secondary-panel game-unit-details">
+                                    <summary>Moje jednotky ({myUnits.length})</summary>
+                                    {myUnits.length > 0 ? <ul>
+                                        {myUnits.map((unit) => <li key={unit.id}>
+                                            <strong>{unit.unit_type === "army" ? "A" : "F"}</strong>{" "}
+                                            {unit.province_name}{unit.coast && ` (${unit.coast.toUpperCase()})`}
+                                        </li>)}
+                                    </ul> : <p>Nemáš žádné jednotky.</p>}
+                                </details>
+                                {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
+                                    gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
+                            </div>
+
                         </div>
                     ) : (
                         <p>
@@ -1334,6 +1306,11 @@ const handleCoastSelect = async (coastCode) => {
                 aria-labelledby="game-tab-history" hidden={activeTab !== "history"} tabIndex={0}>
                 {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status} gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded />}
             </section>}
+            {(game.status !== "active" || !game.current_phase) && gameNotices}
+            {hasTabs ? <details className="game-secondary-panel game-info-details">
+                <summary>Informace o hře</summary>
+                {gameInfo}
+            </details> : gameInfo}
         </div>
     );
 }

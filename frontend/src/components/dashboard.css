@@ -2,18 +2,6 @@
 
 .dashboard-shell {
   --heading: var(--sans);
-  --app-bg: #111820;
-  --app-bg-elevated: #1b2632;
-  --app-surface: #f8f5ef;
-  --app-surface-muted: #eee9df;
-  --app-ink: #202d3b;
-  --app-muted: #626565;
-  --app-burgundy: #7a2430;
-  --app-gold: #aa8952;
-  --app-blue: #345c76;
-  --app-green: #305e48;
-  --app-border: #d8d0c2;
-  --app-shadow: 0 5px 18px #00000024;
   --text: var(--app-ink);
   --text-h: var(--app-ink);
   --border: var(--app-border);

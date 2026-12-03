@@ -275,6 +275,7 @@ function GameMap({
     mapKey = "standard",
     mapInfo,
     focusMode = false,
+    toolbarActions,
     phaseType = "movement",
     buildableCenters = EMPTY_LIST,
     units = EMPTY_LIST,
@@ -1686,17 +1687,20 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
 
     return (
         <section className={`game-map${focusMode ? " game-map--focus" : ""}`} aria-label={mapInfo?.name ?? "Herní mapa"}>
-            {!focusMode && <h3>Mapa</h3>}
             {loadError && <p role="alert">{loadError}</p>}
             {!svgMarkup && !loadError && <p role="status">Načítání mapy…</p>}
-            {svgMarkup && <div className="game-map-toolbar">
-                <label>Přiblížení <input type="range" min="100" max="400" step="1" value={zoom}
-                    aria-label="Přiblížení mapy" aria-valuetext={`${zoom} %`}
-                    onChange={(event) => setSliderZoom(Number(event.target.value), selectedPosition)} /></label>
-                <button type="button" onClick={() => setSliderZoom(100)}>Celá mapa</button>
-            </div>}
             <div ref={containerRef} className="game-map-canvas" hidden={!svgMarkup}
                 dangerouslySetInnerHTML={svgContent} />
+            {svgMarkup && <div className="game-map-toolbar">
+                {toolbarActions && <div className="game-map-actions">{toolbarActions}</div>}
+                <div className="game-map-zoom">
+                    <label>Přiblížení <input type="range" min="100" max="400" step="1" value={zoom}
+                        aria-label="Přiblížení mapy" aria-valuetext={`${zoom} %`}
+                        onChange={(event) => setSliderZoom(Number(event.target.value), selectedPosition)} /></label>
+                    <span className="game-map-zoom-value" aria-hidden="true">{zoom} %</span>
+                    <button type="button" onClick={() => setSliderZoom(100)}>Celá mapa</button>
+                </div>
+            </div>}
         </section>
     );
 }

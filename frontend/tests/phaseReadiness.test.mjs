@@ -134,7 +134,18 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await click(allUnits.querySelector('summary'));
         assert.equal(allUnits.open, false);
         assert.equal(calls.length, initialCalls);
-        assert.ok(document.querySelector('.game-map'));
+        const mapArea = document.querySelector('.focus-map-area');
+        const mapCanvas = mapArea.querySelector('.game-map-canvas');
+        const mapToolbar = mapArea.querySelector('.game-map-toolbar');
+        const before = (earlier, later) => Boolean(
+            earlier.compareDocumentPosition(later) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+        assert.equal(mapArea.parentElement.firstElementChild, mapArea);
+        assert.ok(before(document.querySelector('.game-tabs'), mapCanvas));
+        assert.ok(before(mapCanvas, mapToolbar));
+        assert.ok(before(mapToolbar, document.querySelector('.game-phase-card')));
+        assert.ok(before(document.querySelector('.phase-readiness'), document.querySelector('.game-info-details')));
+        assert.equal(document.querySelector('.game-header .game-phase-facts'), null);
+        assert.equal(button('Zobrazit poslední rozkazy').closest('.game-map-toolbar'), mapToolbar);
         await mapClick();
         assert.ok(document.querySelector('#ReactOrderWheel'));
         const originalMap = document.querySelector('.game-map');

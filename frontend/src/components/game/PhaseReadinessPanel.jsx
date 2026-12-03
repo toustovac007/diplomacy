@@ -68,7 +68,7 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, onChange,
     // Refresh own missing-order/build counts after an order save or cancellation.
     useEffect(() => { requests.current?.(); }, [orders]);
 
-    return <section className="card phase-readiness" aria-label="Připravenost hráčů">
+    return <section className="game-card phase-readiness" aria-label="Připravenost hráčů">
         <h3>Rozkazy hotové</h3>
         {error && <p role="alert">{error}</p>}
         {!data ? <p>Načítám připravenost…</p> : data.phase?.id === phaseId && <>
@@ -80,7 +80,7 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, onChange,
                         {data.builds_remaining > 0 && <p>Ještě můžeš postavit {data.builds_remaining} jednotek. Potvrzením připravenosti nevyužité stavby propadnou při vyhodnocení fáze.</p>}
                         {data.disbands_remaining > 0 && <p>Nejdřív zadej všechny povinné DISBAND rozkazy.</p>}
                     </>}
-                    <button type="button" disabled={busy || (!data.is_ready && data.disbands_remaining > 0)}
+                    <button type="button" className={!data.is_ready ? "game-button--primary" : undefined} disabled={busy || (!data.is_ready && data.disbands_remaining > 0)}
                         onClick={() => requests.current?.(!data.is_ready)}>
                         {busy ? "Ukládám…" : data.is_ready ? "Znovu upravovat rozkazy" : "Označit rozkazy jako hotové"}
                     </button>
