@@ -8,6 +8,12 @@ import { addMapSheet } from "./mapSheet";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const EMPTY_LIST = [];
+const UNIT_RADIUS = 22;
+const UNIT_STROKE_WIDTH = 3;
+const ACTION_RADIUS = 23;
+const ACTION_ACTIVE_STROKE_WIDTH = 5;
+const MAX_ACTION_SCALE = 1.2 * (2 * UNIT_RADIUS + UNIT_STROKE_WIDTH)
+    / (2 * ACTION_RADIUS + ACTION_ACTIVE_STROKE_WIDTH);
 
 const PROVINCE_CODES = [
     "ADR", "AEG", "ALB", "ANK", "APU", "ARM", "BAL", "BAR", "BEL", "BER",
@@ -253,7 +259,9 @@ function bindMapAction(element, action) {
 }
 
 function positionActionButton(button, x, y) {
-    button.style.transform = `translate(calc(${x}px * var(--map-action-spacing, 1)), calc(${y}px * var(--map-action-spacing, 1))) scale(var(--map-action-scale, 1))`;
+    const scale = `min(var(--map-action-scale, 1), ${MAX_ACTION_SCALE})`;
+    const spacing = `max(1, ${scale})`;
+    button.style.transform = `translate(calc(${x}px * ${spacing}), calc(${y}px * ${spacing})) scale(${scale})`;
 }
 
 function drawOrderBadge(layer, position, label, color, cancelBuild) {
@@ -822,7 +830,7 @@ function GameMap({
 
             circle.setAttribute(
                 "r",
-                "22"
+                String(UNIT_RADIUS)
             );
 
             circle.setAttribute(
@@ -855,7 +863,7 @@ function GameMap({
 
                 circle.setAttribute(
                     "stroke-width",
-                    "3"
+                    String(UNIT_STROKE_WIDTH)
                 );
             }
 
@@ -1151,7 +1159,7 @@ function GameMap({
 
                     buttonCircle.setAttribute(
                         "r",
-                        "23"
+                        String(ACTION_RADIUS)
                     );
 
                     buttonCircle.setAttribute(
@@ -1171,7 +1179,7 @@ function GameMap({
                     buttonCircle.setAttribute(
                         "stroke-width",
                         active
-                            ? "5"
+                            ? String(ACTION_ACTIVE_STROKE_WIDTH)
                             : "3"
                     );
 
@@ -1472,7 +1480,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
 
                 circle.setAttribute(
                     "r",
-                    "23"
+                    String(ACTION_RADIUS)
                 );
 
                 circle.setAttribute(

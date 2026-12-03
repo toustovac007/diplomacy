@@ -185,6 +185,10 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 await render({selectedUnit: unit, draftOrderType: 'move'});
                 if (key === 'known_world_901') {
                     const marker = svg.querySelector(`#ReactUnitLayer [data-unit-id="${unit.id}"]`);
+                    const button = svg.querySelector('#ReactOrderWheel [aria-label="MOVE"]');
+                    const diameter = (circle) => 2 * Number(circle.getAttribute('r')) + Number(circle.getAttribute('stroke-width'));
+                    const cap = Number(button.style.transform.match(/scale\(min\(var\(--map-action-scale, 1\), ([\d.]+)\)\)/)[1]);
+                    assertNear([diameter(button.querySelector('circle')) * cap / diameter(marker.querySelector('circle'))], [1.2]);
                     const position = marker.getAttribute('transform').match(/translate\((.*)\)/)[1].split(' ').map(Number);
                     await zoomTo('225');
                     assertNear(viewCenter(), position);
