@@ -3,7 +3,7 @@ from collections import defaultdict
 from math import hypot
 
 
-def join_raster_gaps(labels, width, height, radius=4):
+def join_raster_gaps(labels, width, height, radius=4, *, lake_pixels=()):
     """Fill the thin lines between regions by expanding all regions together."""
     def neighbors(index):
         x = index % width
@@ -16,6 +16,9 @@ def join_raster_gaps(labels, width, height, radius=4):
         if index < (height - 1) * width:
             yield index + width
 
+    lakes = max(labels) + 1
+    for index in lake_pixels:
+        labels[index] = lakes
     frontier = []
     for index, region in enumerate(labels):
         if not region:
@@ -35,7 +38,6 @@ def join_raster_gaps(labels, width, height, radius=4):
     # Small enclosed voids are printing marks or slivers where wide lines meet.
     # Preserve the larger lakes as separate, decorative water.
     visited = bytearray(len(labels))
-    lakes = max(labels) + 1
     for start, region in enumerate(labels):
         if region or visited[start]:
             continue

@@ -23,6 +23,7 @@ POWER_COLORS = (
     "#4169e1", "#a8665b", "#287a49", "#7d45ac", "#987c63", "#606e8c", "#8d7a11",
     "#25747d", "#ac426d", "#a55f2a", "#5a7130", "#98494b", "#445997", "#80603d", "#3f6e5f",
 )
+COLD_WAR_POWER_COLORS = {"NATO": POWER_COLORS[0], "USSR": POWER_COLORS[1]}
 ARTWORK_SCALE = {
     "ancient_mediterranean": 1.65,
     "cold_war": 1.85,
@@ -105,6 +106,18 @@ def remove_printed_legends(key, image):
         drawing.rectangle((left, top, right, bottom), fill=sea)
         drawing.polygon(((left, top), (top_shore, top), (bottom_shore, bottom), (left, bottom)), fill=land)
         drawing.line(((top_shore + 1, top), (bottom_shore + 1, bottom)), fill=(0, 0, 0))
+
+
+def cold_war_lake_pixels(image):
+    """Keep the original Great Lakes through border cleanup, including Lake Ontario."""
+    from PIL import ImageDraw
+
+    reference = image.copy()
+    marker = (254, 254, 254)
+    for seed in ((277, 399), (266, 409), (275, 419)):
+        ImageDraw.floodfill(reference, seed, marker)
+    pixels = getattr(reference, "get_flattened_data", reference.getdata)
+    return (offset for offset, pixel in enumerate(pixels()) if pixel == marker)
 
 
 def province_label(code, name, terrain, label, positions, labels, size, occupied):
@@ -204,13 +217,16 @@ def write_svg(key, document, destination, source):
     remove_printed_legends(key, image)
     impassable_color = (170, 170, 170) if key == "modern2" else None
     labels = label_pixels(image, provinces, positions, impassable_color)
-    lakes = join_raster_gaps(labels, width, height)
+    lake_pixels = cold_war_lake_pixels(image) if key == "cold_war" else ()
+    lakes = join_raster_gaps(labels, width, height, lake_pixels=lake_pixels)
     paths, borders = province_paths(labels, width, height)
     if not set(range(1, len(provinces) + 1)).issubset(paths):
         raise ValueError(f"{key}: incomplete province geometry")
 
     scale = ARTWORK_SCALE[key]
-    colors = {code: color for (code, _), color in zip(board["countries"], POWER_COLORS, strict=False)}
+    colors = COLD_WAR_POWER_COLORS if key == "cold_war" else {
+        code: color for (code, _), color in zip(board["countries"], POWER_COLORS, strict=False)
+    }
     if len(colors) != len(board["countries"]):
         raise ValueError(f"{key}: insufficient distinct power colors")
     lines = [
