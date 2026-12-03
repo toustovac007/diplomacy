@@ -123,9 +123,15 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     });
                 };
                 if (key === 'known_world_901') {
+                    Object.defineProperty(svg, 'clientWidth', { configurable: true, value: 900 });
                     await zoomTo('200');
                     assertNear(view().slice(2), [width / 2, height / 2]);
                     assertNear(viewCenter(), [x + width / 2, y + height / 2]);
+                    const actionDiameter = () => 46 * Number(canvas.style.getPropertyValue('--map-action-scale')) * 900 / view()[2];
+                    assertNear([actionDiameter()], [36]);
+                    await zoomTo('400');
+                    assertNear([actionDiameter()], [36]);
+                    await zoomTo('200');
                     await click(document.querySelector('.game-map-toolbar button'));
 
                     assert.equal(canvas.hasAttribute('data-map-overview'), true);

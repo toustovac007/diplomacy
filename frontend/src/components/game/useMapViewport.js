@@ -21,6 +21,10 @@ function drawView(camera, scale, center) {
     const y = clamp(center.y, bounds.y, bounds.y + bounds.height) - height / 2;
     camera.view = { x, y, width, height, scale };
     svg.setAttribute("viewBox", [x, y, width, height].join(" "));
+    // Keep a 46-unit action circle about 36 CSS pixels in every viewport.
+    const actionScale = svg.clientWidth ? (36 * width) / (46 * svg.clientWidth) : 1 / scale;
+    container.style.setProperty("--map-action-scale", actionScale);
+    container.style.setProperty("--map-action-spacing", Math.max(1, actionScale));
     container.toggleAttribute("data-map-overview", scale === MIN_ZOOM);
     container.toggleAttribute("data-zoomed", scale > INITIAL_ZOOM);
 }
@@ -159,6 +163,8 @@ export default function useMapViewport(containerRef, svgMarkup) {
             container.removeAttribute("data-map-overview");
             container.removeAttribute("data-zoomed");
             container.removeAttribute("data-panning");
+            container.style.removeProperty("--map-action-scale");
+            container.style.removeProperty("--map-action-spacing");
             camera.current = null;
         };
     }, [containerRef, showView, svgMarkup]);

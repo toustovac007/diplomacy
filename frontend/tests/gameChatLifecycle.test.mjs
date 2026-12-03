@@ -44,6 +44,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     const setClipboard = (value) => Object.defineProperty(navigator, 'clipboard', { configurable: true, value });
     let proposal = null;
     let unread = 3;
+    let finishMessage;
     const requests = [];
     const game = () => ({ id: 1, name: 'Lifecycle regression', creator: 'france', status: waiting ? 'waiting' : finished ? 'finished' : 'active',
         is_public: isPublic, invite_code: inviteCode, manual_resolve_allowed: true, players, units: [], supply_centers: [], max_players: 7,
@@ -84,8 +85,12 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                 if (url === 'orders/games/1/') return { data: [] };
                 throw new Error(`Unexpected GET ${url}`);
             },
-            async post(url) {
+            async post(url, payload) {
                 requests.push(url);
+                if (url.endsWith('/messages/')) {
+                    await new Promise((resolve, reject) => { finishMessage = { resolve, reject }; });
+                    return { data: { id: 2, sender: player.id, text: payload.text, created_at: '2026-01-01T12:01:00Z' } };
+                }
                 if (url === 'games/1/start/') {
                     await new Promise((resolve) => { startRequest = resolve; });
                     if (rejectStart) throw { response: { data: { detail: 'Start selhal.' } } };
@@ -148,10 +153,29 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.match(document.querySelector('.chat-history').textContent, /<script>alert\(1\)<\/script>/);
         assert.equal(document.querySelector('.game-chat script'), null);
         const textarea = document.querySelector('.chat-compose textarea');
-        await act(async () => {
-            Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set.call(textarea, 'Unsent draft');
+        const typeMessage = (text) => act(async () => {
+            Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set.call(textarea, text);
             textarea.dispatchEvent(new window.Event('input', { bubbles: true }));
         });
+        const submitMessage = () => act(async () => textarea.form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
+        await typeMessage('First message');
+        await submitMessage();
+        assert.equal(textarea.value, '');
+        assert.equal(textarea.disabled, false);
+        assert.ok(document.activeElement === textarea);
+        await typeMessage('Second message');
+        await act(async () => finishMessage.resolve());
+        assert.equal(textarea.value, 'Second message');
+        assert.match(document.querySelector('.chat-history').textContent, /First message/);
+        await submitMessage();
+        await typeMessage('Third message');
+        await act(async () => finishMessage.reject(new Error('offline')));
+        assert.equal(textarea.value, 'Third message');
+        assert.match(document.querySelector('.chat-send-error').textContent, /Second message/);
+        await typeMessage('');
+        await click('Vrátit zprávu do pole');
+        assert.equal(textarea.value, 'Second message');
+        await typeMessage('Unsent draft');
         assert.match(document.querySelector('.chat-compose span').textContent, /12 \/ 4000/);
         assert.equal(document.querySelector('.tab-badge'), null);
         await click('Hra');

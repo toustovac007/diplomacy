@@ -252,9 +252,14 @@ function bindMapAction(element, action) {
     });
 }
 
-function drawOrderBadge(layer, position, label, color) {
+function positionActionButton(button, x, y) {
+    button.style.transform = `translate(calc(${x}px * var(--map-action-spacing, 1)), calc(${y}px * var(--map-action-spacing, 1))) scale(var(--map-action-scale, 1))`;
+}
+
+function drawOrderBadge(layer, position, label, color, cancelBuild) {
     const group = createSvgElement("g");
     group.setAttribute("transform", `translate(${position.x + 26} ${position.y - 26})`);
+    const badge = createSvgElement("g");
     const circle = createSvgElement("circle");
     circle.setAttribute("r", "16");
     circle.setAttribute("fill", "#ffffff");
@@ -267,7 +272,34 @@ function drawOrderBadge(layer, position, label, color) {
     text.setAttribute("font-weight", "700");
     text.setAttribute("fill", color);
     text.textContent = label;
-    group.append(circle, text);
+    badge.append(circle, text);
+    if (cancelBuild) {
+        const cancel = createSvgElement("g");
+        cancel.setAttribute("transform", "translate(14 -14)");
+        cancel.setAttribute("pointer-events", "all");
+        cancel.setAttribute("aria-label", cancelBuild.label);
+        cancel.style.cursor = "pointer";
+        const title = createSvgElement("title");
+        title.textContent = cancelBuild.label;
+        const background = createSvgElement("circle");
+        background.setAttribute("r", "12");
+        background.setAttribute("fill", "#b91c1c");
+        background.setAttribute("stroke", "#fff");
+        background.setAttribute("stroke-width", "2");
+        const cross = createSvgElement("path");
+        cross.setAttribute("d", "M-4 -4L4 4M4 -4L-4 4");
+        cross.setAttribute("stroke", "#fff");
+        cross.setAttribute("stroke-width", "2");
+        cross.setAttribute("stroke-linecap", "round");
+        cancel.append(title, background, cross);
+        bindMapAction(cancel, (event) => {
+            event.stopPropagation();
+            cancelBuild.action();
+        });
+        badge.style.transform = "scale(var(--map-action-scale, 1))";
+        badge.appendChild(cancel);
+    }
+    group.appendChild(badge);
     layer.appendChild(group);
 }
 
@@ -298,6 +330,7 @@ function GameMap({
     onProvinceClick,
     onOrderTypeSelect,
     onBuildTypeSelect,
+    onCancelBuild,
     onSupportModeSelect,
     onCoastSelect,
 }) {
@@ -631,8 +664,13 @@ function GameMap({
             }
 
             if (order.order_type === "transform" || order.order_type === "build" || order.order_type === "disband") {
-                const label = order.order_type === "transform" ? "T" : order.order_type === "build" ? "+" : "×";
-                drawOrderBadge(orderLayer, origin, label, color);
+                const isBuild = order.order_type === "build";
+                const buildLabel = order.unit_type === "army" ? "A" : order.unit_type === "fleet" ? "F" : "+";
+                const label = isBuild ? buildLabel : order.order_type === "transform" ? "T" : "×";
+                const cancelBuild = isBuild && interactive && phaseType === "adjustment" && onCancelBuild
+                    ? { label: `Zrušit stavbu ${buildLabel} v ${order.province_code}`, action: () => onCancelBuild(order.id) }
+                    : null;
+                drawOrderBadge(orderLayer, origin, label, color, cancelBuild);
                 continue;
             }
 
@@ -1071,10 +1109,7 @@ function GameMap({
                     const button =
                         createSvgElement("g");
 
-                    button.setAttribute(
-                        "transform",
-                        `translate(${cx} ${cy})`
-                    );
+                    positionActionButton(button, cx, cy);
 
                     button.setAttribute(
                         "pointer-events",
@@ -1277,10 +1312,7 @@ if (
             const button =
                 createSvgElement("g");
 
-            button.setAttribute(
-                "transform",
-                `translate(${option.x} ${option.y})`
-            );
+            positionActionButton(button, option.x, option.y);
 
             button.style.cursor =
                 "pointer";
@@ -1425,10 +1457,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
                 const button =
                     createSvgElement("g");
 
-                button.setAttribute(
-                    "transform",
-                    `translate(${offset} 52)`
-                );
+                positionActionButton(button, offset, 52);
 
                 button.setAttribute(
                     "pointer-events",
@@ -1683,6 +1712,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         onProvinceClick,
         onOrderTypeSelect,
         onBuildTypeSelect,
+        onCancelBuild,
     ]);
 
     return (

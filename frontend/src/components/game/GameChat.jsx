@@ -11,6 +11,8 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
     const [error, setError] = useState("");
     const [text, setText] = useState("");
     const [sending, setSending] = useState(false);
+    const [failedMessages, setFailedMessages] = useState([]);
+    const composer = useRef(null);
     const history = useRef([]);
     const scrollBox = useRef(null);
     const scrollPlan = useRef(null);
@@ -99,19 +101,20 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
     const submit = async (event) => {
         event.preventDefault();
         if (!active || sendBusy.current || !text.trim() || text.length > 4000) return;
+        const submitted = text;
         sendBusy.current = true;
         setSending(true);
-        setError("");
+        setText("");
+        composer.current?.focus();
         try {
-            const message = await sendMessage(gameId, conversationId, text);
+            const message = await sendMessage(gameId, conversationId, submitted);
             if (!alive.current) return;
-            setText("");
             scrollPlan.current = "bottom";
             history.current = mergeMessages(history.current, [message]);
             setMessages(history.current);
             void loadRef.current?.();
         } catch (err) {
-            if (alive.current) setError(chatError(err));
+            if (alive.current) setFailedMessages((previous) => [...previous, { text: submitted, error: chatError(err) }]);
         } finally {
             sendBusy.current = false;
             if (alive.current) setSending(false);
@@ -141,13 +144,22 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
         </div>
         {active ? <form onSubmit={submit} className="chat-compose">
             <label htmlFor={`chat-text-${conversationId}`}>Zpráva</label>
-            <textarea id={`chat-text-${conversationId}`} value={text} disabled={sending || loading} rows={3}
+            <textarea id={`chat-text-${conversationId}`} ref={composer} value={text} disabled={loading} rows={3}
                 onChange={(event) => setText(event.target.value)}
                 onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
                 }} />
             <span>{text.length} / 4000 · Shift+Enter pro nový řádek</span>
-            <button type="submit" disabled={sending || !text.trim() || text.length > 4000}>{sending ? "Odesílám…" : "Odeslat"}</button>
+            <button type="submit" disabled={loading || sending || !text.trim() || text.length > 4000}>{sending ? "Odesílám…" : "Odeslat"}</button>
+            {failedMessages.map((message, index) => <div key={index} className="chat-send-error">
+                <p role="alert">{message.error}</p>
+                <p className="chat-text">{message.text}</p>
+                <button type="button" disabled={Boolean(text)} onClick={() => {
+                    setText(message.text);
+                    setFailedMessages((previous) => previous.filter((item) => item !== message));
+                    composer.current?.focus();
+                }}>Vrátit zprávu do pole</button>
+            </div>)}
         </form> : <p>Hra je ukončena. Zprávy jsou pouze ke čtení.</p>}
     </section>;
 }

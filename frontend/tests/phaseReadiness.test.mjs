@@ -77,6 +77,11 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             }
             throw new Error(`Unexpected POST ${url}`);
         },
+        async delete(url) {
+            calls.push(['DELETE', url]);
+            assert.equal(url, 'orders/games/1/adjustments/2/');
+            savedWinter.length = 0;
+        },
     } };
     let root;
     try {
@@ -310,6 +315,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(button('Označit rozkazy').disabled, false);
         await click(button('Označit rozkazy'));
         assert.ok(button('Zrušit').disabled);
+        assert.equal(document.querySelector('#ReactOrderLayer [role="button"]'), null);
         await mapClick();
         assert.equal(document.querySelector('#ReactOrderWheel'), null);
         await click(button('Znovu upravovat'));
@@ -326,6 +332,12 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.ok(button('Zrušit').disabled);
         await click(button('Znovu upravovat'));
         assert.equal(button('Brest').disabled, false);
+        const cancelBuild = document.querySelector('#ReactOrderLayer [aria-label="Zrušit stavbu A v MAR"]');
+        assert.ok(cancelBuild);
+        assert.equal(cancelBuild.parentElement.querySelector('text').textContent, 'A');
+        await click(cancelBuild);
+        assert.ok(calls.some(([method, url]) => method === 'DELETE' && url.endsWith('/adjustments/2/')));
+        assert.equal(document.querySelector('#ReactOrderLayer [role="button"]'), null);
         required = false;
         await poll();
         assert.equal(button('Označit rozkazy'), undefined);

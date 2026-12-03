@@ -1086,6 +1086,7 @@ const handleCoastSelect = async (coastCode) => {
                                     showHistoricalOrders={showPreviousOrders}
                                     historicalOrders={history?.data?.orders ?? []}
                                     onBuildTypeSelect={handleBuild}
+                                    onCancelBuild={adjustmentSaving || resolving ? undefined : handleCancelAdjustment}
                                     buildableCenters={buildableCenters}
                                     phaseType={game.current_phase.phase_type}
                                     units={game.units}
