@@ -221,8 +221,6 @@ code {
   margin: 0 auto;
   box-sizing: border-box;
   overflow: hidden;
-}
-.game-map-canvas[data-map-overview] {
   background-color: #53392a;
   background-image:
     radial-gradient(ellipse at 38% 30%, #e1ad762b 0%, transparent 62%, #150c0866 100%),

@@ -239,7 +239,15 @@
 .game-phase-facts dd { margin: 1px 0 0; font-size: .84rem; font-weight: 650; color: var(--app-ink); }
 .game-phase-facts time { font-variant-numeric: tabular-nums; }
 
-.game-secondary-panel { padding: 0 14px; }
+.game-secondary-panel {
+  padding: 0 14px;
+  white-space: normal;
+}
+
+.game-secondary-panel ul { padding-inline-start: 1.35em; }
+.game-secondary-panel :where(button, label) { max-inline-size: 100%; }
+.game-manual-orders label { display: inline-block; }
+
 .game-secondary-panel > summary {
   display: flex;
   align-items: center;
@@ -286,9 +294,11 @@
 }
 
 .active-game-content > :is(.game-special-orders, .game-secondary-panels) {
-  grid-column: 1 / -1;
   margin-top: 0;
 }
+
+.active-game-content > .game-special-orders { grid-column: 1 / -1; }
+.active-game-content > .game-secondary-panels { grid-column: 1; }
 
 .game-map-feedback:empty,
 .game-notices:empty { display: none; }
