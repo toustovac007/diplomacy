@@ -131,6 +131,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(panel('active').textContent, /Jaro 1902/);
             assert.match(panel('active').textContent, /Deadline/);
             assert.equal(panel('active').querySelector('.home-game-modes').textContent, 'Classic');
+            assert.equal(panel('active').querySelector('.home-game-card__map').textContent, 'Classic Europe');
             assert.equal(panel('active').querySelector('a').getAttribute('href'), '/games/1');
             assert.match(panel('waiting').textContent, /24 hodin/);
             assert.match(panel('public').textContent, /Game 5/);
@@ -374,6 +375,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(document.querySelector('#home-panel-public button').disabled, true);
             assert.match(panel('public').textContent, /400 tokenů/);
             assert.match(panel('public').textContent, /dvojnásobný vklad/);
+            assert.equal(panel('public').querySelector('.home-game-card__map').textContent, 'Cold War');
             assert.deepEqual([...panel('public').querySelectorAll('.home-game-modes span')].map((badge) => badge.textContent),
                 ['Draft národů', 'Premium']);
         });

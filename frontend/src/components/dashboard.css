@@ -136,7 +136,7 @@
 .home-game-modes span { border: 1px solid var(--app-border); border-radius: 4px; padding: 1px 5px; font-size: .7rem; }
 .home-game-modes .home-game-mode--premium { border-color: #bda06a; background: #f1e4c8; color: #543c17; font-weight: 650; }
 .dashboard-shell .home-game-card .game-status-badge { padding: 2px 7px; font-size: .7rem; }
-.dashboard-shell .home-game-card .home-game-card__action { margin-top: 8px; padding-top: 0; }
+.dashboard-shell .home-game-card .home-game-card__action { margin-top: auto; padding-top: 8px; }
 .dashboard-shell .home-game-card__action a, .dashboard-shell .home-game-card__action button { max-width: 100%; min-height: 36px; padding: 6px 10px; font-size: .78rem; text-align: center; }
 .dashboard-shell .home-game-card__action { display: flex; align-items: center; gap: 8px; }
 .dashboard-shell .home-game-card__action > :last-child { margin-inline-start: auto; }
@@ -203,6 +203,31 @@
 }
 @media (max-width: 920px) {
   .dashboard-shell .dashboard-main-grid { --card-columns: 2; }
+}
+@media (width > 850px) {
+  .dashboard-shell .dashboard-main-grid:has(.dashboard-view-panel:not([hidden]) > .game-card-grid) {
+    display: grid;
+    grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
+    gap: var(--card-gap);
+    margin-inline: 0;
+  }
+  .dashboard-shell .dashboard-main-grid:has(.dashboard-view-panel:not([hidden]) > .game-card-grid) .dashboard-quick-actions {
+    grid-column: -2 / -1;
+    grid-row: 1;
+    align-self: start;
+    width: auto;
+    margin: 0;
+  }
+  .dashboard-shell .dashboard-owned:has(.dashboard-view-panel:not([hidden]) > .game-card-grid),
+  .dashboard-shell .dashboard-view-panel:not([hidden]):has(> .game-card-grid),
+  .dashboard-shell .dashboard-owned .dashboard-view-panel:not([hidden]) > .game-card-grid {
+    display: contents;
+  }
+  .dashboard-shell .dashboard-owned .home-game-card {
+    display: flex;
+    width: auto;
+    margin: 0;
+  }
 }
 @media (max-width: 1360px) {
   .dashboard-navbar__inner { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }

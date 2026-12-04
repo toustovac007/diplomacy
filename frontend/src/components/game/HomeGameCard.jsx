@@ -17,7 +17,7 @@ export default function HomeGameCard({ game, variant, currentUsername, available
             <h3>{game.name}</h3>
             <GameStatusBadge status={game.status} />
         </div>
-        {premiumMap && <p>{game.map_info?.name ?? mapKey}</p>}
+        <p className="home-game-card__map">{premiumMap ? game.map_info?.name ?? mapKey : "Classic Europe"}</p>
         <p className="home-game-modes">
             {game.gunboat && <span>Gunboat</span>}
             {game.country_draft && <span>Draft národů</span>}
