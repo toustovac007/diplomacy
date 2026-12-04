@@ -130,6 +130,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(panel('active').textContent, /Francie/);
             assert.match(panel('active').textContent, /Jaro 1902/);
             assert.match(panel('active').textContent, /Deadline/);
+            assert.equal(panel('active').querySelector('.home-game-modes').textContent, 'Classic');
             assert.equal(panel('active').querySelector('a').getAttribute('href'), '/games/1');
             assert.match(panel('waiting').textContent, /24 hodin/);
             assert.match(panel('public').textContent, /Game 5/);
@@ -244,6 +245,10 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const payload = calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2];
             assert.equal(payload.gunboat, true);
             assert.equal(payload.country_draft, true);
+            const modeCard = [...panel('waiting').querySelectorAll('.home-game-card')]
+                .find((card) => card.querySelector('h3').textContent === 'Gunboat draft');
+            assert.deepEqual([...modeCard.querySelectorAll('.home-game-modes span')].map((badge) => badge.textContent),
+                ['Gunboat', 'Draft národů']);
             assert.equal(gunboat.checked, false);
             assert.equal(draft.checked, false);
         });
@@ -363,12 +368,14 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(document.getElementById('max-players').value, '7');
             globalThis.__homeTest.user = {username:'france', account_type:'basic'};
             wallet = {...wallet, available:300, total:300, minimum:300};
-            joinable = [make(301,'waiting',{creator:'other',players:[],map_key:'cold_war',map_info:{name:'Cold War'},token_stake:200,join_token_stake:400})];
+            joinable = [make(301,'waiting',{creator:'other',players:[],map_key:'cold_war',map_info:{name:'Cold War'},country_draft:true,token_stake:200,join_token_stake:400})];
             await render('/?view=public');
             assert.equal(document.querySelector('#map-key option[value="cold_war"]').disabled, true);
             assert.equal(document.querySelector('#home-panel-public button').disabled, true);
             assert.match(panel('public').textContent, /400 tokenů/);
             assert.match(panel('public').textContent, /dvojnásobný vklad/);
+            assert.deepEqual([...panel('public').querySelectorAll('.home-game-modes span')].map((badge) => badge.textContent),
+                ['Draft národů', 'Premium']);
         });
     } finally {
         console.error = originalError;
