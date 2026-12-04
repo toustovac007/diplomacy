@@ -945,6 +945,10 @@ const handleCoastSelect = async (coastCode) => {
         <GameSettingsSummary game={game} />
     </>;
     const hasTabs = ["active", "finished"].includes(game.status);
+    const gameInfoPanel = <details className="game-secondary-panel game-info-details">
+        <summary>Informace o hře</summary>
+        {gameInfo}
+    </details>;
     const tabs = [{ id: "game", label: game.status === "finished" ? "Výsledek" : "Hra" },
         ...(currentPlayer ? [{ id: "diplomacy", label: "Diplomacie", disabled: game.gunboat }, { id: "history", label: "Historie" }] : [])];
     const tabKeyDown = (event, index) => {
@@ -1116,9 +1120,9 @@ const handleCoastSelect = async (coastCode) => {
                                     onCoastSelect={handleCoastSelect}
                                 />
                                 {!focusMode && <div className="game-map-feedback">{mapFeedback}</div>}
+                                {!focusMode && previousOrdersPanel}
                             </div>
-                            {!focusMode && previousOrdersPanel}
-                            <div className="game-command-grid" hidden={focusMode}>
+                            <aside className="game-sidebar" aria-label="Stav hry" hidden={focusMode}>
                                 <section className="game-card game-phase-card">
                                     <h2>{game.current_phase.season_name} {game.current_phase.year} — {game.current_phase.phase_type_name}</h2>
                                     <dl className="game-phase-facts">
@@ -1142,7 +1146,9 @@ const handleCoastSelect = async (coastCode) => {
                                     key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
                                     gameId={game.id} phaseId={game.current_phase.id} orders={orders}
                                     onChange={handleReadinessChange} onPhaseChange={loadGame} />}
-                            </div>
+                                {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
+                                    gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
+                            </aside>
 
                             {isAdjustment && (
                                 <section className="game-card game-special-orders">
@@ -1272,9 +1278,6 @@ const handleCoastSelect = async (coastCode) => {
 
 
                                 </details>
-                            </div>
-
-                            <div className="game-options-grid" hidden={focusMode}>
                                 <details className="game-secondary-panel game-unit-details">
                                     <summary>Moje jednotky ({myUnits.length})</summary>
                                     {myUnits.length > 0 ? <ul>
@@ -1284,8 +1287,7 @@ const handleCoastSelect = async (coastCode) => {
                                         </li>)}
                                     </ul> : <p>Nemáš žádné jednotky.</p>}
                                 </details>
-                                {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
-                                    gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
+                                {gameInfoPanel}
                             </div>
 
                         </div>
@@ -1308,10 +1310,7 @@ const handleCoastSelect = async (coastCode) => {
                 {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status} gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded />}
             </section>}
             {(game.status !== "active" || !game.current_phase) && gameNotices}
-            {hasTabs ? <details className="game-secondary-panel game-info-details">
-                <summary>Informace o hře</summary>
-                {gameInfo}
-            </details> : gameInfo}
+            {!hasTabs ? gameInfo : (game.status !== "active" || !game.current_phase) && gameInfoPanel}
         </div>
     );
 }

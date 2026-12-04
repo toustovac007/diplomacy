@@ -110,10 +110,12 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(button('Vyhodnotit fázi nyní'), undefined);
         const manualOrders = document.querySelector('.game-manual-orders');
         const allUnits = document.querySelector('.game-all-units');
+        const myUnits = document.querySelector('.game-unit-details');
+        const gameInfo = document.querySelector('.game-info-details');
         const secondaryPanels = document.querySelector('.game-secondary-panels');
         assert.ok(manualOrders);
         assert.ok(allUnits);
-        assert.deepEqual([...secondaryPanels.children], [manualOrders, allUnits]);
+        assert.deepEqual([...secondaryPanels.children], [manualOrders, allUnits, myUnits, gameInfo]);
         assert.ok(manualOrders.classList.contains('game-secondary-panel'));
         assert.ok(allUnits.classList.contains('game-secondary-panel'));
         assert.equal(manualOrders.open, false);
@@ -142,6 +144,10 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const mapArea = document.querySelector('.focus-map-area');
         const mapCanvas = mapArea.querySelector('.game-map-canvas');
         const mapToolbar = mapArea.querySelector('.game-map-toolbar');
+        const sidebar = document.querySelector('.game-sidebar');
+        assert.equal(sidebar, mapArea.nextElementSibling);
+        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel']
+            .map((selector) => document.querySelector(selector)));
         const before = (earlier, later) => Boolean(
             earlier.compareDocumentPosition(later) & window.Node.DOCUMENT_POSITION_FOLLOWING);
         assert.equal(mapArea.parentElement.firstElementChild, mapArea);
@@ -176,6 +182,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.focus-title strong').title, gameName);
         assert.equal(manualOrders.closest('.game-secondary-panels').hidden, true);
         assert.equal(allUnits.closest('.game-secondary-panels').hidden, true);
+        assert.equal(sidebar.hidden, true);
         assert.ok(document.querySelector('#ReactOrderWheel'));
         await click(button('Ukončit herní režim'));
         assert.ok(document.querySelector('#ReactOrderWheel'));
@@ -183,6 +190,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
         assert.equal(manualOrders.closest('.game-secondary-panels').hidden, false);
         assert.equal(allUnits.closest('.game-secondary-panels').hidden, false);
+        assert.equal(sidebar.hidden, false);
         assert.equal(manualOrders.querySelector('form'), manualForm);
         assert.equal(manualOrders.innerHTML, initialForms);
         // Real map input still reaches the order API after entering focus mode.
@@ -297,7 +305,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await poll();
         assert.equal(document.querySelector('.game-manual-orders'), null);
         assert.ok(document.querySelector('.game-all-units'));
-        assert.deepEqual([...document.querySelector('.game-secondary-panels').children], [document.querySelector('.game-all-units')]);
+        assert.deepEqual([...document.querySelector('.game-secondary-panels').children], [allUnits, myUnits, gameInfo]);
         assert.match(document.querySelector('.phase-readiness').textContent, /Ústupová fáze se ukončí automaticky/);
         assert.equal(button('Označit rozkazy'), undefined);
         await click(document.querySelector('#ReactUnitLayer > g'));
@@ -307,7 +315,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await poll();
         assert.equal(document.querySelector('.game-manual-orders'), null);
         assert.ok(document.querySelector('.game-all-units'));
-        assert.deepEqual([...document.querySelector('.game-secondary-panels').children], [document.querySelector('.game-all-units')]);
+        assert.deepEqual([...document.querySelector('.game-secondary-panels').children], [allUnits, myUnits, gameInfo]);
         assert.ok(button('Označit rozkazy').disabled);
         assert.match(document.querySelector('.phase-readiness').textContent, /povinné DISBAND/);
         disbands = 0;

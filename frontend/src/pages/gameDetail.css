@@ -13,7 +13,8 @@
   --accent: var(--app-burgundy);
   --accent-bg: #f1e3e1;
   box-sizing: border-box;
-  max-width: 1216px;
+  width: 100%;
+  max-width: 1600px;
   min-height: 100svh;
   margin-inline: auto;
   padding: clamp(12px, 2.5vw, 32px) clamp(10px, 3vw, 36px) 48px;
@@ -185,18 +186,13 @@
 .game-map > [role] { margin: 12px 16px; }
 .focus-mode .game-map-toolbar { padding-block: 5px; }
 
-.game-command-grid,
-.game-options-grid {
+.game-sidebar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin-top: 14px;
 }
 
-.game-command-grid[hidden],
-.game-options-grid[hidden] { display: none; }
-.game-command-grid > :only-child { grid-column: 1 / -1; }
+.game-sidebar[hidden] { display: none; }
 
 .game-card,
 .game-detail-page .draw-panel,
@@ -272,9 +268,8 @@
 .game-secondary-panel[open] > summary { border-bottom: 1px solid var(--border); margin-bottom: 10px; }
 .game-secondary-panel[open] > summary::after { transform: rotate(225deg); }
 .game-secondary-panel[open] { padding-bottom: 12px; }
-.game-options-grid { align-items: start; }
 .game-detail-page .draw-panel { margin: 0; }
-.game-info-details { margin-top: 14px; }
+.game-detail-page > .game-info-details { margin-top: 14px; }
 .game-info-details :where(ul, div) { margin-block: 8px; }
 .game-info-details h3 { margin: 12px 0 3px; font-size: .94rem; }
 .game-info-details a { color: var(--app-burgundy); }
@@ -282,6 +277,18 @@
 .game-special-orders,
 .game-previous-orders { margin-top: 14px; }
 .game-special-orders li { margin-block: 5px; }
+
+.game-detail-page:not(.focus-mode) .active-game-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 23%, 320px);
+  align-items: start;
+  gap: 16px;
+}
+
+.active-game-content > :is(.game-special-orders, .game-secondary-panels) {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
 
 .game-map-feedback:empty,
 .game-notices:empty { display: none; }
@@ -311,9 +318,11 @@
   font: inherit;
 }
 
+@media (max-width: 1040px) {
+  .game-detail-page:not(.focus-mode) .active-game-content { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 700px) {
-  .game-command-grid,
-  .game-options-grid { grid-template-columns: minmax(0, 1fr); }
   .game-header-main { padding-bottom: 10px; }
   .game-map-toolbar { gap: 6px 12px; }
 }
