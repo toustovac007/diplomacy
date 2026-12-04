@@ -28,7 +28,7 @@ from .services.adjustments import (
     get_adjustment_delta,
     get_build_count,
     get_disband_count,
-    get_buildable_home_centers,
+    get_available_build_centers,
     can_build_unit,
 )
 
@@ -412,14 +412,12 @@ class AdjustmentStatusView(AdjustmentOrderListCreateView):
     def get(self, request, *args, **kwargs):
         phase = self.get_phase()
         player = self.get_player()
-        orders = self.get_queryset()
         build_count = get_build_count(player)
         disband_count = get_disband_count(player)
         unit_count = player.units.filter(is_dislodged=False).count()
         delta = get_adjustment_delta(player)
         centers = []
-        reserved = orders.filter(order_type="build").values_list("province_id", flat=True)
-        for province in get_buildable_home_centers(player).exclude(id__in=reserved).prefetch_related("coasts"):
+        for province in get_available_build_centers(phase, player).prefetch_related("coasts"):
             coasts = list(province.coasts.all())
             fleet_coasts = [coast.code for coast in coasts if can_build_unit(player, province, "fleet", coast)]
             centers.append({

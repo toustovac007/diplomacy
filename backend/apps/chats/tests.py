@@ -179,6 +179,27 @@ class ChatTests(APITestCase):
         self.client.force_authenticate(self.users[2])
         self.assertEqual(self.client.get(self.base).data[0]["unread_count"], 1)
 
+    def test_dashboard_unread_counts_only_member_conversations(self):
+        cid = self.conversation()
+        second = self.create([self.players[0].pk]).data["id"]
+        self.send(cid, "Own")
+        self.client.force_authenticate(self.users[2])
+        self.send(cid, "Incoming")
+        private = self.create([self.players[3].pk]).data["id"]
+        self.send(private, "Private")
+        self.client.force_authenticate(self.users[0])
+        self.send(second, "From another conversation")
+        self.client.force_authenticate(self.users[1])
+
+        def unread():
+            return self.client.get("/api/games/").data[0]["unread_count"]
+
+        self.assertEqual(unread(), 2)
+        self.assertEqual(self.client.post(f"{self.base}{cid}/read/").status_code, 204)
+        self.assertEqual(unread(), 1)
+        Game.objects.filter(pk=self.game.pk).update(gunboat=True)
+        self.assertEqual(unread(), 0)
+
     def test_cursor_pagination_newest_first_stable_when_new_message_arrives(self):
         from urllib.parse import urlsplit
         cid = self.conversation()

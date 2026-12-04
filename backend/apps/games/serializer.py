@@ -305,18 +305,32 @@ class GameSerializer(serializers.ModelSerializer):
 
         return create_game(user, validated_data)
 
-    def get_current_phase(self, obj):
-        phase = (
-            obj.phases
-            .filter(status="open")
-            .order_by("-sequence")
-            .first()
-        )
+    @staticmethod
+    def open_phase(game):
+        if hasattr(game, "open_phases"):
+            return next(iter(game.open_phases), None)
+        return game.phases.filter(status="open").order_by("-sequence").first()
 
-        if phase is None:
+    def get_current_phase(self, game):
+        phase = self.open_phase(game)
+        return GamePhaseSerializer(phase).data if phase else None
+
+
+class MyGameListSerializer(GameSerializer):
+    pending_action = serializers.SerializerMethodField()
+    unread_count = serializers.IntegerField(read_only=True)
+
+    class Meta(GameSerializer.Meta):
+        fields = (*GameSerializer.Meta.fields, "pending_action", "unread_count")
+
+    def get_pending_action(self, game):
+        from .services.readiness import pending_player_action
+
+        phase = self.open_phase(game)
+        if game.status != "active" or not phase:
             return None
-
-        return GamePhaseSerializer(phase).data
+        member = next((p for p in game.players.all() if p.user_id == self.context["request"].user.pk), None)
+        return pending_player_action(phase, member) if member else None
 
 
 class PublicGameSerializer(serializers.ModelSerializer):

@@ -24,6 +24,7 @@ import {
 } from "../services/orders";
 
 import GameMap from "../components/game/GameBoard";
+import { recordGameVisit } from "../components/game/dashboardGameOrder";
 import GameSettingsSummary from "../components/game/GameSettingsSummary";
 import VictorySummary from "../components/game/VictorySummary";
 import GameChat from "../components/game/GameChat";
@@ -63,6 +64,13 @@ function GameDetail() {
     const deletePending = useRef(false);
 
     const [game, setGame] = useState(null);
+    const activeGameId = game?.status === "active" ? game.id : null;
+    const username = user?.username;
+    useEffect(() => {
+        if (username && activeGameId != null && String(activeGameId) === gameId) {
+            recordGameVisit(username, activeGameId);
+        }
+    }, [username, activeGameId, gameId]);
     const [lobbyRefreshError, setLobbyRefreshError] = useState(null);
     useEffect(() => {
         if (game?.status !== "waiting" || String(game.id) !== gameId || starting || deleting) return;

@@ -3,7 +3,7 @@ from rest_framework.exceptions import ValidationError
 
 from apps.games.models import PhaseReadiness
 from apps.orders.models import Order
-from apps.orders.services.adjustments import get_adjustment_delta, get_remaining_adjustments
+from apps.orders.services.adjustments import get_adjustment_delta, get_available_build_centers, get_remaining_adjustments
 
 
 def required_player_ids(phase):
@@ -12,6 +12,31 @@ def required_player_ids(phase):
     if phase.phase_type == "adjustment":
         return {p.pk for p in phase.game.players.all() if get_adjustment_delta(p) != 0}
     return set()
+
+
+def units_missing_orders(phase, player):
+    orders = Order.objects.filter(phase=phase)
+    if phase.phase_type == "retreat":
+        orders = orders.filter(order_type__in=("retreat", "disband"))
+    return player.units.filter(is_dislodged=phase.phase_type == "retreat").exclude(
+        pk__in=orders.values("unit_id"),
+    )
+
+
+def pending_player_action(phase, player):
+    if phase.phase_type != "retreat" and PhaseReadiness.objects.filter(
+        phase=phase, player=player, is_ready=True,
+    ).exists():
+        return None
+    if phase.phase_type in ("movement", "retreat"):
+        return phase.phase_type if units_missing_orders(phase, player).exists() else None
+    if phase.phase_type == "adjustment":
+        remaining = get_remaining_adjustments(phase, player)
+        if remaining["disbands_remaining"]:
+            return "disband"
+        if remaining["builds_remaining"] and get_available_build_centers(phase, player).exists():
+            return "build"
+    return None
 
 
 def readiness_status(game, phase, player):
@@ -29,8 +54,7 @@ def readiness_status(game, phase, player):
         "phase_resolved": False, "next_phase_id": None,
     }
     if supported and phase.phase_type == "movement":
-        ordered = Order.objects.filter(phase=phase).values_list("unit_id", flat=True)
-        data["missing_order_count"] = player.units.filter(is_dislodged=False).exclude(pk__in=ordered).count()
+        data["missing_order_count"] = units_missing_orders(phase, player).count()
     elif supported and phase.phase_type == "adjustment":
         data.update(get_remaining_adjustments(phase, player))
     return data

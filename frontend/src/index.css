@@ -325,6 +325,16 @@ code {
 .home-game-card h3 { color: var(--text-h); margin: 12px 0; font-size: 1.2rem; }
 .home-game-card p { margin: 8px 0; font-size: .9rem; }
 .home-game-status { display: inline-block; font-size: .75rem; padding: 2px 8px; border: 1px solid var(--border); border-radius: 16px; color: var(--text-h); }
+.tab-badge {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 1px 5px;
+  border-radius: 12px;
+  background: #e9c58f;
+  color: #302316;
+  font-size: .72rem;
+  text-align: center;
+}
 .home-game-card__action { margin-top: auto; padding-top: 20px; }
 .home-game-card__action a { color: var(--text-h); font-weight: 600; text-underline-offset: 4px; }
 .home-empty-state { padding: 24px 16px; border: 1px dashed var(--border); border-radius: 10px; }

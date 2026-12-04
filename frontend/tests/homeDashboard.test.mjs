@@ -377,6 +377,34 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.deepEqual([...panel('public').querySelectorAll('.home-game-modes span')].map((badge) => badge.textContent),
                 ['Draft národů', 'Premium']);
         });
+        await t.test('lobbies sort by occupancy and active games prioritize pending orders', async () => {
+            const phase = (deadline) => ({ ...active.current_phase, deadline });
+            own = [
+                make(21, 'active', { current_phase: phase('2026-10-22T09:00:00Z'), unread_count: 7 }),
+                make(22, 'active', { current_phase: phase('2026-10-22T11:00:00Z'), pending_action: 'build' }),
+                make(23, 'active', { current_phase: phase('2026-10-22T12:15:00Z'), pending_action: 'movement' }),
+                make(24, 'active', { current_phase: phase('2026-10-22T12:25:00Z'), pending_action: 'retreat' }),
+                make(25, 'active', { current_phase: phase('2026-10-22T13:00:00Z'), pending_action: 'disband' }),
+                make(26, 'active', { current_phase: phase('2026-10-22T10:00:00Z') }),
+                make(31, 'waiting', { players: [player, player, player], max_players: 7 }),
+                make(32, 'waiting', { players: [player], max_players: 2 }),
+                solo, draw,
+            ];
+            window.localStorage.setItem('diplomacy:game-visits:france', JSON.stringify({ 21: 200, 23: 100 }));
+            joinable = [
+                make(41, 'waiting', { players: [player, player, player], max_players: 10 }),
+                make(42, 'waiting', { players: [player], max_players: 2 }),
+            ];
+            await render('/?view=active');
+            const names = (id) => [...panel(id).querySelectorAll('h3')].map((name) => name.textContent);
+            assert.deepEqual(names('active'), ['Game 24', 'Game 23', 'Game 25', 'Game 22', 'Game 26', 'Game 21']);
+            assert.deepEqual(names('waiting'), ['Game 32', 'Game 31']);
+            assert.deepEqual(names('public'), ['Game 42', 'Game 41']);
+            assert.deepEqual(names('finished'), ['Game 4', 'Game 3']);
+            assert.equal(panel('active').querySelectorAll('.tab-badge').length, 1);
+            assert.equal(panel('active').querySelector('.tab-badge').textContent, '7');
+            assert.equal(panel('active').querySelector('.home-game-card__creator strong').textContent, 'france');
+        });
     } finally {
         console.error = originalError;
         if (root) await act(async () => root.unmount());

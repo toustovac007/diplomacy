@@ -42,8 +42,8 @@ export default function HomeGameCard({ game, variant, currentUsername, available
             {game.retreat_duration_minutes != null && <div><dt>Ústupy</dt><dd>{formatDuration(game.retreat_duration_minutes)}</dd></div>}
             {game.adjustment_duration_minutes != null && <div><dt>Úpravy</dt><dd>{formatDuration(game.adjustment_duration_minutes)}</dd></div>}
         </dl>
-        <p className="home-game-card__details">{game.creator && <>Zakladatel: {game.creator}</>}
-            {waiting && <>{game.creator && " · "}{game.is_public ? "Veřejná" : "Soukromá"}</>}</p>
+        {game.creator && <p className="home-game-card__creator">Zakladatel: <strong>{game.creator}</strong></p>}
+        {waiting && <p>{game.is_public ? "Veřejná" : "Soukromá"}</p>}
         {waiting && variant !== "join" && !game.is_public && game.invite_code && <p>Pozvánka: <code>{game.invite_code}</code></p>}
         {finished && <>
             {player?.token_payout != null && <p>Tvoje výplata: <strong>{player.token_payout} tokenů</strong></p>}
@@ -53,6 +53,8 @@ export default function HomeGameCard({ game, variant, currentUsername, available
             {game.finished_at && <p>Dokončeno: <time dateTime={game.finished_at}>{new Date(game.finished_at).toLocaleDateString("cs-CZ")}</time></p>}
         </>}
         <div className="home-game-card__action">
+            {game.unread_count > 0 && <span className="tab-badge" title={`Nepřečtené zprávy: ${game.unread_count}`}
+                aria-label={`Nepřečtené zprávy: ${game.unread_count}`}>{game.unread_count > 99 ? "99+" : game.unread_count}</span>}
             {variant === "join" ? <button type="button" disabled={!affordable} onClick={() => onJoin(game.id)}
                 title={!affordable ? "Nemáš dost dostupných tokenů, nebo se zůstatek ještě načítá." : undefined}>
                 {availableTokens != null && !affordable ? "Nedostatek tokenů" : "Připojit se"}</button>

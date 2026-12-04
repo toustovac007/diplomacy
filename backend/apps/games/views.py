@@ -1,4 +1,6 @@
 from django.db import transaction
+from django.db.models import Count, F, OuterRef, Prefetch, Q, Subquery
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
 
 from rest_framework import generics, status
@@ -7,7 +9,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Game, GamePlayer, GamePhase
-from .serializer import GameSerializer, PublicGameSerializer, JoinByCodeSerializer
+from .serializer import GameSerializer, MyGameListSerializer, PublicGameSerializer, JoinByCodeSerializer
+from apps.chats.models import ChatMessage
 from apps.users.tokens import reserve_stake
 from .services.lifecycle import cancel_waiting_game
 from .services.phase_lock import phase_transaction
@@ -30,12 +33,31 @@ class GameListCreateView(generics.ListCreateAPIView):
     serializer_class = GameSerializer
     permission_classes = [IsAuthenticated]
 
+    def get_serializer_class(self):
+        return MyGameListSerializer if self.request.method in ("GET", "HEAD") else GameSerializer
+
     def get_queryset(self):
+        user = self.request.user
+        unread = (
+            ChatMessage.objects.filter(
+                Q(conversation__memberships__last_read_at__isnull=True)
+                | Q(created_at__gt=F("conversation__memberships__last_read_at")),
+                conversation__memberships__player__user=user,
+                conversation__game_id=OuterRef("pk"),
+                conversation__game__gunboat=False,
+                conversation__game__status__in=("active", "finished"),
+            )
+            .exclude(sender__user=user)
+            .order_by().values("conversation__game_id").annotate(total=Count("pk")).values("total")
+        )
         return (
             Game.objects
-            .filter(players__user=self.request.user)
+            .filter(players__user=user)
             .distinct()
-            .prefetch_related("players__user", "players__token_reservation")
+            .annotate(unread_count=Coalesce(Subquery(unread), 0))
+            .prefetch_related("players__user", "players__token_reservation", Prefetch(
+                "phases", queryset=GamePhase.objects.filter(status="open").order_by("-sequence"), to_attr="open_phases",
+            ))
             .order_by("-created_at")
         )
 

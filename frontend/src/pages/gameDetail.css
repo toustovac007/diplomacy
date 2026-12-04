@@ -92,17 +92,7 @@
 .game-tab:disabled { opacity: .48; cursor: not-allowed; }
 .game-header .game-tab:focus-visible { outline-offset: -4px; }
 
-.tab-badge {
-  display: inline-block;
-  min-width: 1.4em;
-  margin-left: 6px;
-  padding: 1px 5px;
-  border-radius: 12px;
-  background: #e9c58f;
-  color: #302316;
-  font-size: .72rem;
-  text-align: center;
-}
+.game-tab .tab-badge { margin-left: 6px; }
 
 .game-detail-page :focus-visible { outline: 2px solid var(--app-gold); outline-offset: 3px; }
 

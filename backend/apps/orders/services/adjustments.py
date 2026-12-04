@@ -27,9 +27,10 @@ def get_disband_count(player):
 
 def get_remaining_adjustments(phase, player):
     orders = AdjustmentOrder.objects.filter(phase=phase, player=player)
+    delta = get_adjustment_delta(player)
     return {
-        "builds_remaining": max(0, get_build_count(player) - orders.filter(order_type="build").count()),
-        "disbands_remaining": max(0, get_disband_count(player) - orders.filter(order_type="disband").count()),
+        "builds_remaining": max(0, delta - orders.filter(order_type="build").count()) if delta > 0 else 0,
+        "disbands_remaining": max(0, -delta - orders.filter(order_type="disband").count()) if delta < 0 else 0,
     }
 
 
@@ -77,6 +78,11 @@ def get_buildable_home_centers(player):
         )
         .order_by("code")
     )
+
+
+def get_available_build_centers(phase, player):
+    reserved = AdjustmentOrder.objects.filter(phase=phase, player=player, order_type="build", province__isnull=False)
+    return get_buildable_home_centers(player).exclude(pk__in=reserved.values("province_id"))
 
 
 def can_build_unit(

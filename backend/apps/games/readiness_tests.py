@@ -60,6 +60,43 @@ class ReadinessTests(APITestCase):
         self.phase.save()
         initialize_supply_centers(self.game)
 
+    def test_dashboard_pending_action_tracks_own_orders_in_each_phase(self):
+        def pending():
+            response = self.client.get("/api/games/")
+            self.assertEqual(response.status_code, 200)
+            return response.data[0]["pending_action"]
+
+        self.assertIsNone(pending())
+        army = self.unit(0, "PAR")
+        self.unit(1, "LON")
+        self.assertEqual(pending(), "movement")
+        self.assertEqual(self.client.post(self.orders_url, {"unit_id": army.pk, "order_type": "hold"}).status_code, 201)
+        self.assertIsNone(pending())
+
+        self.phase.phase_type = "retreat"
+        self.phase.save()
+        self.assertIsNone(pending())
+        army.is_dislodged = True
+        army.save(update_fields=["is_dislodged"])
+        self.assertEqual(pending(), "retreat")
+        self.assertEqual(self.client.post(self.orders_url + "retreats/", {
+            "unit_id": army.pk, "order_type": "disband",
+        }).status_code, 201)
+        self.assertIsNone(pending())
+
+    def test_dashboard_builds_require_an_available_center_and_disbands_are_mandatory(self):
+        self.winter()
+        def pending():
+            return self.client.get("/api/games/").data[0]["pending_action"]
+
+        self.assertEqual(pending(), "build")
+        for code in ("PAR", "MAR", "BRE"):
+            self.unit(1, code)
+        self.assertIsNone(pending())
+        for code in ("BUR", "GAS", "PIC", "SPA"):
+            self.unit(0, code)
+        self.assertEqual(pending(), "disband")
+
     def test_required_counts_own_missing_orders_privacy_and_no_center_requirement(self):
         first = self.unit(0, "PAR")
         self.unit(0, "BUR")

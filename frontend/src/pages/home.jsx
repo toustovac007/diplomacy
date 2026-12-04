@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
 import DashboardShell from "../components/DashboardShell";
 import HomeGameCard from "../components/game/HomeGameCard";
+import { compareActiveGames, compareLobbyOccupancy, readGameVisits } from "../components/game/dashboardGameOrder";
 import NotificationSettings from "../components/NotificationSettings";
 import AccountLogin from "../components/AccountLogin";
 import Leaderboard from "../components/Leaderboard";
@@ -55,17 +56,29 @@ function Home() {
     const [publicGames, setPublicGames] = useState([]);
     const [initialTab, setInitialTab] = useState(null);
     const [loaded, setLoaded] = useState(false);
+    const [gameVisits] = useState(() => readGameVisits(user?.username));
+    const quickActions = useRef(null);
+    useEffect(() => {
+        const panel = quickActions.current;
+        if (!panel || typeof ResizeObserver === "undefined") return;
+        const page = panel.closest(".home-page");
+        const updateHeight = () => page.style.setProperty("--quick-actions-height", `${panel.offsetHeight}px`);
+        updateHeight();
+        const observer = new ResizeObserver(updateHeight);
+        observer.observe(panel);
+        return () => observer.disconnect();
+    }, []);
     const createPanel = useRef(null);
     const invitePanel = useRef(null);
-    const activeGames = games.filter((game) => game.status === "active");
-    const waitingGames = games.filter((game) => game.status === "waiting");
+    const activeGames = games.filter((game) => game.status === "active").sort((a, b) => compareActiveGames(a, b, gameVisits));
+    const waitingGames = games.filter((game) => game.status === "waiting").sort(compareLobbyOccupancy);
     const finishedGames = games.filter((game) => game.status === "finished")
         .sort((a, b) => (Date.parse(b.finished_at) || 0) - (Date.parse(a.finished_at) || 0));
     const tabs = [
         { id: "active", label: "Aktivní", games: activeGames, empty: "Momentálně nemáš žádnou rozehranou hru." },
         { id: "waiting", label: "Čekající", games: waitingGames, empty: "Nemáš žádnou hru čekající na spuštění." },
         { id: "finished", label: "Dokončené", games: finishedGames, empty: "Zatím nemáš žádnou dokončenou hru." },
-        { id: "public", label: "Veřejné hry", games: publicGames, empty: "Momentálně nejsou žádné veřejné hry, ke kterým se můžeš připojit." },
+        { id: "public", label: "Veřejné hry", games: publicGames.toSorted(compareLobbyOccupancy), empty: "Momentálně nejsou žádné veřejné hry, ke kterým se můžeš připojit." },
         { id: "ranking", label: "Žebříček", games: [] },
     ];
     const requestedView = new URLSearchParams(location.search).get("view");
@@ -236,7 +249,7 @@ function Home() {
             </div>
             <TokenRefillNotice wallet={wallet} />
             <div className="dashboard-main-grid">
-                <aside className="dashboard-quick-actions" aria-labelledby="quick-actions-title">
+                <aside className="dashboard-quick-actions" aria-labelledby="quick-actions-title" ref={quickActions}>
                     <h2 id="quick-actions-title">Rychlé akce</h2>
             <div className="home-actions">
                 <details className="home-action-panel" ref={createPanel}>
