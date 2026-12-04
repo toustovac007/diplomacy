@@ -403,7 +403,32 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.deepEqual(names('finished'), ['Game 4', 'Game 3']);
             assert.equal(panel('active').querySelectorAll('.tab-badge').length, 1);
             assert.equal(panel('active').querySelector('.tab-badge').textContent, '7');
+            assert.equal(panel('active').querySelector('.home-game-card__unread').textContent.trim(), 'Nepřečtené zprávy: 7');
             assert.equal(panel('active').querySelector('.home-game-card__creator strong').textContent, 'france');
+        });
+        await t.test('unread counts update without reloading the dashboard', async () => {
+            const originalInterval = window.setInterval;
+            let refresh;
+            window.setInterval = (callback, delay, ...args) => {
+                if (delay === 5000) refresh = callback;
+                return originalInterval.call(window, callback, delay, ...args);
+            };
+            try {
+                own = [active];
+                await render('/?view=active');
+                assert.equal(panel('active').querySelector('.home-game-card__unread'), null);
+                assert.equal(typeof refresh, 'function');
+
+                own = [{ ...active, unread_count: 2 }];
+                await act(refresh);
+                assert.equal(panel('active').querySelector('.home-game-card__unread').textContent.trim(), 'Nepřečtené zprávy: 2');
+
+                own = [active];
+                await act(async () => document.dispatchEvent(new window.Event('visibilitychange')));
+                assert.equal(panel('active').querySelector('.home-game-card__unread'), null);
+            } finally {
+                window.setInterval = originalInterval;
+            }
         });
     } finally {
         console.error = originalError;

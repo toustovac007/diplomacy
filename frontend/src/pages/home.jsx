@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
@@ -113,16 +113,23 @@ function Home() {
     const creationFlight = useRef(false);
 
 
-    const loadGames = async () => {
+    const gameListVersion = useRef({ requested: 0, applied: 0 });
+    const loadGames = useCallback(async (signal) => {
+        const versions = gameListVersion.current;
+        const version = ++versions.requested;
         try {
-            const response = await api.get("games/");
-            setGames(response.data);
+            const response = await api.get("games/", { signal });
+            if (!signal?.aborted && version > versions.applied) {
+                versions.applied = version;
+                setGames(response.data);
+            }
             return response.data;
         } catch (error) {
+            if (signal || version < versions.applied) return;
             console.error("API request failed", error.response?.status);
             setError("Nepodařilo se načíst tvoje hry.");
         }
-    };
+    }, []);
 
 
     const loadPublicGames = async () => {
@@ -148,6 +155,28 @@ function Home() {
     useEffect(() => {
         loadAllGames();
     }, []);
+
+    useEffect(() => {
+        if (!loaded) return;
+        const controller = new AbortController();
+        let pending = false;
+        const refresh = async () => {
+            if (pending || document.visibilityState === "hidden") return;
+            pending = true;
+            try {
+                await loadGames(controller.signal);
+            } finally {
+                pending = false;
+            }
+        };
+        const timer = window.setInterval(refresh, 5000);
+        document.addEventListener("visibilitychange", refresh);
+        return () => {
+            controller.abort();
+            window.clearInterval(timer);
+            document.removeEventListener("visibilitychange", refresh);
+        };
+    }, [loaded, loadGames]);
 
 
     const handleCreateGame = async (event) => {

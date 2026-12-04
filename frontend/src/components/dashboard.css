@@ -140,6 +140,7 @@
 .dashboard-shell .home-game-card__action a, .dashboard-shell .home-game-card__action button { max-width: 100%; min-height: 36px; padding: 6px 10px; font-size: .78rem; text-align: center; }
 .dashboard-shell .home-game-card__action { display: flex; align-items: center; gap: 8px; }
 .dashboard-shell .home-game-card__action > :last-child { margin-inline-start: auto; }
+.dashboard-shell .home-game-card__unread { min-width: 0; font-size: .75rem; }
 .dashboard-game-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding-block: 8px; margin: 8px 0 4px; border-block: 1px solid var(--app-border); }
 .dashboard-game-stats dt { color: var(--app-muted); font-size: .7rem; }
 .dashboard-game-stats dd { margin: 1px 0 0; font-weight: 600; font-size: .8rem; }

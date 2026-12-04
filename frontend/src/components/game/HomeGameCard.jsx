@@ -53,8 +53,11 @@ export default function HomeGameCard({ game, variant, currentUsername, available
             {game.finished_at && <p>Dokončeno: <time dateTime={game.finished_at}>{new Date(game.finished_at).toLocaleDateString("cs-CZ")}</time></p>}
         </>}
         <div className="home-game-card__action">
-            {game.unread_count > 0 && <span className="tab-badge" title={`Nepřečtené zprávy: ${game.unread_count}`}
-                aria-label={`Nepřečtené zprávy: ${game.unread_count}`}>{game.unread_count > 99 ? "99+" : game.unread_count}</span>}
+            {game.unread_count > 0 && <span className="home-game-card__unread">
+                Nepřečtené zprávy:{" "}<span className="tab-badge" title={String(game.unread_count)}>
+                    {game.unread_count > 99 ? "99+" : game.unread_count}
+                </span>
+            </span>}
             {variant === "join" ? <button type="button" disabled={!affordable} onClick={() => onJoin(game.id)}
                 title={!affordable ? "Nemáš dost dostupných tokenů, nebo se zůstatek ještě načítá." : undefined}>
                 {availableTokens != null && !affordable ? "Nedostatek tokenů" : "Připojit se"}</button>
