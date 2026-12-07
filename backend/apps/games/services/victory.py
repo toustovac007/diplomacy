@@ -24,9 +24,9 @@ def finish_game(game, winner=None, *, draw_participants=None, termination_reason
     if lock_game(game.pk).status != "active":
         raise ValueError("Only an active game can finish.")
     participants = list(draw_participants or [])
-    if termination_reason not in ("", "inactivity"):
+    if termination_reason not in ("", "inactivity", "surrender"):
         raise ValueError("Unknown termination reason.")
-    minimum = 0 if termination_reason == "inactivity" else 2
+    minimum = 0 if termination_reason else 2
     if winner is None and (len(participants) < minimum or any(p.game_id != game.pk for p in participants)):
         raise ValueError("A draw requires at least two players of this game.")
     game.status = "finished"

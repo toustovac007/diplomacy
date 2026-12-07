@@ -235,7 +235,7 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
                 {active && <button type="button" onClick={() => setCreating(!creating)}>Nový chat</button>}
                 {active && creating && <form onSubmit={create} className="chat-create">
                     <fieldset disabled={busy}><legend>Vyber spoluhráče</legend>
-                        {game.players.filter((player) => player.id !== currentPlayer.id).map((player) => <label key={player.id}>
+                        {game.players.filter((player) => player.id !== currentPlayer.id && !player.surrendered_at).map((player) => <label key={player.id}>
                             <input type="checkbox" checked={participants.includes(player.id)} onChange={(event) =>
                                 setParticipants(event.target.checked ? [...participants, player.id] : participants.filter((id) => id !== player.id))} />
                             {player.country_name} — {player.username}

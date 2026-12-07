@@ -1,5 +1,5 @@
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.games.models import PhaseReadiness
 from apps.orders.models import Order
@@ -47,6 +47,7 @@ def readiness_status(game, phase, player):
                                              is_ready=True).values_list("player_id", flat=True))
     data = {
         "game_status": game.status,
+        "surrendered_count": game.players.filter(surrendered_at__isnull=False).count(),
         "phase": {"id": phase.pk, "sequence": phase.sequence, "phase_type": phase.phase_type} if phase else None,
         "readiness_supported": supported, "is_required": player.pk in required,
         "is_ready": player.pk in ready, "ready_count": len(ready), "required_count": len(required),
@@ -62,6 +63,8 @@ def readiness_status(game, phase, player):
 
 def ensure_player_orders_editable(phase, player):
     """Caller holds game/phase locks through validation AND the order write."""
+    if player.surrendered_at is not None:
+        raise PermissionDenied("Po vzdání hry už nemůžeš zadávat rozkazy.")
     if phase.game.status != "active" or phase.status != "open":
         raise ValidationError({"detail": "Tato fáze již není otevřená."})
     if phase.phase_type != "retreat" and PhaseReadiness.objects.filter(

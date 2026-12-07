@@ -87,7 +87,7 @@ def send_phase_started_notifications(phase_id):
     return sum(send_notification_once(player.user, "phase_started", f"phase:{phase.pk}:started", phase.game,
         f"Nová fáze — {phase.get_season_display()} {phase.year}",
         [f"Stát: {player.get_country_display()}", f"Nová fáze: {get_phase_name(phase)}", f"Deadline: {local_time(phase.deadline)}"],
-        phase_id=phase.pk) for player in phase.game.players.select_related("user"))
+        phase_id=phase.pk) for player in phase.game.players.filter(surrendered_at__isnull=True).select_related("user"))
 
 
 def deadline_reminder_minutes(game, phase_type):
@@ -105,7 +105,7 @@ def process_deadline_reminders(now=None):
     for phase in phases:
         if phase.deadline > now + timedelta(minutes=deadline_reminder_minutes(phase.game, phase.phase_type)):
             continue
-        for player in phase.game.players.select_related("user"):
+        for player in phase.game.players.filter(surrendered_at__isnull=True).select_related("user"):
             # Recheck after prior deliveries in case the phase ended meanwhile.
             if not GamePhase.objects.filter(pk=phase.pk, status="open", game__status="active", deadline__gt=max(now, timezone.now())).exists():
                 break
@@ -123,7 +123,9 @@ def send_chat_message_notifications(message_id):
         return 0
     conversation = message.conversation
     title = conversation.title or ", ".join(p.get_country_display() or p.user.username for p in conversation.participants.select_related("user"))
-    memberships = conversation.memberships.exclude(player_id=message.sender_id).select_related("player__user")
+    memberships = conversation.memberships.filter(player__surrendered_at__isnull=True).exclude(
+        player_id=message.sender_id,
+    ).select_related("player__user")
     return sum(send_notification_once(m.player.user, "chat_message", f"chat-message:{message.pk}", conversation.game,
         f"Nová zpráva — {message.sender_country_name}",
         [f"Konverzace: {title}", f"Od: {message.sender_country_name} — {message.sender_username}",
@@ -158,7 +160,9 @@ def send_game_finished_notifications(game_id):
     game = Game.objects.select_related("winner__user").filter(pk=game_id, status="finished").first()
     if not game:
         return 0
-    if game.result_type == "draw":
+    if game.termination_reason == "surrender":
+        subject, lines = "Hra skončila bez vítěze", ["Poslední zbývající hráč se vzdal."]
+    elif game.result_type == "draw":
         subject = "Hra skončila dohodou"
         winners = ", ".join(f"{p.get_country_display()} — {p.user.username}" for p in game.draw_participants.select_related("user"))
         lines = [f"Sdílené vítězství: {winners}"]

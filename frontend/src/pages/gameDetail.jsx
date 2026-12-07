@@ -29,6 +29,7 @@ import GameSettingsSummary from "../components/game/GameSettingsSummary";
 import VictorySummary from "../components/game/VictorySummary";
 import GameChat from "../components/game/GameChat";
 import DrawProposalPanel from "../components/game/DrawProposalPanel";
+import SurrenderPanel from "../components/game/SurrenderPanel";
 import "./gameDetail.css";
 
 const MULTI_COASTS = {
@@ -64,8 +65,10 @@ function GameDetail() {
     const deletePending = useRef(false);
 
     const [game, setGame] = useState(null);
-    const activeGameId = game?.status === "active" ? game.id : null;
     const username = user?.username;
+    const currentPlayer = game?.players?.find((player) => player.username === username);
+    const surrendered = Boolean(currentPlayer?.surrendered_at);
+    const activeGameId = game?.status === "active" && !surrendered ? game.id : null;
     useEffect(() => {
         if (username && activeGameId != null && String(activeGameId) === gameId) {
             recordGameVisit(username, activeGameId);
@@ -113,7 +116,7 @@ function GameDetail() {
     const focusPane = game?.gunboat ? "map" : focusPaneSelection;
     const [narrowFocus, setNarrowFocus] = useState(() => window.matchMedia?.("(max-width: 850px)").matches ?? false);
     const focusMode = focusGameId === gameId && String(game?.id) === gameId
-        && game?.status === "active" && Boolean(game.current_phase);
+        && activeGameId != null && Boolean(game.current_phase);
     const pageRef = useRef(null);
     const focusEntryRef = useRef(null);
     const focusExitRef = useRef(null);
@@ -171,7 +174,7 @@ function GameDetail() {
     const [tabSelection, setTabSelection] = useState(null);
     const [unreadCount, setUnreadCount] = useState(0);
     const tabScope = gameId + ":" + game?.status;
-    const activeTab = tabSelection?.scope === tabScope && !(game?.gunboat && tabSelection.tab === "diplomacy") ? tabSelection.tab : "game";
+    const activeTab = tabSelection?.scope === tabScope && !((game?.gunboat || surrendered) && tabSelection.tab === "diplomacy") ? tabSelection.tab : "game";
     const chatVisible = !game?.gunboat && (focusMode ? (!narrowFocus || focusPane === "chat") : activeTab === "diplomacy");
     const historyVisited = tabSelection?.scope === tabScope && tabSelection.historyVisited;
     const selectTab = (tab) => setTabSelection({
@@ -294,14 +297,14 @@ function GameDetail() {
 
         useEffect(() => {
             if (
-                game?.status === "active" &&
+                activeGameId != null &&
                 ["movement", "retreat", "adjustment"].includes(game?.current_phase?.phase_type)
             ) {
                 loadOrders();
             }
         }, [
             gameId,
-            game?.status,
+            activeGameId,
             game?.current_phase?.id,
             game?.current_phase?.phase_type,
         ]);
@@ -909,13 +912,11 @@ const handleCoastSelect = async (coastCode) => {
         {message && <p role="status">{message}</p>}
     </div>;
 
-    const currentPlayer = game.players.find(
-    (player) => player.username === user?.username
-    );
-
     const myUnits = game.units?.filter(
         (unit) => unit.owner_username === user?.username
     ) ?? [];
+    const canSurrender = currentPlayer && !surrendered && (myUnits.length > 0
+        || (currentPlayer.country && game.supply_centers?.some((center) => center.owner_country === currentPlayer.country)));
     const orderableUnits = isRetreat
         ? myUnits.filter((unit) => unit.is_dislodged)
         : isAdjustment
@@ -947,6 +948,7 @@ const handleCoastSelect = async (coastCode) => {
                                 {player.country_name}
                             </>
                         )}
+                        {player.surrendered_at && " (vzdal se)"}
                     </li>
                 ))}
             </ul>
@@ -957,8 +959,9 @@ const handleCoastSelect = async (coastCode) => {
         <summary>Informace o hře</summary>
         {gameInfo}
     </details>;
-    const tabs = [{ id: "game", label: game.status === "finished" ? "Výsledek" : "Hra" },
-        ...(currentPlayer ? [{ id: "diplomacy", label: "Diplomacie", disabled: game.gunboat }, { id: "history", label: "Historie" }] : [])];
+    const tabs = [{ id: "game", label: game.status === "finished" || surrendered ? "Výsledek" : "Hra" },
+        ...(currentPlayer && !surrendered ? [{ id: "diplomacy", label: "Diplomacie", disabled: game.gunboat }] : []),
+        ...(currentPlayer ? [{ id: "history", label: "Historie" }] : [])];
     const tabKeyDown = (event, index) => {
         const enabled = tabs.map((tab, position) => ({ ...tab, position })).filter((tab) => !tab.disabled);
         const current = enabled.findIndex((tab) => tab.position === index);
@@ -1053,7 +1056,7 @@ const handleCoastSelect = async (coastCode) => {
                 <Link className="game-back-link" to="/">← Zpět na moje hry</Link>
                 <div className="game-header-main">
                     <h1>{game.name}</h1>
-                    {game.status === "active" && game.current_phase &&
+                    {activeGameId != null && game.current_phase &&
                         <button className="game-expand-map" type="button" ref={focusEntryRef}
                             onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>
                             Mapa na celou obrazovku
@@ -1072,19 +1075,21 @@ const handleCoastSelect = async (coastCode) => {
 
             {hasTabs && <section className="game-tab-panel" role="tabpanel" id="game-panel-game"
                 aria-labelledby={focusMode ? undefined : "game-tab-game"} hidden={activeTab !== "game"} tabIndex={focusMode ? -1 : 0}>
-            {game.status === "finished" && (
+            {(game.status === "finished" || surrendered) && (
                 <section className="victory-screen">
-                    <section className="final-map-section" aria-label="Konečný stav mapy">
+                    {surrendered && <section className="game-card"><h2>Prohra vzdáním</h2>
+                        <p>Vzdal ses hry. Tvoje sázka zůstala v banku.</p></section>}
+                    <section className="final-map-section" aria-label={game.status === "finished" ? "Konečný stav mapy" : "Mapa hry"}>
                         <GameMap mapKey={game.map_key} mapInfo={game.map_info} toolbarActions={previousOrdersButton}
                             showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []}
                             phaseType="finished" units={game.units ?? []} supplyCenters={game.supply_centers ?? []} />
                         {previousOrdersPanel}
                     </section>
-                    <VictorySummary game={game} />
+                    {game.status === "finished" && <VictorySummary game={game} />}
                 </section>
             )}
 
-            {game.status === "active" && (
+            {activeGameId != null && (
                 <>
                     {game.current_phase ? (
                         <div className="active-game-content">
@@ -1153,9 +1158,12 @@ const handleCoastSelect = async (coastCode) => {
                                 {currentPlayer && <PhaseReadinessPanel
                                     key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
                                     gameId={game.id} phaseId={game.current_phase.id} orders={orders}
-                                    onChange={handleReadinessChange} onPhaseChange={loadGame} />}
+                                    surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
+                                    onChange={handleReadinessChange} onGameChange={loadGame} />}
                                 {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
                                     gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
+                                {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
+                                    onSurrendered={() => navigate("/?view=finished", { state: { notice: "Vzdal ses hry a přijal prohru." } })} />}
                             </aside>
 
                             {isAdjustment && (
@@ -1275,10 +1283,9 @@ const handleCoastSelect = async (coastCode) => {
                                             }
 
                                             {" — "}
-                                            {unit.country_name}
+                                            {unit.country_name || "Neutrální jednotka"}
 
-                                            {" — "}
-                                            {unit.owner_username}
+                                            {unit.owner_username && ` - ${unit.owner_username}`}
                                         </li>
                                     ))}
                                 </ul>
@@ -1308,7 +1315,7 @@ const handleCoastSelect = async (coastCode) => {
             )}
             </section>}
             {focusMode && <aside className={`focus-status-panel${narrowFocus && focusPane === "map" ? " focus-status-overlay" : ""}`} aria-label="Stav a instrukce">{mapFeedback}</aside>}
-            {hasTabs && currentPlayer && !game.gunboat && <section className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
+            {hasTabs && currentPlayer && !surrendered && !game.gunboat && <section className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
                 aria-labelledby={focusMode ? undefined : "game-tab-diplomacy"} aria-label={focusMode ? "Diplomacie" : undefined} hidden={!chatVisible} tabIndex={focusMode ? -1 : 0}>
                 <GameChat key={"chat:" + game.id + ":" + currentPlayer.id} game={game} currentPlayer={currentPlayer}
                     visible={chatVisible} onUnreadCountChange={setUnreadCount} />
@@ -1318,7 +1325,7 @@ const handleCoastSelect = async (coastCode) => {
                 {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status} gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded />}
             </section>}
             {(game.status !== "active" || !game.current_phase) && gameNotices}
-            {!hasTabs ? gameInfo : (game.status !== "active" || !game.current_phase) && gameInfoPanel}
+            {!hasTabs ? gameInfo : (activeGameId == null || !game.current_phase) && gameInfoPanel}
         </div>
     );
 }

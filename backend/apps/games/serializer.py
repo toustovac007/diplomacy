@@ -42,6 +42,7 @@ class GamePlayerSerializer(serializers.ModelSerializer):
             "country",
             "country_name",
             "joined_at",
+            "surrendered_at",
             "token_stake", "token_status", "token_payout", "preferences_submitted",
         )
 
@@ -93,11 +94,12 @@ class UnitSerializer(serializers.ModelSerializer):
         default=None,
     )
 
-    country_name = serializers.CharField(
-        source="owner.get_country_display",
-        read_only=True,
-        default="Neutrální armáda",
-    )
+    country_name = serializers.SerializerMethodField()
+
+    def get_country_name(self, unit):
+        if unit.owner_id is not None:
+            return unit.owner.get_country_display()
+        return "Neutrální armáda" if unit.unit_type == "army" else "Neutrální flotila"
 
     province = serializers.CharField(
         source="province.code",
@@ -217,6 +219,7 @@ class GameSerializer(serializers.ModelSerializer):
                 data["country_preferences"] = membership.country_preferences
             data["manual_resolve_allowed"] = bool(
                 settings.ALLOW_MANUAL_PHASE_RESOLVE and instance.creator_id == request.user.id
+                and membership.surrendered_at is None
                 and instance.status == "active" and data["current_phase"]
                 and data["current_phase"]["status"] == "open"
             )
@@ -330,7 +333,7 @@ class MyGameListSerializer(GameSerializer):
         if game.status != "active" or not phase:
             return None
         member = next((p for p in game.players.all() if p.user_id == self.context["request"].user.pk), None)
-        return pending_player_action(phase, member) if member else None
+        return pending_player_action(phase, member) if member and member.surrendered_at is None else None
 
 
 class PublicGameSerializer(serializers.ModelSerializer):

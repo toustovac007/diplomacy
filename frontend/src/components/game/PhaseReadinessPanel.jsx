@@ -1,13 +1,18 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import api from "../../services/api";
 
-export default function PhaseReadinessPanel({ gameId, phaseId, orders, onChange, onPhaseChange }) {
+export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrenderedCount, onChange, onGameChange }) {
     const [data, setData] = useState(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const requests = useRef(null);
     const publish = useEffectEvent((value, pending = false) => onChange({ ...value, pending }));
-    const phaseChanged = useEffectEvent(() => onPhaseChange());
+    const refreshGameIfChanged = useEffectEvent(async (current) => {
+        if (current.phase_resolved || current.phase?.id !== phaseId || current.game_status !== "active"
+            || (current.surrendered_count != null && current.surrendered_count !== surrenderedCount)) {
+            await onGameChange();
+        }
+    });
 
     useEffect(() => {
         const controller = new AbortController();
@@ -38,11 +43,8 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, onChange,
                 setData(current);
                 setError("");
                 publish(current);
-                if (current.phase_resolved || current.phase?.id !== phaseId || current.game_status !== "active") {
-                    // Keep polling if parent reload fails; stop only on terminal game status.
-                    await phaseChanged();
-                    terminal = current.game_status === "finished";
-                }
+                await refreshGameIfChanged(current);
+                terminal = current.game_status === "finished";
             } catch (failure) {
                 if (!controller.signal.aborted) {
                     setError(failure.response?.data?.detail || "Připravenost se nepodařilo aktualizovat.");

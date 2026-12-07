@@ -22,6 +22,8 @@ class ChatView(APIView):
 
     def player(self, request, game_id):
         player = get_object_or_404(GamePlayer.objects.select_related("game", "user"), game_id=game_id, user=request.user)
+        if player.surrendered_at is not None:
+            raise PermissionDenied("Po vzdání hry už nemáš přístup k diplomacii.")
         if player.game.gunboat:
             raise PermissionDenied("Gunboat: chat je v této hře vypnutý.")
         return player

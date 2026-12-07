@@ -60,7 +60,7 @@ class Game(models.Model):
     tokens_settled_at = models.DateTimeField(null=True, blank=True, editable=False)
     inactive_phase_count = models.PositiveIntegerField(default=0, editable=False)
     termination_reason = models.CharField(max_length=16, blank=True, default="", editable=False,
-        choices=[("", "Normal result"), ("inactivity", "Ten inactive phases")])
+        choices=[("", "Normal result"), ("inactivity", "Ten inactive phases"), ("surrender", "No surviving powers")])
     movement_duration_minutes = models.PositiveIntegerField(default=1440, validators=[MinValueValidator(1), MaxValueValidator(10080)])
     retreat_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1), MaxValueValidator(10080)])
     adjustment_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1), MaxValueValidator(10080)])
@@ -119,6 +119,7 @@ class GamePlayer(models.Model):
         blank=True,
     )
     country_preferences = models.JSONField(null=True, blank=True, default=None)
+    surrendered_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     def get_country_display(self):
         return dict(self.game.map_definition.countries).get(self.country, self.country)
@@ -319,9 +320,6 @@ class Unit(models.Model):
     def clean(self):
         if self.game_id and self.province_id and self.province.map_key != self.game.map_key:
             raise ValidationError("Provincie nepatří k mapě této hry.")
-        if self.owner_id is None and (not self.game_id or not self.game.map_definition.rules.neutral_armies
-                                     or self.unit_type != "army"):
-            raise ValidationError("Neutrální armády jsou povoleny jen pravidly příslušné mapy.")
         # ---------------------------------
         # Jedna jednotka na jednu provincii
         # ---------------------------------

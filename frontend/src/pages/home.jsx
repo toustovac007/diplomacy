@@ -70,10 +70,12 @@ function Home() {
     }, []);
     const createPanel = useRef(null);
     const invitePanel = useRef(null);
-    const activeGames = games.filter((game) => game.status === "active").sort((a, b) => compareActiveGames(a, b, gameVisits));
+    const surrenderedAt = (game) => game.players?.find((player) => player.username === user?.username)?.surrendered_at;
+    const activeGames = games.filter((game) => game.status === "active" && !surrenderedAt(game))
+        .sort((a, b) => compareActiveGames(a, b, gameVisits));
     const waitingGames = games.filter((game) => game.status === "waiting").sort(compareLobbyOccupancy);
-    const finishedGames = games.filter((game) => game.status === "finished")
-        .sort((a, b) => (Date.parse(b.finished_at) || 0) - (Date.parse(a.finished_at) || 0));
+    const finishedGames = games.filter((game) => game.status === "finished" || surrenderedAt(game))
+        .sort((a, b) => (Date.parse(surrenderedAt(b) || b.finished_at) || 0) - (Date.parse(surrenderedAt(a) || a.finished_at) || 0));
     const tabs = [
         { id: "active", label: "Aktivní", games: activeGames, empty: "Momentálně nemáš žádnou rozehranou hru." },
         { id: "waiting", label: "Čekající", games: waitingGames, empty: "Nemáš žádnou hru čekající na spuštění." },
@@ -146,7 +148,7 @@ function Home() {
 
     const loadAllGames = async () => {
         const [own = []] = await Promise.all([loadGames(), loadPublicGames()]);
-        setInitialTab((current) => current ?? (own.some((game) => game.status === "active") ? "active"
+        setInitialTab((current) => current ?? (own.some((game) => game.status === "active" && !surrenderedAt(game)) ? "active"
             : own.some((game) => game.status === "waiting") ? "waiting" : "finished"));
         setLoaded(true);
     };

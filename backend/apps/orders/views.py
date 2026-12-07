@@ -135,13 +135,16 @@ class OrderListCreateView(EditableOrdersMixin, generics.ListCreateAPIView):
 class ResolvePhaseView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @phase_transaction
     def post(self, request, game_id):
         if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
             return Response({"detail": "Ruční vyhodnocení fáze není povoleno."}, status=403)
+        lock_game(game_id)
         game = get_object_or_404(
             Game,
             id=game_id,
             players__user=request.user,
+            players__surrendered_at__isnull=True,
             status="active",
         )
 
@@ -285,13 +288,16 @@ class RetreatOrderListCreateView(generics.ListCreateAPIView):
 class ResolveRetreatPhaseView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @phase_transaction
     def post(self, request, game_id):
         if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
             return Response({"detail": "Ruční vyhodnocení fáze není povoleno."}, status=403)
+        lock_game(game_id)
         game = get_object_or_404(
             Game,
             id=game_id,
             players__user=request.user,
+            players__surrendered_at__isnull=True,
             status="active",
         )
 
@@ -460,13 +466,16 @@ class AdjustmentOrderCancelView(AdjustmentOrderListCreateView):
 class ResolveAdjustmentPhaseView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @phase_transaction
     def post(self, request, game_id):
         if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
             return Response({"detail": "Ruční vyhodnocení fáze není povoleno."}, status=403)
+        lock_game(game_id)
         game = get_object_or_404(
             Game,
             id=game_id,
             players__user=request.user,
+            players__surrendered_at__isnull=True,
             status="active",
         )
 

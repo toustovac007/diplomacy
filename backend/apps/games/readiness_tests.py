@@ -108,7 +108,7 @@ class ReadinessTests(APITestCase):
         self.assertEqual((data["required_count"], data["ready_count"], data["missing_order_count"]), (2, 0, 1))
         self.assertEqual(set(data), {"game_status", "phase", "readiness_supported", "is_required", "is_ready",
                                    "ready_count", "required_count", "missing_order_count", "builds_remaining",
-                                   "disbands_remaining", "phase_resolved", "next_phase_id"})
+                                   "disbands_remaining", "phase_resolved", "next_phase_id", "surrendered_count"})
         self.assertTrue(self.ready().data["is_ready"])
         self.client.force_authenticate(self.players[1].user)
         other = self.client.get(self.url).data

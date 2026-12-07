@@ -43,6 +43,7 @@ class GameListCreateView(generics.ListCreateAPIView):
                 Q(conversation__memberships__last_read_at__isnull=True)
                 | Q(created_at__gt=F("conversation__memberships__last_read_at")),
                 conversation__memberships__player__user=user,
+                conversation__memberships__player__surrendered_at__isnull=True,
                 conversation__game_id=OuterRef("pk"),
                 conversation__game__gunboat=False,
                 conversation__game__status__in=("active", "finished"),

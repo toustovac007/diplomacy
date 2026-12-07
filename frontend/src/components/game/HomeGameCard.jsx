@@ -15,7 +15,7 @@ export default function HomeGameCard({ game, variant, currentUsername, available
     return <article className={`home-game-card home-game-card--${variant}`}>
         <div className="home-game-card__header">
             <h3>{game.name}</h3>
-            <GameStatusBadge status={game.status} />
+            <GameStatusBadge status={player?.surrendered_at ? "surrendered" : game.status} />
         </div>
         <p className="home-game-card__map">{premiumMap ? game.map_info?.name ?? mapKey : "Classic Europe"}</p>
         <p className="home-game-modes">
@@ -45,13 +45,13 @@ export default function HomeGameCard({ game, variant, currentUsername, available
         {game.creator && <p className="home-game-card__creator">Zakladatel: <strong>{game.creator}</strong></p>}
         {waiting && <p>{game.is_public ? "Veřejná" : "Soukromá"}</p>}
         {waiting && variant !== "join" && !game.is_public && game.invite_code && <p>Pozvánka: <code>{game.invite_code}</code></p>}
-        {finished && <>
+        {finished && (player?.surrendered_at ? <p>Vzdáno: <time dateTime={player.surrendered_at}>{new Date(player.surrendered_at).toLocaleDateString("cs-CZ")}</time></p> : <>
             {player?.token_payout != null && <p>Tvoje výplata: <strong>{player.token_payout} tokenů</strong></p>}
-            {game.result_type === "draw"
+            {game.result_type === "draw" && game.termination_reason !== "surrender"
                 ? <p>Sdílené vítězství: {(game.draw_participants ?? []).map((item) => item.country_name || item.country).join(", ")}</p>
                 : game.winner && <p>Vítěz: <strong>{game.winner.country_name || game.winner.country}</strong> — {game.winner.username}</p>}
             {game.finished_at && <p>Dokončeno: <time dateTime={game.finished_at}>{new Date(game.finished_at).toLocaleDateString("cs-CZ")}</time></p>}
-        </>}
+        </>)}
         <div className="home-game-card__action">
             {game.unread_count > 0 && <span className="home-game-card__unread">
                 Nepřečtené zprávy:{" "}<span className="tab-badge" title={String(game.unread_count)}>

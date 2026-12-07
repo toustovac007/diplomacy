@@ -432,6 +432,19 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 window.setInterval = originalInterval;
             }
         });
+        await t.test('a surrendered game is finished for its former player only', async () => {
+            const surrenderedPlayer = { ...player, surrendered_at: '2026-10-25T10:00:00Z' };
+            const other = { id: 2, username: 'england', country: 'ENG', country_name: 'Anglie' };
+            own = [{ ...active, players: [surrenderedPlayer, other] }, solo];
+            await render();
+            assert.equal(tab('finished').getAttribute('aria-current'), 'page');
+            assert.equal(panel('active').querySelector('.home-game-card'), null);
+            assert.match(panel('finished').querySelector('.home-game-card').textContent, /Game 1.*Prohra vzdáním/);
+            globalThis.__homeTest.user = { username: 'england', account_type: 'basic' };
+            await render();
+            assert.equal(tab('active').getAttribute('aria-current'), 'page');
+            assert.match(panel('active').querySelector('.home-game-card').textContent, /Game 1.*Probíhá/);
+        });
     } finally {
         console.error = originalError;
         if (root) await act(async () => root.unmount());

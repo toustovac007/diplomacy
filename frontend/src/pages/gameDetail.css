@@ -202,6 +202,7 @@
 .game-phase-card,
 .phase-readiness { border-top: 2px solid var(--app-gold); }
 .phase-readiness { border-top-color: var(--app-burgundy); }
+.surrender-dialog::backdrop { background: #000a; }
 
 .game-card :where(h2, h3),
 .game-detail-page .draw-panel h2 {

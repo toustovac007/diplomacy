@@ -24,14 +24,14 @@ export default function VictorySummary({ game }) {
     return (
         <>
             {game.termination_reason === "inactivity" && <p role="status">Hra skončila remízou po 10 vyhodnocených fázích za sebou bez odeslaného rozkazu.
-                {!shared.length && " Nezůstal žádný přeživší hráč; sázky byly vráceny."}</p>}
+                {!shared.length && " Ve hře nezůstal žádný hráč."}</p>}
             <header className="victory-card" style={{ "--winner-color": color }}>
                 <div className="victory-heading">
                     <p className="victory-eyebrow">Konečný výsledek</p>
-                    <h2>{isDraw ? "Hra skončila dohodou" : "Hra skončila"}</h2>
+                    <h2>{game.termination_reason === "surrender" ? "Hra skončila bez vítěze" : isDraw ? "Hra skončila dohodou" : "Hra skončila"}</h2>
                     <Link className="victory-return" to="/">Zpět na moje hry <span aria-hidden="true">↗</span></Link>
                 </div>
-                {isDraw ? <div className="victory-result">
+                {game.termination_reason === "surrender" ? <p>Poslední zbývající hráč se vzdal.</p> : isDraw ? <div className="victory-result">
                     <div>
                         <h3>Sdílené vítězství</h3>
                         <ul className="draw-result">{shared.map((player) => <li key={player.id}>

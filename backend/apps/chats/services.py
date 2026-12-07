@@ -47,6 +47,8 @@ def retry_sqlite_write(function):
 def create_conversation(player, conversation_type, participant_ids, title=""):
     game = lock_active_game(player.game_id)
     ids = sorted([player.pk, *participant_ids])
+    if game.players.filter(pk__in=ids, surrendered_at__isnull=False).exists():
+        raise PermissionDenied("Hráči, kteří se vzdali, se už diplomacie neúčastní.")
     if conversation_type == "direct":
         # get_or_create handles a concurrent insert through the unique DB key.
         conversation, created = ChatConversation.objects.get_or_create(
@@ -65,6 +67,8 @@ def create_conversation(player, conversation_type, participant_ids, title=""):
 @transaction.atomic
 def send_message(conversation, player, text):
     game = lock_active_game(conversation.game_id)
+    if game.players.filter(pk=player.pk, surrendered_at__isnull=False).exists():
+        raise PermissionDenied("Po vzdání hry už nemůžeš odesílat zprávy.")
     # A single creation service leaves room for a future on-commit hook.
     message = ChatMessage.objects.create(
         conversation=conversation, sender=player, text=text,

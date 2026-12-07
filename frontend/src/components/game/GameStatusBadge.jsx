@@ -1,4 +1,5 @@
 const statuses = {
+    surrendered: { emoji: "⚑", label: "Prohra vzdáním", tone: "finished" },
     waiting: { emoji: "⏳", label: "Čeká", tone: "waiting" },
     active: { emoji: "⚔️", label: "Probíhá", tone: "active" },
     finished: { emoji: "✅", label: "Dokončeno", tone: "finished" },

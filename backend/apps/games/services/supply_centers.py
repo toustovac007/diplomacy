@@ -10,7 +10,7 @@ def initialize_supply_centers(game):
     players = {
         player.country: player
         for player in GamePlayer.objects.filter(
-            game=game
+            game=game, surrendered_at__isnull=True
         )
         if player.country is not None
     }

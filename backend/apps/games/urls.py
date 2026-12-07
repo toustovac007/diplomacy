@@ -5,6 +5,7 @@ from .views import MapCatalogView
 from .views import GameListCreateView,PublicGameListView,JoinGameView,StartGameView,GameDetailView,JoinByCodeView
 from .draw_views import CurrentDrawView, CreateDrawView, VoteDrawView, CancelDrawView
 from .history_views import GameHistoryView
+from .surrender_views import SurrenderGameView
 
 
 from .readiness_views import PhaseReadinessView
@@ -13,6 +14,7 @@ urlpatterns = [
     path("maps/", MapCatalogView.as_view(), name="game-map-catalog"),
     path("<int:game_id>/country-preferences/", CountryPreferencesView.as_view(), name="country-preferences"),
     path("<int:game_id>/readiness/", PhaseReadinessView.as_view(), name="game-readiness"),
+    path("<int:game_id>/surrender/", SurrenderGameView.as_view(), name="game-surrender"),
     path("<int:game_id>/history/", GameHistoryView.as_view(), name="game-history"),
     path("<int:game_id>/history/<int:phase_id>/", GameHistoryView.as_view(), name="game-history-phase"),
     path("<int:game_id>/draw-proposals/", CreateDrawView.as_view()),

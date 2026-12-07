@@ -146,8 +146,17 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const mapToolbar = mapArea.querySelector('.game-map-toolbar');
         const sidebar = document.querySelector('.game-sidebar');
         assert.equal(sidebar, mapArea.nextElementSibling);
-        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel']
+        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel', '.surrender-panel']
             .map((selector) => document.querySelector(selector)));
+        const surrenderDialog = sidebar.querySelector('dialog');
+        surrenderDialog.showModal = () => { surrenderDialog.open = true; };
+        surrenderDialog.close = () => { surrenderDialog.open = false; };
+        await click(button('Vzdát se'));
+        assert.equal(surrenderDialog.open, true);
+        assert.match(surrenderDialog.textContent, /Ano, vzdát se a přijmout prohru/);
+        await click(surrenderDialog.querySelector('button'));
+        assert.equal(surrenderDialog.open, false);
+        assert.equal(calls.length, initialCalls);
         const before = (earlier, later) => Boolean(
             earlier.compareDocumentPosition(later) & window.Node.DOCUMENT_POSITION_FOLLOWING);
         assert.equal(mapArea.parentElement.firstElementChild, mapArea);
