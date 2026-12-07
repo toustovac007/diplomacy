@@ -82,6 +82,9 @@ class RetreatApiTestCase(APITestCase):
         self.assertIn("target", response.data)
 
     def test_single_retreat_resolves_and_duplicate_post_cannot_resolve_again(self):
+        rival = get_user_model().objects.create_user(username="retreat_rival", email="rival@example.test")
+        opponent = GamePlayer.objects.create(game=self.game, user=rival, country="GER")
+        Unit.objects.create(game=self.game, owner=opponent, unit_type="army", province=Province.objects.get(code="MUN"))
         unit = self.unit("BUR")
         payload = {"unit_id": unit.id, "order_type": "retreat", "target": "BEL"}
         response = self.client.post(self.url, payload)

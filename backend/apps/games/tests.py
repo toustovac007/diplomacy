@@ -135,6 +135,10 @@ class FallTransitionTests(APITestCase):
         self.balanced_units()
         Unit.objects.filter(owner=self.germany).delete()
         SupplyCenterOwnership.objects.filter(owner=self.germany).update(owner=None)
+        user = get_user_model().objects.create_user(username="fall_italy", email="fall_italy@example.test")
+        italy = GamePlayer.objects.create(game=self.game, user=user, country="ITA")
+        self.army(italy, "ROM")
+        SupplyCenterOwnership.objects.filter(game=self.game, province__code="ROM").update(owner=italy)
         now = timezone.now()
         with patch("apps.games.services.phase_manager.timezone.now", return_value=now):
             resolve_movement_phase(self.phase)
@@ -159,6 +163,7 @@ class SoloVictoryTests(APITestCase):
         centers = list(SupplyCenterOwnership.objects.filter(game=self.game)
             .exclude(province__code__in=["BEL", "HOL", "MUN"]).order_by("province__code")[:count])
         SupplyCenterOwnership.objects.filter(pk__in=[center.pk for center in centers]).update(owner=self.player)
+        SupplyCenterOwnership.objects.filter(game=self.game, province__code="MUN").update(owner=self.other)
 
     def army(self, code, owner=None):
         return Unit.objects.create(game=self.game, owner=owner or self.player,

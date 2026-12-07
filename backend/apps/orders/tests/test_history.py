@@ -381,6 +381,7 @@ class ResolvedHistoryTests(APITestCase):
 
     def test_each_detail_uses_its_own_snapshots_and_legacy_orders_remain(self):
         from apps.orders.services.snapshots import capture_resolved_phase_state
+        SupplyCenterOwnership.objects.create(game=self.game, owner=self.other, province=Province.objects.get(code="PAR"))
         army = self.unit('PIC')
         self.move(army, 'BEL')
         resolve_movement_phase(self.phase)

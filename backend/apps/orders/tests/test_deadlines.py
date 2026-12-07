@@ -88,6 +88,7 @@ class DeadlineTestCase(TestCase):
         )
 
     def test_expired_movement_is_resolved(self):
+        initialize_supply_centers(self.game)
         phase = GamePhase.objects.create(
             game=self.game,
             sequence=1,

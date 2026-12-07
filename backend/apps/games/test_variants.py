@@ -224,9 +224,15 @@ class VariantGameTests(TestCase):
         board = game.map_definition
         country, _, province, _ = next(row for row in board.starting_units if row[0] is not None and row[1] == "army")
         unit = self.position(game, country, province, user=self.premium)
+        rival_country, _, rival_province, _ = next(
+            row for row in board.starting_units
+            if row[0] not in (None, country) and row[1] == "army" and row[2] in board.supply_centers
+        )
+        rival = self.position(game, rival_country, rival_province, user=self.basic)
         initialize_supply_centers(game)
         game.supply_center_ownerships.update(owner=None)
         game.supply_center_ownerships.filter(province=unit.province).update(owner=unit.owner)
+        game.supply_center_ownerships.filter(province=rival.province).update(owner=rival.owner)
         phase = self.phase(game, season="fall")
         phase.status = "resolved"
         phase.save()
@@ -312,6 +318,7 @@ class VariantGameTests(TestCase):
         first, second = sorted(neighbors(target))[:2]
         game = Game.objects.create(name="Standing army", creator=self.premium, map_key=board.key, status="active")
         player = GamePlayer.objects.create(game=game, user=self.premium, country=board.countries[0][0])
+        GamePlayer.objects.create(game=game, user=self.basic, country=board.countries[1][0])
         provinces = {p.code: p for p in Province.objects.filter(map_key=board.key, code__in=[target, first, second])}
         attack = Unit.objects.create(game=game, owner=player, unit_type="army", province=provinces[first])
         support = Unit.objects.create(game=game, owner=player, unit_type="army", province=provinces[second])

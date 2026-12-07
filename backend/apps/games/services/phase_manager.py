@@ -3,7 +3,7 @@ from datetime import timedelta
 from django.utils import timezone
 
 from apps.games.models import Game, GamePhase
-from apps.games.services.victory import find_solo_winner, finish_game
+from apps.games.services.victory import find_solo_winner, finish_game, finish_if_last_survivor
 from apps.games.services.tokens import release_eliminated_stakes
 from apps.games.services.lifecycle import finish_if_inactive
 
@@ -71,7 +71,7 @@ def create_next_after_movement(
     next_sequence = movement_phase.sequence + 1
 
     if has_dislodged_units:
-        if finish_if_inactive(game, movement_phase):
+        if finish_if_last_survivor(game) or finish_if_inactive(game, movement_phase):
             return None
         return create_phase(
             game=game,
@@ -94,7 +94,7 @@ def create_next_after_retreat(phase):
     next_sequence = phase.sequence + 1
 
     if phase.season == "spring":
-        if finish_if_inactive(game, phase):
+        if finish_if_last_survivor(game) or finish_if_inactive(game, phase):
             return None
         return create_phase(
             game=game,
@@ -114,7 +114,7 @@ def create_next_after_retreat(phase):
             finish_game(game, winner)
             return None
 
-        if finish_if_inactive(game, phase):
+        if finish_if_last_survivor(game) or finish_if_inactive(game, phase):
             return None
 
         from .variant_rules import neutral_rebuild_provinces
@@ -151,7 +151,7 @@ def create_next_after_adjustment(phase):
         )
 
     game = Game.objects.select_for_update().get(pk=phase.game_id)
-    if game.status == "finished" or finish_if_inactive(game, phase):
+    if game.status == "finished" or finish_if_last_survivor(game) or finish_if_inactive(game, phase):
         return None
     return create_phase(
         game=game,

@@ -25,6 +25,7 @@ export default function VictorySummary({ game }) {
         <>
             {game.termination_reason === "inactivity" && <p role="status">Hra skončila remízou po 10 vyhodnocených fázích za sebou bez odeslaného rozkazu.
                 {!shared.length && " Ve hře nezůstal žádný hráč."}</p>}
+            {game.termination_reason === "last_survivor" && <p>Vítěz zůstal jako poslední hráč ve hře.</p>}
             <header className="victory-card" style={{ "--winner-color": color }}>
                 <div className="victory-heading">
                     <p className="victory-eyebrow">Konečný výsledek</p>

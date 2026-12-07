@@ -9,6 +9,7 @@ from django.db.models.sql.compiler import SQLCompiler
 from django.test import TestCase
 from apps.games.readiness_tests import fixture
 from apps.games.models import Unit
+from apps.games.services.supply_centers import initialize_supply_centers
 from apps.maps.models import Province
 from apps.orders.models import Order, AdjustmentOrder
 from apps.orders.services.adjudication import resolve_movement_phase
@@ -19,6 +20,7 @@ from apps.orders.services.adjustments import resolve_adjustment_phase
 class ResolverLockScopeTests(TestCase):
     def test_real_resolvers_lock_only_base_rows_with_nullable_related_fields(self):
         game, players, phase = fixture()
+        initialize_supply_centers(game)
         pg = DatabaseWrapper({"ENGINE": "django.db.backends.postgresql", "NAME": "compile_only"}, alias="compile_only")
         original = SQLCompiler.as_sql
         queries = []

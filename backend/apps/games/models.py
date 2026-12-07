@@ -60,7 +60,8 @@ class Game(models.Model):
     tokens_settled_at = models.DateTimeField(null=True, blank=True, editable=False)
     inactive_phase_count = models.PositiveIntegerField(default=0, editable=False)
     termination_reason = models.CharField(max_length=16, blank=True, default="", editable=False,
-        choices=[("", "Normal result"), ("inactivity", "Ten inactive phases"), ("surrender", "No surviving powers")])
+        choices=[("", "Normal result"), ("inactivity", "Ten inactive phases"), ("surrender", "No surviving powers"),
+                 ("last_survivor", "Last surviving power")])
     movement_duration_minutes = models.PositiveIntegerField(default=1440, validators=[MinValueValidator(1), MaxValueValidator(10080)])
     retreat_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1), MaxValueValidator(10080)])
     adjustment_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1), MaxValueValidator(10080)])

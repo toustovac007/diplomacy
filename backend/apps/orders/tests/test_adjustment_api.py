@@ -190,6 +190,9 @@ class AdjustmentApiTestCase(APITestCase):
         )
 
     def test_resolve_build_via_api_creates_unit_and_spring(self):
+        rival = User.objects.create_user(username="germany_api", email="germany_api@test.cz")
+        opponent = GamePlayer.objects.create(game=self.game, user=rival, country="GER")
+        SupplyCenterOwnership.objects.filter(game=self.game, province__code="MUN").update(owner=opponent)
         self.create_army("BUR")
         self.create_army("PIC")
 

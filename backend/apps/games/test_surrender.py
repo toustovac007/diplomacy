@@ -7,10 +7,10 @@ from rest_framework.test import APIClient
 from apps.games.models import DrawProposal, Game, GamePlayer, PhaseReadiness, SupplyCenterOwnership, Unit
 from apps.games.services.phase_manager import create_phase
 from apps.games.services.supply_centers import initialize_supply_centers
-from apps.games.services.victory import finish_game
 from apps.maps.models import Province
 from apps.orders.models import Order
 from apps.orders.services.adjudication import resolve_movement_phase
+from apps.orders.services.retreat import resolve_retreat_phase
 from apps.users.models import TokenEntry, User
 from apps.users.tokens import reserve_stake, wallet_snapshot
 
@@ -45,6 +45,11 @@ class SurrenderTests(TestCase):
 
     def test_surrender_is_idempotent_and_neutral_fleet_holds_until_dislodged(self):
         game, eng, fra, london, north, phase = self.create_game()
+        austria = User.objects.create_user(username="austria", email="austria@example.test")
+        third = GamePlayer.objects.create(game=game, user=austria, country="AUS")
+        reserve_stake(game, third)
+        vienna = Province.objects.get(map_key=game.map_key, code="VIE")
+        SupplyCenterOwnership.objects.create(game=game, province=vienna, owner=third)
         south = self.unit(game, fra, "ENG")
         Order.objects.create(phase=phase, unit=london, order_type="move",
                              origin_province=london.province, target_province=south.province)
@@ -75,7 +80,7 @@ class SurrenderTests(TestCase):
         self.assertEqual(wallet_snapshot(self.eng.pk)["available"], 900)
         self.assertEqual(eng.token_reservation.status, "forfeited")
         self.assertEqual(TokenEntry.objects.filter(user=self.eng, game=game, kind="forfeit").count(), 1)
-        self.assertEqual(client.get(f"/api/games/{game.pk}/").data["token_pot_remaining"], 200)
+        self.assertEqual(client.get(f"/api/games/{game.pk}/").data["token_pot_remaining"], 300)
         client.force_authenticate(self.fra)
         readiness = client.get(f"/api/games/{game.pk}/readiness/").data
         self.assertEqual((readiness["surrendered_count"], readiness["required_count"]), (1, 1))
@@ -107,20 +112,66 @@ class SurrenderTests(TestCase):
         london.save(update_fields=["is_dislodged"])
         self.assertEqual(self.surrender(game, self.eng)[1].status_code, 204)
         self.assertFalse(Unit.objects.filter(pk=london.pk).exists())
+        game.refresh_from_db()
         eng.refresh_from_db()
-        self.assertEqual(eng.token_reservation.status, "forfeited")
-        finish_game(game, fra)
+        phase.refresh_from_db()
+        self.assertEqual((game.status, game.result_type, game.termination_reason, game.winner_id),
+                         ("finished", "solo", "last_survivor", fra.pk))
+        self.assertEqual((phase.status, eng.token_reservation.payout), ("cancelled", 0))
         self.assertEqual(wallet_snapshot(self.eng.pk)["available"], 900)
         self.assertEqual(wallet_snapshot(self.fra.pk)["available"], 1100)
 
     def test_last_surrender_ends_game_once_without_returning_surrendered_stakes(self):
         game, eng, fra, london, north, phase = self.create_game()
+        north.delete()
         self.assertEqual(self.surrender(game, self.eng)[1].status_code, 204)
-        self.assertEqual(self.surrender(game, self.fra)[1].status_code, 204)
-        self.assertEqual(self.surrender(game, self.fra)[1].status_code, 204)
+        self.assertEqual(self.surrender(game, self.eng)[1].status_code, 204)
         game.refresh_from_db()
         self.assertEqual(game.status, "finished")
         self.assertEqual(game.termination_reason, "surrender")
         self.assertIsNone(game.winner_id)
-        self.assertEqual(fra.token_reservation.payout, 0)
-        self.assertEqual(wallet_snapshot(self.fra.pk)["frozen"], 0)
+        self.assertEqual(eng.token_reservation.payout, 0)
+        self.assertEqual(wallet_snapshot(self.eng.pk)["frozen"], 0)
+
+    def test_deadline_command_repairs_existing_games_without_resolving_open_orders(self):
+        game, eng, fra, london, north, phase = self.create_game()
+        london.delete()
+        for _ in range(2):
+            output = StringIO()
+            call_command("process_deadlines", stdout=output)
+            self.assertIn("Ukončené hry s posledním hráčem: 0", output.getvalue())
+        game.refresh_from_db()
+        self.assertEqual(game.status, "active")  # England still owns London.
+
+        game.supply_center_ownerships.filter(owner=eng).update(owner=None)
+        order = Order.objects.create(phase=phase, unit=north, order_type="hold", origin_province=north.province)
+        for expected in (1, 0):
+            output = StringIO()
+            call_command("process_deadlines", stdout=output)
+            self.assertIn(f"Ukončené hry s posledním hráčem: {expected}", output.getvalue())
+        game.refresh_from_db()
+        phase.refresh_from_db()
+        order.refresh_from_db()
+        fra.refresh_from_db()
+        self.assertEqual((game.status, game.winner_id, phase.status, order.result),
+                         ("finished", fra.pk, "cancelled", "pending"))
+        self.assertIsNone(phase.resolved_orders_snapshot)
+        self.assertEqual(fra.token_reservation.payout, 200)
+        self.assertEqual(wallet_snapshot(self.fra.pk)["available"], 1100)
+
+    def test_last_unit_dislodged_is_still_alive_until_its_retreat_is_resolved(self):
+        game, eng, fra, london, north, phase = self.create_game()
+        game.supply_center_ownerships.filter(owner=eng).update(owner=None)
+        london.is_dislodged = True
+        london.save(update_fields=["is_dislodged"])
+        phase.phase_type = "retreat"
+        phase.save(update_fields=["phase_type"])
+        call_command("process_deadlines", stdout=StringIO())
+        game.refresh_from_db()
+        self.assertEqual(game.status, "active")
+
+        resolve_retreat_phase(phase)
+        game.refresh_from_db()
+        self.assertEqual((game.status, game.termination_reason, game.winner_id),
+                         ("finished", "last_survivor", fra.pk))
+        self.assertFalse(game.phases.filter(status="open").exists())

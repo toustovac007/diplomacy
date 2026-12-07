@@ -615,6 +615,7 @@ class AdjudicationTestCase(TestCase):
         )
 
     def test_no_dislodgement_creates_fall_movement(self):
+        initialize_supply_centers(self.game)
         army = self.create_army(
             self.player1,
             "PAR",
@@ -751,6 +752,7 @@ class AdjudicationTestCase(TestCase):
         )
 
     def test_missing_retreat_order_causes_disband(self):
+        initialize_supply_centers(self.game)
         attacker = self.create_army(
             self.player1,
             "PAR",
@@ -839,6 +841,7 @@ class AdjudicationTestCase(TestCase):
         )
 
     def test_two_retreats_to_same_province_both_disband(self):
+        initialize_supply_centers(self.game)
         # První útok: PAR -> BUR s podporou PIC
         attacker1 = self.create_army(
             self.player1,

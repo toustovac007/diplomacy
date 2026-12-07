@@ -81,7 +81,6 @@ def finish_if_inactive(game, phase):
         GamePhase.objects.filter(pk=phase.pk).update(inactivity_checked=True)
     if game.status != "active" or game.inactive_phase_count < INACTIVE_PHASE_LIMIT:
         return False
-    from .draws import surviving_players
-    from .victory import finish_game
+    from .victory import finish_game, surviving_players
     finish_game(game, draw_participants=list(surviving_players(game)), termination_reason="inactivity")
     return True

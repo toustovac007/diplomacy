@@ -1,23 +1,15 @@
 from functools import wraps
 
 from django.db import connection, IntegrityError, OperationalError, transaction
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 
-from apps.games.models import Game, GamePlayer, Unit, SupplyCenterOwnership, DrawProposal, DrawVote
-from .victory import finish_game
+from apps.games.models import Game, GamePlayer, DrawProposal, DrawVote
+from .victory import finish_game, surviving_players
 from .phase_lock import lock_game
 from apps.notifications.services import send_draw_notifications
-
-
-def surviving_players(game):
-    """Owns at least one SC OR has any unit, including a dislodged unit."""
-    return game.players.annotate(
-        has_centers=Exists(SupplyCenterOwnership.objects.filter(game=game, owner_id=OuterRef("pk"))),
-        has_units=Exists(Unit.objects.filter(game=game, owner_id=OuterRef("pk"))),
-    ).filter(Q(has_centers=True) | Q(has_units=True)).select_related("user").order_by("pk")
 
 
 class DrawBusy(APIException):

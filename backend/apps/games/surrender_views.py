@@ -6,10 +6,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.users.tokens import lock_users
-from .services.draws import surviving_players
 from .services.phase_lock import lock_game, phase_transaction
 from .services.tokens import forfeit_stake
-from .services.victory import finish_game
+from .services.victory import finish_if_last_survivor, surviving_players
 
 
 class SurrenderGameView(APIView):
@@ -37,10 +36,8 @@ class SurrenderGameView(APIView):
         player.surrendered_at = now
         player.save(update_fields=["surrendered_at"])
         game.draw_proposals.filter(status="open").update(status="cancelled", resolved_at=now)
-        if not surviving_players(game).exists():
-            # Settlement locks all wallets in a stable order.
-            finish_game(game, termination_reason="surrender")
-        else:
+        # A finished game's settlement locks all wallets in a stable order.
+        if not finish_if_last_survivor(game, after_surrender=True):
             stake = getattr(player, "token_reservation", None)
             if stake is not None:
                 lock_users([player.user_id])
