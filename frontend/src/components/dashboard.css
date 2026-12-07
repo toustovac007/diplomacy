@@ -210,6 +210,14 @@
     grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
     gap: var(--card-gap);
     margin-inline: 0;
+    position: relative;
+    min-height: var(--quick-actions-height, 0px);
+    align-content: start;
+  }
+  .dashboard-shell .dashboard-main-grid:has(.dashboard-view-panel:not([hidden]) > .game-card-grid):not(:has(.home-actions > details[open]))::before {
+    content: "";
+    grid-column: -2 / -1;
+    grid-row: 1;
   }
   .dashboard-shell .dashboard-main-grid:has(.dashboard-view-panel:not([hidden]) > .game-card-grid) .dashboard-quick-actions {
     grid-column: -2 / -1;
@@ -218,10 +226,23 @@
     width: auto;
     margin: 0;
   }
-  .dashboard-shell .dashboard-owned:has(.dashboard-view-panel:not([hidden]) > .game-card-grid),
-  .dashboard-shell .dashboard-view-panel:not([hidden]):has(> .game-card-grid),
-  .dashboard-shell .dashboard-owned .dashboard-view-panel:not([hidden]) > .game-card-grid {
+  .dashboard-shell .dashboard-main-grid:has(.dashboard-view-panel:not([hidden]) > .game-card-grid) .dashboard-quick-actions:not(:has(.home-actions > details[open])) {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  .dashboard-shell .dashboard-main-grid:not(:has(.home-actions > details[open])) .dashboard-owned:has(.dashboard-view-panel:not([hidden]) > .game-card-grid),
+  .dashboard-shell .dashboard-main-grid:not(:has(.home-actions > details[open])) .dashboard-view-panel:not([hidden]):has(> .game-card-grid),
+  .dashboard-shell .dashboard-main-grid:not(:has(.home-actions > details[open])) .dashboard-view-panel:not([hidden]) > .game-card-grid {
     display: contents;
+  }
+  .dashboard-shell .dashboard-owned:has(.dashboard-view-panel:not([hidden]) > .game-card-grid) {
+    grid-column: 1 / -2;
+    grid-row: 1;
+  }
+  .dashboard-shell .dashboard-main-grid:has(.home-actions > details[open]) .dashboard-owned .game-card-grid {
+    display: grid;
+    grid-template-columns: repeat(calc(var(--card-columns) - 1), minmax(0, 1fr));
+    gap: var(--card-gap);
   }
   .dashboard-shell .dashboard-owned .home-game-card {
     display: flex;
