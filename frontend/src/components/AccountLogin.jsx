@@ -1,8 +1,10 @@
 import { useState } from "react";
 import api from "../services/api";
-import { providerNames, startOAuth, oauthErrors } from "../services/oauth";
+import { providerNames, startOAuth } from "../services/oauth";
+import { useTranslation } from "../i18n";
 
 export default function AccountLogin() {
+    const { t } = useTranslation("auth");
     const [providers, setProviders] = useState({});
     const [identities, setIdentities] = useState(null);
     const [busy, setBusy] = useState(false);
@@ -14,13 +16,13 @@ export default function AccountLogin() {
             setProviders(available.data);
             setIdentities(linked.data);
             setError("");
-        } catch { setError("Nepodařilo se načíst propojení účtu."); }
+        } catch { setError("oauth.linkStatusFailed"); }
     }
     async function link(provider) {
         setBusy(true);
         setError("");
         try { await startOAuth(provider, true); }
-        catch { setError(oauthErrors.oauth_failed); setBusy(false); }
+        catch { setError("oauth.errors.oauth_failed"); setBusy(false); }
     }
     return <details className="account-login" onToggle={load}>
         <summary>Účet a přihlášení</summary>
@@ -28,6 +30,6 @@ export default function AccountLogin() {
             {name}: {identities[provider] ? "propojeno" : "nepropojeno"}{" "}
             {providers[provider] && !identities[provider] && <button disabled={busy} onClick={() => link(provider)}>Propojit {name}</button>}
         </p>)}
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{t(error)}</p>}
     </details>;
 }

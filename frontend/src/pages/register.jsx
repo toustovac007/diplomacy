@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useTranslation } from "../i18n";
 import VerificationRequest from "../components/VerificationRequest";
 import leftArtwork from "../assets/auth/login-left.png";
 import rightArtwork from "../assets/auth/login-right.png";
@@ -7,6 +8,7 @@ import "./login.css";
 
 function Register({ onBackToLogin }) {
     const { register } = useAuth();
+    const { t } = useTranslation(["auth", "common"]);
 
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
@@ -22,12 +24,12 @@ function Register({ onBackToLogin }) {
         setError("");
 
         if (password !== passwordAgain) {
-            setError("Hesla se neshodují.");
+            setError("register.errors.passwordMismatch");
             return;
         }
 
         if (password.length < 8) {
-            setError("Heslo musí mít alespoň 8 znaků.");
+            setError("register.errors.passwordTooShort");
             return;
         }
 
@@ -41,13 +43,13 @@ function Register({ onBackToLogin }) {
             console.error("Authentication request failed", error.response?.status);
 
             if (error.response?.data?.username) {
-                setError("Toto uživatelské jméno už existuje.");
+                setError("register.errors.usernameTaken");
             } else if (error.response?.data?.email) {
-                setError("Tento e-mail už je zaregistrovaný.");
+                setError("register.errors.emailTaken");
             } else if (error.response?.data?.password) {
-                setError("Heslo není platné.");
+                setError("register.errors.invalidPassword");
             } else {
-                setError("Registrace se nepodařila.");
+                setError("register.errors.failed");
             }
         } finally { setBusy(false); }
     };
@@ -61,13 +63,13 @@ function Register({ onBackToLogin }) {
             <section className="login-card" aria-labelledby="register-title">
                 <header className="login-card__header">
                     <img className="login-mark" src="/diplomacie-mark.svg" width="128" height="128" alt="" />
-                    <h1 id="register-title">Diplomacie</h1>
+                    <h1 id="register-title">{t("common:appName")}</h1>
                 </header>
-                <h2>{submitted ? "Ověřte svůj e-mail" : "Vytvoření účtu"}</h2>
+                <h2>{t(submitted ? "register.verifyTitle" : "register.title")}</h2>
 
                 {submitted ? <VerificationRequest initialEmail={email} /> : <form className="login-form" onSubmit={handleRegister}>
                     <div className="login-field">
-                        <label htmlFor="register-username">Uživatelské jméno</label>
+                        <label htmlFor="register-username">{t("fields.username")}</label>
                         <input
                             id="register-username"
                             maxLength={32}
@@ -81,7 +83,7 @@ function Register({ onBackToLogin }) {
                     </div>
 
                     <div className="login-field">
-                        <label htmlFor="register-email">E-mail</label>
+                        <label htmlFor="register-email">{t("fields.email")}</label>
                         <input
                             id="register-email"
                             name="email"
@@ -94,7 +96,7 @@ function Register({ onBackToLogin }) {
                     </div>
 
                     <div className="login-field">
-                        <label htmlFor="register-password">Heslo</label>
+                        <label htmlFor="register-password">{t("fields.password")}</label>
                         <input
                             id="register-password"
                             name="password"
@@ -107,7 +109,7 @@ function Register({ onBackToLogin }) {
                     </div>
 
                     <div className="login-field">
-                        <label htmlFor="register-passwordAgain">Heslo znovu</label>
+                        <label htmlFor="register-passwordAgain">{t("register.passwordAgain")}</label>
                         <input
                             id="register-passwordAgain"
                             name="passwordAgain"
@@ -120,15 +122,15 @@ function Register({ onBackToLogin }) {
                     </div>
 
                     <button className="login-submit" type="submit" disabled={busy}>
-                        {busy ? "Odesílám..." : "Vytvořit účet"}
+                        {t(busy ? "common:sending" : "register.submit")}
                     </button>
                 </form>}
 
-                {error && <p className="login-error" role="alert">{error}</p>}
+                {error && <p className="login-error" role="alert">{t(error)}</p>}
 
                 <p className="login-register">
-                    Už máte účet?{" "}
-                    <button type="button" onClick={onBackToLogin}>Přihlásit se</button>
+                    {t("register.loginPrompt")}{" "}
+                    <button type="button" onClick={onBackToLogin}>{t("register.loginLink")}</button>
                 </p>
             </section>
         </main>

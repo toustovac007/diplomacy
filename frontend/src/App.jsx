@@ -10,16 +10,18 @@ import VerifyEmail from "./pages/VerifyEmail";
 import Ranking from "./pages/Ranking";
 
 import { useAuth } from "./context/AuthContext";
+import { useTranslation } from "./i18n";
 
 
 function AuthenticatedApp() {
     const { user, loading } = useAuth();
+    const { t } = useTranslation("common");
 
     const [showRegister, setShowRegister] = useState(false);
 
 
     if (loading) {
-        return <p>Načítání...</p>;
+        return <p>{t("loading")}</p>;
     }
 
 

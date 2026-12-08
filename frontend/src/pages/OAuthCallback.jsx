@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { oauthErrors, providerNames } from "../services/oauth";
+import { providerNames } from "../services/oauth";
+import { oauthErrorKey, useTranslation } from "../i18n";
 
 export default function OAuthCallback() {
+    const { t } = useTranslation("auth");
     const { completeOAuthLogin, loading } = useAuth();
     const navigate = useNavigate();
     const [params] = useState(() => new URLSearchParams(window.location.search));
@@ -27,11 +29,11 @@ export default function OAuthCallback() {
         }
         // Reattach on StrictMode's second effect; exchange itself runs only once.
         flight.current.then(() => { if (active) navigate("/", { replace: true }); })
-            .catch((code) => { if (active) setError(Object.hasOwn(oauthErrors, code) ? oauthErrors[code] : oauthErrors.oauth_failed); });
+            .catch((code) => { if (active) setError(oauthErrorKey(code)); });
         return () => { active = false; };
     }, [completeOAuthLogin, loading, navigate, params]);
     return <main>
-        {error ? <><p role="alert">{error}</p><button onClick={() => navigate("/", { replace: true })}>Zpět na přihlášení</button></>
-            : <p>Dokončuji přihlášení...</p>}
+        {error ? <><p role="alert">{t(error)}</p><button onClick={() => navigate("/", { replace: true })}>{t("backToLogin")}</button></>
+            : <p>{t("oauth.completing")}</p>}
     </main>;
 }

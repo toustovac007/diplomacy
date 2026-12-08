@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
-import { providerNames, startOAuth, oauthErrors } from "../services/oauth";
+import { providerNames, startOAuth } from "../services/oauth";
+import { useTranslation } from "../i18n";
 
 export default function SocialLogin() {
+    const { t } = useTranslation("auth");
     const [providers, setProviders] = useState({});
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
@@ -17,13 +19,13 @@ export default function SocialLogin() {
         setBusy(true);
         setError("");
         try { await startOAuth(provider); }
-        catch { setError(oauthErrors.oauth_failed); setBusy(false); }
+        catch { setError("oauth.errors.oauth_failed"); setBusy(false); }
     }
-    return <section className="social-login" aria-label="Další možnosti přihlášení">
-        <p>nebo</p>
+    return <section className="social-login" aria-label={t("oauth.optionsLabel")}>
+        <p>{t("oauth.separator")}</p>
         {enabled.map((provider) => <button key={provider} disabled={busy} onClick={() => start(provider)}>
-            Pokračovat přes {providerNames[provider]}
+            {t("oauth.continueWith", { provider: providerNames[provider] })}
         </button>)}
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{t(error)}</p>}
     </section>;
 }
