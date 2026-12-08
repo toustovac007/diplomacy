@@ -4,7 +4,7 @@ import { providerNames, startOAuth } from "../services/oauth";
 import { useTranslation } from "../i18n";
 
 export default function AccountLogin() {
-    const { t } = useTranslation("auth");
+    const { t } = useTranslation(["dashboard", "auth"]);
     const [providers, setProviders] = useState({});
     const [identities, setIdentities] = useState(null);
     const [busy, setBusy] = useState(false);
@@ -16,19 +16,22 @@ export default function AccountLogin() {
             setProviders(available.data);
             setIdentities(linked.data);
             setError("");
-        } catch { setError("oauth.linkStatusFailed"); }
+        } catch { setError("auth:oauth.linkStatusFailed"); }
     }
     async function link(provider) {
         setBusy(true);
         setError("");
         try { await startOAuth(provider, true); }
-        catch { setError("oauth.errors.oauth_failed"); setBusy(false); }
+        catch { setError("auth:oauth.errors.oauth_failed"); setBusy(false); }
     }
     return <details className="account-login" onToggle={load}>
-        <summary>Účet a přihlášení</summary>
+        <summary>{t("accountLogin.title")}</summary>
         {identities && Object.entries(providerNames).map(([provider, name]) => <p key={provider}>
-            {name}: {identities[provider] ? "propojeno" : "nepropojeno"}{" "}
-            {providers[provider] && !identities[provider] && <button disabled={busy} onClick={() => link(provider)}>Propojit {name}</button>}
+            {t("accountLogin.providerStatus", {
+                provider: name,
+                status: t(identities[provider] ? "accountLogin.linked" : "accountLogin.unlinked"),
+            })}{" "}
+            {providers[provider] && !identities[provider] && <button disabled={busy} onClick={() => link(provider)}>{t("accountLogin.link", { provider: name })}</button>}
         </p>)}
         {error && <p role="alert">{t(error)}</p>}
     </details>;

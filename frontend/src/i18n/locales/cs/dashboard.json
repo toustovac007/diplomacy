@@ -1,0 +1,175 @@
+{
+  "navigation": {
+    "brandLink": "Diplomacie – aktivní hry",
+    "label": "Velitelství",
+    "eyebrow": "VELITELSTVÍ",
+    "logout": "Odhlásit se",
+    "accountMinimum": "Záchytná síť: {{minimum}} tokenů"
+  },
+  "views": {
+    "active": {
+      "tab": "Aktivní",
+      "title": "Aktivní hry",
+      "subtitle": "Tvá tažení, aliance a další kroky na mapě Evropy.",
+      "empty": "Momentálně nemáš žádnou rozehranou hru."
+    },
+    "waiting": {
+      "tab": "Čekající",
+      "title": "Čekající hry",
+      "subtitle": "Tvé plány a ambice čekající na uskutečnění.",
+      "empty": "Nemáš žádnou hru čekající na spuštění."
+    },
+    "finished": {
+      "tab": "Dokončené",
+      "title": "Dokončené hry",
+      "subtitle": "Záznam o tvých prohrách a triumfech",
+      "empty": "Zatím nemáš žádnou dokončenou hru."
+    },
+    "public": {
+      "tab": "Veřejné hry",
+      "title": "Veřejné hry",
+      "subtitle": "Najdi nové spoluhráče a přidej se k jednání.",
+      "empty": "Momentálně nejsou žádné veřejné hry, ke kterým se můžeš připojit."
+    },
+    "ranking": {
+      "tab": "Žebříček",
+      "title": "Žebříček hráčů",
+      "subtitle": "Top 10 hráčů podle součtu tokenů."
+    }
+  },
+  "quickActions": "Rychlé akce",
+  "gamesOverview": "Přehled her",
+  "loadingGames": "Načítám hry…",
+  "create": {
+    "open": "+ Vytvořit hru",
+    "submit": "Vytvořit hru",
+    "submitting": "Vytvářím...",
+    "map": "Mapa",
+    "defaultMap": "Standard Diplomacy",
+    "mapOption": "{{name}} ({{players}} hráčů)",
+    "premiumMapOption": "{{name}} ({{players}} hráčů) · $t(common:accountTypes.premium)",
+    "premiumMapHelp": "Variantní hry zakládají pouze premium účty. Basic se může připojit za dvojnásobný vklad.",
+    "mapLoadFailed": "Variantní mapy se nepodařilo načíst. Standardní mapa je dostupná.",
+    "name": "Název hry",
+    "playerCount": "Počet hráčů",
+    "visibility": "Viditelnost",
+    "playerStake": "Sázka každého hráče",
+    "bankDistribution": "Rozdělení banku",
+    "scoring": {
+      "dss": "DSS – stejný díl spoluvítězům",
+      "sos": "SoS – podle druhé mocniny center",
+      "unranked": "Unranked – vrácení sázky všem"
+    },
+    "modes": "Herní režimy",
+    "gunboat": "Gunboat – bez chatu",
+    "draft": "Draftování národů",
+    "draftHelp": "U draftu hráči v lobby seřadí všech {{players}} národů této mapy podle svých preferencí.",
+    "stakeHelp": "Sázka se zmrazí při založení i připojení. U DSS a SoS získá sólový vítěz celý bank.",
+    "winterAdjustments": "Zimní úpravy",
+    "insufficientStake": "Na tuto sázku nemáš dost tokenů."
+  },
+  "join": {
+    "byInvite": "Připojit se pomocí pozvánky",
+    "inviteHelp": "Ve variantní hře platí basic účet dvojnásobný vklad. Premium účet platí základní vklad.",
+    "inviteCode": "Kód pozvánky",
+    "submit": "Připojit se",
+    "unaffordableHint": "Nemáš dost dostupných tokenů, nebo se zůstatek ještě načítá.",
+    "insufficientTokens": "Nedostatek tokenů"
+  },
+  "feedback": {
+    "loadGamesFailed": "Nepodařilo se načíst tvoje hry.",
+    "loadPublicGamesFailed": "Nepodařilo se načíst veřejné hry.",
+    "missingName": "Zadej název hry.",
+    "walletLoading": "Počkej na načtení zůstatku tokenů.",
+    "unaffordableStake": "Na tuto sázku nemáš dostatek dostupných tokenů.",
+    "gameCreated": "Hra byla vytvořena.",
+    "createFailed": "Hru se nepodařilo vytvořit.",
+    "gameJoined": "Úspěšně ses připojil ke hře.",
+    "joinFailed": "Ke hře se nepodařilo připojit.",
+    "fieldError": "{{field}}: {{message}}",
+    "fields": {
+      "stake": "Sázka",
+      "scoring": "Bodování"
+    }
+  },
+  "gameCard": {
+    "classicMap": "Classic Europe",
+    "classicBadge": "Classic",
+    "draftBadge": "Draft národů",
+    "joinStake": "Tvůj vklad: <amount/>",
+    "basicStakeNote": " · Basic účet: dvojnásobný vklad ve variantní hře.",
+    "country": "Tvůj stát: <name/>",
+    "phase": "<season/> — <phaseType/>",
+    "season": "{{name}} {{year}}",
+    "deadline": "Deadline: <deadline/>",
+    "stakeAndScoring": "Sázka / bodování",
+    "stakeValue": "{{stake}} · {{scoring}}",
+    "bank": "Bank",
+    "players": "Hráči",
+    "playerCount": "{{joined}} / {{total}}",
+    "adjustments": "Úpravy",
+    "creator": "Zakladatel: <name/>",
+    "invite": "Pozvánka",
+    "inviteValue": "$t(gameCard.invite): <code/>",
+    "surrendered": "Vzdáno: <date/>",
+    "payout": "Tvoje výplata: <amount/>",
+    "draw": "Sdílené vítězství: {{countries}}",
+    "winner": "Vítěz: <country/> — <player/>",
+    "finished": "Dokončeno: <date/>",
+    "unread": "Nepřečtené zprávy: <badge/>",
+    "showResult": "Zobrazit výsledek",
+    "openLobby": "Otevřít lobby",
+    "continue": "Pokračovat ve hře"
+  },
+  "notifications": {
+    "title": "E-mailová upozornění",
+    "loadFailed": "Nastavení se nepodařilo načíst.",
+    "saved": "Nastavení bylo uloženo.",
+    "saveFailed": "Nastavení se nepodařilo uložit. Zkus to znovu.",
+    "loading": "Načítám nastavení…",
+    "emailOptions": "Posílat e-mailem",
+    "fields": {
+      "email_phase_started": "Nová herní fáze",
+      "email_deadline_reminder": "Blížící se deadline",
+      "email_chat_message": "Nové zprávy v chatu",
+      "email_draw_events": "Hlasování o ukončení hry",
+      "email_game_finished": "Konec hry"
+    },
+    "saving": "Ukládám…",
+    "save": "Uložit"
+  },
+  "accountLogin": {
+    "title": "Účet a přihlášení",
+    "providerStatus": "{{provider}}: {{status}}",
+    "linked": "propojeno",
+    "unlinked": "nepropojeno",
+    "link": "Propojit {{provider}}"
+  },
+  "wallet": {
+    "label": "Tokenový účet",
+    "summary": "Dostupné a zmražené tokeny",
+    "available": "Dostupné tokeny: {{balance}}",
+    "frozen": "Zmražené tokeny: {{balance}}",
+    "loading": "načítání",
+    "refreshFailed": "Zůstatek se nepodařilo aktualizovat.",
+    "refill": {
+      "label": "Doplnění tokenů",
+      "minimum": "Doplnění na {{minimum}} tokenů",
+      "ready": "Čeká na nejbližší hodinovou kontrolu.",
+      "wait": "Za {{days}} d {{hours}} h; poté proběhne hodinová kontrola.",
+      "afterGame": "Doplnění se vyhodnotí po dokončení hry.",
+      "explanation": "Počítají se dostupné i zmražené tokeny. Doplnění lze získat jednou za 48 hodin."
+    }
+  },
+  "ranking": {
+    "loadFailed": "Žebříček se nepodařilo načíst. Další pokus proběhne za minutu.",
+    "loading": "Načítám žebříček…",
+    "caption": "Nejúspěšnější hráči Diplomacie",
+    "rank": "Pořadí",
+    "player": "Hráč",
+    "total": "Celkem",
+    "rankValue": "{{rank}}.",
+    "currentPlayer": "{{username}} (Ty)",
+    "empty": "Zatím tu nejsou žádní ověření hráči."
+  }
+}

@@ -1,5 +1,44 @@
 {
   "appName": "Diplomacie",
   "loading": "Načítání...",
-  "sending": "Odesílám..."
+  "sending": "Odesílám...",
+  "retry": "Zkusit znovu",
+  "accountTypes": {
+    "basic": "Basic",
+    "premium": "Premium"
+  },
+  "tokens": {
+    "amount": "{{amount}} tokenů",
+    "available": "Dostupné",
+    "frozen": "Zmražené"
+  },
+  "game": {
+    "gunboat": "Gunboat",
+    "movement": "Pohyby",
+    "retreat": "Ústupy",
+    "visibility": {
+      "public": "Veřejná",
+      "private": "Soukromá"
+    },
+    "scoring": {
+      "dss": "DSS",
+      "sos": "SoS",
+      "unranked": "Unranked"
+    },
+    "status": {
+      "surrendered": "Prohra vzdáním",
+      "waiting": "Čeká",
+      "active": "Probíhá",
+      "finished": "Dokončeno",
+      "unknown": "Neznámý stav"
+    }
+  },
+  "duration": {
+    "minutes": "{{minutes}} min",
+    "shortHours": "{{hours}} h",
+    "hours_one": "{{count}} hodina",
+    "hours_few": "{{count}} hodiny",
+    "hours_many": "{{count}} hodin",
+    "hours_other": "{{count}} hodin"
+  }
 }

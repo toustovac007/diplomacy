@@ -5,11 +5,13 @@ import GameStatusBadge from "./GameStatusBadge";
 import formatDuration from "./formatDuration";
 import ConfirmGameDeletion from "./ConfirmGameDeletion";
 import CountryDraft from "./CountryDraft";
-import { SCORING_LABELS } from "../tokens/tokenRules";
+import { formatScoring } from "../tokens/tokenRules";
+import { useTranslation } from "../../i18n";
 import "./waitingLobby.css";
 import MapRules from "./MapRules";
 
 export default function WaitingLobby({ game, username, onLogout, onStart, starting, onDelete, deleting, error, message, refreshError, onPreferencesSaved }) {
+    const { t } = useTranslation("common");
     const [copyMessage, setCopyMessage] = useState("");
     const [confirmDelete, setConfirmDelete] = useState(false);
     const draftReady = !game.country_draft || game.players.every((player) => player.preferences_submitted);
@@ -32,7 +34,7 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
         ["Ústupy", formatDuration(game.retreat_duration_minutes)],
         ["Zimní úpravy", formatDuration(game.adjustment_duration_minutes)],
         ["Sázka na hráče", `${game.token_stake ?? 100} tokenů`],
-        ["Bodování", SCORING_LABELS[game.scoring ?? "dss"]],
+        ["Bodování", formatScoring(game.scoring ?? "dss", t)],
         ["Bank", `${game.token_pot_remaining ?? game.token_pot ?? 0} tokenů`],
     ];
     return <DashboardShell username={username} onLogout={onLogout}>

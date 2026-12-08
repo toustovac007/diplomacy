@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import api, { getSessionVersion } from "../services/api";
+import { useTranslation } from "../i18n";
 
 export default function useTokenWallet() {
+    const { t } = useTranslation("dashboard");
     const [wallet, setWallet] = useState(null);
-    const [walletError, setWalletError] = useState("");
+    const [walletFailed, setWalletFailed] = useState(false);
     const mounted = useRef(false);
     const latest = useRef(0);
     const refreshWallet = useCallback(() => {
@@ -12,11 +14,11 @@ export default function useTokenWallet() {
         return api.get("users/tokens/").then(({ data }) => {
             if (mounted.current && request === latest.current && session === getSessionVersion()) {
                 setWallet(data);
-                setWalletError("");
+                setWalletFailed(false);
             }
         }, () => {
             if (mounted.current && request === latest.current && session === getSessionVersion()) {
-                setWalletError("Zůstatek se nepodařilo aktualizovat.");
+                setWalletFailed(true);
             }
         });
     }, []);
@@ -32,5 +34,5 @@ export default function useTokenWallet() {
             window.removeEventListener("focus", refreshVisible);
         };
     }, [refreshWallet]);
-    return { wallet, walletError, refreshWallet };
+    return { wallet, walletError: walletFailed ? t("wallet.refreshFailed") : "", refreshWallet };
 }

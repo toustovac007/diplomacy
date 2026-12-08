@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { useTranslation } from "../i18n";
 
 export default function Leaderboard({ username }) {
+    const { t, i18n } = useTranslation("dashboard");
+    const locale = i18n.resolvedLanguage;
     const [leaders, setLeaders] = useState(null);
-    const [error, setError] = useState("");
+    const [failed, setFailed] = useState(false);
     useEffect(() => {
         let active = true;
         const load = async () => {
             try {
                 const { data } = await api.get("users/ranking/");
-                if (active) { setLeaders(data); setError(""); }
+                if (active) { setLeaders(data); setFailed(false); }
             } catch {
-                if (active) setError("Žebříček se nepodařilo načíst. Další pokus proběhne za minutu.");
+                if (active) setFailed(true);
             }
         };
         load();
@@ -19,17 +22,18 @@ export default function Leaderboard({ username }) {
         return () => { active = false; window.clearInterval(timer); };
     }, []);
     return <>
-        {error && <div className="home-feedback"><p role="alert">{error}</p></div>}
-        {leaders === null ? <p role="status">Načítám žebříček…</p>
+        {failed && <div className="home-feedback"><p role="alert">{t("ranking.loadFailed")}</p></div>}
+        {leaders === null ? <p role="status">{t("ranking.loading")}</p>
             : <div className="ranking-scroll"><table className="token-ranking">
-                <caption>Nejúspěšnější hráči Diplomacie</caption>
-                <thead><tr><th scope="col">Pořadí</th><th scope="col">Hráč</th><th scope="col">Dostupné</th>
-                    <th scope="col">Zmražené</th><th scope="col">Celkem</th></tr></thead>
+                <caption>{t("ranking.caption")}</caption>
+                <thead><tr><th scope="col">{t("ranking.rank")}</th><th scope="col">{t("ranking.player")}</th><th scope="col">{t("common:tokens.available")}</th>
+                    <th scope="col">{t("common:tokens.frozen")}</th><th scope="col">{t("ranking.total")}</th></tr></thead>
                 <tbody>{leaders.map((leader) => <tr key={leader.username} className={leader.username === username ? "ranking-current" : ""}>
-                    <td>{leader.rank}.</td><th scope="row">{leader.username}{leader.username === username && " (Ty)"}</th>
-                    <td>{leader.available.toLocaleString("cs-CZ")}</td><td>{leader.frozen.toLocaleString("cs-CZ")}</td>
-                    <td><strong>{leader.total.toLocaleString("cs-CZ")}</strong></td>
+                    <td>{t("ranking.rankValue", { rank: leader.rank })}</td>
+                    <th scope="row">{leader.username === username ? t("ranking.currentPlayer", { username }) : leader.username}</th>
+                    <td>{leader.available.toLocaleString(locale)}</td><td>{leader.frozen.toLocaleString(locale)}</td>
+                    <td><strong>{leader.total.toLocaleString(locale)}</strong></td>
                 </tr>)}</tbody>
-            </table>{!leaders.length && <p>Zatím tu nejsou žádní ověření hráči.</p>}</div>}
+            </table>{!leaders.length && <p>{t("ranking.empty")}</p>}</div>}
     </>;
 }

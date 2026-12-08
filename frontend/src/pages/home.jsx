@@ -10,8 +10,9 @@ import AccountLogin from "../components/AccountLogin";
 import Leaderboard from "../components/Leaderboard";
 import useTokenWallet from "../hooks/useTokenWallet";
 import { TokenRefillNotice } from "../components/tokens/WalletBalance";
-import { TOKEN_STAKES } from "../components/tokens/tokenRules";
+import { SCORING_SYSTEMS, TOKEN_STAKES } from "../components/tokens/tokenRules";
 import MapRules from "../components/game/MapRules";
+import { useTranslation } from "../i18n";
 
 const defaultSettings = {
     map_key: "standard",
@@ -26,27 +27,30 @@ const defaultSettings = {
     adjustment_duration_minutes: 720,
 };
 const durationFields = [
-    ["movement_duration_minutes", "Pohyby", [60, 360, 720, 1440, 2880, 4320]],
-    ["retreat_duration_minutes", "Ústupy", [60, 360, 720, 1440]],
-    ["adjustment_duration_minutes", "Zimní úpravy", [60, 360, 720, 1440]],
+    ["movement_duration_minutes", "common:game.movement", [60, 360, 720, 1440, 2880, 4320]],
+    ["retreat_duration_minutes", "common:game.retreat", [60, 360, 720, 1440]],
+    ["adjustment_duration_minutes", "create.winterAdjustments", [60, 360, 720, 1440]],
 ];
 const fieldLabels = Object.fromEntries([
-    ["name", "Název hry"], ["max_players", "Počet hráčů"], ["is_public", "Viditelnost"],
-    ["invite_code", "Pozvánka"], ...durationFields.map(([field, label]) => [field, label]),
-    ["token_stake", "Sázka"], ["scoring", "Bodování"],
-    ["gunboat", "Gunboat"], ["country_draft", "Draftování národů"],
+    ["name", "create.name"], ["max_players", "create.playerCount"], ["is_public", "create.visibility"],
+    ["invite_code", "gameCard.invite"], ...durationFields.map(([field, label]) => [field, label]),
+    ["token_stake", "feedback.fields.stake"], ["scoring", "feedback.fields.scoring"],
+    ["gunboat", "common:game.gunboat"], ["country_draft", "create.draft"],
 ]);
-function backendError(error, fallback) {
-    const data = error.response?.data;
-    if (!data || typeof data !== "object") return fallback;
+const fallbackMap = { key: "standard", max_players: 7 };
+
+function formatError({ data, key }, t) {
+    if (!data || typeof data !== "object") return t(key);
     if (data.detail) return data.detail;
-    return Object.entries(data).map(([field, messages]) =>
-        `${fieldLabels[field] || field}: ${Array.isArray(messages) ? messages.join(" ") : messages}`
-    ).join(" ") || fallback;
+    return Object.entries(data).map(([field, messages]) => t("feedback.fieldError", {
+        field: Object.hasOwn(fieldLabels, field) ? t(fieldLabels[field]) : field,
+        message: Array.isArray(messages) ? messages.join(" ") : String(messages),
+    })).join(" ") || t(key);
 }
 
 
 function Home() {
+    const { t } = useTranslation("dashboard");
     const location = useLocation();
     const { user, logout } = useAuth();
     const { wallet, walletError, refreshWallet } = useTokenWallet();
@@ -77,39 +81,29 @@ function Home() {
     const finishedGames = games.filter((game) => game.status === "finished" || surrenderedAt(game))
         .sort((a, b) => (Date.parse(surrenderedAt(b) || b.finished_at) || 0) - (Date.parse(surrenderedAt(a) || a.finished_at) || 0));
     const tabs = [
-        { id: "active", label: "Aktivní", games: activeGames, empty: "Momentálně nemáš žádnou rozehranou hru." },
-        { id: "waiting", label: "Čekající", games: waitingGames, empty: "Nemáš žádnou hru čekající na spuštění." },
-        { id: "finished", label: "Dokončené", games: finishedGames, empty: "Zatím nemáš žádnou dokončenou hru." },
-        { id: "public", label: "Veřejné hry", games: publicGames.toSorted(compareLobbyOccupancy), empty: "Momentálně nejsou žádné veřejné hry, ke kterým se můžeš připojit." },
-        { id: "ranking", label: "Žebříček", games: [] },
+        { id: "active", games: activeGames },
+        { id: "waiting", games: waitingGames },
+        { id: "finished", games: finishedGames },
+        { id: "public", games: publicGames.toSorted(compareLobbyOccupancy) },
+        { id: "ranking", games: [] },
     ];
     const requestedView = new URLSearchParams(location.search).get("view");
     const selectedTab = location.pathname.replace(/\/+$/, "") === "/ranking" ? "ranking"
         : tabs.some((tab) => tab.id !== "ranking" && tab.id === requestedView) ? requestedView : initialTab ?? "active";
-    const selectedTitle = selectedTab === "ranking" ? "Žebříček hráčů"
-        : selectedTab === "public" ? "Veřejné hry" : `${tabs.find((tab) => tab.id === selectedTab).label} hry`;
-    const subtitles = {
-        active: "Tvá tažení, aliance a další kroky na mapě Evropy.",
-        waiting: "Tvé plány a ambice čekající na uskutečnění.",
-        finished: "Záznam o tvých prohrách a triumfech",
-        public: "Najdi nové spoluhráče a přidej se k jednání.",
-        ranking: "Top 10 hráčů podle součtu tokenů.",
-    };
-
     const [name, setName] = useState("");
     const [settings, setSettings] = useState(defaultSettings);
-    const [maps, setMaps] = useState([{key: "standard", name: "Standard Diplomacy", max_players: 7}]);
-    const [mapError, setMapError] = useState("");
+    const [maps, setMaps] = useState([fallbackMap]);
+    const [mapLoadFailed, setMapLoadFailed] = useState(false);
     const selectedMap = maps.find(map => map.key === settings.map_key) ?? maps[0];
     useEffect(() => {
         let current = true;
-        api.get("games/maps/").then(({data}) => {if (current) {setMaps(data); setMapError("");}})
-            .catch(() => {if (current) setMapError("Variantní mapy se nepodařilo načíst. Standardní mapa je dostupná.");});
+        api.get("games/maps/").then(({data}) => {if (current) {setMaps(data); setMapLoadFailed(false);}})
+            .catch(() => {if (current) setMapLoadFailed(true);});
         return () => {current = false;};
     }, []);
     const [inviteCode, setInviteCode] = useState("");
 
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
     const [message, setMessage] = useState("");
     const [creating, setCreating] = useState(false);
     const creationFlight = useRef(false);
@@ -129,7 +123,7 @@ function Home() {
         } catch (error) {
             if (signal || version < versions.applied) return;
             console.error("API request failed", error.response?.status);
-            setError("Nepodařilo se načíst tvoje hry.");
+            setError({ key: "feedback.loadGamesFailed" });
         }
     }, []);
 
@@ -141,7 +135,7 @@ function Home() {
             return response.data;
         } catch (error) {
             console.error("API request failed", error.response?.status);
-            setError("Nepodařilo se načíst veřejné hry.");
+            setError({ key: "feedback.loadPublicGamesFailed" });
         }
     };
 
@@ -186,15 +180,15 @@ function Home() {
         if (creationFlight.current) return;
         createPanel.current.open = true;
 
-        setError("");
+        setError(null);
         setMessage("");
 
         if (!name.trim()) {
-            setError("Zadej název hry.");
+            setError({ key: "feedback.missingName" });
             return;
         }
         if (availableTokens == null || settings.token_stake > availableTokens) {
-            setError(availableTokens == null ? "Počkej na načtení zůstatku tokenů." : "Na tuto sázku nemáš dostatek dostupných tokenů.");
+            setError({ key: availableTokens == null ? "feedback.walletLoading" : "feedback.unaffordableStake" });
             return;
         }
 
@@ -209,14 +203,14 @@ function Home() {
             setName("");
             setSettings(defaultSettings);
 
-            setMessage("Hra byla vytvořena.");
+            setMessage("feedback.gameCreated");
 
             await Promise.all([loadAllGames(), refreshWallet()]);
 
         } catch (error) {
             console.error("API request failed", error.response?.status);
             createPanel.current.open = true;
-            setError(backendError(error, "Hru se nepodařilo vytvořit."));
+            setError({ key: "feedback.createFailed", data: error.response?.data });
         } finally {
             creationFlight.current = false;
             setCreating(false);
@@ -225,27 +219,21 @@ function Home() {
 
 
     const handleJoinGame = async (gameId) => {
-        setError("");
+        setError(null);
         setMessage("");
 
         try {
             await api.post(`games/${gameId}/join/`);
 
-            setMessage("Úspěšně ses připojil ke hře.");
+            setMessage("feedback.gameJoined");
 
             await Promise.all([loadAllGames(), refreshWallet()]);
 
         } catch (error) {
             console.error("API request failed", error.response?.status);
 
-            const backendMessage =
-                error.response?.data?.detail;
-
-            if (backendMessage) {
-                setError(backendMessage);
-            } else {
-                setError("Ke hře se nepodařilo připojit.");
-            }
+            const detail = error.response?.data?.detail;
+            setError({ key: "feedback.joinFailed", data: detail ? { detail } : null });
         }
     };
 
@@ -253,15 +241,15 @@ function Home() {
     const handleJoinByCode = async (event) => {
         event.preventDefault();
         invitePanel.current.open = true;
-        setError("");
+        setError(null);
         setMessage("");
         try {
             await api.post("games/join-by-code/", { invite_code: inviteCode.trim() });
             setInviteCode("");
-            setMessage("Úspěšně ses připojil ke hře.");
+            setMessage("feedback.gameJoined");
             await Promise.all([loadAllGames(), refreshWallet()]);
         } catch (error) {
-            setError(backendError(error, "Ke hře se nepodařilo připojit."));
+            setError({ key: "feedback.joinFailed", data: error.response?.data });
         }
     };
 
@@ -269,40 +257,43 @@ function Home() {
         <DashboardShell username={user?.username} accountType={user?.account_type} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
         <main className="home-page">
             <header className="home-header">
-                <div><p className="dashboard-eyebrow">VELITELSTVÍ</p><h1>{selectedTitle}</h1>
-                    <p>{subtitles[selectedTab]}</p></div>
+                <div><p className="dashboard-eyebrow">{t("navigation.eyebrow")}</p><h1>{t(`views.${selectedTab}.title`)}</h1>
+                    <p>{t(`views.${selectedTab}.subtitle`)}</p></div>
             </header>
             <div className="home-feedback">
-                {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>Zkusit znovu</button></p>}
-                {error && <p role="alert">{error}</p>}
-                {message && <p role="status">{message}</p>}
+                {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>{t("common:retry")}</button></p>}
+                {error && <p role="alert">{formatError(error, t)}</p>}
+                {message && <p role="status">{t(message)}</p>}
                 {!message && location.state?.notice && <p role="status">{location.state.notice}</p>}
             </div>
             <TokenRefillNotice wallet={wallet} />
             <div className="dashboard-main-grid">
                 <aside className="dashboard-quick-actions" aria-labelledby="quick-actions-title" ref={quickActions}>
-                    <h2 id="quick-actions-title">Rychlé akce</h2>
+                    <h2 id="quick-actions-title">{t("quickActions")}</h2>
             <div className="home-actions">
                 <details className="home-action-panel" ref={createPanel}>
-                    <summary>+ Vytvořit hru</summary>
+                    <summary>{t("create.open")}</summary>
             <form className="dashboard-create-form" onSubmit={handleCreateGame}>
                 <div>
-                    <label htmlFor="map-key">Mapa</label>
+                    <label htmlFor="map-key">{t("create.map")}</label>
                     <select id="map-key" value={settings.map_key} onChange={event => {
                         const map = maps.find(item => item.key === event.target.value);
                         setSettings({...settings, map_key: map.key, max_players: map.max_players});
                     }}>
                         {maps.map(map => <option key={map.key} value={map.key}
                             disabled={map.key !== "standard" && (user?.account_type !== "premium" || !map.can_create)}>
-                            {map.name} ({map.max_players} hráčů){map.key !== "standard" && user?.account_type !== "premium" ? " · Premium" : ""}
+                            {t(map.key !== "standard" && user?.account_type !== "premium" ? "create.premiumMapOption" : "create.mapOption", {
+                                name: map === fallbackMap ? t("create.defaultMap") : map.name ?? "",
+                                players: map.max_players ?? "",
+                            })}
                         </option>)}
                     </select>
-                    <small className="token-form-help">Variantní hry zakládají pouze premium účty. Basic se může připojit za dvojnásobný vklad.</small>
-                    {mapError && <p role="status">{mapError}</p>}
+                    <small className="token-form-help">{t("create.premiumMapHelp")}</small>
+                    {mapLoadFailed && <p role="status">{t("create.mapLoadFailed")}</p>}
                     <MapRules map={selectedMap.solo_centers ? selectedMap : null} />
                 </div>
                 <div>
-                    <label htmlFor="game-name">Název hry</label>
+                    <label htmlFor="game-name">{t("create.name")}</label>
                     <br />
 
                     <input
@@ -317,88 +308,86 @@ function Home() {
                 </div>
 
                 <div>
-                    <label htmlFor="max-players">Počet hráčů</label>{" "}
+                    <label htmlFor="max-players">{t("create.playerCount")}</label>{" "}
                     <select id="max-players" value={settings.max_players}
                         onChange={(event) => setSettings({ ...settings, max_players: Number(event.target.value) })}>
                         {Array.from({length: selectedMap.max_players - 1}, (_, index) => index + 2).map((count) => <option key={count} value={count}>{count}</option>)}
                     </select>
                 </div>
                 <div>
-                    <label htmlFor="visibility">Viditelnost</label>{" "}
+                    <label htmlFor="visibility">{t("create.visibility")}</label>{" "}
                     <select id="visibility" value={String(settings.is_public)}
                         onChange={(event) => setSettings({ ...settings, is_public: event.target.value === "true" })}>
-                        <option value="true">Veřejná</option>
-                        <option value="false">Soukromá</option>
+                        <option value="true">{t("common:game.visibility.public")}</option>
+                        <option value="false">{t("common:game.visibility.private")}</option>
                     </select>
                 </div>
                 <div>
-                    <label htmlFor="token-stake">Sázka každého hráče</label>
+                    <label htmlFor="token-stake">{t("create.playerStake")}</label>
                     <select id="token-stake" value={settings.token_stake}
                         onChange={(event) => setSettings({ ...settings, token_stake: Number(event.target.value) })}>
                         {TOKEN_STAKES.map((amount) => <option key={amount} value={amount}
-                            disabled={availableTokens != null && amount > availableTokens}>{amount} tokenů</option>)}
+                            disabled={availableTokens != null && amount > availableTokens}>{t("common:tokens.amount", { amount })}</option>)}
                     </select>
                 </div>
                 <div>
-                    <label htmlFor="scoring">Rozdělení banku</label>
+                    <label htmlFor="scoring">{t("create.bankDistribution")}</label>
                     <select id="scoring" value={settings.scoring}
                         onChange={(event) => setSettings({ ...settings, scoring: event.target.value })}>
-                        <option value="dss">DSS – stejný díl spoluvítězům</option>
-                        <option value="sos">SoS – podle druhé mocniny center</option>
-                        <option value="unranked">Unranked – vrácení sázky všem</option>
+                        {SCORING_SYSTEMS.map((scoring) => <option key={scoring} value={scoring}>{t(`create.scoring.${scoring}`)}</option>)}
                     </select>
                 </div>
                 <fieldset className="game-mode-options">
-                    <legend>Herní režimy</legend>
+                    <legend>{t("create.modes")}</legend>
                     <label><input id="gunboat" type="checkbox" checked={settings.gunboat}
-                        onChange={(event) => setSettings({ ...settings, gunboat: event.target.checked })} /> Gunboat – bez chatu</label>
+                        onChange={(event) => setSettings({ ...settings, gunboat: event.target.checked })} /> {t("create.gunboat")}</label>
                     <label><input id="country-draft" type="checkbox" checked={settings.country_draft}
-                        onChange={(event) => setSettings({ ...settings, country_draft: event.target.checked })} /> Draftování národů</label>
-                    <small>U draftu hráči v lobby seřadí všech {selectedMap.max_players} národů této mapy podle svých preferencí.</small>
+                        onChange={(event) => setSettings({ ...settings, country_draft: event.target.checked })} /> {t("create.draft")}</label>
+                    <small>{t("create.draftHelp", { players: selectedMap.max_players ?? "" })}</small>
                 </fieldset>
-                <p className="token-form-help">Sázka se zmrazí při založení i připojení. U DSS a SoS získá sólový vítěz celý bank.</p>
+                <p className="token-form-help">{t("create.stakeHelp")}</p>
                 {durationFields.map(([field, label, values]) => <div key={field}>
-                    <label htmlFor={field}>{label}</label>{" "}
+                    <label htmlFor={field}>{t(label)}</label>{" "}
                     <select id={field} value={settings[field]}
                         onChange={(event) => setSettings({ ...settings, [field]: Number(event.target.value) })}>
-                        {values.map((minutes) => <option key={minutes} value={minutes}>{minutes / 60} h</option>)}
+                        {values.map((minutes) => <option key={minutes} value={minutes}>{t("common:duration.shortHours", { hours: minutes / 60 })}</option>)}
                     </select>
                 </div>)}
 
-                {availableTokens != null && settings.token_stake > availableTokens && <p role="status">Na tuto sázku nemáš dost tokenů.</p>}
+                {availableTokens != null && settings.token_stake > availableTokens && <p role="status">{t("create.insufficientStake")}</p>}
                 <button type="submit" disabled={creating || availableTokens == null || settings.token_stake > availableTokens}>
-                    {creating ? "Vytvářím..." : "Vytvořit hru"}
+                    {t(creating ? "create.submitting" : "create.submit")}
                 </button>
             </form>
 
                 </details>
                 <details className="home-action-panel" ref={invitePanel}>
-                    <summary>Připojit se pomocí pozvánky</summary>
+                    <summary>{t("join.byInvite")}</summary>
             <form onSubmit={handleJoinByCode}>
-                <p className="token-form-help">Ve variantní hře platí basic účet dvojnásobný vklad. Premium účet platí základní vklad.</p>
-                <label htmlFor="invite-code">Kód pozvánky</label>{" "}
+                <p className="token-form-help">{t("join.inviteHelp")}</p>
+                <label htmlFor="invite-code">{t("join.inviteCode")}</label>{" "}
                 <input id="invite-code" value={inviteCode} required
                     onChange={(event) => setInviteCode(event.target.value)} />{" "}
-                <button type="submit">Připojit se</button>
+                <button type="submit">{t("join.submit")}</button>
             </form>
 
                 </details>
                 <details className="home-action-panel">
-                    <summary>E-mailová upozornění</summary>
+                    <summary>{t("notifications.title")}</summary>
                     <NotificationSettings key={user?.username} />
                     <AccountLogin key={`account-${user?.username}`} />
                 </details>
             </div>
                 </aside>
-                <section className="dashboard-owned" aria-label="Přehled her">
-            {!loaded ? <p role="status">Načítám hry…</p> : <>
+                <section className="dashboard-owned" aria-label={t("gamesOverview")}>
+            {!loaded ? <p role="status">{t("loadingGames")}</p> : <>
                 {tabs.map((tab) => <section key={tab.id} className="dashboard-view-panel" role="region"
                     id={`home-panel-${tab.id}`} aria-labelledby={`home-nav-${tab.id}`} hidden={selectedTab !== tab.id} tabIndex={0}>
                     {tab.id === "ranking" ? selectedTab === "ranking" && <Leaderboard username={user?.username} />
                         : tab.games.length ? <div className="game-card-grid">
                         {tab.games.map((game) => <HomeGameCard key={game.id} game={game} variant={tab.id === "public" ? "join" : tab.id}
                             currentUsername={user?.username} availableTokens={availableTokens} onJoin={handleJoinGame} />)}
-                    </div> : <p className="home-empty-state">{tab.empty}</p>}
+                    </div> : <p className="home-empty-state">{t(`views.${tab.id}.empty`)}</p>}
                 </section>)}
             </>}
                 </section>
