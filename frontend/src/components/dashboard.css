@@ -26,7 +26,13 @@
 .dashboard-navbar { background: var(--app-bg-elevated); border-bottom: 1px solid var(--app-gold); font-size: 16px; }
 .dashboard-navbar__inner { width: 100%; padding: 14px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; min-height: 84px; }
 .dashboard-brand, .dashboard-user { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.dashboard-brand { grid-column: 1; justify-self: start; font: bold 1.55rem "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: var(--app-surface); text-decoration: none; white-space: nowrap; }
+.dashboard-brand-area { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(12px, 2vw, 28px); }
+.dashboard-brand-area .language-switcher {
+    --language-trigger-bg: var(--app-bg-elevated);
+    --language-trigger-color: var(--app-surface);
+    --language-trigger-hover: #334151;
+}
+.dashboard-brand { font: bold 1.55rem "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: var(--app-surface); text-decoration: none; white-space: nowrap; }
 .dashboard-brand img { width: 40px; height: 40px; object-fit: contain; }
 .dashboard-navigation { grid-column: 2; justify-self: center; display: flex; gap: 4px; align-items: center; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
 .dashboard-navigation a { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 44px; padding: 10px 12px; color: #eee7da; font-size: .9rem; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }

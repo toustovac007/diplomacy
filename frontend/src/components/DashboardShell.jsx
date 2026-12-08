@@ -18,9 +18,12 @@ export default function DashboardShell({ username, accountType, onLogout, headqu
     return <div className="dashboard-shell">
         <header className="dashboard-navbar">
             <div className="dashboard-navbar__inner">
-                <Link className="dashboard-brand" to="/?view=active" aria-label={t("navigation.brandLink")}>
-                    <img src="/diplomacie-mark.svg" width="40" height="40" alt="" /> <span>{t("common:appName")}</span>
-                </Link>
+                <div className="dashboard-brand-area">
+                    <Link className="dashboard-brand" to="/?view=active" aria-label={t("navigation.brandLink")}>
+                        <img src="/diplomacie-mark.svg" width="40" height="40" alt="" /> <span>{t("common:appName")}</span>
+                    </Link>
+                    <LanguageSwitcher />
+                </div>
                 {headquarters && <nav className="dashboard-navigation" aria-label={t("navigation.label")}>
                     {views.map(([id, to], index) => <Link key={id} id={`home-nav-${id}`} to={to}
                         className={activeView === id ? "active" : undefined}
@@ -41,7 +44,6 @@ export default function DashboardShell({ username, accountType, onLogout, headqu
                         {t(premium ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>}
                     {headquarters && <WalletBalance wallet={wallet} error={walletError} />}
                     <span className="dashboard-username" title={username}>{username}</span>
-                    <LanguageSwitcher />
                     <button type="button" onClick={onLogout}>{t("navigation.logout")}</button>
                 </div>
             </div>

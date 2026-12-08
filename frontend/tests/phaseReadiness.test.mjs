@@ -185,13 +185,16 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         });
         assert.equal(slider.getAttribute('aria-valuetext'), '175 %');
         const callsBeforeLanguageChange = calls.length;
-        await click(document.querySelector('.focus-toolbar .language-switcher button[lang="en"]'));
+        const focusLanguage = document.querySelector('.focus-toolbar .language-switcher__trigger');
+        await click(focusLanguage);
+        await click(document.querySelector('.focus-toolbar .language-switcher__option[lang="en"]'));
         assert.equal(document.documentElement.lang, 'en');
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
         assert.equal(document.querySelector('.game-chat'), chat);
         assert.equal(slider.value, '175');
         assert.match(document.querySelector('.focus-status-panel').textContent, /Klikni na cílovou provincii/);
-        await click(document.querySelector('.focus-toolbar .language-switcher button[lang="cs"]'));
+        await click(focusLanguage);
+        await click(document.querySelector('.focus-toolbar .language-switcher__option[lang="cs"]'));
         assert.equal(document.documentElement.lang, 'cs');
         assert.equal(calls.length, callsBeforeLanguageChange);
         await click(button('Celá mapa'));

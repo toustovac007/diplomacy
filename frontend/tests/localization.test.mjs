@@ -117,7 +117,15 @@ test('language changes live, survives reload and logout, and stays gated in publ
         await act(async () => node.click());
     }
     const button = (text) => [...document.querySelectorAll('button')].find((item) => item.textContent.trim() === text);
-    const language = (code) => document.querySelector(`.language-switcher button[lang="${code}"]`);
+    const languageTrigger = () => document.querySelector('.language-switcher__trigger');
+    const languageOptions = () => document.getElementById(languageTrigger().getAttribute('aria-controls'));
+    const language = (code) => document.querySelector(`.language-switcher__option[lang="${code}"]`);
+    async function switchLanguage(code) {
+        await click(languageTrigger());
+        assert.equal(languageOptions().hidden, false);
+        await click(language(code));
+        assert.equal(languageOptions().hidden, true);
+    }
     async function input(id, value) {
         const field = document.getElementById(id);
         await act(async () => {
@@ -136,10 +144,23 @@ test('language changes live, survives reload and logout, and stays gated in publ
         await mount(application);
         const username = await input('login-username', player.username);
         const password = await input('login-password', 'test-password');
+        assert.equal(languageTrigger().textContent.trim(), 'Čeština');
+        assert.equal(languageOptions().hidden, true);
+        await click(languageTrigger().querySelector('span'));
+        assert.equal(languageTrigger().getAttribute('aria-expanded'), 'true');
+        assert.deepEqual([...languageOptions().querySelectorAll('button')].map((item) => item.textContent.trim()), ['Čeština', 'English']);
+        assert.notEqual(language('cs').querySelector('img').src, language('en').querySelector('img').src);
+        await act(async () => language('en').dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+        assert.equal(languageOptions().hidden, true);
+        assert.equal(document.activeElement, languageTrigger());
+        await click(languageTrigger());
+        await act(async () => document.body.dispatchEvent(new window.MouseEvent('pointerdown', { bubbles: true })));
+        assert.equal(languageOptions().hidden, true);
         const beforeSwitch = requests.length;
-        await click(language('en'));
+        await switchLanguage('en');
         assert.equal(document.documentElement.lang, 'en');
         assert.equal(document.title, enTitle);
+        assert.equal(languageTrigger().textContent.trim(), 'English');
         assert.equal(storage.getItem(storageKey), 'en');
         assert.equal(language('en').getAttribute('aria-pressed'), 'true');
         assert.equal(document.getElementById(username.id), username);
@@ -152,14 +173,14 @@ test('language changes live, survives reload and logout, and stays gated in publ
         const verificationEmail = await input('verification-email', 'test@example.test');
         await click(button('Send verification email'));
         assert.match(document.querySelector('[role="status"]').textContent, /If this address belongs to an account/);
-        await click(language('cs'));
+        await switchLanguage('cs');
         assert.match(document.querySelector('[role="status"]').textContent, /Pokud adresa patří účtu/);
         assert.equal(verificationEmail.value, 'test@example.test');
-        await click(language('en'));
+        await switchLanguage('en');
         await click(button('Sign up'));
         assert.ok(button('Create account'));
         const email = await input('register-email', 'test@example.test');
-        await click(language('cs'));
+        await switchLanguage('cs');
         assert.ok(button('Vytvořit účet'));
         assert.equal(email.value, 'test@example.test');
         await click(button('Přihlásit se'));
@@ -167,12 +188,13 @@ test('language changes live, survives reload and logout, and stays gated in publ
         await input('login-password', 'test-password');
         await click(button('Přihlásit'));
         assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');
+        assert.equal(languageTrigger().closest('.dashboard-brand-area').querySelector('a').textContent.trim(), 'Diplomacie');
 
         const draft = await input('game-name', 'Rozpracovaná nová hra');
         draft.closest('details').open = true;
         const authenticatedCalls = requests.length;
         const currentUrl = window.location.href;
-        await click(language('en'));
+        await switchLanguage('en');
         assert.equal(document.querySelector('h1').textContent, 'Active games');
         assert.match(document.querySelector('.home-game-card').textContent, /Neměnit jméno hry.*France.*Fall 1901 — Moves.*1 hour.*2 hours.*Unread messages: 7/);
         assert.equal(draft.value, 'Rozpracovaná nová hra');
@@ -194,8 +216,8 @@ test('language changes live, survives reload and logout, and stays gated in publ
         assert.equal(document.title, enTitle);
         await mount(reloaded, '/verify-email#token=test-proof');
         assert.equal(window.location.hash, '');
-        await click(language('cs'));
-        await click(language('en'));
+        await switchLanguage('cs');
+        await switchLanguage('en');
         await click(button('Verify email address'));
         assert.equal(window.location.pathname, '/verify-email');
         assert.match(document.querySelector('[role="status"]').textContent, /Your email is verified/);
@@ -210,7 +232,7 @@ test('language changes live, survives reload and logout, and stays gated in publ
         const withoutStorage = await importApp(blocked);
         await mount(withoutStorage);
         assert.ok(button('Přihlásit'));
-        await click(language('en'));
+        await switchLanguage('en');
         assert.ok(button('Sign in'));
         Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: storage });
 

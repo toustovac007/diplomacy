@@ -1,32 +1,83 @@
 .language-switcher {
-    display: inline-flex;
-    align-items: center;
+    position: relative;
+    display: inline-block;
     flex-shrink: 0;
-    gap: 2px;
-    padding: 2px;
+}
+
+.language-switcher > button.language-switcher__trigger,
+.language-switcher__options > button.language-switcher__option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 10px;
     border: 1px solid var(--app-gold);
-    border-radius: 7px;
+    border-radius: 6px;
+    font: 600 .82rem/1.2 var(--sans);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.language-switcher > button.language-switcher__trigger {
+    background: var(--language-trigger-bg, var(--app-surface));
+    color: var(--language-trigger-color, var(--app-ink));
+}
+
+.language-switcher > button.language-switcher__trigger:hover,
+.language-switcher > button.language-switcher__trigger[aria-expanded="true"] {
+    background: var(--language-trigger-hover, var(--app-surface-muted));
+    box-shadow: none;
+}
+
+.language-switcher__flag {
+    flex-shrink: 0;
+    width: 21px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px #0002;
+}
+
+.language-switcher__arrow { flex-shrink: 0; margin-inline-start: 2px; }
+.language-switcher__trigger[aria-expanded="true"] > .language-switcher__arrow { rotate: 180deg; }
+
+.language-switcher__options {
+    position: absolute;
+    z-index: 20;
+    inset-block-start: calc(100% + 6px);
+    inset-inline-start: 0;
+    min-width: max(100%, 8.5rem);
+    box-sizing: border-box;
+    padding: 4px;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
     background: var(--app-surface);
+    box-shadow: var(--app-shadow);
+}
+
+.language-switcher__options[hidden] { display: none; }
+
+.language-switcher__options > button.language-switcher__option {
+    width: 100%;
+    border-color: transparent;
+    background: transparent;
     color: var(--app-ink);
 }
 
-.language-switcher > button[lang] {
-    min-width: 38px;
-    min-height: 36px;
-    padding: 4px 8px;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
-    font: 700 .75rem/1 var(--sans);
-    letter-spacing: .04em;
+.language-switcher__options > button.language-switcher__option:hover,
+.language-switcher__options > button.language-switcher__option[aria-pressed="true"] {
+    background: var(--app-surface-muted);
+    box-shadow: none;
 }
 
-.language-switcher > button[lang]:hover { background: var(--app-surface-muted); }
-.language-switcher > button[aria-pressed="true"][lang] { background: var(--app-burgundy); color: #fffaf3; }
-.language-switcher > button[lang]:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.language-switcher > button.language-switcher__trigger:focus-visible,
+.language-switcher__options > button.language-switcher__option:focus-visible {
+    outline: 2px solid var(--app-gold);
+    outline-offset: -2px;
+}
 
 @media (pointer: coarse) {
-    .language-switcher > button[lang] { min-width: 44px; min-height: 44px; }
+    .language-switcher > button.language-switcher__trigger,
+    .language-switcher__options > button.language-switcher__option { min-height: 44px; }
 }
