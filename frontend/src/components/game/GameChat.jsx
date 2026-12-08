@@ -1,9 +1,12 @@
+import { formatFeedback, useTranslation } from "../../i18n";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { createConversation, getConversations, getMessages, markConversationRead, sendMessage } from "../../services/chat";
 import { COUNTRY_COLORS } from "./countryColors";
 import { chatError, conversationName, mergeMessages, nextCursor } from "./chatUtils";
 
 function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visible }) {
+    const { t, i18n } = useTranslation("game");
+    const locale = i18n.resolvedLanguage;
     const [messages, setMessages] = useState([]);
     const [cursor, setCursor] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -121,50 +124,51 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
         }
     };
 
-    return <section className="chat-thread" aria-label="Zprávy konverzace">
-        <h3>{conversationName(conversation, currentPlayer.id)}</h3>
-        <p className="chat-participants">{conversation.participants.map((p) => `${p.country_name || "Hráč"} — ${p.username}`).join(", ")}</p>
-        {error && <p role="alert">{error}</p>}
-        <div className="chat-history" ref={scrollBox} aria-label="Historie zpráv" tabIndex={0}>
+    return <section className="chat-thread" aria-label={t("chat.thread")}>
+        <h3>{conversationName(conversation, currentPlayer.id, t)}</h3>
+        <p className="chat-participants">{conversation.participants.map((p) => `${p.country_name || t("dashboard:ranking.player")} — ${p.username}`).join(", ")}</p>
+        {error && <p role="alert">{formatFeedback(error, t)}</p>}
+        <div className="chat-history" ref={scrollBox} aria-label={t("chat.history")} tabIndex={0}>
             {cursor && <button type="button" disabled={loadingOlder} onClick={() => loadRef.current?.(true)}>
-                {loadingOlder ? "Načítám…" : "Načíst starší zprávy"}
+                {loadingOlder ? t("chat.loadingOlder") : t("chat.loadOlder")}
             </button>}
-            {loading ? <p>Načítám zprávy…</p> : !messages.length && <p>Zatím žádné zprávy.</p>}
+            {loading ? <p>{t("chat.loadingMessages")}</p> : !messages.length && <p>{t("chat.noMessages")}</p>}
             {messages.map((message, index) => <Fragment key={message.id}>
                 {(index === 0 || messages[index - 1].phase?.id !== message.phase?.id) && <p className="chat-phase">
-                    {message.phase ? `${message.phase.season_name} ${message.phase.year} · ${message.phase.phase_type_name}` : "Bez fáze"}
+                    {message.phase ? t("chat.phase", { season: message.phase.season_name, year: message.phase.year, type: message.phase.phase_type_name }) : t("chat.withoutPhase")}
                 </p>}
                 <article className={`chat-message ${message.sender === currentPlayer.id ? "chat-own" : ""}`}
                     style={{ "--chat-country": COUNTRY_COLORS[message.sender_country] || "var(--border)" }}>
-                    <strong>{message.sender_country_name || "Hráč"} — {message.sender_username}</strong>
+                    <strong>{message.sender_country_name || t("dashboard:ranking.player")} — {message.sender_username}</strong>
                     <p className="chat-text">{message.text}</p>
-                    <time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString("cs-CZ")}</time>
+                    <time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString(locale)}</time>
                 </article>
             </Fragment>)}
         </div>
         {active ? <form onSubmit={submit} className="chat-compose">
-            <label htmlFor={`chat-text-${conversationId}`}>Zpráva</label>
+            <label htmlFor={`chat-text-${conversationId}`}>{t("chat.message")}</label>
             <textarea id={`chat-text-${conversationId}`} ref={composer} value={text} disabled={loading} rows={3}
                 onChange={(event) => setText(event.target.value)}
                 onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
                 }} />
-            <span>{text.length} / 4000 · Shift+Enter pro nový řádek</span>
-            <button type="submit" disabled={loading || sending || !text.trim() || text.length > 4000}>{sending ? "Odesílám…" : "Odeslat"}</button>
+            <span>{t("chat.composeHelp", { length: text.length ?? "" })}</span>
+            <button type="submit" disabled={loading || sending || !text.trim() || text.length > 4000}>{sending ? t("chat.sending") : t("chat.send")}</button>
             {failedMessages.map((message, index) => <div key={index} className="chat-send-error">
-                <p role="alert">{message.error}</p>
+                <p role="alert">{formatFeedback(message.error, t)}</p>
                 <p className="chat-text">{message.text}</p>
                 <button type="button" disabled={Boolean(text)} onClick={() => {
                     setText(message.text);
                     setFailedMessages((previous) => previous.filter((item) => item !== message));
                     composer.current?.focus();
-                }}>Vrátit zprávu do pole</button>
+                }}>{t("chat.restoreMessage")}</button>
             </div>)}
-        </form> : <p>Hra je ukončena. Zprávy jsou pouze ke čtení.</p>}
+        </form> : <p>{t("chat.readOnly")}</p>}
     </section>;
 }
 
 export default function GameChat({ game, currentPlayer, visible = true, onUnreadCountChange }) {
+    const { t } = useTranslation("game");
     const [conversations, setConversations] = useState([]);
     const [selected, setSelected] = useState(null);
     const [creating, setCreating] = useState(false);
@@ -227,38 +231,38 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
     };
     const selectedConversation = conversations.find((item) => item.id === selected);
 
-    return <section className="game-chat" aria-label="Diplomacie a zprávy">
-        <h2>Diplomacie / Zprávy</h2>
-        {error && <p role="alert">{error}</p>}
+    return <section className="game-chat" aria-label={t("chat.label")}>
+        <h2>{t("chat.title")}</h2>
+        {error && <p role="alert">{formatFeedback(error, t)}</p>}
         <div className="chat-layout">
-            <aside className="chat-sidebar" aria-label="Konverzace">
-                {active && <button type="button" onClick={() => setCreating(!creating)}>Nový chat</button>}
+            <aside className="chat-sidebar" aria-label={t("chat.conversations")}>
+                {active && <button type="button" onClick={() => setCreating(!creating)}>{t("chat.new")}</button>}
                 {active && creating && <form onSubmit={create} className="chat-create">
-                    <fieldset disabled={busy}><legend>Vyber spoluhráče</legend>
+                    <fieldset disabled={busy}><legend>{t("chat.choosePlayers")}</legend>
                         {game.players.filter((player) => player.id !== currentPlayer.id && !player.surrendered_at).map((player) => <label key={player.id}>
                             <input type="checkbox" checked={participants.includes(player.id)} onChange={(event) =>
                                 setParticipants(event.target.checked ? [...participants, player.id] : participants.filter((id) => id !== player.id))} />
                             {player.country_name} — {player.username}
                         </label>)}
-                        {participants.length > 1 && <label>Název skupiny (volitelný)
+                        {participants.length > 1 && <label>{t("chat.groupName")}
                             <input value={title} maxLength={100} onChange={(event) => setTitle(event.target.value)} />
                         </label>}
-                        <button type="submit" disabled={!participants.length || busy}>{busy ? "Otevírám…" : "Otevřít chat"}</button>
+                        <button type="submit" disabled={!participants.length || busy}>{busy ? t("chat.opening") : t("chat.open")}</button>
                     </fieldset>
                 </form>}
-                {loading && <p>Načítám konverzace…</p>}
-                {!loading && !conversations.length && <p>Zatím žádné konverzace.</p>}
+                {loading && <p>{t("chat.loadingConversations")}</p>}
+                {!loading && !conversations.length && <p>{t("chat.noConversations")}</p>}
                 <ul>{conversations.map((conversation) => <li key={conversation.id}>
                     <button type="button" aria-pressed={selected === conversation.id} onClick={() => setSelected(conversation.id)}>
-                        <strong>{conversationName(conversation, currentPlayer.id)}</strong>
-                        {conversation.unread_count > 0 && <span className="chat-unread">{conversation.unread_count} nepřečtených</span>}
+                        <strong>{conversationName(conversation, currentPlayer.id, t)}</strong>
+                        {conversation.unread_count > 0 && <span className="chat-unread">{t("chat.unread", { unreadCount: conversation.unread_count ?? "" })}</span>}
                         {conversation.last_message && <span className="chat-preview">{conversation.last_message.text}</span>}
                     </button>
                 </li>)}</ul>
             </aside>
             {selectedConversation ? <ChatThread key={selectedConversation.id} gameId={gameId} conversation={selectedConversation}
-                currentPlayer={currentPlayer} active={active} onRead={onRead} visible={visible} /> : <p>Vyber konverzaci.
-                {!active && " Hra je ukončena. Zprávy jsou pouze ke čtení."}</p>}
+                currentPlayer={currentPlayer} active={active} onRead={onRead} visible={visible} /> : <p>{t("chat.chooseConversation")}
+                {!active && <>{" "}{t("chat.readOnly")}</>}</p>}
         </div>
     </section>;
 }

@@ -1,3 +1,4 @@
+import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useState } from "react";
 
 import { submitOrder } from "../../services/orders";
@@ -12,6 +13,7 @@ function OrderPanel({
     ordersLocked = false,
 }) {
 
+    const { t } = useTranslation("orders");
     const [supportedUnitId, setSupportedUnitId] = useState("");
     const [supportMode, setSupportMode] = useState("hold");
     const [supportTarget, setSupportTarget] = useState("");
@@ -94,7 +96,7 @@ useEffect(() => {
         if (orderType === "transform") {
             data.transform_to = unit.unit_type === "army" ? "fleet" : "army";
             if (data.transform_to === "fleet" && transformCoasts.length) {
-                if (!transformCoast) {setError("Vyber pobřeží pro novou flotilu."); return;}
+                if (!transformCoast) {setError({ key: "form.chooseFleetCoast" }); return;}
                 data.target_coast_code = transformCoast;
             }
         }
@@ -106,7 +108,7 @@ useEffect(() => {
 
             if (!cleanedTarget) {
                 setError(
-                    "Zadej kód cílové provincie."
+                    { key: "form.targetCodeRequired" }
                 );
                 return;
             }
@@ -117,7 +119,7 @@ useEffect(() => {
 
         if (orderType === "convoy") {
             if (!convoyedUnitId || !convoyTarget.trim()) {
-                setError("Vyber konvojovanou armádu a zadej cílovou provincii.");
+                setError({ key: "form.convoyFieldsRequired" });
                 return;
             }
             data.convoyed_unit_id = Number(convoyedUnitId);
@@ -127,7 +129,7 @@ useEffect(() => {
         if (orderType === "support") {
             if (!supportedUnitId) {
                 setError(
-                    "Vyber jednotku, kterou chceš podporovat."
+                    { key: "form.supportUnitRequired" }
                 );
                 return;
             }
@@ -143,7 +145,7 @@ useEffect(() => {
 
                 if (!cleanedSupportTarget) {
                     setError(
-                        "Zadej cílovou provincii podporovaného pohybu."
+                        { key: "form.supportTargetRequired" }
                     );
                     return;
                 }
@@ -174,7 +176,7 @@ useEffect(() => {
             }
 
             setMessage(
-                "Rozkaz byl uložen."
+                { key: "feedback.saved" }
             );
 
 
@@ -192,7 +194,7 @@ useEffect(() => {
                 );
             } else {
                 setError(
-                    "Rozkaz se nepodařilo uložit."
+                    { key: "feedback.saveFailed" }
                 );
             }
 
@@ -215,17 +217,17 @@ useEffect(() => {
                 }
             </h4>
 
-            {ordersLocked && <p>Rozkazy jsou uzamčené, protože jsi označil fázi jako hotovou.</p>}
+            {ordersLocked && <p>{t("form.locked")}</p>}
             <form onSubmit={handleSubmit}>
                 <fieldset disabled={ordersLocked} style={{ border: 0, padding: 0, margin: 0 }}>
                 <div>
                     {mapInfo?.transform_units && unit.is_supply_center && unit.province_type === "coastal" && <label>
                         <input type="radio" name={`order-${unit.id}`} value="transform" checked={orderType === "transform"}
-                            onChange={() => setOrderType("transform")} /> Přeměna {unit.unit_type === "army" ? "A → F" : "F → A"}
+                            onChange={() => setOrderType("transform")} />{t("form.transformPrefix")}{unit.unit_type === "army" ? "A → F" : "F → A"}
                     </label>}
-                    {orderType === "transform" && unit.unit_type === "army" && transformCoasts.length > 0 && <label>Pobřeží nové flotily
+                    {orderType === "transform" && unit.unit_type === "army" && transformCoasts.length > 0 && <label>{t("form.fleetCoast")}
                         <select value={transformCoast} onChange={event => setTransformCoast(event.target.value)}>
-                            <option value="">Vyber pobřeží</option>{transformCoasts.map(coast => <option key={coast} value={coast}>{coast.toUpperCase()}</option>)}
+                            <option value="">{t("form.chooseCoast")}</option>{transformCoasts.map(coast => <option key={coast} value={coast}>{coast.toUpperCase()}</option>)}
                         </select></label>}
                     <label>
                         <input
@@ -288,12 +290,11 @@ useEffect(() => {
                             <label>
                                 <input type="checkbox" checked={viaConvoy}
                                     onChange={(event) => setViaConvoy(event.target.checked)} />
-                                Via convoy (přes konvoj)
+                                {t("form.viaConvoy")}
                             </label>
                         )}
                         <label>
-                            Cílová provincie:{" "}
-
+                            {t("form.target")}
                             <input
                                 type="text"
                                 value={target}
@@ -313,9 +314,9 @@ useEffect(() => {
                 {orderType === "convoy" && (
                     <div>
                         <label>
-                            Konvojovaná armáda:{" "}
+                            {t("form.convoyedArmy")}
                             <select value={convoyedUnitId} onChange={(event) => setConvoyedUnitId(event.target.value)}>
-                                <option value="">-- vyber armádu --</option>
+                                <option value="">{t("form.chooseArmy")}</option>
                                 {allUnits.filter((other) => other.unit_type === "army").map((other) => (
                                     <option key={other.id} value={other.id}>
                                         A {other.province_name} — {other.country_name}
@@ -324,7 +325,7 @@ useEffect(() => {
                             </select>
                         </label>
                         <label>
-                            Cílová pobřežní provincie:{" "}
+                            {t("form.coastalTarget")}
                             <input type="text" value={convoyTarget} maxLength={3} placeholder="BEL"
                                 onChange={(event) => setConvoyTarget(event.target.value)} />
                         </label>
@@ -335,8 +336,7 @@ useEffect(() => {
                     <div>
                         <div>
                             <label>
-                                Podporovaná jednotka:{" "}
-
+                                {t("form.supportedUnit")}
                                 <select
                                     value={supportedUnitId}
                                     onChange={(event) =>
@@ -346,7 +346,7 @@ useEffect(() => {
                                     }
                                 >
                                     <option value="">
-                                        -- vyber jednotku --
+                                        {t("form.chooseUnit")}
                                     </option>
 
                                     {allUnits
@@ -381,7 +381,7 @@ useEffect(() => {
                                     }
                                 />
 
-                                Podpořit HOLD
+                                {t("form.supportHold")}
                             </label>
 
                             {" "}
@@ -395,15 +395,14 @@ useEffect(() => {
                                     }
                                 />
 
-                                Podpořit MOVE
+                                {t("form.supportMove")}
                             </label>
                         </div>
 
                         {supportMode === "move" && (
                             <div>
                                 <label>
-                                    Cílová provincie:{" "}
-
+                                    {t("form.target")}
                                     <input
                                         type="text"
                                         maxLength={3}
@@ -430,23 +429,23 @@ useEffect(() => {
                     disabled={saving}
                 >
                     {saving
-                        ? "Ukládám..."
-                        : "Uložit rozkaz"}
+                        ? t("form.saving")
+                        : t("form.save")}
                 </button>
             </fieldset>
             </form>
 
             {error && (
-                <p>{error}</p>
+                <p>{formatFeedback(error, t)}</p>
             )}
 
             {message && (
-                <p>{message}</p>
+                <p>{formatFeedback(message, t)}</p>
             )}
 
             {existingOrder && (
                 <p>
-                    Aktuálně uložený rozkaz:{" "}
+                    {t("form.savedOrder")}
                     <strong>
                         {existingOrder.order_type.toUpperCase()}
                     </strong>

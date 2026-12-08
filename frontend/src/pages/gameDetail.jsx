@@ -1,7 +1,9 @@
+import { formatFeedback, Trans, useTranslation } from "../i18n";
 import WaitingLobby from "../components/game/WaitingLobby";
 import PhaseReadinessPanel from "../components/game/PhaseReadinessPanel";
 import GameHistory from "../components/game/GameHistory";
 import historicalOrderLabel from "../components/game/historicalOrderLabel";
+import formatPhaseLabel from "../components/game/formatPhaseLabel";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 
@@ -41,6 +43,8 @@ const MULTI_COASTS = {
 
 
 function GameDetail() {
+    const { t, i18n } = useTranslation("game");
+    const locale = i18n.resolvedLanguage;
 
     const [draftOrderType, setDraftOrderType] = useState(null);
     const [supportedUnit, setSupportedUnit] = useState(null);
@@ -94,11 +98,11 @@ function GameDetail() {
                 setLobbyRefreshError(null);
             } catch (error) {
                 if (!controller.signal.aborted && error.response?.status === 404) {
-                    navigate("/", { replace: true, state: { notice: "Čekající hra už neexistuje. Sázky byly vráceny." } });
+                    navigate("/", { replace: true, state: { noticeKey: "game:lobby.expired" } });
                     return;
                 }
                 if (!controller.signal.aborted) {
-                    setLobbyRefreshError({ gameId, message: "Lobby se nepodařilo aktualizovat. Připojení zkusíme znovu." });
+                    setLobbyRefreshError({ gameId, message: { key: "lobby.refreshFailed" } });
                 }
             } finally {
                 pending = false;
@@ -197,7 +201,7 @@ function GameDetail() {
                 ? { ...current, loading: false, data } : current);
         } catch (error) {
             setPreviousHistory((current) => current?.key === historyKey
-                ? { ...current, loading: false, error: error.response?.data?.detail || "Historické rozkazy se nepodařilo načíst." } : current);
+                ? { ...current, loading: false, error: error.response?.data?.detail || { key: "previousOrders.failed" } } : current);
         }
     };
     const isRetreat = game?.current_phase?.phase_type === "retreat";
@@ -235,10 +239,10 @@ function GameDetail() {
 
             if (error.response?.status === 404) {
                 setError(
-                    "Hra neexistuje nebo do ní nemáš přístup."
+                    { key: "feedback.unavailable" }
                 );
             } else {
-                setError("Nepodařilo se načíst hru.");
+                setError({ key: "feedback.loadFailed" });
             }
         } finally {
             setLoading(false);
@@ -266,7 +270,7 @@ function GameDetail() {
 
         } catch (error) {
             if (isAdjustment) setAdjustmentStatus(null);
-            setMapOrderError("Nepodařilo se načíst rozkazy.");
+            setMapOrderError({ key: "orders:feedback.loadFailed" });
             console.error(
                 "Nepodařilo se načíst rozkazy:",
                 error.response?.status
@@ -343,9 +347,9 @@ function GameDetail() {
 
             if (retreatResolved) {
                 await loadGame();
-                setMapOrderMessage("Poslední ústupový rozkaz byl uložen a fáze byla vyhodnocena.");
+                setMapOrderMessage({ key: "orders:feedback.lastRetreatSaved" });
             } else {
-                setMapOrderMessage("Rozkaz byl uložen.");
+                setMapOrderMessage({ key: "orders:feedback.saved" });
             }
 
         } catch (error) {
@@ -362,7 +366,7 @@ function GameDetail() {
                 );
             } else {
                 setMapOrderError(
-                    "Rozkaz se nepodařilo uložit."
+                    { key: "orders:feedback.saveFailed" }
                 );
             }
         } finally {
@@ -384,9 +388,9 @@ function GameDetail() {
             setConvoyedUnit(null);
             setCoastSelection(null);
             await loadOrders();
-            setMapOrderMessage("Rozkaz byl zrušen. Můžeš zadat nový.");
+            setMapOrderMessage({ key: "orders:feedback.cancelled" });
         } catch (error) {
-            setMapOrderError(error.response?.data?.detail || "Rozkaz se nepodařilo zrušit.");
+            setMapOrderError(error.response?.data?.detail || { key: "orders:feedback.cancelFailed" });
         } finally {
             setAdjustmentSaving(false);
         }
@@ -435,7 +439,7 @@ function GameDetail() {
             }
             if (draftOrderType === "convoy-unit") {
                 if (!clickedUnit || clickedUnit.unit_type !== "army") {
-                    setMapOrderError("Pro CONVOY klikni na armádu, kterou chceš konvojovat.");
+                    setMapOrderError({ key: "orders:instructions.convoyUnitError" });
                     return;
                 }
                 setConvoyedUnit(clickedUnit);
@@ -484,7 +488,7 @@ if (draftOrderType === "move" || draftOrderType === "retreat") {
         if (draftOrderType === "support-unit") {
             if (!clickedUnit) {
                 setMapOrderError(
-                    "Pro SUPPORT nejdřív klikni na jednotku."
+                    { key: "orders:instructions.supportUnitError" }
                 );
 
                 return;
@@ -492,7 +496,7 @@ if (draftOrderType === "move" || draftOrderType === "retreat") {
 
             if (clickedUnit.id === selectedUnit.id) {
                 setMapOrderError(
-                    "Jednotka nemůže podporovat sama sebe."
+                    { key: "orders:instructions.supportSelfError" }
                 );
 
                 return;
@@ -700,7 +704,7 @@ const handleCoastSelect = async (coastCode) => {
         supportedUnit && (
             <div>
                 <p>
-                    Podporovaná jednotka:{" "}
+                    {t("orders:form.supportedUnit")}
                     <strong>
                         {supportedUnit.unit_type === "army"
                             ? "A"
@@ -723,7 +727,7 @@ const handleCoastSelect = async (coastCode) => {
                         })
                     }
                 >
-                    Podpořit HOLD
+                    {t("orders:form.supportHold")}
                 </button>
 
                 {" "}
@@ -737,7 +741,7 @@ const handleCoastSelect = async (coastCode) => {
                         setMapTarget("");
                     }}
                 >
-                    Podpořit MOVE
+                    {t("orders:form.supportMove")}
                 </button>
             </div>
         )}
@@ -766,7 +770,7 @@ const handleCoastSelect = async (coastCode) => {
         setMessage("");
 
         if (!endpoint) {
-            setError("Tento typ fáze nelze ručně vyhodnotit.");
+            setError({ key: "phase.cannotResolve" });
             return;
         }
 
@@ -787,11 +791,11 @@ const handleCoastSelect = async (coastCode) => {
             setMapOrderMessage("");
 
             await loadGame();
-            setMessage("Fáze byla vyhodnocena.");
+            setMessage({ key: "phase.resolved" });
         } catch (error) {
             setError(
                 error.response?.data?.detail ||
-                "Fázi se nepodařilo vyhodnotit."
+                { key: "phase.resolveFailed" }
             );
         } finally {
             setResolving(false);
@@ -812,7 +816,7 @@ const handleCoastSelect = async (coastCode) => {
             );
 
             setGame(response.data);
-            setMessage("Hra byla spuštěna.");
+            setMessage({ key: "lobby.started" });
 
         } catch (error) {
             console.error("API request failed", error.response?.status);
@@ -823,7 +827,7 @@ const handleCoastSelect = async (coastCode) => {
             if (backendMessage) {
                 setError(backendMessage);
             } else {
-                setError("Hru se nepodařilo spustit.");
+                setError({ key: "lobby.startFailed" });
             }
         } finally {
             startPending.current = false;
@@ -840,15 +844,15 @@ const handleCoastSelect = async (coastCode) => {
         setMessage("");
         try {
             await api.delete(`games/${gameId}/`, { timeout: 15000 });
-            navigate("/", { replace: true, state: { notice: "Hra byla smazána a sázky vráceny všem hráčům." } });
+            navigate("/", { replace: true, state: { noticeKey: "game:lobby.deleted" } });
         } catch (failure) {
             if (failure.response?.status === 404) {
-                navigate("/", { replace: true, state: { notice: "Čekající hra už neexistuje. Sázky byly vráceny." } });
+                navigate("/", { replace: true, state: { noticeKey: "game:lobby.expired" } });
             } else if (failure.response?.status === 409) {
-                setError(failure.response.data?.detail || "Hra už byla spuštěna.");
+                setError(failure.response.data?.detail || { key: "lobby.alreadyStarted" });
                 try { const response = await api.get(`games/${gameId}/`); setGame(response.data); }
                 catch { /* Keep the error and allow retry if the refresh fails. */ }
-            } else setError(failure.response?.data?.detail || "Hru se nepodařilo smazat. Zkus to znovu.");
+            } else setError(failure.response?.data?.detail || { key: "lobby.deleteFailed" });
         } finally {
             deletePending.current = false;
             setDeleting(false);
@@ -856,17 +860,17 @@ const handleCoastSelect = async (coastCode) => {
     };
 
     if (loading) {
-        return <p>Načítání hry...</p>;
+        return <p>{t("loading")}</p>;
     }
 
 
     if (!game) {
         return (
             <div>
-                <p>{error}</p>
+                <p>{formatFeedback(error, t)}</p>
 
                 <Link to="/">
-                    ← Zpět na hlavní stránku
+                    {t("navigation.backToHome")}
                 </Link>
             </div>
         );
@@ -876,40 +880,40 @@ const handleCoastSelect = async (coastCode) => {
     if (game.status === "waiting") {
         return <WaitingLobby key={`${game.id}:${game.invite_code ?? ""}`} game={game}
             username={user?.username} onLogout={logout} onStart={handleStartGame}
-            starting={starting} error={error} message={message}
+            starting={starting} error={formatFeedback(error, t)} message={formatFeedback(message, t)}
             onDelete={handleDeleteGame} deleting={deleting}
             onPreferencesSaved={(preferences) => setGame((current) => String(current?.id) === gameId && current.status === "waiting"
                 ? { ...current, country_preferences: preferences, players: current.players.map((player) =>
                     player.username === user?.username ? { ...player, preferences_submitted: true } : player) } : current)}
-            refreshError={lobbyRefreshError?.gameId === gameId ? lobbyRefreshError.message : ""} />;
+            refreshError={lobbyRefreshError?.gameId === gameId ? formatFeedback(lobbyRefreshError.message, t) : ""} />;
     }
 
     const previousOrdersButton = (
         <button type="button" onClick={togglePreviousOrders} aria-expanded={showPreviousOrders}
             aria-controls={showPreviousOrders ? "game-previous-orders" : undefined}>
-            {showPreviousOrders ? "Skrýt poslední rozkazy" : "Zobrazit poslední rozkazy"}
+            {showPreviousOrders ? t("previousOrders.hide") : t("previousOrders.show")}
         </button>
     );
     const previousOrdersPanel = showPreviousOrders && (
-        <section id="game-previous-orders" className="game-card game-previous-orders" aria-label="Poslední rozkazy">
-            {history.loading && <p>Načítání posledních rozkazů...</p>}
-            {history.error && <p role="alert">{history.error}</p>}
+        <section id="game-previous-orders" className="game-card game-previous-orders" aria-label={t("previousOrders.label")}>
+            {history.loading && <p>{t("previousOrders.loading")}</p>}
+            {history.error && <p role="alert">{formatFeedback(history.error, t)}</p>}
             {history.data && (!history.data.history_available
-                ? <p>Pro předchozí fázi nejsou historická data k dispozici.</p>
+                ? <p>{t("previousOrders.unavailable")}</p>
                 : <>
-                    <h3>Poslední vyhodnocená fáze: {history.data.phase.season_name} {history.data.phase.year} — {history.data.phase.phase_type_name}</h3>
-                    <p>Historický náhled — mapa je pouze ke čtení.</p>
+                    <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t) })}</h3>
+                    <p>{t("previousOrders.readOnly")}</p>
                     <ul>{history.data.orders.map((order, index) => <li key={`${order.id}-${index}`}
                         style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
-                        {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order)}
+                        {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order, t)}
                         {order.result === "failed" && ` — ${order.result_reason}`}
                     </li>)}</ul>
                 </>)}
         </section>
     );
     const gameNotices = (error || message) && <div className="game-notices">
-        {error && <p role="alert">{error}</p>}
-        {message && <p role="status">{message}</p>}
+        {error && <p role="alert">{formatFeedback(error, t)}</p>}
+        {message && <p role="status">{formatFeedback(message, t)}</p>}
     </div>;
 
     const myUnits = game.units?.filter(
@@ -931,15 +935,15 @@ const handleCoastSelect = async (coastCode) => {
 
 
     const gameInfo = <>
-        <p>Zakladatel: <strong>{game.creator}</strong></p>
-        <h3>Hráči</h3>
+        <p><Trans t={t} i18nKey="dashboard:gameCard.creator" components={{ name: <strong>{game.creator}</strong> }} /></p>
+        <h3>{t("dashboard:gameCard.players")}</h3>
             <ul>
                 {game.players.map((player) => (
                     <li key={player.id}>
                         <strong>{player.username}</strong>
 
                         {player.username === game.creator &&
-                            " (zakladatel)"
+                            t("settings.creatorTag")
                         }
 
                         {player.country_name && (
@@ -948,7 +952,7 @@ const handleCoastSelect = async (coastCode) => {
                                 {player.country_name}
                             </>
                         )}
-                        {player.surrendered_at && " (vzdal se)"}
+                        {player.surrendered_at && t("settings.surrenderedTag")}
                     </li>
                 ))}
             </ul>
@@ -956,12 +960,12 @@ const handleCoastSelect = async (coastCode) => {
     </>;
     const hasTabs = ["active", "finished"].includes(game.status);
     const gameInfoPanel = <details className="game-secondary-panel game-info-details">
-        <summary>Informace o hře</summary>
+        <summary>{t("settings.about")}</summary>
         {gameInfo}
     </details>;
-    const tabs = [{ id: "game", label: game.status === "finished" || surrendered ? "Výsledek" : "Hra" },
-        ...(currentPlayer && !surrendered ? [{ id: "diplomacy", label: "Diplomacie", disabled: game.gunboat }] : []),
-        ...(currentPlayer ? [{ id: "history", label: "Historie" }] : [])];
+    const tabs = [{ id: "game", label: game.status === "finished" || surrendered ? t("tabs.result") : t("tabs.game") },
+        ...(currentPlayer && !surrendered ? [{ id: "diplomacy", label: t("tabs.diplomacy"), disabled: game.gunboat }] : []),
+        ...(currentPlayer ? [{ id: "history", label: t("tabs.history") }] : [])];
     const tabKeyDown = (event, index) => {
         const enabled = tabs.map((tab, position) => ({ ...tab, position })).filter((tab) => !tab.disabled);
         const current = enabled.findIndex((tab) => tab.position === index);
@@ -980,56 +984,51 @@ const handleCoastSelect = async (coastCode) => {
         <>
         {(draftOrderType === "move" || draftOrderType === "retreat") && (
             <p>
-                Klikni na cílovou provincii.
+                {t("orders:instructions.chooseTarget")}
             </p>
         )}
 
-        {draftOrderType === "convoy-unit" && <p>Klikni na armádu, kterou chceš konvojovat.</p>}
+        {draftOrderType === "convoy-unit" && <p>{t("orders:instructions.chooseConvoyUnit")}</p>}
         {(draftOrderType === "convoy-target" || draftOrderType === "move-convoy") &&
-            <p>Klikni na cílovou pobřežní provincii konvoje.</p>}
-        {convoyedUnit && <p>Konvojovaná armáda (tyrkysové označení): {convoyedUnit.province_name} — {convoyedUnit.country_name}</p>}
+            <p>{t("orders:instructions.chooseConvoyTarget")}</p>}
+        {convoyedUnit && <p>{t("orders:instructions.convoyedArmy", { province: convoyedUnit.province_name ?? "", country: convoyedUnit.country_name ?? "" })}</p>}
 
         {draftOrderType === "support-unit" && (
             <p>
-                Klikni na jednotku, kterou chceš podporovat.
+                {t("orders:instructions.chooseSupportedUnit")}
             </p>
         )}
 
         {draftOrderType === "support-target" && (
             <p>
-                Klikni na cílovou provincii podporovaného pohybu.
+                {t("orders:instructions.chooseSupportTarget")}
             </p>
         )}
 
         {mapOrderError && (
             <p className="map-feedback-error" role="alert">
-                {mapOrderError}
+                {formatFeedback(mapOrderError, t)}
             </p>
         )}
 
         {mapOrderMessage && (
             <p className="map-feedback-success" role="status">
-                {mapOrderMessage}
+                {formatFeedback(mapOrderMessage, t)}
             </p>
         )}
 
 
         {selectedUnit && (
             <p>
-                Vybraná jednotka:{" "}
-                <strong>
-                    {selectedUnit.unit_type === "army"
-                        ? "A"
-                        : "F"}{" "}
-                    {selectedUnit.province_name}
-                </strong>
+                <Trans t={t} i18nKey="orders:instructions.selectedUnit" components={{
+                    unit: <strong>{selectedUnit.unit_type === "army" ? "A" : "F"} {selectedUnit.province_name}</strong>,
+                }} />
             </p>
         )}
 
         {mapTarget && (
             <p>
-                Vybraný cíl:{" "}
-                <strong>{mapTarget}</strong>
+                <Trans t={t} i18nKey="orders:instructions.selectedTarget" components={{ target: <strong>{mapTarget}</strong> }} />
             </p>
         )}
         </>
@@ -1038,37 +1037,37 @@ const handleCoastSelect = async (coastCode) => {
     return (
         <div ref={pageRef} className={`game-detail-page${focusMode ? " focus-mode" : ""}${game.gunboat ? " gunboat-game" : ""}`}
             role={focusMode ? "dialog" : undefined} aria-modal={focusMode ? true : undefined}
-            aria-label={focusMode ? "Herní režim" : undefined} tabIndex={focusMode ? undefined : -1}>
+            aria-label={focusMode ? t("focus.label") : undefined} tabIndex={focusMode ? undefined : -1}>
             <div className="focus-toolbar" hidden={!focusMode}>
                 <div><div className="focus-title"><strong title={game.name}>{game.name}</strong>{currentPlayer?.country_name && <span>{currentPlayer.country_name}</span>}</div>
-                    {game.current_phase && <span>{game.current_phase.season_name} {game.current_phase.year} — {game.current_phase.phase_type_name}
-                        {game.current_phase.deadline && " · Deadline: " + new Date(game.current_phase.deadline).toLocaleString("cs-CZ")}</span>}
+                    {game.current_phase && <span>{formatPhaseLabel(game.current_phase, t)}
+                        {game.current_phase.deadline && t("focus.deadline", { date: new Date(game.current_phase.deadline).toLocaleString(locale) })}</span>}
                     {readiness?.phase?.id === game.current_phase?.id && readiness?.readiness_supported &&
-                        <span className="focus-ready"> · Připraveno: {readiness.ready_count} / {readiness.required_count}{readiness.is_ready && " · ✓ Hotovo"}</span>}
+                        <span className="focus-ready">{t("focus.readiness", { ready: readiness.ready_count ?? "", required: readiness.required_count ?? "" })}{readiness.is_ready && t("focus.ready")}</span>}
                 </div>
-                <div className="focus-mobile-switch" hidden={!narrowFocus || game.gunboat} aria-label="Zobrazení herního režimu">
-                    <button type="button" aria-pressed={focusPane === "map"} onClick={() => setFocusPane("map")}>Mapa</button>
-                    <button type="button" aria-pressed={focusPane === "chat"} onClick={() => setFocusPane("chat")}>Chat{unreadCount > 0 && ` (${unreadCount})`}</button>
+                <div className="focus-mobile-switch" hidden={!narrowFocus || game.gunboat} aria-label={t("focus.panes")}>
+                    <button type="button" aria-pressed={focusPane === "map"} onClick={() => setFocusPane("map")}>{t("dashboard:create.map")}</button>
+                    <button type="button" aria-pressed={focusPane === "chat"} onClick={() => setFocusPane("chat")}>{t("focus.chat")}{unreadCount > 0 && ` (${unreadCount})`}</button>
                 </div>
-                <button type="button" ref={focusExitRef} onClick={() => setFocusGameId(null)}>Ukončit herní režim</button>
+                <button type="button" ref={focusExitRef} onClick={() => setFocusGameId(null)}>{t("focus.exit")}</button>
             </div>
             <header className="game-header" hidden={focusMode}>
-                <Link className="game-back-link" to="/">← Zpět na moje hry</Link>
+                <Link className="game-back-link" to="/">{t("navigation.backToGames")}</Link>
                 <div className="game-header-main">
                     <h1>{game.name}</h1>
                     {activeGameId != null && game.current_phase &&
                         <button className="game-expand-map" type="button" ref={focusEntryRef}
                             onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>
-                            Mapa na celou obrazovku
+                            {t("focus.enter")}
                         </button>}
                 </div>
-                {hasTabs && <div className="game-tabs" role="tablist" aria-label="Sekce hry">
+                {hasTabs && <div className="game-tabs" role="tablist" aria-label={t("tabs.label")}>
                     {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab"
-                        disabled={tab.disabled} title={tab.disabled ? "Gunboat – chat je vypnutý" : undefined}
+                        disabled={tab.disabled} title={tab.disabled ? t("tabs.gunboat") : undefined}
                         className="game-tab" id={"game-tab-" + tab.id} aria-controls={tab.disabled ? undefined : "game-panel-" + tab.id}
                         aria-selected={activeTab === tab.id} tabIndex={activeTab === tab.id ? 0 : -1}
                         onKeyDown={(event) => tabKeyDown(event, index)} onClick={() => selectTab(tab.id)}>
-                        {tab.label}{tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge" aria-label={unreadCount + " nepřečtených zpráv"}>{unreadCount}</span>}
+                        {tab.label}{tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge" aria-label={t("chat.unreadMessages", { unreadCount })}>{unreadCount}</span>}
                     </button>)}
                 </div>}
             </header>
@@ -1077,9 +1076,9 @@ const handleCoastSelect = async (coastCode) => {
                 aria-labelledby={focusMode ? undefined : "game-tab-game"} hidden={activeTab !== "game"} tabIndex={focusMode ? -1 : 0}>
             {(game.status === "finished" || surrendered) && (
                 <section className="victory-screen">
-                    {surrendered && <section className="game-card"><h2>Prohra vzdáním</h2>
-                        <p>Vzdal ses hry. Tvoje sázka zůstala v banku.</p></section>}
-                    <section className="final-map-section" aria-label={game.status === "finished" ? "Konečný stav mapy" : "Mapa hry"}>
+                    {surrendered && <section className="game-card"><h2>{t("common:game.status.surrendered")}</h2>
+                        <p>{t("surrender.result")}</p></section>}
+                    <section className="final-map-section" aria-label={game.status === "finished" ? t("result.finalMap") : t("mapLabel")}>
                         <GameMap mapKey={game.map_key} mapInfo={game.map_info} toolbarActions={previousOrdersButton}
                             showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []}
                             phaseType="finished" units={game.units ?? []} supplyCenters={game.supply_centers ?? []} />
@@ -1135,22 +1134,22 @@ const handleCoastSelect = async (coastCode) => {
                                 {!focusMode && <div className="game-map-feedback">{mapFeedback}</div>}
                                 {!focusMode && previousOrdersPanel}
                             </div>
-                            <aside className="game-sidebar" aria-label="Stav hry" hidden={focusMode}>
+                            <aside className="game-sidebar" aria-label={t("phase.sidebar")} hidden={focusMode}>
                                 <section className="game-card game-phase-card">
-                                    <h2>{game.current_phase.season_name} {game.current_phase.year} — {game.current_phase.phase_type_name}</h2>
+                                    <h2>{formatPhaseLabel(game.current_phase, t)}</h2>
                                     <dl className="game-phase-facts">
-                                        {currentPlayer && <div><dt>Tvůj stát</dt>
+                                        {currentPlayer && <div><dt>{t("labels.yourCountry")}</dt>
                                             <dd>{currentPlayer.country_name} ({currentPlayer.country})</dd></div>}
-                                        <div><dt>Uzávěrka</dt><dd>{game.current_phase.deadline
+                                        <div><dt>{t("phase.deadline")}</dt><dd>{game.current_phase.deadline
                                             ? <time dateTime={game.current_phase.deadline}>
-                                                {new Date(game.current_phase.deadline).toLocaleString("cs-CZ")}
+                                                {new Date(game.current_phase.deadline).toLocaleString(locale)}
                                             </time> : "—"}</dd></div>
-                                        <div><dt>Stav fáze</dt><dd>{game.current_phase.status === "open" ? "Probíhá"
-                                            : game.current_phase.status === "resolved" ? "Vyhodnoceno" : game.current_phase.status}</dd></div>
+                                        <div><dt>{t("phase.status")}</dt><dd>{game.current_phase.status === "open" ? t("common:game.status.active")
+                                            : game.current_phase.status === "resolved" ? t("phase.resolvedStatus") : game.current_phase.status}</dd></div>
                                     </dl>
                                     {game.manual_resolve_allowed === true && (
                                         <button type="button" onClick={handleResolvePhase} disabled={resolving || adjustmentSaving}>
-                                            {resolving ? "Vyhodnocuji..." : "Vyhodnotit fázi nyní"}
+                                            {resolving ? t("phase.resolving") : t("phase.resolve")}
                                         </button>
                                     )}
                                     {gameNotices}
@@ -1163,46 +1162,52 @@ const handleCoastSelect = async (coastCode) => {
                                 {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
                                     gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
                                 {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
-                                    onSurrendered={() => navigate("/?view=finished", { state: { notice: "Vzdal ses hry a přijal prohru." } })} />}
+                                    onSurrendered={() => navigate("/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
                             </aside>
 
                             {isAdjustment && (
                                 <section className="game-card game-special-orders">
-                                    <h3>Zimní úpravy</h3>
-                                    {ordersLoading && <p>Načítání zimních úprav...</p>}
+                                    <h3>{t("dashboard:create.winterAdjustments")}</h3>
+                                    {ordersLoading && <p>{t("orders:winter.loading")}</p>}
                                     {adjustmentStatus && <>
-                                        <p>Supply centra: {adjustmentStatus.supply_center_count} — Jednotky: {adjustmentStatus.unit_count}</p>
+                                        <p>{t("orders:winter.centersAndUnits", { centers: adjustmentStatus.supply_center_count ?? "", units: adjustmentStatus.unit_count ?? "" })}</p>
                                         {adjustmentStatus.delta > 0 && <>
-                                            <p>Můžeš postavit až {adjustmentStatus.build_count} jednotek. Zbývá: {adjustmentStatus.builds_remaining}. Stavby jsou nepovinné.</p>
-                                            <p>Vyber zvýrazněné domácí centrum na mapě nebo níže.</p>
+                                            <p>{t("orders:winter.buildCount", { allowed: adjustmentStatus.build_count ?? "", remaining: adjustmentStatus.builds_remaining ?? "" })}</p>
+                                            <p>{t("orders:winter.chooseCenter")}</p>
                                             {buildableCenters.map((center) => <button type="button" key={center.code} disabled={ordersLocked || adjustmentSaving} onClick={() => handleMapProvinceClick(center.code)}>{center.name} ({center.code})</button>)}
-                                            {buildableCenters.length === 0 && <p>Žádné další volné domácí centrum pro stavbu.</p>}
+                                            {buildableCenters.length === 0 && <p>{t("orders:winter.noCenters")}</p>}
                                         </>}
                                         {adjustmentStatus.delta < 0 && <>
-                                            <p>Musíš rozpustit {adjustmentStatus.disband_count} jednotek. Zbývá zadat: {adjustmentStatus.disbands_remaining}.</p>
-                                            <p>Vyber vlastní jednotku na mapě a zvol D.</p>
+                                            <p>{t("orders:winter.disbandCount", { required: adjustmentStatus.disband_count ?? "", remaining: adjustmentStatus.disbands_remaining ?? "" })}</p>
+                                            <p>{t("orders:winter.chooseDisbandUnit")}</p>
                                         </>}
-                                        {adjustmentStatus.delta === 0 && <p>Nemáš žádné zimní úpravy.</p>}
+                                        {adjustmentStatus.delta === 0 && <p>{t("orders:winter.none")}</p>}
                                     </>}
-                                    <h4>Uložené zimní rozkazy</h4>
+                                    <h4>{t("orders:winter.saved")}</h4>
                                     <ul>{orders.map((order) => {
                                         const unit = game.units.find((item) => item.id === order.saved_unit_id);
                                         const label = order.order_type === "build"
-                                            ? `BUILD ${order.unit_type === "army" ? "A" : "F"} ${order.province_code}${order.saved_coast_code ? ` (${order.saved_coast_code.toUpperCase()})` : ""}`
-                                            : `DISBAND ${unit?.unit_type === "army" ? "A" : "F"} ${unit?.province_code ?? "?"}`;
-                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || adjustmentSaving || resolving} onClick={() => handleCancelAdjustment(order.id)}>Zrušit</button></li>;
+                                            ? t("orders:notation.build", {
+                                                unit: order.unit_type === "army" ? "A" : "F",
+                                                origin: order.saved_coast_code
+                                                    ? `${order.province_code} (${order.saved_coast_code.toUpperCase()})`
+                                                    : String(order.province_code),
+                                            })
+                                            : t("orders:notation.disband", {
+                                                unit: unit?.unit_type === "army" ? "A" : "F", origin: unit?.province_code ?? "?",
+                                            });
+                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || adjustmentSaving || resolving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
                                     })}</ul>
-                                    <p>Pro změnu uložený rozkaz zruš a zadej nový.</p>
+                                    <p>{t("orders:winter.changeSaved")}</p>
                                 </section>
                             )}
 
                             {isRetreat && (
                                 <section className="game-card game-special-orders">
-                                    <h3>Ústupy vytlačených jednotek</h3>
-                                    <p>Vyber jednotku na mapě nebo níže. R = ústup, D = rozpuštění.
-                                        Jednotka bez rozkazu bude při vyhodnocení automaticky rozpuštěna.</p>
-                                    {ordersLoading && <p>Načítání rozkazů...</p>}
-                                    {orderableUnits.length === 0 && <p>Nemáš žádné vytlačené jednotky.</p>}
+                                    <h3>{t("orders:retreat.title")}</h3>
+                                    <p>{t("orders:retreat.help")}</p>
+                                    {ordersLoading && <p>{t("orders:loading")}</p>}
+                                    {orderableUnits.length === 0 && <p>{t("orders:retreat.noUnits")}</p>}
                                     <ul>
                                         {orderableUnits.map((unit) => {
                                             const order = orders.find((item) => item.saved_unit_id === unit.id);
@@ -1223,9 +1228,12 @@ const handleCoastSelect = async (coastCode) => {
                                                     </button>
                                                     {" — "}{order
                                                         ? order.order_type === "disband"
-                                                            ? "Uloženo: DISBAND"
-                                                            : `Uloženo: RETREAT → ${order.target_code}${order.target_coast ? ` (${order.target_coast.toUpperCase()})` : ""}`
-                                                        : "Čeká na rozhodnutí"}
+                                                            ? t("orders:retreat.savedDisband")
+                                                            : t("orders:retreat.savedRetreat", {
+                                                                province: String(order.target_code),
+                                                                coast: order.target_coast ? ` (${order.target_coast.toUpperCase()})` : "",
+                                                            })
+                                                        : t("orders:retreat.pending")}
                                                 </li>
                                             );
                                         })}
@@ -1236,11 +1244,11 @@ const handleCoastSelect = async (coastCode) => {
                             <div className="game-secondary-panels" hidden={focusMode}>
                             {game.current_phase?.phase_type === "movement" && (
                                 <details className="game-secondary-panel game-manual-orders">
-                                    <summary>Ruční zadávání rozkazů ({myUnits.length})</summary>
-                                    <p>Alternativní textové zadávání rozkazů.</p>
+                                    <summary>{t("orders:form.manual", { units: myUnits.length })}</summary>
+                                    <p>{t("orders:form.manualHelp")}</p>
 
                                     {ordersLoading ? (
-                                        <p>Načítání rozkazů...</p>
+                                        <p>{t("orders:loading")}</p>
                                     ) : (
                                         myUnits.map((unit) => {
                                             const existingOrder = orders.find(
@@ -1265,7 +1273,7 @@ const handleCoastSelect = async (coastCode) => {
                                 </details>
                             )}
 
-                                <details className="game-secondary-panel game-all-units"><summary>Všechny jednotky</summary>
+                                <details className="game-secondary-panel game-all-units"><summary>{t("units.all")}</summary>
 
                                 <ul>
                                     {game.units.map((unit) => (
@@ -1283,7 +1291,7 @@ const handleCoastSelect = async (coastCode) => {
                                             }
 
                                             {" — "}
-                                            {unit.country_name || "Neutrální jednotka"}
+                                            {unit.country_name || t("units.neutral")}
 
                                             {unit.owner_username && ` - ${unit.owner_username}`}
                                         </li>
@@ -1294,13 +1302,13 @@ const handleCoastSelect = async (coastCode) => {
 
                                 </details>
                                 <details className="game-secondary-panel game-unit-details">
-                                    <summary>Moje jednotky ({myUnits.length})</summary>
+                                    <summary>{t("units.mine", { units: myUnits.length })}</summary>
                                     {myUnits.length > 0 ? <ul>
                                         {myUnits.map((unit) => <li key={unit.id}>
                                             <strong>{unit.unit_type === "army" ? "A" : "F"}</strong>{" "}
                                             {unit.province_name}{unit.coast && ` (${unit.coast.toUpperCase()})`}
                                         </li>)}
-                                    </ul> : <p>Nemáš žádné jednotky.</p>}
+                                    </ul> : <p>{t("units.none")}</p>}
                                 </details>
                                 {gameInfoPanel}
                             </div>
@@ -1308,15 +1316,15 @@ const handleCoastSelect = async (coastCode) => {
                         </div>
                     ) : (
                         <p>
-                            Aktivní fáze nebyla nalezena.
+                            {t("phase.missing")}
                         </p>
                     )}
                 </>
             )}
             </section>}
-            {focusMode && <aside className={`focus-status-panel${narrowFocus && focusPane === "map" ? " focus-status-overlay" : ""}`} aria-label="Stav a instrukce">{mapFeedback}</aside>}
+            {focusMode && <aside className={`focus-status-panel${narrowFocus && focusPane === "map" ? " focus-status-overlay" : ""}`} aria-label={t("focus.instructions")}>{mapFeedback}</aside>}
             {hasTabs && currentPlayer && !surrendered && !game.gunboat && <section className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
-                aria-labelledby={focusMode ? undefined : "game-tab-diplomacy"} aria-label={focusMode ? "Diplomacie" : undefined} hidden={!chatVisible} tabIndex={focusMode ? -1 : 0}>
+                aria-labelledby={focusMode ? undefined : "game-tab-diplomacy"} aria-label={focusMode ? t("tabs.diplomacy") : undefined} hidden={!chatVisible} tabIndex={focusMode ? -1 : 0}>
                 <GameChat key={"chat:" + game.id + ":" + currentPlayer.id} game={game} currentPlayer={currentPlayer}
                     visible={chatVisible} onUnreadCountChange={setUnreadCount} />
             </section>}

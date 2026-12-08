@@ -1,22 +1,10 @@
+import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import api from "../../services/api";
 import { COUNTRY_COLORS } from "./countryColors";
 import "./countryDraft.css";
 
-const standardCountries = [
-    ["AUS", "Rakousko-Uhersko"], ["ENG", "Anglie"], ["FRA", "Francie"],
-    ["GER", "Německo"], ["ITA", "Itálie"], ["RUS", "Rusko"], ["TUR", "Turecko"],
-];
-
-const czechCountryNames = {
-    ARABIA: "Arábie", AXUM: "Aksúmská říše", BYZANTINUM: "Byzantská říše", CHINA: "Čína",
-    DENMARK: "Dánsko", FRANCE: "Francie", GERMANY: "Německo", KHAZARIA: "Chazarská říše",
-    RUSSIA: "Rusko", SPAIN: "Španělsko", TURAN: "Turán", SRIVIJAYA: "Šrívidžaja",
-    WAGADU: "Ghanská říše", INDIA: "Indie", CARTHAGE: "Kartágo", GREECE: "Řecko",
-    PERSIA: "Persie", ROME: "Řím", USSR: "SSSR", BRITAIN: "Británie", ITALY: "Itálie",
-    POLAND: "Polsko", TURKEY: "Turecko", UKRAINE: "Ukrajina", MEXICO: "Mexiko",
-    CUBA: "Kuba", CALIFORNIA: "Kalifornie", BRITISH_COLUMBIA: "Britská Kolumbie",
-};
+const standardCountries = ["AUS", "ENG", "FRA", "GER", "ITA", "RUS", "TUR"];
 
 function edgeSpeed(pointerX, list) {
     const { left, right, width } = list.getBoundingClientRect();
@@ -28,11 +16,13 @@ function edgeSpeed(pointerX, list) {
 }
 
 export default function CountryDraft({ game, disabled, onSaved }) {
+    const { t } = useTranslation("game");
     const variant = game.map_key && game.map_key !== "standard";
-    const countries = game.map_info?.countries?.map(({code, name}) => [code, name]) ?? standardCountries;
-    const czechName = (code) => {
+    const countries = game.map_info?.countries?.map(({ code, name }) => [code, name])
+        ?? standardCountries.map((code) => [code, t(`maps:countries.${code}`)]);
+    const countryName = (code) => {
         const name = countries.find(([id]) => id === code)[1];
-        return variant ? czechCountryNames[code] ?? name : name;
+        return variant ? t(`maps:countries.${code}`, { defaultValue: name }) : name;
     };
     const [order, setOrder] = useState(() => game.country_preferences ?? countries.map(([code]) => code));
     const [saved, setSaved] = useState(game.country_preferences ?? null);
@@ -45,6 +35,9 @@ export default function CountryDraft({ game, disabled, onSaved }) {
     const list = useRef(null);
     const locked = disabled || saving;
     const dirty = !saved || saved.join() !== order.join();
+    const feedback = message?.country
+        ? t(message.key, { name: countryName(message.country), priority: message.priority })
+        : formatFeedback(message, t);
 
     useEffect(() => {
         const activeScroll = scroll.current;
@@ -96,7 +89,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
             next.splice(target, 0, code);
             return next;
         });
-        setMessage(`${czechName(code)}: priorita ${target + 1}.`);
+        setMessage({ key: "draft.priorityChanged", country: code, priority: target + 1 });
         queueMicrotask(() => list.current?.querySelector(`[data-country="${code}"] .country-draft-handle`)?.focus());
     };
 
@@ -109,10 +102,10 @@ export default function CountryDraft({ game, disabled, onSaved }) {
         try {
             const { data } = await api.put(`games/${game.id}/country-preferences/`, { preferences: order });
             setSaved(data.preferences);
-            setMessage("Preference jsou uložené. Před spuštěním je můžeš znovu upravit.");
+            setMessage({ key: "draft.saved" });
             onSaved?.(data.preferences);
         } catch (cause) {
-            setError(cause.response?.data?.detail || "Preference se nepodařilo uložit. Zkus to znovu.");
+            setError(cause.response?.data?.detail || { key: "draft.saveFailed" });
         } finally {
             pending.current = false;
             setSaving(false);
@@ -120,9 +113,9 @@ export default function CountryDraft({ game, disabled, onSaved }) {
     };
 
     return <form className="country-draft" onSubmit={save} aria-labelledby="country-draft-title">
-        <h2 id="country-draft-title">Draftování národů</h2>
-        <p id="country-draft-help">Přetáhni národy do svého pořadí, nebo použij šipky. 1 = chci nejvíc, {countries.length} = chci nejméně.</p>
-        <div className="country-draft-axis" aria-hidden="true"><span>Chci nejvíc</span><span>Chci nejméně</span></div>
+        <h2 id="country-draft-title">{t("dashboard:create.draft")}</h2>
+        <p id="country-draft-help">{t("draft.help", { countries: countries.length ?? "" })}</p>
+        <div className="country-draft-axis" aria-hidden="true"><span>{t("draft.mostWanted")}</span><span>{t("draft.leastWanted")}</span></div>
         <ol className="country-draft-list" ref={list} aria-describedby="country-draft-help"
             onDragOver={onDragOver} onDragEnd={finishDrag} onDragLeave={(event) => {
                 if (event.relatedTarget instanceof window.Node && event.currentTarget.contains(event.relatedTarget)) return;
@@ -133,7 +126,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
             }}>
             {order.map((code, index) => {
                 const originalName = countries.find(([id]) => id === code)[1];
-                const name = czechName(code);
+                const name = countryName(code);
                 const heading = variant ? originalName : code;
                 return <li key={code} data-country={code} style={{ "--country-color": COUNTRY_COLORS[code] ?? "var(--app-gold)" }}
                     draggable={!locked} onDragStart={(event) => {
@@ -147,7 +140,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
                     }}>
                     <span className="country-draft-rank">{index + 1}</span>
                     <button type="button" className="country-draft-handle" disabled={locked}
-                        aria-label={`${name}, priorita ${index + 1}. Šipkami vlevo a vpravo změň pořadí.`}
+                        aria-label={t("draft.changePriority", { name, priority: index + 1 })}
                         onKeyDown={(event) => {
                             const target = event.key === "ArrowLeft" ? index - 1 : event.key === "ArrowRight" ? index + 1
                                 : event.key === "Home" ? 0 : event.key === "End" ? order.length - 1 : null;
@@ -157,20 +150,19 @@ export default function CountryDraft({ game, disabled, onSaved }) {
                         }}><span className="country-draft-code">{heading}</span>
                         {heading !== name && <span>{name}</span>}</button>
                     <div className="country-draft-arrows">
-                        <button type="button" disabled={locked || index === 0} aria-label={`Posunout ${name} doleva`}
+                        <button type="button" disabled={locked || index === 0} aria-label={t("draft.moveLeft", { name })}
                             onClick={() => move(code, index - 1)}>←</button>
-                        <button type="button" disabled={locked || index === order.length - 1} aria-label={`Posunout ${name} doprava`}
+                        <button type="button" disabled={locked || index === order.length - 1} aria-label={t("draft.moveRight", { name })}
                             onClick={() => move(code, index + 1)}>→</button>
                     </div>
                 </li>;
             })}
         </ol>
-        <p className="country-draft-explanation">Pořadí vidíš jen ty. Při spuštění vybereme rozdělení s nejlepším součtem preferencí;
-            mezi stejně dobrými možnostmi rozhodne náhoda. Každý dostane jiný národ, první volba není zaručená.</p>
+        <p className="country-draft-explanation">{t("draft.explanation")}</p>
         <div className="country-draft-save"><button type="submit" disabled={locked || !dirty}>
-            {saving ? "Ukládám…" : "Uložit preference"}</button>
-            <span>{dirty ? "Neuložené pořadí" : "Uloženo"}</span></div>
-        <p role="status" aria-live="polite">{message}</p>
-        {error && <p role="alert">{error}</p>}
+            {saving ? t("dashboard:notifications.saving") : t("draft.save")}</button>
+            <span>{dirty ? t("draft.unsaved") : t("draft.savedLabel")}</span></div>
+        <p role="status" aria-live="polite">{feedback}</p>
+        {error && <p role="alert">{formatFeedback(error, t)}</p>}
     </form>;
 }

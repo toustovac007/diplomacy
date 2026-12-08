@@ -52,6 +52,7 @@ function formatError({ data, key }, t) {
 function Home() {
     const { t } = useTranslation("dashboard");
     const location = useLocation();
+    const notice = location.state?.noticeKey ? t(location.state.noticeKey) : location.state?.notice;
     const { user, logout } = useAuth();
     const { wallet, walletError, refreshWallet } = useTokenWallet();
     const availableTokens = walletError ? null : wallet?.available;
@@ -264,7 +265,7 @@ function Home() {
                 {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>{t("common:retry")}</button></p>}
                 {error && <p role="alert">{formatError(error, t)}</p>}
                 {message && <p role="status">{t(message)}</p>}
-                {!message && location.state?.notice && <p role="status">{location.state.notice}</p>}
+                {!message && notice && <p role="status">{notice}</p>}
             </div>
             <TokenRefillNotice wallet={wallet} />
             <div className="dashboard-main-grid">

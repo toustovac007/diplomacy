@@ -1,7 +1,9 @@
+import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import api from "../../services/api";
 
 export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrenderedCount, onChange, onGameChange }) {
+    const { t } = useTranslation("game");
     const [data, setData] = useState(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
@@ -47,7 +49,7 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrender
                 terminal = current.game_status === "finished";
             } catch (failure) {
                 if (!controller.signal.aborted) {
-                    setError(failure.response?.data?.detail || "Připravenost se nepodařilo aktualizovat.");
+                    setError(failure.response?.data?.detail || { key: "readiness.updateFailed" });
                     publish(current);
                 }
             } finally {
@@ -70,21 +72,21 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrender
     // Refresh own missing-order/build counts after an order save or cancellation.
     useEffect(() => { requests.current?.(); }, [orders]);
 
-    return <section className="game-card phase-readiness" aria-label="Připravenost hráčů">
-        <h3>Rozkazy hotové</h3>
-        {error && <p role="alert">{error}</p>}
-        {!data ? <p>Načítám připravenost…</p> : data.phase?.id === phaseId && <>
-            {!data.readiness_supported ? <p>Ústupová fáze se ukončí automaticky po zadání rozhodnutí pro všechny vytlačené jednotky.</p> : <>
-                <p>Připravenost hráčů: {data.ready_count} / {data.required_count} připraveno</p>
-                {!data.is_required ? <p>V této fázi nemáš žádné rozkazy k zadání.</p> : <>
-                    {data.is_ready ? <p>✓ Rozkazy označeny jako hotové.</p> : <>
-                        {data.missing_order_count > 0 && <p>{data.missing_order_count} jednotky nemají rozkaz. Při vyhodnocení budou držet pozici (HOLD).</p>}
-                        {data.builds_remaining > 0 && <p>Ještě můžeš postavit {data.builds_remaining} jednotek. Potvrzením připravenosti nevyužité stavby propadnou při vyhodnocení fáze.</p>}
-                        {data.disbands_remaining > 0 && <p>Nejdřív zadej všechny povinné DISBAND rozkazy.</p>}
+    return <section className="game-card phase-readiness" aria-label={t("readiness.label")}>
+        <h3>{t("readiness.title")}</h3>
+        {error && <p role="alert">{formatFeedback(error, t)}</p>}
+        {!data ? <p>{t("readiness.loading")}</p> : data.phase?.id === phaseId && <>
+            {!data.readiness_supported ? <p>{t("readiness.retreatAuto")}</p> : <>
+                <p>{t("readiness.count", { ready: data.ready_count ?? "", required: data.required_count ?? "" })}</p>
+                {!data.is_required ? <p>{t("readiness.noOrders")}</p> : <>
+                    {data.is_ready ? <p>{t("readiness.ready")}</p> : <>
+                        {data.missing_order_count > 0 && <p>{t("readiness.missingOrders", { units: data.missing_order_count ?? "" })}</p>}
+                        {data.builds_remaining > 0 && <p>{t("readiness.buildsAvailable", { units: data.builds_remaining ?? "" })}</p>}
+                        {data.disbands_remaining > 0 && <p>{t("readiness.disbandsRequired")}</p>}
                     </>}
                     <button type="button" className={!data.is_ready ? "game-button--primary" : undefined} disabled={busy || (!data.is_ready && data.disbands_remaining > 0)}
                         onClick={() => requests.current?.(!data.is_ready)}>
-                        {busy ? "Ukládám…" : data.is_ready ? "Znovu upravovat rozkazy" : "Označit rozkazy jako hotové"}
+                        {busy ? t("dashboard:notifications.saving") : data.is_ready ? t("readiness.editOrders") : t("readiness.markReady")}
                     </button>
                 </>}
             </>}

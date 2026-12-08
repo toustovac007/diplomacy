@@ -1,0 +1,83 @@
+{
+  "form": {
+    "chooseFleetCoast": "Vyber pobřeží pro novou flotilu.",
+    "targetCodeRequired": "Zadej kód cílové provincie.",
+    "convoyFieldsRequired": "Vyber konvojovanou armádu a zadej cílovou provincii.",
+    "supportUnitRequired": "Vyber jednotku, kterou chceš podporovat.",
+    "supportTargetRequired": "Zadej cílovou provincii podporovaného pohybu.",
+    "locked": "Rozkazy jsou uzamčené, protože jsi označil fázi jako hotovou.",
+    "transformPrefix": " Přeměna ",
+    "fleetCoast": "Pobřeží nové flotily",
+    "chooseCoast": "Vyber pobřeží",
+    "viaConvoy": "Via convoy (přes konvoj)",
+    "target": "Cílová provincie: ",
+    "convoyedArmy": "Konvojovaná armáda: ",
+    "chooseArmy": "-- vyber armádu --",
+    "coastalTarget": "Cílová pobřežní provincie: ",
+    "supportedUnit": "Podporovaná jednotka: ",
+    "chooseUnit": "-- vyber jednotku --",
+    "supportHold": "Podpořit HOLD",
+    "supportMove": "Podpořit MOVE",
+    "saving": "Ukládám...",
+    "save": "Uložit rozkaz",
+    "savedOrder": "Aktuálně uložený rozkaz: ",
+    "manual": "Ruční zadávání rozkazů ({{units}})",
+    "manualHelp": "Alternativní textové zadávání rozkazů."
+  },
+  "feedback": {
+    "saved": "Rozkaz byl uložen.",
+    "saveFailed": "Rozkaz se nepodařilo uložit.",
+    "loadFailed": "Nepodařilo se načíst rozkazy.",
+    "lastRetreatSaved": "Poslední ústupový rozkaz byl uložen a fáze byla vyhodnocena.",
+    "cancelled": "Rozkaz byl zrušen. Můžeš zadat nový.",
+    "cancelFailed": "Rozkaz se nepodařilo zrušit."
+  },
+  "instructions": {
+    "convoyUnitError": "Pro CONVOY klikni na armádu, kterou chceš konvojovat.",
+    "supportUnitError": "Pro SUPPORT nejdřív klikni na jednotku.",
+    "supportSelfError": "Jednotka nemůže podporovat sama sebe.",
+    "chooseTarget": "Klikni na cílovou provincii.",
+    "chooseConvoyUnit": "Klikni na armádu, kterou chceš konvojovat.",
+    "chooseConvoyTarget": "Klikni na cílovou pobřežní provincii konvoje.",
+    "convoyedArmy": "Konvojovaná armáda (tyrkysové označení): {{province}} — {{country}}",
+    "chooseSupportedUnit": "Klikni na jednotku, kterou chceš podporovat.",
+    "chooseSupportTarget": "Klikni na cílovou provincii podporovaného pohybu.",
+    "selectedUnit": "Vybraná jednotka: <unit/>",
+    "selectedTarget": "Vybraný cíl: <target/>"
+  },
+  "winter": {
+    "loading": "Načítání zimních úprav...",
+    "centersAndUnits": "Supply centra: {{centers}} — Jednotky: {{units}}",
+    "buildCount": "Můžeš postavit až {{allowed}} jednotek. Zbývá: {{remaining}}. Stavby jsou nepovinné.",
+    "chooseCenter": "Vyber zvýrazněné domácí centrum na mapě nebo níže.",
+    "noCenters": "Žádné další volné domácí centrum pro stavbu.",
+    "disbandCount": "Musíš rozpustit {{required}} jednotek. Zbývá zadat: {{remaining}}.",
+    "chooseDisbandUnit": "Vyber vlastní jednotku na mapě a zvol D.",
+    "none": "Nemáš žádné zimní úpravy.",
+    "saved": "Uložené zimní rozkazy",
+    "changeSaved": "Pro změnu uložený rozkaz zruš a zadej nový."
+  },
+  "cancel": "Zrušit",
+  "retreat": {
+    "title": "Ústupy vytlačených jednotek",
+    "help": "Vyber jednotku na mapě nebo níže. R = ústup, D = rozpuštění. Jednotka bez rozkazu bude při vyhodnocení automaticky rozpuštěna.",
+    "noUnits": "Nemáš žádné vytlačené jednotky.",
+    "savedDisband": "Uloženo: DISBAND",
+    "savedRetreat": "Uloženo: RETREAT → {{province}}{{coast}}",
+    "pending": "Čeká na rozhodnutí"
+  },
+  "loading": "Načítání rozkazů...",
+  "notation": {
+    "build": "BUILD {{unit}} {{origin}}",
+    "disband": "DISBAND {{unit}} {{origin}}",
+    "supportHold": "HOLD",
+    "supportMove": "→ {{target}}",
+    "support": "{{unit}} S {{supportedUnit}} {{origin}} {{action}}",
+    "convoy": "{{unit}} C A {{origin}} → {{target}}",
+    "hold": "{{unit}} HOLD",
+    "transform": "{{unit}} TRANSFORM {{result}}",
+    "retreat": "{{unit}} RETREAT → {{target}}",
+    "viaConvoy": "{{unit}} VIA CONVOY → {{target}}",
+    "move": "{{unit}} → {{target}}"
+  }
+}

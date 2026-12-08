@@ -1,6 +1,8 @@
+import { useTranslation } from "../../i18n";
 import { useEffect, useRef } from "react";
 
 export default function ConfirmGameDeletion({ gameName, deleting, error, onCancel, onConfirm }) {
+    const { t } = useTranslation("game");
     const panel = useRef(null);
     const cancel = useRef(null);
     useEffect(() => {
@@ -27,12 +29,12 @@ export default function ConfirmGameDeletion({ gameName, deleting, error, onCance
                     else if (!event.shiftKey && (outside || document.activeElement === last)) { event.preventDefault(); first.focus(); }
                 }
             }}>
-            <h2 id="delete-game-title">Smazat čekající hru?</h2>
-            <p id="delete-game-description">Hra „{gameName}“ bude trvale odstraněna. Všem připojeným hráčům se celá sázka vrátí mezi dostupné tokeny.</p>
+            <h2 id="delete-game-title">{t("lobby.confirmDelete.title")}</h2>
+            <p id="delete-game-description">{t("lobby.confirmDelete.explanation", { gameName })}</p>
             {error && <p role="alert">{error}</p>}
             <div className="lobby-confirm-actions">
-                <button ref={cancel} type="button" disabled={deleting} onClick={onCancel}>Ponechat hru</button>
-                <button type="button" disabled={deleting} onClick={onConfirm}>{deleting ? "Mažu…" : "Ano, smazat hru"}</button>
+                <button ref={cancel} type="button" disabled={deleting} onClick={onCancel}>{t("lobby.confirmDelete.keep")}</button>
+                <button type="button" disabled={deleting} onClick={onConfirm}>{deleting ? t("lobby.confirmDelete.deleting") : t("lobby.confirmDelete.confirm")}</button>
             </div>
         </section>
     </div>;

@@ -1,11 +1,13 @@
+import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useState } from "react";
 import { getGameHistory, getGameHistoryPhase } from "../../services/history";
 import GameMap from "./GameBoard";
 import historicalOrderLabel from "./historicalOrderLabel";
-
-const phaseLabel = (phase) => `${phase.season_name} ${phase.year} — ${phase.phase_type_name}`;
+import formatPhaseLabel from "./formatPhaseLabel";
 
 function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
+    const { t, i18n } = useTranslation("game");
+    const locale = i18n.resolvedLanguage;
     const [data, setData] = useState(null);
     const [error, setError] = useState("");
     const [attempt, setAttempt] = useState(0);
@@ -16,31 +18,32 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
                 if (!controller.signal.aborted) { setData(result); setError(""); }
             })
             .catch((err) => {
-                if (!controller.signal.aborted) setError(err.response?.data?.detail || "Historii fáze se nepodařilo načíst.");
+                if (!controller.signal.aborted) setError(err.response?.data?.detail || { key: "history.phaseFailed" });
             });
         return () => controller.abort();
     }, [gameId, phaseId, attempt]);
-    if (error) return <p role="alert">{error} <button onClick={() => setAttempt(attempt + 1)}>Zkusit znovu</button></p>;
-    if (!data) return <p>Načítání fáze…</p>;
+    if (error) return <p role="alert">{formatFeedback(error, t)} <button onClick={() => setAttempt(attempt + 1)}>{t("common:retry")}</button></p>;
+    if (!data) return <p>{t("history.loadingPhase")}</p>;
     return <>
-        <h3>{phaseLabel(data.phase)}</h3>
-        <p>Vyhodnoceno: {data.phase.resolved_at ? new Date(data.phase.resolved_at).toLocaleString("cs-CZ") : "—"}</p>
+        <h3>{formatPhaseLabel(data.phase, t)}</h3>
+        <p>{t("history.resolvedAt", { date: data.phase.resolved_at ? new Date(data.phase.resolved_at).toLocaleString(locale) : "—" })}</p>
         {data.state_available
             ? <GameMap mapKey={mapKey} mapInfo={mapInfo} phaseType="finished" units={data.state.units}
                 supplyCenters={data.state.supply_centers} showHistoricalOrders
                 historicalOrders={data.orders ?? []} />
-            : <p>Historický stav mapy pro tuto fázi není k dispozici.</p>}
-        {!data.orders_available ? <p>Historické rozkazy pro tuto fázi nejsou k dispozici.</p>
-            : data.orders.length === 0 ? <p>Žádné rozkazy.</p>
+            : <p>{t("history.mapUnavailable")}</p>}
+        {!data.orders_available ? <p>{t("history.ordersUnavailable")}</p>
+            : data.orders.length === 0 ? <p>{t("history.noOrders")}</p>
                 : <ul>{data.orders.map((order, index) => <li key={`${order.id}-${index}`}
                     style={{ color: order.result === "failed" ? "#b91c1c" : undefined }}>
-                    {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order)}
+                    {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order, t)}
                     {order.result === "failed" && order.result_reason && ` (${order.result_reason})`}
                 </li>)}</ul>}
     </>;
 }
 
 function HistoryBrowser({ gameId, mapKey, mapInfo }) {
+    const { t } = useTranslation("game");
     const [phases, setPhases] = useState(null);
     const [selectedId, setSelectedId] = useState(null);
     const [error, setError] = useState("");
@@ -53,32 +56,33 @@ function HistoryBrowser({ gameId, mapKey, mapInfo }) {
             setSelectedId(data.phases.at(-1)?.id ?? null);
             setError("");
         }).catch((err) => {
-            if (!controller.signal.aborted) setError(err.response?.data?.detail || "Historii hry se nepodařilo načíst.");
+            if (!controller.signal.aborted) setError(err.response?.data?.detail || { key: "history.loadFailed" });
         });
         return () => controller.abort();
     }, [gameId, attempt]);
-    if (error) return <p role="alert">{error} <button onClick={() => setAttempt(attempt + 1)}>Zkusit znovu</button></p>;
-    if (!phases) return <p>Načítání historie…</p>;
-    if (!phases.length) return <p>Zatím nebyla vyhodnocena žádná fáze.</p>;
+    if (error) return <p role="alert">{formatFeedback(error, t)} <button onClick={() => setAttempt(attempt + 1)}>{t("common:retry")}</button></p>;
+    if (!phases) return <p>{t("history.loading")}</p>;
+    if (!phases.length) return <p>{t("history.noPhases")}</p>;
     const index = phases.findIndex((phase) => phase.id === selectedId);
     return <>
-        <label>Fáze{" "}
+        <label>{t("history.phaseField")}
             <select value={selectedId} onChange={(event) => setSelectedId(Number(event.target.value))}>
-                {phases.map((phase) => <option key={phase.id} value={phase.id}>{phaseLabel(phase)}</option>)}
+                {phases.map((phase) => <option key={phase.id} value={phase.id}>{formatPhaseLabel(phase, t)}</option>)}
             </select>
         </label>{" "}
-        <button disabled={index <= 0} onClick={() => setSelectedId(phases[index - 1].id)}>← Předchozí fáze</button>{" "}
-        <button disabled={index >= phases.length - 1} onClick={() => setSelectedId(phases[index + 1].id)}>Další fáze →</button>
+        <button disabled={index <= 0} onClick={() => setSelectedId(phases[index - 1].id)}>{t("history.previous")}</button>{" "}
+        <button disabled={index >= phases.length - 1} onClick={() => setSelectedId(phases[index + 1].id)}>{t("history.next")}</button>
         <HistoryPhase key={selectedId} gameId={gameId} phaseId={selectedId} mapKey={mapKey} mapInfo={mapInfo} />
     </>;
 }
 
 export default function GameHistory({ gameId, mapKey, mapInfo, embedded = false }) {
+    const { t } = useTranslation("game");
     const [open, setOpen] = useState(false);
-    if (embedded) return <section aria-label="Historie hry"><HistoryBrowser gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} /></section>;
-    return <section aria-label="Historie hry">
+    if (embedded) return <section aria-label={t("history.title")}><HistoryBrowser gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} /></section>;
+    return <section aria-label={t("history.title")}>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Skrýt historii hry" : "Historie hry"}
+            {open ? t("history.hide") : t("history.title")}
         </button>
         {open && <HistoryBrowser gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} />}
     </section>;

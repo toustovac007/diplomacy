@@ -1,3 +1,4 @@
+import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COUNTRY_COLORS } from "./countryColors";
 import useMapViewport from "./useMapViewport";
@@ -342,6 +343,7 @@ function GameMap({
     onSupportModeSelect,
     onCoastSelect,
 }) {
+    const { t } = useTranslation("maps");
     const containerRef = useRef(null);
     const variant = mapKey !== "standard";
     const mapUrl = variant ? `/maps/variants/${encodeURIComponent(mapKey)}.svg` : "/maps/standard.svg";
@@ -406,9 +408,8 @@ function GameMap({
                 const response = await fetch(`${mapUrl}?v=${import.meta.env.MAP_ASSET_REVISION}`, { signal: controller.signal, cache: "no-cache" });
 
                 if (!response.ok) {
-                    throw new Error(
-                        `Nepodařilo se načíst mapu (${response.status}).`
-                    );
+                    if (!controller.signal.aborted) setLoadError({ key: "load.httpError", values: { status: response.status } });
+                    return;
                 }
 
                 const text = await response.text();
@@ -426,9 +427,8 @@ function GameMap({
                     );
 
                 if (parseError) {
-                    throw new Error(
-                        "Mapový soubor není platné SVG."
-                    );
+                    if (!controller.signal.aborted) setLoadError({ key: "load.invalidSvg" });
+                    return;
                 }
 
                 const root =
@@ -527,10 +527,7 @@ function GameMap({
 
             } catch (error) {
                 if (!controller.signal.aborted) {
-                    setLoadError(
-                        error.message ||
-                        "Mapu se nepodařilo načíst."
-                    );
+                    setLoadError(error.message || { key: "load.failed" });
                 }
             }
         }
@@ -676,7 +673,7 @@ function GameMap({
                 const buildLabel = order.unit_type === "army" ? "A" : order.unit_type === "fleet" ? "F" : "+";
                 const label = isBuild ? buildLabel : order.order_type === "transform" ? "T" : "×";
                 const cancelBuild = isBuild && interactive && phaseType === "adjustment" && onCancelBuild
-                    ? { label: `Zrušit stavbu ${buildLabel} v ${order.province_code}`, action: () => onCancelBuild(order.id) }
+                    ? { label: t("orders.cancelBuild", { unit: buildLabel, province: order.province_code }), action: () => onCancelBuild(order.id) }
                     : null;
                 drawOrderBadge(orderLayer, origin, label, color, cancelBuild);
                 continue;
@@ -872,7 +869,7 @@ function GameMap({
             if ((phaseType === "retreat" || showHistoricalOrders) && unit.is_dislodged) {
                 circle.setAttribute("stroke-dasharray", "5 4");
                 const title = createSvgElement("title");
-                title.textContent = "Vytlačená jednotka — vyžaduje ústup nebo rozpuštění";
+                title.textContent = t("orders.dislodged");
                 group.appendChild(title);
             }
 
@@ -1028,19 +1025,19 @@ function GameMap({
                 const options = buildCenter
                     ? [
                         ...(buildCenter.army_allowed
-                            ? [{ type: "army", label: "A", title: "BUILD – Armáda", angle: 180 }]
+                            ? [{ type: "army", label: "A", title: t("orders.buildArmy"), angle: 180 }]
                             : []),
                         ...(buildCenter.fleet_allowed
-                            ? [{ type: "fleet", label: "F", title: "BUILD – Flotila", angle: 0 }]
+                            ? [{ type: "fleet", label: "F", title: t("orders.buildFleet"), angle: 0 }]
                             : []),
                     ]
                     : phaseType === "retreat"
                     ? [
-                        { type: "retreat", label: "R", title: "RETREAT – ústup", angle: -90 },
-                        { type: "disband", label: "D", title: "DISBAND – rozpuštění", angle: 90 },
+                        { type: "retreat", label: "R", title: t("orders.retreat"), angle: -90 },
+                        { type: "disband", label: "D", title: t("orders.disband"), angle: 90 },
                     ]
                     : phaseType === "adjustment"
-                    ? [{ type: "disband", label: "D", title: "DISBAND – rozpuštění", angle: -90 }]
+                    ? [{ type: "disband", label: "D", title: t("orders.disband"), angle: -90 }]
                     : isFleet
                     ? [
                         {
@@ -1064,7 +1061,7 @@ function GameMap({
                         {
                             type: "convoy",
                             label: "C",
-                            title: "CONVOY – přeprava armády",
+                            title: t("orders.convoy"),
                             angle: 180,
                             disabled: phaseType !== "movement" || selectedUnit.province_type !== "sea",
                         },
@@ -1089,13 +1086,13 @@ function GameMap({
                             angle: selectedUnit.province_type === "coastal" ? 90 : 150,
                         },
                         ...(phaseType === "movement" && selectedUnit.province_type === "coastal"
-                            ? [{ type: "move-convoy", label: "V", title: "MOVE VIA CONVOY", angle: 180 }]
+                            ? [{ type: "move-convoy", label: "V", title: t("orders.moveViaConvoy"), angle: 180 }]
                             : []),
                     ];
 
                 if (phaseType === "movement" && transformUnits &&
                     selectedUnit.province_type === "coastal" && selectedUnit.is_supply_center) {
-                    options.push({ type: "transform", label: "T", title: "TRANSFORM – přeměnit armádu nebo flotilu", angle: -41 });
+                    options.push({ type: "transform", label: "T", title: t("orders.transform"), angle: -41 });
                 }
 
                 const orbitRadius = options.length > 4 ? 65 : 60;
@@ -1543,7 +1540,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
                     createSvgElement("title");
 
                 title.textContent =
-                    `Pobřeží ${coastCode.toUpperCase()}`;
+                    t("orders.coast", { code: coastCode.toUpperCase() });
 
                 button.appendChild(
                     title
@@ -1721,22 +1718,24 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         onOrderTypeSelect,
         onBuildTypeSelect,
         onCancelBuild,
+        t,
     ]);
 
+    const zoomLabel = t("zoom.percent", { zoom });
     return (
-        <section className={`game-map${focusMode ? " game-map--focus" : ""}`} aria-label={mapInfo?.name ?? "Herní mapa"}>
-            {loadError && <p role="alert">{loadError}</p>}
-            {!svgMarkup && !loadError && <p role="status">Načítání mapy…</p>}
+        <section className={`game-map${focusMode ? " game-map--focus" : ""}`} aria-label={mapInfo?.name ?? t("label")}>
+            {loadError && <p role="alert">{formatFeedback(loadError, t)}</p>}
+            {!svgMarkup && !loadError && <p role="status">{t("load.loading")}</p>}
             <div ref={containerRef} className="game-map-canvas" hidden={!svgMarkup}
                 dangerouslySetInnerHTML={svgContent} />
             {svgMarkup && <div className="game-map-toolbar">
                 {toolbarActions && <div className="game-map-actions">{toolbarActions}</div>}
                 <div className="game-map-zoom">
-                    <label>Přiblížení <input type="range" min="100" max="400" step="1" value={zoom}
-                        aria-label="Přiblížení mapy" aria-valuetext={`${zoom} %`}
+                    <label>{t("zoom.label")}{" "}<input type="range" min="100" max="400" step="1" value={zoom}
+                        aria-label={t("zoom.ariaLabel")} aria-valuetext={zoomLabel}
                         onChange={(event) => setSliderZoom(Number(event.target.value), selectedPosition)} /></label>
-                    <span className="game-map-zoom-value" aria-hidden="true">{zoom} %</span>
-                    <button type="button" onClick={() => setSliderZoom(100)}>Celá mapa</button>
+                    <span className="game-map-zoom-value" aria-hidden="true">{zoomLabel}</span>
+                    <button type="button" onClick={() => setSliderZoom(100)}>{t("zoom.reset")}</button>
                 </div>
             </div>}
         </section>
