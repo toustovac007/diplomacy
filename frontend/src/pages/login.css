@@ -66,6 +66,7 @@
 }
 
 .login-card__header { text-align: center; margin-bottom: 28px; }
+.login-card > .language-switcher { display: flex; width: fit-content; margin-inline-start: auto; margin-bottom: 12px; }
 .login-mark { display: block; width: 100px; height: 82px; object-fit: contain; margin: 0 auto 12px; }
 .login-card h1 {
   margin: 0 0 12px;

@@ -1,0 +1,9 @@
+{
+  "lobby": {
+    "expired": "The waiting game no longer exists. Stakes were refunded.",
+    "deleted": "The game was deleted and all players' stakes were refunded."
+  },
+  "surrender": {
+    "completed": "You surrendered and accepted the loss."
+  }
+}

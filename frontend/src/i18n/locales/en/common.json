@@ -1,0 +1,60 @@
+{
+  "appName": "Diplomacy",
+  "pageTitle": "Diplomacy – online strategy game",
+  "language": {
+    "label": "Language",
+    "cs": "Čeština",
+    "en": "English"
+  },
+  "loading": "Loading...",
+  "sending": "Sending...",
+  "retry": "Try again",
+  "accountTypes": {
+    "basic": "Basic",
+    "premium": "Premium"
+  },
+  "tokens": {
+    "amount": "{{amount}} tokens",
+    "amount_one": "{{amount}} token",
+    "amount_other": "{{amount}} tokens",
+    "available": "Available",
+    "frozen": "Frozen"
+  },
+  "game": {
+    "gunboat": "Gunboat",
+    "movement": "Moves",
+    "retreat": "Retreats",
+    "seasons": {
+      "spring": "Spring",
+      "fall": "Fall",
+      "winter": "Winter"
+    },
+    "phaseTypes": {
+      "movement": "$t(common:game.movement)",
+      "retreat": "$t(common:game.retreat)",
+      "adjustment": "Adjustments"
+    },
+    "visibility": {
+      "public": "Public",
+      "private": "Private"
+    },
+    "scoring": {
+      "dss": "DSS",
+      "sos": "SoS",
+      "unranked": "Unranked"
+    },
+    "status": {
+      "surrendered": "Surrendered",
+      "waiting": "Waiting",
+      "active": "In progress",
+      "finished": "Finished",
+      "unknown": "Unknown status"
+    }
+  },
+  "duration": {
+    "minutes": "{{minutes}} min",
+    "shortHours": "{{hours}} h",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours"
+  }
+}

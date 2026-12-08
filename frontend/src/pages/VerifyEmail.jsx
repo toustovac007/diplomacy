@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import api from "../services/api";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 import VerificationRequest from "../components/VerificationRequest";
 import { useTranslation } from "../i18n";
 import "./login.css";
@@ -35,6 +36,7 @@ export default function VerifyEmail() {
     };
     return <main className="login-page">
         <section className="login-card" aria-labelledby="verify-title">
+            <LanguageSwitcher />
             <h1 id="verify-title">{t("verification.confirm.title")}</h1>
             {status === "verified" ? <p role="status">{t("verification.confirm.success")}</p> : <>
                 {token && status !== "invalid" && <>

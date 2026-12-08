@@ -5,7 +5,7 @@ import GameStatusBadge from "./GameStatusBadge";
 import formatDuration from "./formatDuration";
 import ConfirmGameDeletion from "./ConfirmGameDeletion";
 import CountryDraft from "./CountryDraft";
-import { formatScoring } from "../tokens/tokenRules";
+import { formatScoring, formatTokenAmount } from "../tokens/tokenRules";
 import { Trans, useTranslation } from "../../i18n";
 import "./waitingLobby.css";
 import MapRules from "./MapRules";
@@ -34,9 +34,9 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
         ["common:game.movement", formatDuration(game.movement_duration_minutes)],
         ["common:game.retreat", formatDuration(game.retreat_duration_minutes)],
         ["dashboard:create.winterAdjustments", formatDuration(game.adjustment_duration_minutes)],
-        ["lobby.settings.stake", t("common:tokens.amount", { amount: game.token_stake ?? 100 })],
+        ["lobby.settings.stake", formatTokenAmount(game.token_stake ?? 100, t)],
         ["dashboard:feedback.fields.scoring", formatScoring(game.scoring ?? "dss", t)],
-        ["dashboard:gameCard.bank", t("common:tokens.amount", { amount: game.token_pot_remaining ?? game.token_pot ?? 0 })],
+        ["dashboard:gameCard.bank", formatTokenAmount(game.token_pot_remaining ?? game.token_pot ?? 0, t)],
     ];
     return <DashboardShell username={username} onLogout={onLogout}>
         <main className="waiting-lobby">

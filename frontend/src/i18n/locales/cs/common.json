@@ -1,5 +1,11 @@
 {
   "appName": "Diplomacie",
+  "pageTitle": "Diplomacie – online strategická hra",
+  "language": {
+    "label": "Jazyk",
+    "cs": "Čeština",
+    "en": "English"
+  },
   "loading": "Načítání...",
   "sending": "Odesílám...",
   "retry": "Zkusit znovu",

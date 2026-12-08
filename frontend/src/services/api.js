@@ -1,8 +1,10 @@
 import axios from "axios";
 
 // Legacy shared credentials must never authorize requests.
-localStorage.removeItem("access_token");
-localStorage.removeItem("refresh_token");
+try {
+    globalThis.localStorage?.removeItem("access_token");
+    globalThis.localStorage?.removeItem("refresh_token");
+} catch { /* Authentication uses session storage. */ }
 
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000/api/" : "/api/")).replace(/\/?$/, "/");
 const transport = axios.create({ baseURL: API_BASE_URL, timeout: 15000 });

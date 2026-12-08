@@ -1,0 +1,32 @@
+.language-switcher {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--app-gold);
+    border-radius: 7px;
+    background: var(--app-surface);
+    color: var(--app-ink);
+}
+
+.language-switcher > button[lang] {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: 700 .75rem/1 var(--sans);
+    letter-spacing: .04em;
+}
+
+.language-switcher > button[lang]:hover { background: var(--app-surface-muted); }
+.language-switcher > button[aria-pressed="true"][lang] { background: var(--app-burgundy); color: #fffaf3; }
+.language-switcher > button[lang]:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+@media (pointer: coarse) {
+    .language-switcher > button[lang] { min-width: 44px; min-height: 44px; }
+}

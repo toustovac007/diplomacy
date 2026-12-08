@@ -1,0 +1,230 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import axios from 'axios';
+import { JSDOM } from 'jsdom';
+import React, { act } from 'react';
+import { build } from 'vite';
+
+const storageKey = 'diplomacie.language';
+const csTitle = 'Diplomacie – online strategická hra';
+const enTitle = 'Diplomacy – online strategy game';
+
+test('English preview catalogues cover the first screens and preserve interpolation', async () => {
+    const load = async (language, namespace) => JSON.parse(await readFile(
+        new URL(`../src/i18n/locales/${language}/${namespace}.json`, import.meta.url), 'utf8',
+    ));
+    const flatten = (node, prefix = '') => Object.entries(node).flatMap(([key, value]) =>
+        typeof value === 'string' ? [[prefix + key, value]] : flatten(value, `${prefix}${key}.`));
+    const baseKey = (key) => key.replace(/_(one|few|many|other)$/, '');
+    const slots = (text) => [...text.matchAll(/\{\{\w+\}\}|<\w+\/>|\$t\([^)]+\)/g)].map(([slot]) => slot).sort();
+    for (const namespace of ['auth', 'common', 'dashboard', 'maps', 'game']) {
+        const cs = new Map(flatten(await load('cs', namespace)));
+        const en = new Map(flatten(await load('en', namespace)));
+        const sharedCs = (key) => {
+            if (namespace === 'maps') return key.startsWith('rules.');
+            if (namespace === 'game') return ['lobby.expired', 'lobby.deleted', 'surrender.completed'].includes(key);
+            return true;
+        };
+        const sharedEn = (key) => sharedCs(key) &&
+            !(namespace === 'common' && /^game\.(seasons|phaseTypes)\./.test(key));
+        const bases = (catalogue, shared) => [...new Set([...catalogue.keys()].filter(shared).map(baseKey))].sort();
+        assert.deepEqual(bases(en, sharedEn), bases(cs, sharedCs), namespace);
+        for (const [key, value] of en) {
+            if (!sharedEn(key)) continue;
+            const source = cs.get(key) ?? cs.get(baseKey(key)) ?? cs.get(`${baseKey(key)}_other`);
+            assert.deepEqual(slots(value), slots(source), `${namespace}:${key}`);
+        }
+    }
+});
+
+test('language changes live, survives reload and logout, and stays gated in public builds', async () => {
+    const directory = await mkdtemp(resolve('node_modules', '.language-test-'));
+    const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/', pretendToBeVisual: true });
+    const { window } = dom;
+    const storage = window.localStorage;
+    const { sessionStorage } = window;
+    Object.assign(globalThis, { window, document: window.document, Event: window.Event, localStorage: storage, sessionStorage,
+        IS_REACT_ACT_ENVIRONMENT: true });
+    const { createRoot } = await import('react-dom/client');
+    const { BrowserRouter } = await import('react-router-dom');
+    const player = { id: 1, username: 'test-player', country: 'FRA', country_name: 'Francie' };
+    const game = {
+        id: 1, status: 'active', name: 'Neměnit jméno hry', creator: player.username, players: [player],
+        movement_duration_minutes: 60, retreat_duration_minutes: 120, unread_count: 7, max_players: 7,
+        current_phase: { id: 2, year: 1901, season: 'fall', season_name: 'Podzim', phase_type: 'movement', phase_type_name: 'Pohyby' },
+    };
+    const endpoints = new Map([
+        ['get users/oauth/providers/', { google: true }],
+        ['post token/', { access: 'test-access', refresh: 'test-refresh' }],
+        ['get users/me/', { username: player.username, account_type: 'basic' }],
+        ['get users/tokens/', { available: 1000, frozen: 100, total: 1100, minimum: 300 }],
+        ['get games/', [game]],
+        ['get games/public/', []],
+        ['get games/maps/', [{ key: 'standard', name: 'Standard Diplomacy', max_players: 7 }]],
+        ['get notifications/preferences/', {}],
+        ['post users/logout/', {}],
+        ['post users/email/verification/request/', { detail: 'Pokud adresa patří účtu čekajícímu na ověření.' }],
+        ['post users/email/verification/confirm/', { detail: 'email_verified' }],
+    ]);
+    const requests = [];
+    const originalAdapter = axios.defaults.adapter;
+    axios.defaults.adapter = async (request) => {
+        const endpoint = `${request.method} ${request.url}`;
+        requests.push({ endpoint, data: request.data });
+        assert.ok(endpoints.has(endpoint), endpoint);
+        return { config: request, status: 200, statusText: 'OK', headers: {}, data: endpoints.get(endpoint) };
+    };
+
+    let root;
+    const importApp = (filename) => import(pathToFileURL(filename).href);
+    async function bundle(preview) {
+        const entry = resolve(directory, 'entry.jsx');
+        await writeFile(entry, [
+            'export { default } from "../../src/App.jsx";',
+            'export { AuthProvider } from "../../src/context/AuthContext.jsx";',
+        ].join('\n'));
+        const result = await build({
+            logLevel: 'silent',
+            define: {
+                'import.meta.env.DEV': 'false',
+                'import.meta.env.VITE_ENABLE_ENGLISH_PREVIEW': JSON.stringify(String(preview)),
+            },
+            build: {
+                write: false, minify: false, lib: { entry, formats: ['es'] },
+                rolldownOptions: { external: (id) => /^(react|react-dom|react-router-dom|axios)(\/|$)/.test(id) },
+            },
+        });
+        const file = resolve(directory, preview ? 'preview.mjs' : 'public.mjs');
+        await writeFile(file, (Array.isArray(result) ? result[0] : result).output.find((item) => item.type === 'chunk' && item.isEntry).code);
+        return file;
+    }
+    async function unmount() {
+        if (root) await act(async () => root.unmount());
+        root = null;
+    }
+    async function mount({ default: App, AuthProvider }, path = '/') {
+        await unmount();
+        window.history.replaceState({}, '', path);
+        root = createRoot(document.getElementById('root'));
+        const h = React.createElement;
+        await act(async () => root.render(h(React.StrictMode, null, h(BrowserRouter, null, h(AuthProvider, null, h(App))))));
+    }
+    async function click(node) {
+        assert.ok(node, 'Expected a clickable element');
+        await act(async () => node.click());
+    }
+    const button = (text) => [...document.querySelectorAll('button')].find((item) => item.textContent.trim() === text);
+    const language = (code) => document.querySelector(`.language-switcher button[lang="${code}"]`);
+    async function input(id, value) {
+        const field = document.getElementById(id);
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(field, value);
+            field.dispatchEvent(new window.Event('input', { bubbles: true }));
+        });
+        return field;
+    }
+
+    try {
+        const preview = await bundle(true);
+        storage.setItem(storageKey, 'fr');
+        const application = await importApp(preview);
+        assert.equal(document.documentElement.lang, 'cs');
+        assert.equal(document.title, csTitle);
+        await mount(application);
+        const username = await input('login-username', player.username);
+        const password = await input('login-password', 'test-password');
+        const beforeSwitch = requests.length;
+        await click(language('en'));
+        assert.equal(document.documentElement.lang, 'en');
+        assert.equal(document.title, enTitle);
+        assert.equal(storage.getItem(storageKey), 'en');
+        assert.equal(language('en').getAttribute('aria-pressed'), 'true');
+        assert.equal(document.getElementById(username.id), username);
+        assert.equal(username.value, player.username);
+        assert.equal(password.value, 'test-password');
+        assert.equal(requests.length, beforeSwitch);
+        assert.ok(button('Continue with Google'));
+
+        await click(button('Verify your email or request a new link'));
+        const verificationEmail = await input('verification-email', 'test@example.test');
+        await click(button('Send verification email'));
+        assert.match(document.querySelector('[role="status"]').textContent, /If this address belongs to an account/);
+        await click(language('cs'));
+        assert.match(document.querySelector('[role="status"]').textContent, /Pokud adresa patří účtu/);
+        assert.equal(verificationEmail.value, 'test@example.test');
+        await click(language('en'));
+        await click(button('Sign up'));
+        assert.ok(button('Create account'));
+        const email = await input('register-email', 'test@example.test');
+        await click(language('cs'));
+        assert.ok(button('Vytvořit účet'));
+        assert.equal(email.value, 'test@example.test');
+        await click(button('Přihlásit se'));
+        await input('login-username', player.username);
+        await input('login-password', 'test-password');
+        await click(button('Přihlásit'));
+        assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');
+
+        const draft = await input('game-name', 'Rozpracovaná nová hra');
+        draft.closest('details').open = true;
+        const authenticatedCalls = requests.length;
+        const currentUrl = window.location.href;
+        await click(language('en'));
+        assert.equal(document.querySelector('h1').textContent, 'Active games');
+        assert.match(document.querySelector('.home-game-card').textContent, /Neměnit jméno hry.*France.*Fall 1901 — Moves.*1 hour.*2 hours.*Unread messages: 7/);
+        assert.equal(draft.value, 'Rozpracovaná nová hra');
+        assert.equal(draft.closest('details').open, true);
+        assert.equal(requests.length, authenticatedCalls);
+        assert.equal(window.location.href, currentUrl);
+        assert.equal(sessionStorage.getItem('access_token'), 'test-access');
+        await click(button('Sign out'));
+        assert.ok(button('Sign in'));
+        assert.equal(storage.getItem(storageKey), 'en');
+
+        const reload = resolve(directory, 'reload.mjs');
+        await copyFile(preview, reload);
+        await unmount();
+        document.documentElement.lang = 'cs';
+        document.title = csTitle;
+        const reloaded = await importApp(reload);
+        assert.equal(document.documentElement.lang, 'en');
+        assert.equal(document.title, enTitle);
+        await mount(reloaded, '/verify-email#token=test-proof');
+        assert.equal(window.location.hash, '');
+        await click(language('cs'));
+        await click(language('en'));
+        await click(button('Verify email address'));
+        assert.equal(window.location.pathname, '/verify-email');
+        assert.match(document.querySelector('[role="status"]').textContent, /Your email is verified/);
+        assert.deepEqual(JSON.parse(requests.at(-1).data), { token: 'test-proof' });
+
+        await unmount();
+        const blocked = resolve(directory, 'blocked.mjs');
+        await copyFile(preview, blocked);
+        Object.defineProperty(globalThis, 'localStorage', {
+            configurable: true, get() { throw new window.DOMException('Storage disabled', 'SecurityError'); },
+        });
+        const withoutStorage = await importApp(blocked);
+        await mount(withoutStorage);
+        assert.ok(button('Přihlásit'));
+        await click(language('en'));
+        assert.ok(button('Sign in'));
+        Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: storage });
+
+        const publicApp = await importApp(await bundle(false));
+        await mount(publicApp);
+        assert.equal(document.documentElement.lang, 'cs');
+        assert.equal(storage.getItem(storageKey), 'en');
+        assert.equal(language('en'), null);
+        assert.ok(button('Přihlásit'));
+    } finally {
+        await unmount();
+        axios.defaults.adapter = originalAdapter;
+        delete globalThis.localStorage;
+        window.close();
+        await rm(directory, { recursive: true, force: true });
+    }
+});

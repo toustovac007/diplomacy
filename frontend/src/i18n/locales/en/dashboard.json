@@ -1,0 +1,175 @@
+{
+  "navigation": {
+    "brandLink": "Diplomacy – active games",
+    "label": "Headquarters",
+    "eyebrow": "HEADQUARTERS",
+    "logout": "Sign out",
+    "accountMinimum": "Safety net: {{minimum}} tokens"
+  },
+  "views": {
+    "active": {
+      "tab": "Active",
+      "title": "Active games",
+      "subtitle": "Your campaigns, alliances, and next moves across Europe.",
+      "empty": "You have no games in progress."
+    },
+    "waiting": {
+      "tab": "Waiting",
+      "title": "Waiting games",
+      "subtitle": "Your upcoming games and plans for the next campaign.",
+      "empty": "You have no games waiting to start."
+    },
+    "finished": {
+      "tab": "Finished",
+      "title": "Finished games",
+      "subtitle": "A record of your victories and defeats.",
+      "empty": "You haven't finished any games yet."
+    },
+    "public": {
+      "tab": "Public games",
+      "title": "Public games",
+      "subtitle": "Find new players and join a game.",
+      "empty": "There are no public games you can join right now."
+    },
+    "ranking": {
+      "tab": "Leaderboard",
+      "title": "Player leaderboard",
+      "subtitle": "Top 10 players by total tokens."
+    }
+  },
+  "quickActions": "Quick actions",
+  "gamesOverview": "Games overview",
+  "loadingGames": "Loading games…",
+  "create": {
+    "open": "+ Create game",
+    "submit": "Create game",
+    "submitting": "Creating...",
+    "map": "Map",
+    "defaultMap": "Standard Diplomacy",
+    "mapOption": "{{name}} ({{players}} players)",
+    "premiumMapOption": "{{name}} ({{players}} players) · $t(common:accountTypes.premium)",
+    "premiumMapHelp": "Only Premium accounts can create variant games. Basic accounts can join by staking twice the base amount.",
+    "mapLoadFailed": "Couldn't load the variant maps. The standard map is available.",
+    "name": "Game name",
+    "playerCount": "Number of players",
+    "visibility": "Visibility",
+    "playerStake": "Stake per player",
+    "bankDistribution": "Pot distribution",
+    "scoring": {
+      "dss": "DSS – equal shares for joint winners",
+      "sos": "SoS – based on squared supply center counts",
+      "unranked": "Unranked – everyone gets their stake back"
+    },
+    "modes": "Game modes",
+    "gunboat": "Gunboat – no chat",
+    "draft": "Country draft",
+    "draftHelp": "In the lobby, players rank all {{players}} countries on this map in order of preference.",
+    "stakeHelp": "Your stake is frozen when you create or join a game. In DSS and SoS, a solo winner takes the entire pot.",
+    "winterAdjustments": "Winter adjustments",
+    "insufficientStake": "You don't have enough tokens for this stake."
+  },
+  "join": {
+    "byInvite": "Join with an invite",
+    "inviteHelp": "In a variant game, Basic accounts stake twice the base amount. Premium accounts pay the base stake.",
+    "inviteCode": "Invite code",
+    "submit": "Join game",
+    "unaffordableHint": "You don't have enough available tokens, or your balance is still loading.",
+    "insufficientTokens": "Not enough tokens"
+  },
+  "feedback": {
+    "loadGamesFailed": "Couldn't load your games.",
+    "loadPublicGamesFailed": "Couldn't load public games.",
+    "missingName": "Enter a game name.",
+    "walletLoading": "Wait for your token balance to load.",
+    "unaffordableStake": "You don't have enough available tokens for this stake.",
+    "gameCreated": "Game created.",
+    "createFailed": "Couldn't create the game.",
+    "gameJoined": "You joined the game.",
+    "joinFailed": "Couldn't join the game.",
+    "fieldError": "{{field}}: {{message}}",
+    "fields": {
+      "stake": "Stake",
+      "scoring": "Scoring"
+    }
+  },
+  "gameCard": {
+    "classicMap": "Classic Europe",
+    "classicBadge": "Classic",
+    "draftBadge": "Country draft",
+    "joinStake": "Your stake: <amount/>",
+    "basicStakeNote": " · Basic account: double stake in variant games.",
+    "country": "Your country: <name/>",
+    "phase": "<season/> — <phaseType/>",
+    "season": "{{name}} {{year}}",
+    "deadline": "Deadline: <deadline/>",
+    "stakeAndScoring": "Stake / scoring",
+    "stakeValue": "{{stake}} · {{scoring}}",
+    "bank": "Pot",
+    "players": "Players",
+    "playerCount": "{{joined}} / {{total}}",
+    "adjustments": "Adjustments",
+    "creator": "Created by: <name/>",
+    "invite": "Invite",
+    "inviteValue": "$t(gameCard.invite): <code/>",
+    "surrendered": "Surrendered: <date/>",
+    "payout": "Your payout: <amount/>",
+    "draw": "Shared victory: {{countries}}",
+    "winner": "Winner: <country/> — <player/>",
+    "finished": "Finished: <date/>",
+    "unread": "Unread messages: <badge/>",
+    "showResult": "View result",
+    "openLobby": "Open lobby",
+    "continue": "Continue game"
+  },
+  "notifications": {
+    "title": "Email notifications",
+    "loadFailed": "Couldn't load your settings.",
+    "saved": "Settings saved.",
+    "saveFailed": "Couldn't save your settings. Try again.",
+    "loading": "Loading settings…",
+    "emailOptions": "Send email for",
+    "fields": {
+      "email_phase_started": "New game phase",
+      "email_deadline_reminder": "Upcoming deadline",
+      "email_chat_message": "New chat messages",
+      "email_draw_events": "Votes to end a game",
+      "email_game_finished": "Game finished"
+    },
+    "saving": "Saving…",
+    "save": "Save"
+  },
+  "accountLogin": {
+    "title": "Account and sign-in",
+    "providerStatus": "{{provider}}: {{status}}",
+    "linked": "linked",
+    "unlinked": "not linked",
+    "link": "Link {{provider}}"
+  },
+  "wallet": {
+    "label": "Token balance",
+    "summary": "Available and frozen tokens",
+    "available": "Available tokens: {{balance}}",
+    "frozen": "Frozen tokens: {{balance}}",
+    "loading": "loading",
+    "refreshFailed": "Couldn't refresh your token balance.",
+    "refill": {
+      "label": "Token refill",
+      "minimum": "Refill to {{minimum}} tokens",
+      "ready": "Waiting for the next hourly check.",
+      "wait": "Eligible in {{days}} d {{hours}} h, then checked on the hour.",
+      "afterGame": "Refill eligibility will be checked when a game finishes.",
+      "explanation": "Available and frozen tokens both count. You can receive a refill once every 48 hours."
+    }
+  },
+  "ranking": {
+    "loadFailed": "Couldn't load the leaderboard. We'll try again in a minute.",
+    "loading": "Loading leaderboard…",
+    "caption": "Top Diplomacy players",
+    "rank": "Rank",
+    "player": "Player",
+    "total": "Total",
+    "rankValue": "{{rank}}.",
+    "currentPlayer": "{{username}} (You)",
+    "empty": "There are no verified players yet."
+  }
+}

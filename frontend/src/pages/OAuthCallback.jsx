@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 import { providerNames } from "../services/oauth";
 import { oauthErrorKey, useTranslation } from "../i18n";
 
@@ -33,6 +34,7 @@ export default function OAuthCallback() {
         return () => { active = false; };
     }, [completeOAuthLogin, loading, navigate, params]);
     return <main>
+        <LanguageSwitcher />
         {error ? <><p role="alert">{t(error)}</p><button onClick={() => navigate("/", { replace: true })}>{t("backToLogin")}</button></>
             : <p>{t("oauth.completing")}</p>}
     </main>;

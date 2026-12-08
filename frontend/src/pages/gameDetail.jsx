@@ -1,5 +1,6 @@
 import { formatFeedback, Trans, useTranslation } from "../i18n";
 import WaitingLobby from "../components/game/WaitingLobby";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 import PhaseReadinessPanel from "../components/game/PhaseReadinessPanel";
 import GameHistory from "../components/game/GameHistory";
 import historicalOrderLabel from "../components/game/historicalOrderLabel";
@@ -1049,12 +1050,14 @@ const handleCoastSelect = async (coastCode) => {
                     <button type="button" aria-pressed={focusPane === "map"} onClick={() => setFocusPane("map")}>{t("dashboard:create.map")}</button>
                     <button type="button" aria-pressed={focusPane === "chat"} onClick={() => setFocusPane("chat")}>{t("focus.chat")}{unreadCount > 0 && ` (${unreadCount})`}</button>
                 </div>
+                <LanguageSwitcher />
                 <button type="button" ref={focusExitRef} onClick={() => setFocusGameId(null)}>{t("focus.exit")}</button>
             </div>
             <header className="game-header" hidden={focusMode}>
                 <Link className="game-back-link" to="/">{t("navigation.backToGames")}</Link>
                 <div className="game-header-main">
                     <h1>{game.name}</h1>
+                    <LanguageSwitcher />
                     {activeGameId != null && game.current_phase &&
                         <button className="game-expand-map" type="button" ref={focusEntryRef}
                             onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>

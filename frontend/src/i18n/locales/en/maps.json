@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "title": "Rules for {{mapName}}",
+    "victoryAndYear": "Solo victory requires {{centers}} supply centers. The game starts in {{year}}.",
+    "buildAnywhere": "You can build in any of your unoccupied supply centers.",
+    "buildAtHome": "You can build only in your unoccupied home supply centers.",
+    "surrender": "When a player surrenders, their units and supply centers become neutral. Neutral armies and fleets always hold. They are automatically disbanded if dislodged.",
+    "neutralArmies": "In winter, neutral armies return to empty, unowned supply centers that were neutral at the start.",
+    "transformUnits": "You can transform an army into a fleet or vice versa in a coastal supply center. Any attack that turn blocks the transformation, even if the attack fails.",
+    "original": "Full original map rules"
+  },
+  "countries": {
+    "AUS": "Austria-Hungary",
+    "ENG": "England",
+    "FRA": "France",
+    "GER": "Germany",
+    "ITA": "Italy",
+    "RUS": "Russia",
+    "TUR": "Turkey"
+  }
+}

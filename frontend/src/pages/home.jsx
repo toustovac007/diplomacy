@@ -10,7 +10,7 @@ import AccountLogin from "../components/AccountLogin";
 import Leaderboard from "../components/Leaderboard";
 import useTokenWallet from "../hooks/useTokenWallet";
 import { TokenRefillNotice } from "../components/tokens/WalletBalance";
-import { SCORING_SYSTEMS, TOKEN_STAKES } from "../components/tokens/tokenRules";
+import { formatTokenAmount, SCORING_SYSTEMS, TOKEN_STAKES } from "../components/tokens/tokenRules";
 import MapRules from "../components/game/MapRules";
 import { useTranslation } from "../i18n";
 
@@ -328,7 +328,7 @@ function Home() {
                     <select id="token-stake" value={settings.token_stake}
                         onChange={(event) => setSettings({ ...settings, token_stake: Number(event.target.value) })}>
                         {TOKEN_STAKES.map((amount) => <option key={amount} value={amount}
-                            disabled={availableTokens != null && amount > availableTokens}>{t("common:tokens.amount", { amount })}</option>)}
+                            disabled={availableTokens != null && amount > availableTokens}>{formatTokenAmount(amount, t)}</option>)}
                     </select>
                 </div>
                 <div>

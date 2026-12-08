@@ -1,6 +1,7 @@
 import "./dashboard.css";
 import { Link } from "react-router-dom";
 import { WalletBalance } from "./tokens/WalletBalance";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { useTranslation } from "../i18n";
 
 const views = [
@@ -39,7 +40,9 @@ export default function DashboardShell({ username, accountType, onLogout, headqu
                     {accountType && <span className="dashboard-account-type" title={t("navigation.accountMinimum", { minimum: premium ? 500 : 300 })}>
                         {t(premium ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>}
                     {headquarters && <WalletBalance wallet={wallet} error={walletError} />}
-                    <span className="dashboard-username" title={username}>{username}</span><button type="button" onClick={onLogout}>{t("navigation.logout")}</button>
+                    <span className="dashboard-username" title={username}>{username}</span>
+                    <LanguageSwitcher />
+                    <button type="button" onClick={onLogout}>{t("navigation.logout")}</button>
                 </div>
             </div>
         </header>

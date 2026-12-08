@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useTranslation } from "../i18n";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 import VerificationRequest from "../components/VerificationRequest";
 import leftArtwork from "../assets/auth/login-left.png";
 import rightArtwork from "../assets/auth/login-right.png";
@@ -61,6 +62,7 @@ function Register({ onBackToLogin }) {
                 <img className="login-artwork__right" src={rightArtwork} alt="" />
             </div>
             <section className="login-card" aria-labelledby="register-title">
+                <LanguageSwitcher />
                 <header className="login-card__header">
                     <img className="login-mark" src="/diplomacie-mark.svg" width="128" height="128" alt="" />
                     <h1 id="register-title">{t("common:appName")}</h1>

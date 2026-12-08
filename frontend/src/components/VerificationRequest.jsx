@@ -6,7 +6,7 @@ export default function VerificationRequest({ initialEmail = "" }) {
     const { t } = useTranslation(["auth", "common"]);
     const [email, setEmail] = useState(initialEmail);
     const [busy, setBusy] = useState(false);
-    const [message, setMessage] = useState("");
+    const [sent, setSent] = useState(false);
     const [error, setError] = useState("");
     const [until, setUntil] = useState(0);
     const [remaining, setRemaining] = useState(0);
@@ -22,10 +22,10 @@ export default function VerificationRequest({ initialEmail = "" }) {
         if (busy || remaining) return;
         setBusy(true);
         setError("");
-        setMessage("");
+        setSent(false);
         try {
-            const { data } = await api.post("users/email/verification/request/", { email }, { timeout: 15000 });
-            setMessage(data.detail);
+            await api.post("users/email/verification/request/", { email }, { timeout: 15000 });
+            setSent(true);
             setRemaining(60);
             setUntil(Date.now() + 60000);
         } catch (failure) {
@@ -53,7 +53,7 @@ export default function VerificationRequest({ initialEmail = "" }) {
                     : t("verification.request.submit")}
             </button>
         </form>
-        {message && <p role="status">{message}</p>}
+        {sent && <p role="status">{t("verification.request.sent")}</p>}
         {error && <p className="login-error" role="alert">{t(error)}</p>}
     </section>;
 }

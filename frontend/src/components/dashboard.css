@@ -64,8 +64,8 @@
 .dashboard-shell button, .dashboard-shell .home-game-card__action a { min-height: 44px; border: 1px solid var(--app-burgundy); border-radius: 6px; padding: 10px 16px; background: var(--app-burgundy); color: #fffaf3; font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .dashboard-shell button:hover, .dashboard-shell .home-game-card__action a:hover { background: #60202a; box-shadow: var(--app-shadow); }
 .dashboard-shell button:disabled { opacity: .65; cursor: default; }
-.dashboard-shell .dashboard-user button { background: transparent; border-color: var(--app-gold); }
-.dashboard-shell .dashboard-user button:hover { background: #334151; }
+.dashboard-shell .dashboard-user > button { background: transparent; border-color: var(--app-gold); }
+.dashboard-shell .dashboard-user > button:hover { background: #334151; }
 .dashboard-shell :focus-visible { outline: 3px solid var(--app-gold); outline-offset: 4px; }
 .dashboard-shell .home-actions { margin-bottom: 28px; }
 .dashboard-shell .home-action-panel, .dashboard-shell .home-game-card, .dashboard-shell .home-empty-state { background: var(--app-surface); color: var(--app-ink); border: 1px solid var(--app-border); box-shadow: var(--app-shadow); }

@@ -85,7 +85,9 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     } };
     let root;
     try {
-        const bundle = await build({ logLevel: 'silent', plugins: [{ name: 'readiness-network', enforce: 'pre', load(id) {
+        const bundle = await build({ logLevel: 'silent',
+            define: { 'import.meta.env.VITE_ENABLE_ENGLISH_PREVIEW': '"true"' },
+            plugins: [{ name: 'readiness-network', enforce: 'pre', load(id) {
             const path = id.replaceAll('\\', '/');
             if (path.endsWith('/services/api.js')) return 'export default globalThis.__readinessTest.api;';
             if (path.endsWith('/context/AuthContext.jsx')) return 'export const useAuth = () => ({ user: {username: "france"} });';
@@ -176,6 +178,23 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelectorAll('.game-map').length, 1);
         assert.equal(document.querySelector('.game-map'), originalMap);
         assert.match(document.querySelector('.focus-status-panel').textContent, /Klikni na cílovou provincii/);
+        const slider = originalMap.querySelector('input[type="range"]');
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(slider, '175');
+            slider.dispatchEvent(new window.Event('input', { bubbles: true }));
+        });
+        assert.equal(slider.getAttribute('aria-valuetext'), '175 %');
+        const callsBeforeLanguageChange = calls.length;
+        await click(document.querySelector('.focus-toolbar .language-switcher button[lang="en"]'));
+        assert.equal(document.documentElement.lang, 'en');
+        assert.equal(document.querySelector('.game-map svg'), originalSvg);
+        assert.equal(document.querySelector('.game-chat'), chat);
+        assert.equal(slider.value, '175');
+        assert.match(document.querySelector('.focus-status-panel').textContent, /Klikni na cílovou provincii/);
+        await click(document.querySelector('.focus-toolbar .language-switcher button[lang="cs"]'));
+        assert.equal(document.documentElement.lang, 'cs');
+        assert.equal(calls.length, callsBeforeLanguageChange);
+        await click(button('Celá mapa'));
         const assertStableMap = () => {
             assert.equal(document.querySelector('.game-map'), originalMap);
             assert.equal(document.querySelector('.game-map svg'), originalSvg);
