@@ -3,6 +3,7 @@ from collections import defaultdict
 
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.games.models import GamePhase, Unit
 from apps.orders.models import Order
@@ -492,12 +493,12 @@ def resolve_movement_phase(phase):
 
     if phase.status != "open" or phase.game.status != "active":
         raise AdjudicationError(
-            "Tato fáze už byla vyhodnocena."
+            gettext("Tato fáze už byla vyhodnocena.")
         )
 
     if phase.phase_type != "movement":
         raise AdjudicationError(
-            "Tento resolver umí pouze Movement fázi."
+            gettext("Tento resolver umí pouze Movement fázi.")
         )
 
     game = phase.game

@@ -1,5 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.translation import gettext
 
 
 class ChatConversation(models.Model):
@@ -25,7 +26,7 @@ class ChatConversation(models.Model):
     def clean(self):
         super().clean()
         if self.created_by_id and self.created_by.game_id != self.game_id:
-            raise ValidationError("Zakladatel musí být hráčem této hry.")
+            raise ValidationError(gettext("Zakladatel musí být hráčem této hry."))
 
 
 class ChatMembership(models.Model):
@@ -40,7 +41,7 @@ class ChatMembership(models.Model):
     def clean(self):
         super().clean()
         if self.player.game_id != self.conversation.game_id:
-            raise ValidationError("Účastník musí být hráčem stejné hry.")
+            raise ValidationError(gettext("Účastník musí být hráčem stejné hry."))
 
 
 class ChatMessage(models.Model):

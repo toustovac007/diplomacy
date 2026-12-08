@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy
 from apps.games.models import (
     GamePhase,
     GamePlayer,
@@ -12,20 +13,20 @@ from apps.maps.models import (
 
 class Order(models.Model):
     ORDER_TYPE_CHOICES = [
-        ("hold", "Držet pozici"),
-        ("move", "Pohyb"),
-        ("support", "Podpora"),
-        ("convoy", "Konvoj"),
-        ("transform", "Přeměna jednotky"),
-        ("retreat", "Ústup"),
-        ("disband", "Rozpuštění"),
+        ("hold", gettext_lazy("Držet pozici")),
+        ("move", gettext_lazy("Pohyb")),
+        ("support", gettext_lazy("Podpora")),
+        ("convoy", gettext_lazy("Konvoj")),
+        ("transform", gettext_lazy("Přeměna jednotky")),
+        ("retreat", gettext_lazy("Ústup")),
+        ("disband", gettext_lazy("Rozpuštění")),
     ]
     transform_to = models.CharField(max_length=10, blank=True, default="",
-                                    choices=[("army", "Armáda"), ("fleet", "Flotila")])
+                                    choices=[("army", gettext_lazy("Armáda")), ("fleet", gettext_lazy("Flotila"))])
     RESULT_CHOICES = [
-        ("pending", "Čeká na vyhodnocení"),
-        ("success", "Úspěch"),
-        ("failed", "Neúspěch"),
+        ("pending", gettext_lazy("Čeká na vyhodnocení")),
+        ("success", gettext_lazy("Úspěch")),
+        ("failed", gettext_lazy("Neúspěch")),
     ]
 
     phase = models.ForeignKey(
@@ -248,19 +249,19 @@ class Order(models.Model):
 
 class AdjustmentOrder(models.Model):
     ORDER_TYPE_CHOICES = [
-        ("build", "Postavit"),
-        ("disband", "Rozpustit"),
+        ("build", gettext_lazy("Postavit")),
+        ("disband", gettext_lazy("Rozpustit")),
     ]
 
     UNIT_TYPE_CHOICES = [
-        ("army", "Armáda"),
-        ("fleet", "Flotila"),
+        ("army", gettext_lazy("Armáda")),
+        ("fleet", gettext_lazy("Flotila")),
     ]
 
     RESULT_CHOICES = [
-        ("pending", "Čeká na vyhodnocení"),
-        ("success", "Úspěch"),
-        ("failed", "Neúspěch"),
+        ("pending", gettext_lazy("Čeká na vyhodnocení")),
+        ("success", gettext_lazy("Úspěch")),
+        ("failed", gettext_lazy("Neúspěch")),
     ]
 
     phase = models.ForeignKey(

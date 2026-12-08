@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.utils.translation import gettext
 import unicodedata
 from rest_framework import serializers
 
@@ -99,7 +100,7 @@ class UnitSerializer(serializers.ModelSerializer):
     def get_country_name(self, unit):
         if unit.owner_id is not None:
             return unit.owner.get_country_display()
-        return "Neutrální armáda" if unit.unit_type == "army" else "Neutrální flotila"
+        return gettext("Neutrální armáda") if unit.unit_type == "army" else gettext("Neutrální flotila")
 
     province = serializers.CharField(
         source="province.code",
@@ -206,7 +207,9 @@ class GameSerializer(serializers.ModelSerializer):
 
     def validate_name(self, value):
         if any(unicodedata.category(character).startswith("C") for character in value):
-            raise serializers.ValidationError("Název hry nesmí obsahovat řídicí ani neviditelné formátovací znaky.")
+            raise serializers.ValidationError(
+                gettext("Název hry nesmí obsahovat řídicí ani neviditelné formátovací znaky.")
+            )
         return value
 
     def to_representation(self, instance):

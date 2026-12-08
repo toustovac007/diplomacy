@@ -1,5 +1,6 @@
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
@@ -15,7 +16,7 @@ class CountryPreferencesSerializer(serializers.Serializer):
 
     def validate_preferences(self, value):
         if not valid_preferences(value, self.context.get("game")):
-            raise serializers.ValidationError("Seřaď všechny národy této mapy právě jednou.")
+            raise serializers.ValidationError(gettext("Seřaď všechny národy této mapy právě jednou."))
         return value
 
 
@@ -27,7 +28,9 @@ class CountryPreferencesView(APIView):
         game = get_object_or_404(games, pk=game_id)
         player = get_object_or_404(GamePlayer, game=game, user=request.user)
         if game.status != "waiting" or not game.country_draft:
-            raise ValidationError({"detail": "Preference lze upravit jen v čekajícím lobby s draftováním národů."})
+            raise ValidationError({
+                "detail": gettext("Preference lze upravit jen v čekajícím lobby s draftováním národů."),
+            })
         return player
 
     def get(self, request, game_id):

@@ -3,6 +3,7 @@ from functools import wraps
 from django.db import connection, OperationalError, transaction
 from django.db.models import F
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext_lazy
 from rest_framework.exceptions import APIException
 
 from apps.games.models import Game, GamePhase
@@ -25,7 +26,7 @@ def lock_phase(phase):
 
 class PhaseBusy(APIException):
     status_code = 503
-    default_detail = "Hra se právě aktualizuje. Zkus to prosím znovu."
+    default_detail = gettext_lazy("Hra se právě aktualizuje. Zkus to prosím znovu.")
 
 
 def phase_transaction(function):

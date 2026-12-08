@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from rest_framework import serializers
 
 from apps.games.models import GamePhase
@@ -49,12 +50,12 @@ class CreateConversationSerializer(serializers.Serializer):
         ids = data["participant_ids"]
         player = self.context["player"]
         if len(set(ids)) != len(ids) or player.pk in ids:
-            raise serializers.ValidationError("Vyber ostatní hráče bez duplicit.")
+            raise serializers.ValidationError(gettext("Vyber ostatní hráče bez duplicit."))
         expected = len(ids) == 1 if data["conversation_type"] == "direct" else len(ids) >= 2
         if not expected:
-            raise serializers.ValidationError("Přímý chat vyžaduje jednoho dalšího hráče, skupina alespoň dva.")
+            raise serializers.ValidationError(gettext("Přímý chat vyžaduje jednoho dalšího hráče, skupina alespoň dva."))
         if player.game.players.filter(pk__in=ids).count() != len(ids):
-            raise serializers.ValidationError("Všichni účastníci musí být hráči této hry.")
+            raise serializers.ValidationError(gettext("Všichni účastníci musí být hráči této hry."))
         return data
 
 

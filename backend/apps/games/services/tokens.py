@@ -2,6 +2,7 @@
 from django.db import transaction
 from django.db.models import Count, Exists, OuterRef
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.games.models import GameStake, SupplyCenterOwnership, Unit
 from apps.users.models import TokenEntry
@@ -14,7 +15,7 @@ def refund_stake(game, stake, user):
     if stake.status == "refunded":
         return
     if stake.status != "locked":
-        raise ValueError("Only a frozen stake can be refunded.")
+        raise ValueError(gettext("Only a frozen stake can be refunded."))
     user.tokens_available += stake.amount
     user.save(update_fields=["tokens_available"])
     stake.status, stake.payout = "refunded", stake.amount
@@ -59,7 +60,7 @@ def allocate_pot(game, stakes):
     """Unranked refunds non-surrendered stakes and awards the remaining pot."""
     pot = sum(stake.amount for stake in stakes)
     if pot != game.token_pot:
-        raise ValueError("Token pot does not match reservations.")
+        raise ValueError(gettext("Token pot does not match reservations."))
     if not stakes:
         return {}
     remaining = [stake for stake in stakes if stake.player.surrendered_at is None]
@@ -74,7 +75,7 @@ def allocate_pot(game, stakes):
         return {stake.player_id: stake.amount for stake in remaining}
     if game.result_type == "solo":
         if game.winner_id not in {stake.player_id for stake in remaining}:
-            raise ValueError("The winner has no stake in this game.")
+            raise ValueError(gettext("The winner has no stake in this game."))
         payouts[game.winner_id] = payouts.get(game.winner_id, 0) + pot
         return payouts
     centers = dict(game.players.annotate(center_count=Count("owned_supply_centers"))
@@ -82,7 +83,7 @@ def allocate_pot(game, stakes):
     winners = set(game.draw_participants.values_list("pk", flat=True))
     eligible = [stake for stake in remaining if stake.player_id in winners and stake.status != "forfeited"]
     if not eligible:
-        raise ValueError("The draw has no eligible stake holders.")
+        raise ValueError(gettext("The draw has no eligible stake holders."))
     weights = {stake.player_id: centers[stake.player_id] ** 2 if game.scoring == "sos" else 1
                for stake in eligible}
     total_weight = sum(weights.values())
@@ -104,7 +105,7 @@ def settle_game(game_id):
     if game.tokens_settled_at is not None:
         return game
     if game.status != "finished" or game.result_type not in ("solo", "draw"):
-        raise ValueError("Only a finished game with a result can settle.")
+        raise ValueError(gettext("Only a finished game with a result can settle."))
     stakes = list(GameStake.objects.filter(player__game=game).select_related("player").order_by("pk"))
     users = lock_users([stake.player.user_id for stake in stakes])
     payouts = allocate_pot(game, stakes)

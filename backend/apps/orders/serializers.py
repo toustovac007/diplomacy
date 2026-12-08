@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from rest_framework import serializers
 
 from apps.games.models import Unit
@@ -212,7 +213,7 @@ class OrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "unit_id":
-                        "Tato jednotka v této hře neexistuje."
+                        gettext("Tato jednotka v této hře neexistuje.")
                 }
             )
 
@@ -220,25 +221,27 @@ class OrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "unit_id":
-                        "Tato jednotka ti nepatří."
+                        gettext("Tato jednotka ti nepatří.")
                 }
             )
 
         if phase.phase_type != "movement":
             raise serializers.ValidationError(
-                "V této fázi nelze zadávat "
-                "pohybové rozkazy."
+                gettext(
+                    "V této fázi nelze zadávat "
+                    "pohybové rozkazy."
+                )
             )
 
         if phase.status != "open":
             raise serializers.ValidationError(
-                "Tato fáze už není otevřená."
+                gettext("Tato fáze už není otevřená.")
             )
 
         if attrs.get("via_convoy") and order_type != "move":
-            raise serializers.ValidationError({"via_convoy": "VIA CONVOY lze použít pouze pro MOVE."})
+            raise serializers.ValidationError({"via_convoy": gettext("VIA CONVOY lze použít pouze pro MOVE.")})
         if order_type != "convoy" and (attrs.get("convoyed_unit_id") or attrs.get("convoy_target")):
-            raise serializers.ValidationError({"convoy_target": "Konvojové údaje patří pouze k rozkazu CONVOY."})
+            raise serializers.ValidationError({"convoy_target": gettext("Konvojové údaje patří pouze k rozkazu CONVOY.")})
         attrs["_convoyed_unit"] = None
         attrs["_convoy_target_province"] = None
 
@@ -277,20 +280,24 @@ class OrderSerializer(serializers.ModelSerializer):
             if not game.map_definition.rules.can_transform(terrain=province.province_type,
                     supply_center=province.is_supply_center, unit_type=unit.unit_type,
                     target_type=kind, attacked=False):
-                raise serializers.ValidationError({"order_type": "Tato jednotka se zde podle pravidel mapy nemůže přeměnit."})
+                raise serializers.ValidationError({
+                    "order_type": gettext("Tato jednotka se zde podle pravidel mapy nemůže přeměnit."),
+                })
             if target_code or supported_unit_id or support_target_code:
-                raise serializers.ValidationError("Přeměna probíhá na místě a neobsahuje pohyb ani podporu.")
+                raise serializers.ValidationError(gettext("Přeměna probíhá na místě a neobsahuje pohyb ani podporu."))
             coast = None
             if kind == "fleet" and province.coasts.exists():
                 coast = province.coasts.filter(code=target_coast_code).first()
                 if coast is None:
-                    raise serializers.ValidationError({"target_coast_code": "Vyber pobřeží pro novou flotilu."})
+                    raise serializers.ValidationError({"target_coast_code": gettext("Vyber pobřeží pro novou flotilu.")})
             elif target_coast_code:
-                raise serializers.ValidationError({"target_coast_code": "Tato přeměna nepoužívá konkrétní pobřeží."})
+                raise serializers.ValidationError({
+                    "target_coast_code": gettext("Tato přeměna nepoužívá konkrétní pobřeží."),
+                })
             attrs["_target_coast"] = coast
             return attrs
         if attrs.get("transform_to"):
-            raise serializers.ValidationError({"transform_to": "Typ přeměny patří jen k rozkazu TRANSFORM."})
+            raise serializers.ValidationError({"transform_to": gettext("Typ přeměny patří jen k rozkazu TRANSFORM.")})
 
         # =========================
         # HOLD
@@ -301,7 +308,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target":
-                            "Rozkaz HOLD nemá cílovou provincii."
+                            gettext("Rozkaz HOLD nemá cílovou provincii.")
                     }
                 )
 
@@ -309,7 +316,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "supported_unit_id":
-                            "Rozkaz HOLD nikoho nepodporuje."
+                            gettext("Rozkaz HOLD nikoho nepodporuje.")
                     }
                 )
 
@@ -324,8 +331,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target":
-                            "Rozkaz MOVE potřebuje "
-                            "cílovou provincii."
+                            gettext(
+                                "Rozkaz MOVE potřebuje "
+                                "cílovou provincii."
+                            )
                     }
                 )
 
@@ -333,8 +342,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "supported_unit_id":
-                            "Rozkaz MOVE nemůže obsahovat "
-                            "podporovanou jednotku."
+                            gettext(
+                                "Rozkaz MOVE nemůže obsahovat "
+                                "podporovanou jednotku."
+                            )
                     }
                 )
 
@@ -348,7 +359,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target":
-                            "Cílová provincie neexistuje."
+                            gettext("Cílová provincie neexistuje.")
                     }
                 )
 
@@ -365,7 +376,7 @@ class OrderSerializer(serializers.ModelSerializer):
                     raise serializers.ValidationError(
                         {
                             "target_coast_code":
-                                "Toto pobřeží neexistuje."
+                                gettext("Toto pobřeží neexistuje.")
                         }
                     )
 
@@ -378,8 +389,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target":
-                            "Tato jednotka se do cílové "
-                            "provincie nemůže přesunout."
+                            gettext(
+                                "Tato jednotka se do cílové "
+                                "provincie nemůže přesunout."
+                            )
                     }
                 )
 
@@ -402,8 +415,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target":
-                            "Pro SUPPORT použij "
-                            "support_target."
+                            gettext(
+                                "Pro SUPPORT použij "
+                                "support_target."
+                            )
                     }
                 )
 
@@ -411,8 +426,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "supported_unit_id":
-                            "Rozkaz SUPPORT musí určit "
-                            "podporovanou jednotku."
+                            gettext(
+                                "Rozkaz SUPPORT musí určit "
+                                "podporovanou jednotku."
+                            )
                     }
                 )
 
@@ -434,8 +451,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "supported_unit_id":
-                            "Podporovaná jednotka "
-                            "v této hře neexistuje."
+                            gettext(
+                                "Podporovaná jednotka "
+                                "v této hře neexistuje."
+                            )
                     }
                 )
 
@@ -443,8 +462,10 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "supported_unit_id":
-                            "Jednotka nemůže podporovat "
-                            "sama sebe."
+                            gettext(
+                                "Jednotka nemůže podporovat "
+                                "sama sebe."
+                            )
                     }
                 )
 
@@ -479,8 +500,10 @@ class OrderSerializer(serializers.ModelSerializer):
                     raise serializers.ValidationError(
                         {
                             "support_target":
-                                "Cílová provincie podpory "
-                                "neexistuje."
+                                gettext(
+                                    "Cílová provincie podpory "
+                                    "neexistuje."
+                                )
                         }
                     )
 
@@ -501,8 +524,10 @@ class OrderSerializer(serializers.ModelSerializer):
                         raise serializers.ValidationError(
                             {
                                 "support_target_coast_code":
-                                    "Toto pobřeží "
-                                    "neexistuje."
+                                    gettext(
+                                        "Toto pobřeží "
+                                        "neexistuje."
+                                    )
                             }
                         )
 
@@ -516,9 +541,11 @@ class OrderSerializer(serializers.ModelSerializer):
                     raise serializers.ValidationError(
                         {
                             "support_target":
-                                "Podporovaná jednotka "
-                                "se do této provincie "
-                                "nemůže přesunout."
+                                gettext(
+                                    "Podporovaná jednotka "
+                                    "se do této provincie "
+                                    "nemůže přesunout."
+                                )
                         }
                     )
 
@@ -533,9 +560,11 @@ class OrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "support_target":
-                            "Tato jednotka nemůže "
-                            "podporovat akci v této "
-                            "provincii."
+                            gettext(
+                                "Tato jednotka nemůže "
+                                "podporovat akci v této "
+                                "provincii."
+                            )
                     }
                 )
 
@@ -563,22 +592,26 @@ class OrderSerializer(serializers.ModelSerializer):
 
         if order_type == "convoy":
             if unit.unit_type != "fleet" or unit.province.province_type != "sea":
-                raise serializers.ValidationError({"order_type": "CONVOY může vydat pouze flotila na moři."})
+                raise serializers.ValidationError({"order_type": gettext("CONVOY může vydat pouze flotila na moři.")})
             if any((target_code, target_coast_code, supported_unit_id,
                     support_target_code, support_target_coast_code)):
-                raise serializers.ValidationError("Pro CONVOY použij convoyed_unit_id a convoy_target.")
+                raise serializers.ValidationError(gettext("Pro CONVOY použij convoyed_unit_id a convoy_target."))
             try:
                 army = Unit.objects.select_related("province").get(
                     id=attrs.get("convoyed_unit_id"), game=game, is_dislodged=False,
                 )
             except Unit.DoesNotExist:
-                raise serializers.ValidationError({"convoyed_unit_id": "Konvojovaná jednotka v této hře neexistuje."})
+                raise serializers.ValidationError({
+                    "convoyed_unit_id": gettext("Konvojovaná jednotka v této hře neexistuje."),
+                })
             try:
                 destination = Province.objects.get(map_key=game.map_key, code=attrs.get("convoy_target", "").upper())
             except Province.DoesNotExist:
-                raise serializers.ValidationError({"convoy_target": "Cílová provincie neexistuje."})
+                raise serializers.ValidationError({"convoy_target": gettext("Cílová provincie neexistuje.")})
             if not can_army_convoy(army, destination):
-                raise serializers.ValidationError({"convoy_target": "Konvoj musí přepravovat armádu mezi dvěma různými pobřežními provinciemi."})
+                raise serializers.ValidationError({
+                    "convoy_target": gettext("Konvoj musí přepravovat armádu mezi dvěma různými pobřežními provinciemi."),
+                })
             attrs["_convoyed_unit"] = army
             attrs["_convoy_target_province"] = destination
             return attrs
@@ -586,7 +619,7 @@ class OrderSerializer(serializers.ModelSerializer):
         raise serializers.ValidationError(
             {
                 "order_type":
-                    "Neznámý typ rozkazu."
+                    gettext("Neznámý typ rozkazu.")
             }
         )
 
@@ -787,7 +820,7 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
 
         if phase.phase_type != "retreat":
             raise serializers.ValidationError(
-                "Aktuální fáze není Retreat."
+                gettext("Aktuální fáze není Retreat.")
             )
 
         try:
@@ -802,8 +835,10 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "unit_id":
-                        "Tato vytlačená jednotka "
-                        "neexistuje nebo ti nepatří."
+                        gettext(
+                            "Tato vytlačená jednotka "
+                            "neexistuje nebo ti nepatří."
+                        )
                 }
             )
 
@@ -816,8 +851,10 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "order_type":
-                        "V Retreat fázi lze použít "
-                        "jen RETREAT nebo DISBAND."
+                        gettext(
+                            "V Retreat fázi lze použít "
+                            "jen RETREAT nebo DISBAND."
+                        )
                 }
             )
 
@@ -830,7 +867,7 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target":
-                            "DISBAND nemá cílovou provincii."
+                            gettext("DISBAND nemá cílovou provincii.")
                     }
                 )
 
@@ -842,7 +879,7 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "target":
-                        "RETREAT potřebuje cílovou provincii."
+                        gettext("RETREAT potřebuje cílovou provincii.")
                 }
             )
 
@@ -856,7 +893,7 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "target":
-                        "Cílová provincie neexistuje."
+                        gettext("Cílová provincie neexistuje.")
                 }
             )
 
@@ -877,7 +914,7 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "target_coast_code":
-                            "Toto pobřeží neexistuje."
+                            gettext("Toto pobřeží neexistuje.")
                     }
                 )
 
@@ -891,8 +928,10 @@ class RetreatOrderSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {
                     "target":
-                        "Do této provincie jednotka "
-                        "nemůže ustoupit."
+                        gettext(
+                            "Do této provincie jednotka "
+                            "nemůže ustoupit."
+                        )
                 }
             )
 
@@ -1057,17 +1096,17 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
 
         if phase.phase_type != "adjustment":
             raise serializers.ValidationError(
-                "Aktuální fáze není Adjustment."
+                gettext("Aktuální fáze není Adjustment.")
             )
 
         if phase.season != "winter":
             raise serializers.ValidationError(
-                "Adjustment lze zadávat pouze ve Winter fázi."
+                gettext("Adjustment lze zadávat pouze ve Winter fázi.")
             )
 
         if phase.status != "open":
             raise serializers.ValidationError(
-                "Tato fáze už není otevřená."
+                gettext("Tato fáze už není otevřená.")
             )
 
         order_type = attrs.get("order_type")
@@ -1086,7 +1125,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "order_type":
-                            "Tento hráč nemá právo stavět jednotku."
+                            gettext("Tento hráč nemá právo stavět jednotku.")
                     }
                 )
 
@@ -1099,7 +1138,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "unit_type":
-                            "BUILD vyžaduje army nebo fleet."
+                            gettext("BUILD vyžaduje army nebo fleet.")
                     }
                 )
 
@@ -1111,7 +1150,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "province":
-                            "BUILD vyžaduje provincii."
+                            gettext("BUILD vyžaduje provincii.")
                     }
                 )
 
@@ -1125,7 +1164,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "province":
-                            "Tato provincie neexistuje."
+                            gettext("Tato provincie neexistuje.")
                     }
                 )
 
@@ -1146,8 +1185,10 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                     raise serializers.ValidationError(
                         {
                             "coast_code":
-                                "Toto pobřeží v dané provincii "
-                                "neexistuje."
+                                gettext(
+                                    "Toto pobřeží v dané provincii "
+                                    "neexistuje."
+                                )
                         }
                     )
 
@@ -1158,7 +1199,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 coast=coast,
             ):
                 raise serializers.ValidationError(
-                    "Tento BUILD není povolen."
+                    gettext("Tento BUILD není povolen.")
                 )
 
             existing_builds = (
@@ -1175,8 +1216,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "order_type":
-                            f"Můžeš zadat maximálně "
-                            f"{delta} BUILD rozkazů."
+                            gettext("Můžeš zadat maximálně %(maximum)s BUILD rozkazů.") % {"maximum": delta}
                     }
                 )
 
@@ -1187,7 +1227,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "province":
-                            "V této provincii už BUILD rozkaz existuje."
+                            gettext("V této provincii už BUILD rozkaz existuje.")
                     }
                 )
 
@@ -1205,7 +1245,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "order_type":
-                            "Tento hráč nemusí rozpouštět jednotky."
+                            gettext("Tento hráč nemusí rozpouštět jednotky.")
                     }
                 )
 
@@ -1217,7 +1257,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "unit_id":
-                            "DISBAND vyžaduje jednotku."
+                            gettext("DISBAND vyžaduje jednotku.")
                     }
                 )
 
@@ -1233,8 +1273,10 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "unit_id":
-                            "Tato jednotka neexistuje "
-                            "nebo ti nepatří."
+                            gettext(
+                                "Tato jednotka neexistuje "
+                                "nebo ti nepatří."
+                            )
                     }
                 )
 
@@ -1254,8 +1296,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "order_type":
-                            f"Musíš rozpustit přesně "
-                            f"{required} jednotek."
+                            gettext("Musíš rozpustit přesně %(required)s jednotek.") % {"required": required}
                     }
                 )
 
@@ -1266,7 +1307,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {
                         "unit_id":
-                            "Pro tuto jednotku už DISBAND existuje."
+                            gettext("Pro tuto jednotku už DISBAND existuje.")
                     }
                 )
 
@@ -1277,7 +1318,7 @@ class AdjustmentOrderSerializer(serializers.ModelSerializer):
         raise serializers.ValidationError(
             {
                 "order_type":
-                    "Povolené jsou pouze BUILD a DISBAND."
+                    gettext("Povolené jsou pouze BUILD a DISBAND.")
             }
         )
 

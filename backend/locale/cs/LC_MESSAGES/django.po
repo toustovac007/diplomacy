@@ -1,0 +1,1045 @@
+# Czech message catalog for Diplomacie.
+msgid ""
+msgstr ""
+"Project-Id-Version: Diplomacie\n"
+"POT-Creation-Date: 2026-12-08 00:00+0100\n"
+"PO-Revision-Date: 2026-12-08 00:00+0100\n"
+"Last-Translator: Diplomacie\n"
+"Language: cs\n"
+"Language-Team: Czech\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: apps/chats/models.py:29
+msgid "Zakladatel musí být hráčem této hry."
+msgstr "Zakladatel musí být hráčem této hry."
+
+#: apps/chats/models.py:44
+msgid "Účastník musí být hráčem stejné hry."
+msgstr "Účastník musí být hráčem stejné hry."
+
+#: apps/chats/serializers.py:53
+msgid "Vyber ostatní hráče bez duplicit."
+msgstr "Vyber ostatní hráče bez duplicit."
+
+#: apps/chats/serializers.py:56
+msgid "Přímý chat vyžaduje jednoho dalšího hráče, skupina alespoň dva."
+msgstr "Přímý chat vyžaduje jednoho dalšího hráče, skupina alespoň dva."
+
+#: apps/chats/serializers.py:58
+msgid "Všichni účastníci musí být hráči této hry."
+msgstr "Všichni účastníci musí být hráči této hry."
+
+#: apps/chats/services.py:16
+msgid "Chat je právě zaneprázdněný. Zkus to prosím znovu."
+msgstr "Chat je právě zaneprázdněný. Zkus to prosím znovu."
+
+#: apps/chats/services.py:23 apps/chats/views.py:29
+msgid "Gunboat: chat je v této hře vypnutý."
+msgstr "Gunboat: chat je v této hře vypnutý."
+
+#: apps/chats/services.py:25
+msgid "Diplomacie je dostupná pouze během aktivní hry."
+msgstr "Diplomacie je dostupná pouze během aktivní hry."
+
+#: apps/chats/services.py:52
+msgid "Hráči, kteří se vzdali, se už diplomacie neúčastní."
+msgstr "Hráči, kteří se vzdali, se už diplomacie neúčastní."
+
+#: apps/chats/services.py:72
+msgid "Po vzdání hry už nemůžeš odesílat zprávy."
+msgstr "Po vzdání hry už nemůžeš odesílat zprávy."
+
+#: apps/chats/views.py:27
+msgid "Po vzdání hry už nemáš přístup k diplomacii."
+msgstr "Po vzdání hry už nemáš přístup k diplomacii."
+
+#: apps/games/draft_views.py:19
+msgid "Seřaď všechny národy této mapy právě jednou."
+msgstr "Seřaď všechny národy této mapy právě jednou."
+
+#: apps/games/draft_views.py:32
+msgid "Preference lze upravit jen v čekajícím lobby s draftováním národů."
+msgstr "Preference lze upravit jen v čekajícím lobby s draftováním národů."
+
+#: apps/games/draw_views.py:40
+msgid "Hlasováním nelze měnit účastníky ani hlasující návrhu."
+msgstr "Hlasováním nelze měnit účastníky ani hlasující návrhu."
+
+#: apps/games/models.py:17
+msgid "Čeká na hráče"
+msgstr "Čeká na hráče"
+
+#: apps/games/models.py:18 apps/games/models.py:188
+msgid "Probíhá"
+msgstr "Probíhá"
+
+#: apps/games/models.py:19
+msgid "Dokončena"
+msgstr "Dokončena"
+
+#: apps/games/models.py:66
+msgid "Normal result"
+msgstr "Normal result"
+
+#: apps/games/models.py:67
+msgid "Ten inactive phases"
+msgstr "Ten inactive phases"
+
+#: apps/games/models.py:68
+msgid "No surviving powers"
+msgstr "No surviving powers"
+
+#: apps/games/models.py:69
+msgid "Last surviving power"
+msgstr "Last surviving power"
+
+#: apps/games/models.py:87
+msgid "Solo victory"
+msgstr "Solo victory"
+
+#: apps/games/models.py:87
+msgid "Draw"
+msgstr "Draw"
+
+#: apps/games/models.py:94
+msgid "Vítěz musí být hráčem této hry."
+msgstr "Vítěz musí být hráčem této hry."
+
+#: apps/games/models.py:106
+msgid "Rakousko-Uhersko"
+msgstr "Rakousko-Uhersko"
+
+#: apps/games/models.py:107
+msgid "Anglie"
+msgstr "Anglie"
+
+#: apps/games/models.py:108
+msgid "Francie"
+msgstr "Francie"
+
+#: apps/games/models.py:109
+msgid "Německo"
+msgstr "Německo"
+
+#: apps/games/models.py:110
+msgid "Itálie"
+msgstr "Itálie"
+
+#: apps/games/models.py:111
+msgid "Rusko"
+msgstr "Rusko"
+
+#: apps/games/models.py:112
+msgid "Turecko"
+msgstr "Turecko"
+
+#: apps/games/models.py:158
+msgid "Frozen"
+msgstr "Frozen"
+
+#: apps/games/models.py:159
+msgid "Lost, still in pot"
+msgstr "Lost, still in pot"
+
+#: apps/games/models.py:160
+msgid "Settled"
+msgstr "Settled"
+
+#: apps/games/models.py:161
+msgid "Returned early"
+msgstr "Returned early"
+
+#: apps/games/models.py:176
+msgid "Jaro"
+msgstr "Jaro"
+
+#: apps/games/models.py:177
+msgid "Podzim"
+msgstr "Podzim"
+
+#: apps/games/models.py:178
+msgid "Zima"
+msgstr "Zima"
+
+#: apps/games/models.py:182
+msgid "Pohyby"
+msgstr "Pohyby"
+
+#: apps/games/models.py:183
+msgid "Ústupy"
+msgstr "Ústupy"
+
+#: apps/games/models.py:184
+msgid "Úpravy jednotek"
+msgstr "Úpravy jednotek"
+
+#: apps/games/models.py:189
+msgid "Vyhodnocena"
+msgstr "Vyhodnocena"
+
+#: apps/games/models.py:190
+msgid "Ukončena dohodou"
+msgstr "Ukončena dohodou"
+
+#: apps/games/models.py:254
+msgid "Open"
+msgstr "Open"
+
+#: apps/games/models.py:255
+msgid "Accepted"
+msgstr "Accepted"
+
+#: apps/games/models.py:256
+msgid "Rejected"
+msgstr "Rejected"
+
+#: apps/games/models.py:257
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: apps/games/models.py:274
+msgid "Accept"
+msgstr "Accept"
+
+#: apps/games/models.py:274
+msgid "Reject"
+msgstr "Reject"
+
+#: apps/games/models.py:284 apps/orders/models.py:25 apps/orders/models.py:257
+msgid "Armáda"
+msgstr "Armáda"
+
+#: apps/games/models.py:285 apps/orders/models.py:25 apps/orders/models.py:258
+msgid "Flotila"
+msgstr "Flotila"
+
+#: apps/games/models.py:342
+msgid "Provincie nepatří k mapě této hry."
+msgstr "Provincie nepatří k mapě této hry."
+
+#: apps/games/models.py:359
+msgid "V této provincii už je jiná aktivní jednotka."
+msgstr "V této provincii už je jiná aktivní jednotka."
+
+#: apps/games/models.py:373
+msgid "Vlastník jednotky nepatří do této hry."
+msgstr "Vlastník jednotky nepatří do této hry."
+
+#: apps/games/models.py:386
+msgid "Armáda nemůže být v mořské provincii."
+msgstr "Armáda nemůže být v mořské provincii."
+
+#: apps/games/models.py:391
+msgid "Armáda nepoužívá konkrétní pobřeží."
+msgstr "Armáda nepoužívá konkrétní pobřeží."
+
+#: apps/games/models.py:401
+msgid "Flotila nemůže být ve vnitrozemské provincii."
+msgstr "Flotila nemůže být ve vnitrozemské provincii."
+
+#: apps/games/models.py:409
+msgid "Pobřeží nepatří do provincie jednotky."
+msgstr "Pobřeží nepatří do provincie jednotky."
+
+#: apps/games/models.py:420
+msgid "Flotila v provincii s více pobřežími musí mít určené konkrétní pobřeží."
+msgstr "Flotila v provincii s více pobřežími musí mít určené konkrétní pobřeží."
+
+#: apps/games/models.py:441 apps/games/serializer.py:103
+msgid "Neutrální armáda"
+msgstr "Neutrální armáda"
+
+#: apps/games/readiness_views.py:26
+msgid "Pošli pouze ready: true nebo false."
+msgstr "Pošli pouze ready: true nebo false."
+
+#: apps/games/readiness_views.py:30 apps/games/services/draws.py:42
+msgid "Hra již není aktivní."
+msgstr "Hra již není aktivní."
+
+#: apps/games/serializer.py:103
+msgid "Neutrální flotila"
+msgstr "Neutrální flotila"
+
+#: apps/games/serializer.py:211
+msgid "Název hry nesmí obsahovat řídicí ani neviditelné formátovací znaky."
+msgstr "Název hry nesmí obsahovat řídicí ani neviditelné formátovací znaky."
+
+#: apps/games/services/country_draft.py:23
+msgid "Před spuštěním musí všichni hráči uložit preference národů."
+msgstr "Před spuštěním musí všichni hráči uložit preference národů."
+
+#: apps/games/services/creation.py:24
+msgid "Zakládání hry právě probíhá. Zkuste to prosím znovu."
+msgstr "Zakládání hry právě probíhá. Zkuste to prosím znovu."
+
+#: apps/games/services/creation.py:42
+msgid "Variantní hry může zakládat pouze prémiový účet."
+msgstr "Variantní hry může zakládat pouze prémiový účet."
+
+#: apps/games/services/creation.py:46
+#, python-format
+msgid "Tato mapa podporuje 2 až %(max_players)s hráčů."
+msgstr "Tato mapa podporuje 2 až %(max_players)s hráčů."
+
+#: apps/games/services/creation.py:55
+#, python-format
+msgid ""
+"Můžete mít nejvýše %(limit)s vlastních čekajících nebo probíhajících her. Před založením další "
+"hry nejdříve dokončete některou ze stávajících."
+msgstr ""
+"Můžete mít nejvýše %(limit)s vlastních čekajících nebo probíhajících her. Před založením další "
+"hry nejdříve dokončete některou ze stávajících."
+
+#: apps/games/services/creation.py:70
+msgid "Další hru zatím nelze vytvořit."
+msgstr "Další hru zatím nelze vytvořit."
+
+#: apps/games/services/draws.py:18 apps/games/services/phase_lock.py:29
+msgid "Hra se právě aktualizuje. Zkus to prosím znovu."
+msgstr "Hra se právě aktualizuje. Zkus to prosím znovu."
+
+#: apps/games/services/draws.py:30 apps/games/services/draws.py:57
+msgid "Pro tuto hru již existuje otevřený návrh."
+msgstr "Pro tuto hru již existuje otevřený návrh."
+
+#: apps/games/services/draws.py:53
+msgid "Vyřazený hráč nemůže navrhovat dohodu."
+msgstr "Vyřazený hráč nemůže navrhovat dohodu."
+
+#: apps/games/services/draws.py:55
+msgid "Vyber alespoň dva přeživší hráče této hry včetně sebe, bez duplicit."
+msgstr "Vyber alespoň dva přeživší hráče této hry včetně sebe, bez duplicit."
+
+#: apps/games/services/draws.py:72 apps/games/services/draws.py:100
+msgid "Tento návrh je již uzavřen."
+msgstr "Tento návrh je již uzavřen."
+
+#: apps/games/services/draws.py:75
+msgid "Nejsi mezi hlasujícími tohoto návrhu."
+msgstr "Nejsi mezi hlasujícími tohoto návrhu."
+
+#: apps/games/services/draws.py:98
+msgid "Návrh může zrušit pouze navrhovatel."
+msgstr "Návrh může zrušit pouze navrhovatel."
+
+#: apps/games/services/game_setup.py:10
+msgid "Tato hra už obsahuje jednotky."
+msgstr "Tato hra už obsahuje jednotky."
+
+#: apps/games/services/game_setup.py:22
+#, python-format
+msgid "Neznámý stát: %(country)s"
+msgstr "Neznámý stát: %(country)s"
+
+#: apps/games/services/lifecycle.py:22
+msgid "Smazat lze pouze hru, která ještě nebyla spuštěna."
+msgstr "Smazat lze pouze hru, která ještě nebyla spuštěna."
+
+#: apps/games/services/lifecycle.py:34
+msgid "Hru může smazat pouze její zakladatel."
+msgstr "Hru může smazat pouze její zakladatel."
+
+#: apps/games/services/phase_manager.py:140
+#, python-format
+msgid "Neplatná sezóna pro přechod fáze: %(season)s"
+msgstr "Neplatná sezóna pro přechod fáze: %(season)s"
+
+#: apps/games/services/phase_manager.py:146
+msgid "Fáze není Adjustment."
+msgstr "Fáze není Adjustment."
+
+#: apps/games/services/phase_manager.py:151
+msgid "Adjustment musí být Winter fáze."
+msgstr "Adjustment musí být Winter fáze."
+
+#: apps/games/services/readiness.py:68
+msgid "Po vzdání hry už nemůžeš zadávat rozkazy."
+msgstr "Po vzdání hry už nemůžeš zadávat rozkazy."
+
+#: apps/games/services/readiness.py:70
+msgid "Tato fáze již není otevřená."
+msgstr "Tato fáze již není otevřená."
+
+#: apps/games/services/readiness.py:74
+msgid "Nejdřív zruš připravenost, potom můžeš rozkazy změnit."
+msgstr "Nejdřív zruš připravenost, potom můžeš rozkazy změnit."
+
+#: apps/games/services/readiness.py:81
+msgid "V této fázi nemůžeš označit rozkazy jako hotové."
+msgstr "V této fázi nemůžeš označit rozkazy jako hotové."
+
+#: apps/games/services/readiness.py:83
+msgid "Lhůta pro tuto fázi již uplynula."
+msgstr "Lhůta pro tuto fázi již uplynula."
+
+#: apps/games/services/readiness.py:85
+msgid "Nejdřív zadej všechny povinné DISBAND rozkazy."
+msgstr "Nejdřív zadej všechny povinné DISBAND rozkazy."
+
+#: apps/games/services/tokens.py:18
+msgid "Only a frozen stake can be refunded."
+msgstr "Only a frozen stake can be refunded."
+
+#: apps/games/services/tokens.py:63
+msgid "Token pot does not match reservations."
+msgstr "Token pot does not match reservations."
+
+#: apps/games/services/tokens.py:78
+msgid "The winner has no stake in this game."
+msgstr "The winner has no stake in this game."
+
+#: apps/games/services/tokens.py:86
+msgid "The draw has no eligible stake holders."
+msgstr "The draw has no eligible stake holders."
+
+#: apps/games/services/tokens.py:108
+msgid "Only a finished game with a result can settle."
+msgstr "Only a finished game with a result can settle."
+
+#: apps/games/services/victory.py:75
+msgid "Only an active game can finish."
+msgstr "Only an active game can finish."
+
+#: apps/games/services/victory.py:78
+msgid "Unknown termination reason."
+msgstr "Unknown termination reason."
+
+#: apps/games/services/victory.py:80
+msgid "The last survivor must be the winner."
+msgstr "The last survivor must be the winner."
+
+#: apps/games/services/victory.py:83
+msgid "A draw requires at least two players of this game."
+msgstr "A draw requires at least two players of this game."
+
+#: apps/games/surrender_views.py:25
+msgid "Vzdát se může pouze hráč, který je stále ve hře."
+msgstr "Vzdát se může pouze hráč, který je stále ve hře."
+
+#: apps/games/views.py:106
+msgid "Do této hry už se nelze připojit."
+msgstr "Do této hry už se nelze připojit."
+
+#: apps/games/views.py:115
+msgid "V této hře už jsi."
+msgstr "V této hře už jsi."
+
+#: apps/games/views.py:121
+msgid "Hra je plná."
+msgstr "Hra je plná."
+
+#: apps/games/views.py:177
+msgid "Hru může spustit pouze její zakladatel."
+msgstr "Hru může spustit pouze její zakladatel."
+
+#: apps/games/views.py:185
+msgid "Tuto hru už nelze spustit."
+msgstr "Tuto hru už nelze spustit."
+
+#: apps/games/views.py:197
+msgid "Pro spuštění hry jsou potřeba alespoň 2 hráči."
+msgstr "Pro spuštění hry jsou potřeba alespoň 2 hráči."
+
+#: apps/games/views.py:203
+msgid "Počet hráčů přesahuje kapacitu hry."
+msgstr "Počet hráčů přesahuje kapacitu hry."
+
+#: apps/maps/models.py:31
+msgid "Vnitrozemí"
+msgstr "Vnitrozemí"
+
+#: apps/maps/models.py:32
+msgid "Pobřeží"
+msgstr "Pobřeží"
+
+#: apps/maps/models.py:33
+msgid "Moře"
+msgstr "Moře"
+
+#: apps/maps/models.py:71
+msgid "Severní pobřeží"
+msgstr "Severní pobřeží"
+
+#: apps/maps/models.py:72
+msgid "Jižní pobřeží"
+msgstr "Jižní pobřeží"
+
+#: apps/maps/models.py:73
+msgid "Východní pobřeží"
+msgstr "Východní pobřeží"
+
+#: apps/notifications/services.py:41
+#, python-format
+msgid "%(season)s %(year)s — %(phase_type)s"
+msgstr "%(season)s %(year)s — %(phase_type)s"
+
+#: apps/notifications/services.py:93
+#, python-format
+msgid "Nová fáze — %(season)s %(year)s"
+msgstr "Nová fáze — %(season)s %(year)s"
+
+#: apps/notifications/services.py:95 apps/notifications/services.py:128
+#, python-format
+msgid "Stát: %(country)s"
+msgstr "Stát: %(country)s"
+
+#: apps/notifications/services.py:96
+#, python-format
+msgid "Nová fáze: %(phase)s"
+msgstr "Nová fáze: %(phase)s"
+
+#: apps/notifications/services.py:97 apps/notifications/services.py:130
+#, python-format
+msgid "Deadline: %(deadline)s"
+msgstr "Deadline: %(deadline)s"
+
+#: apps/notifications/services.py:126
+msgid "Blíží se deadline"
+msgstr "Blíží se deadline"
+
+#: apps/notifications/services.py:129
+#, python-format
+msgid "Fáze: %(phase)s"
+msgstr "Fáze: %(phase)s"
+
+#: apps/notifications/services.py:151
+#, python-format
+msgid "Nová zpráva — %(country)s"
+msgstr "Nová zpráva — %(country)s"
+
+#: apps/notifications/services.py:153
+#, python-format
+msgid "Konverzace: %(title)s"
+msgstr "Konverzace: %(title)s"
+
+#: apps/notifications/services.py:154
+#, python-format
+msgid "Od: %(country)s — %(username)s"
+msgstr "Od: %(country)s — %(username)s"
+
+#: apps/notifications/services.py:157
+#, python-format
+msgid "Čas: %(created_at)s"
+msgstr "Čas: %(created_at)s"
+
+#: apps/notifications/services.py:172
+msgid "Nový návrh sdíleného vítězství"
+msgstr "Nový návrh sdíleného vítězství"
+
+#: apps/notifications/services.py:173
+msgid "Návrh dohody byl zamítnut"
+msgstr "Návrh dohody byl zamítnut"
+
+#: apps/notifications/services.py:174
+msgid "Návrh dohody byl zrušen"
+msgstr "Návrh dohody byl zrušen"
+
+#: apps/notifications/services.py:184
+#, python-format
+msgid "Navrhl: %(country)s — %(username)s"
+msgstr "Navrhl: %(country)s — %(username)s"
+
+#: apps/notifications/services.py:187
+#, python-format
+msgid "Navržení vítězové: %(winners)s"
+msgstr "Navržení vítězové: %(winners)s"
+
+#: apps/notifications/services.py:188
+msgid "Je nutný jednomyslný souhlas všech hlasujících přeživších hráčů."
+msgstr "Je nutný jednomyslný souhlas všech hlasujících přeživších hráčů."
+
+#: apps/notifications/services.py:189
+msgid "Hra pokračuje."
+msgstr "Hra pokračuje."
+
+#: apps/notifications/services.py:203
+msgid "Hra skončila bez vítěze"
+msgstr "Hra skončila bez vítěze"
+
+#: apps/notifications/services.py:203
+msgid "Poslední zbývající hráč se vzdal."
+msgstr "Poslední zbývající hráč se vzdal."
+
+#: apps/notifications/services.py:205
+msgid "Hra skončila dohodou"
+msgstr "Hra skončila dohodou"
+
+#: apps/notifications/services.py:207
+#, python-format
+msgid "Sdílené vítězství: %(winners)s"
+msgstr "Sdílené vítězství: %(winners)s"
+
+#: apps/notifications/services.py:210
+#, python-format
+msgid "Hra skončila — vítěz %(country)s"
+msgstr "Hra skončila — vítěz %(country)s"
+
+#: apps/notifications/services.py:212
+#, python-format
+msgid "Vítěz: %(country)s — %(username)s"
+msgstr "Vítěz: %(country)s — %(username)s"
+
+#: apps/notifications/services.py:213
+#, python-format
+msgid "Supply centra: %(centers)s"
+msgstr "Supply centra: %(centers)s"
+
+#: apps/notifications/services.py:216
+msgid "Hra skončila"
+msgstr "Hra skončila"
+
+#: apps/notifications/services.py:218
+#, python-format
+msgid "Ukončeno: %(finished_at)s"
+msgstr "Ukončeno: %(finished_at)s"
+
+#: apps/notifications/templates/notifications/email/event.html:4
+msgid "Hra:"
+msgstr "Hra:"
+
+#: apps/notifications/templates/notifications/email/event.html:6
+msgid "Otevřít hru"
+msgstr "Otevřít hru"
+
+#: apps/notifications/templates/notifications/email/event.txt:2
+#, python-format
+msgid "Hra: %(game_name)s"
+msgstr "Hra: %(game_name)s"
+
+#: apps/notifications/templates/notifications/email/event.txt:6
+#, python-format
+msgid "Otevřít hru: %(game_url)s"
+msgstr "Otevřít hru: %(game_url)s"
+
+#: apps/notifications/views.py:14
+msgid "Lze upravovat pouze vlastní nastavení upozornění."
+msgstr "Lze upravovat pouze vlastní nastavení upozornění."
+
+#: apps/orders/models.py:16
+msgid "Držet pozici"
+msgstr "Držet pozici"
+
+#: apps/orders/models.py:17
+msgid "Pohyb"
+msgstr "Pohyb"
+
+#: apps/orders/models.py:18
+msgid "Podpora"
+msgstr "Podpora"
+
+#: apps/orders/models.py:19
+msgid "Konvoj"
+msgstr "Konvoj"
+
+#: apps/orders/models.py:20
+msgid "Přeměna jednotky"
+msgstr "Přeměna jednotky"
+
+#: apps/orders/models.py:21
+msgid "Ústup"
+msgstr "Ústup"
+
+#: apps/orders/models.py:22
+msgid "Rozpuštění"
+msgstr "Rozpuštění"
+
+#: apps/orders/models.py:27 apps/orders/models.py:262
+msgid "Čeká na vyhodnocení"
+msgstr "Čeká na vyhodnocení"
+
+#: apps/orders/models.py:28 apps/orders/models.py:263
+msgid "Úspěch"
+msgstr "Úspěch"
+
+#: apps/orders/models.py:29 apps/orders/models.py:264
+msgid "Neúspěch"
+msgstr "Neúspěch"
+
+#: apps/orders/models.py:252
+msgid "Postavit"
+msgstr "Postavit"
+
+#: apps/orders/models.py:253
+msgid "Rozpustit"
+msgstr "Rozpustit"
+
+#: apps/orders/serializers.py:216
+msgid "Tato jednotka v této hře neexistuje."
+msgstr "Tato jednotka v této hře neexistuje."
+
+#: apps/orders/serializers.py:224
+msgid "Tato jednotka ti nepatří."
+msgstr "Tato jednotka ti nepatří."
+
+#: apps/orders/serializers.py:231
+msgid "V této fázi nelze zadávat pohybové rozkazy."
+msgstr "V této fázi nelze zadávat pohybové rozkazy."
+
+#: apps/orders/serializers.py:238 apps/orders/serializers.py:1109
+msgid "Tato fáze už není otevřená."
+msgstr "Tato fáze už není otevřená."
+
+#: apps/orders/serializers.py:242
+msgid "VIA CONVOY lze použít pouze pro MOVE."
+msgstr "VIA CONVOY lze použít pouze pro MOVE."
+
+#: apps/orders/serializers.py:244
+msgid "Konvojové údaje patří pouze k rozkazu CONVOY."
+msgstr "Konvojové údaje patří pouze k rozkazu CONVOY."
+
+#: apps/orders/serializers.py:284
+msgid "Tato jednotka se zde podle pravidel mapy nemůže přeměnit."
+msgstr "Tato jednotka se zde podle pravidel mapy nemůže přeměnit."
+
+#: apps/orders/serializers.py:287
+msgid "Přeměna probíhá na místě a neobsahuje pohyb ani podporu."
+msgstr "Přeměna probíhá na místě a neobsahuje pohyb ani podporu."
+
+#: apps/orders/serializers.py:292
+msgid "Vyber pobřeží pro novou flotilu."
+msgstr "Vyber pobřeží pro novou flotilu."
+
+#: apps/orders/serializers.py:295
+msgid "Tato přeměna nepoužívá konkrétní pobřeží."
+msgstr "Tato přeměna nepoužívá konkrétní pobřeží."
+
+#: apps/orders/serializers.py:300
+msgid "Typ přeměny patří jen k rozkazu TRANSFORM."
+msgstr "Typ přeměny patří jen k rozkazu TRANSFORM."
+
+#: apps/orders/serializers.py:311
+msgid "Rozkaz HOLD nemá cílovou provincii."
+msgstr "Rozkaz HOLD nemá cílovou provincii."
+
+#: apps/orders/serializers.py:319
+msgid "Rozkaz HOLD nikoho nepodporuje."
+msgstr "Rozkaz HOLD nikoho nepodporuje."
+
+#: apps/orders/serializers.py:335
+msgid "Rozkaz MOVE potřebuje cílovou provincii."
+msgstr "Rozkaz MOVE potřebuje cílovou provincii."
+
+#: apps/orders/serializers.py:346
+msgid "Rozkaz MOVE nemůže obsahovat podporovanou jednotku."
+msgstr "Rozkaz MOVE nemůže obsahovat podporovanou jednotku."
+
+#: apps/orders/serializers.py:362 apps/orders/serializers.py:610 apps/orders/serializers.py:896
+msgid "Cílová provincie neexistuje."
+msgstr "Cílová provincie neexistuje."
+
+#: apps/orders/serializers.py:379 apps/orders/serializers.py:528 apps/orders/serializers.py:917
+msgid "Toto pobřeží neexistuje."
+msgstr "Toto pobřeží neexistuje."
+
+#: apps/orders/serializers.py:393
+msgid "Tato jednotka se do cílové provincie nemůže přesunout."
+msgstr "Tato jednotka se do cílové provincie nemůže přesunout."
+
+#: apps/orders/serializers.py:419
+msgid "Pro SUPPORT použij support_target."
+msgstr "Pro SUPPORT použij support_target."
+
+#: apps/orders/serializers.py:430
+msgid "Rozkaz SUPPORT musí určit podporovanou jednotku."
+msgstr "Rozkaz SUPPORT musí určit podporovanou jednotku."
+
+#: apps/orders/serializers.py:455
+msgid "Podporovaná jednotka v této hře neexistuje."
+msgstr "Podporovaná jednotka v této hře neexistuje."
+
+#: apps/orders/serializers.py:466
+msgid "Jednotka nemůže podporovat sama sebe."
+msgstr "Jednotka nemůže podporovat sama sebe."
+
+#: apps/orders/serializers.py:504
+msgid "Cílová provincie podpory neexistuje."
+msgstr "Cílová provincie podpory neexistuje."
+
+#: apps/orders/serializers.py:545
+msgid "Podporovaná jednotka se do této provincie nemůže přesunout."
+msgstr "Podporovaná jednotka se do této provincie nemůže přesunout."
+
+#: apps/orders/serializers.py:564
+msgid "Tato jednotka nemůže podporovat akci v této provincii."
+msgstr "Tato jednotka nemůže podporovat akci v této provincii."
+
+#: apps/orders/serializers.py:595
+msgid "CONVOY může vydat pouze flotila na moři."
+msgstr "CONVOY může vydat pouze flotila na moři."
+
+#: apps/orders/serializers.py:598
+msgid "Pro CONVOY použij convoyed_unit_id a convoy_target."
+msgstr "Pro CONVOY použij convoyed_unit_id a convoy_target."
+
+#: apps/orders/serializers.py:605
+msgid "Konvojovaná jednotka v této hře neexistuje."
+msgstr "Konvojovaná jednotka v této hře neexistuje."
+
+#: apps/orders/serializers.py:613
+msgid "Konvoj musí přepravovat armádu mezi dvěma různými pobřežními provinciemi."
+msgstr "Konvoj musí přepravovat armádu mezi dvěma různými pobřežními provinciemi."
+
+#: apps/orders/serializers.py:622
+msgid "Neznámý typ rozkazu."
+msgstr "Neznámý typ rozkazu."
+
+#: apps/orders/serializers.py:823
+msgid "Aktuální fáze není Retreat."
+msgstr "Aktuální fáze není Retreat."
+
+#: apps/orders/serializers.py:839
+msgid "Tato vytlačená jednotka neexistuje nebo ti nepatří."
+msgstr "Tato vytlačená jednotka neexistuje nebo ti nepatří."
+
+#: apps/orders/serializers.py:855
+msgid "V Retreat fázi lze použít jen RETREAT nebo DISBAND."
+msgstr "V Retreat fázi lze použít jen RETREAT nebo DISBAND."
+
+#: apps/orders/serializers.py:870
+msgid "DISBAND nemá cílovou provincii."
+msgstr "DISBAND nemá cílovou provincii."
+
+#: apps/orders/serializers.py:882
+msgid "RETREAT potřebuje cílovou provincii."
+msgstr "RETREAT potřebuje cílovou provincii."
+
+#: apps/orders/serializers.py:932
+msgid "Do této provincie jednotka nemůže ustoupit."
+msgstr "Do této provincie jednotka nemůže ustoupit."
+
+#: apps/orders/serializers.py:1099
+msgid "Aktuální fáze není Adjustment."
+msgstr "Aktuální fáze není Adjustment."
+
+#: apps/orders/serializers.py:1104
+msgid "Adjustment lze zadávat pouze ve Winter fázi."
+msgstr "Adjustment lze zadávat pouze ve Winter fázi."
+
+#: apps/orders/serializers.py:1128
+msgid "Tento hráč nemá právo stavět jednotku."
+msgstr "Tento hráč nemá právo stavět jednotku."
+
+#: apps/orders/serializers.py:1141
+msgid "BUILD vyžaduje army nebo fleet."
+msgstr "BUILD vyžaduje army nebo fleet."
+
+#: apps/orders/serializers.py:1153
+msgid "BUILD vyžaduje provincii."
+msgstr "BUILD vyžaduje provincii."
+
+#: apps/orders/serializers.py:1167
+msgid "Tato provincie neexistuje."
+msgstr "Tato provincie neexistuje."
+
+#: apps/orders/serializers.py:1189
+msgid "Toto pobřeží v dané provincii neexistuje."
+msgstr "Toto pobřeží v dané provincii neexistuje."
+
+#: apps/orders/serializers.py:1202
+msgid "Tento BUILD není povolen."
+msgstr "Tento BUILD není povolen."
+
+#: apps/orders/serializers.py:1219
+#, python-format
+msgid "Můžeš zadat maximálně %(maximum)s BUILD rozkazů."
+msgstr "Můžeš zadat maximálně %(maximum)s BUILD rozkazů."
+
+#: apps/orders/serializers.py:1230
+msgid "V této provincii už BUILD rozkaz existuje."
+msgstr "V této provincii už BUILD rozkaz existuje."
+
+#: apps/orders/serializers.py:1248
+msgid "Tento hráč nemusí rozpouštět jednotky."
+msgstr "Tento hráč nemusí rozpouštět jednotky."
+
+#: apps/orders/serializers.py:1260
+msgid "DISBAND vyžaduje jednotku."
+msgstr "DISBAND vyžaduje jednotku."
+
+#: apps/orders/serializers.py:1277
+msgid "Tato jednotka neexistuje nebo ti nepatří."
+msgstr "Tato jednotka neexistuje nebo ti nepatří."
+
+#: apps/orders/serializers.py:1299
+#, python-format
+msgid "Musíš rozpustit přesně %(required)s jednotek."
+msgstr "Musíš rozpustit přesně %(required)s jednotek."
+
+#: apps/orders/serializers.py:1310
+msgid "Pro tuto jednotku už DISBAND existuje."
+msgstr "Pro tuto jednotku už DISBAND existuje."
+
+#: apps/orders/serializers.py:1321
+msgid "Povolené jsou pouze BUILD a DISBAND."
+msgstr "Povolené jsou pouze BUILD a DISBAND."
+
+#: apps/orders/services/adjudication.py:496 apps/orders/services/adjustments.py:192
+#: apps/orders/services/retreat.py:104
+msgid "Tato fáze už byla vyhodnocena."
+msgstr "Tato fáze už byla vyhodnocena."
+
+#: apps/orders/services/adjudication.py:501
+msgid "Tento resolver umí pouze Movement fázi."
+msgstr "Tento resolver umí pouze Movement fázi."
+
+#: apps/orders/services/adjustments.py:197
+msgid "Tato fáze není Adjustment."
+msgstr "Tato fáze není Adjustment."
+
+#: apps/orders/services/adjustments.py:202
+msgid "Adjustment lze vyhodnotit pouze v zimě."
+msgstr "Adjustment lze vyhodnotit pouze v zimě."
+
+#: apps/orders/services/adjustments.py:276
+#, python-format
+msgid "%(country)s má právo stavět, nemůže zadávat DISBAND."
+msgstr "%(country)s má právo stavět, nemůže zadávat DISBAND."
+
+#: apps/orders/services/adjustments.py:282
+#, python-format
+msgid "%(country)s může postavit maximálně %(maximum)s jednotek."
+msgstr "%(country)s může postavit maximálně %(maximum)s jednotek."
+
+#: apps/orders/services/adjustments.py:289
+msgid "BUILD nemá provincii."
+msgstr "BUILD nemá provincii."
+
+#: apps/orders/services/adjustments.py:297
+msgid "Neplatný typ jednotky pro BUILD."
+msgstr "Neplatný typ jednotky pro BUILD."
+
+#: apps/orders/services/adjustments.py:307
+#, python-format
+msgid "Neplatný BUILD v %(province)s."
+msgstr "Neplatný BUILD v %(province)s."
+
+#: apps/orders/services/adjustments.py:319
+#, python-format
+msgid "%(country)s musí rozpouštět jednotky, nemůže stavět."
+msgstr "%(country)s musí rozpouštět jednotky, nemůže stavět."
+
+#: apps/orders/services/adjustments.py:325
+#, python-format
+msgid "%(country)s může rozpustit maximálně %(required)s jednotek."
+msgstr "%(country)s může rozpustit maximálně %(required)s jednotek."
+
+#: apps/orders/services/adjustments.py:335
+#, python-format
+msgid "%(country)s musí zadat přesně %(required)s DISBAND rozkazů."
+msgstr "%(country)s musí zadat přesně %(required)s DISBAND rozkazů."
+
+#: apps/orders/services/adjustments.py:344
+msgid "DISBAND nemá jednotku."
+msgstr "DISBAND nemá jednotku."
+
+#: apps/orders/services/adjustments.py:352
+msgid "Jednotka nepatří do této hry."
+msgstr "Jednotka nepatří do této hry."
+
+#: apps/orders/services/adjustments.py:360
+msgid "Nelze rozpustit cizí jednotku."
+msgstr "Nelze rozpustit cizí jednotku."
+
+#: apps/orders/services/adjustments.py:366
+msgid "V zimní fázi nemůže být jednotka stále vytlačená."
+msgstr "V zimní fázi nemůže být jednotka stále vytlačená."
+
+#: apps/orders/services/adjustments.py:374
+msgid "Stejnou jednotku nelze rozpustit dvakrát."
+msgstr "Stejnou jednotku nelze rozpustit dvakrát."
+
+#: apps/orders/services/adjustments.py:390
+#, python-format
+msgid "%(country)s nemá žádnou zimní úpravu."
+msgstr "%(country)s nemá žádnou zimní úpravu."
+
+#: apps/orders/services/adjustments.py:471
+#, python-format
+msgid "%(country)s nemá zadaný dostatečný počet DISBAND rozkazů."
+msgstr "%(country)s nemá zadaný dostatečný počet DISBAND rozkazů."
+
+#: apps/orders/services/adjustments.py:486
+#, python-format
+msgid "Nepodařilo se určit automatický DISBAND pro %(country)s."
+msgstr "Nepodařilo se určit automatický DISBAND pro %(country)s."
+
+#: apps/orders/services/retreat.py:109
+msgid "Tato fáze není Retreat."
+msgstr "Tato fáze není Retreat."
+
+#: apps/orders/views.py:142 apps/orders/views.py:295 apps/orders/views.py:475
+msgid "Ruční vyhodnocení fáze není povoleno."
+msgstr "Ruční vyhodnocení fáze není povoleno."
+
+#: apps/orders/views.py:156
+msgid "Fázi může ručně vyhodnotit pouze zakladatel hry."
+msgstr "Fázi může ručně vyhodnotit pouze zakladatel hry."
+
+#: apps/orders/views.py:310
+msgid "Retreat fázi může ručně vyhodnotit pouze zakladatel hry."
+msgstr "Retreat fázi může ručně vyhodnotit pouze zakladatel hry."
+
+#: apps/orders/views.py:490
+msgid "Adjustment fázi může ručně vyhodnotit pouze zakladatel hry."
+msgstr "Adjustment fázi může ručně vyhodnotit pouze zakladatel hry."
+
+#: apps/users/email_verification.py:22
+msgid ""
+"Pokud adresa patří účtu čekajícímu na ověření, odešleme na ni potvrzovací e-mail. Zkontrolujte i "
+"spam."
+msgstr ""
+"Pokud adresa patří účtu čekajícímu na ověření, odešleme na ni potvrzovací e-mail. Zkontrolujte i "
+"spam."
+
+#: apps/users/email_verification.py:73
+msgid "[Diplomacie] Ověřte svůj e-mail"
+msgstr "[Diplomacie] Ověřte svůj e-mail"
+
+#: apps/users/serializers.py:43
+msgid "Toto uživatelské jméno už existuje."
+msgstr "Toto uživatelské jméno už existuje."
+
+#: apps/users/templates/users/email/verify.html:3 apps/users/templates/users/email/verify.txt:1
+msgid "Ověřte svůj e-mail pro Diplomacii"
+msgstr "Ověřte svůj e-mail pro Diplomacii"
+
+#: apps/users/templates/users/email/verify.html:4
+msgid ""
+"Pro dokončení registrace nebo ověření adresy stávajícího účtu otevřete odkaz a na stránce "
+"potvrďte ověření tlačítkem."
+msgstr ""
+"Pro dokončení registrace nebo ověření adresy stávajícího účtu otevřete odkaz a na stránce "
+"potvrďte ověření tlačítkem."
+
+#: apps/users/templates/users/email/verify.html:5
+msgid "Ověřit e-mail"
+msgstr "Ověřit e-mail"
+
+#: apps/users/templates/users/email/verify.html:6
+msgid "Odkaz platí 24 hodin a lze ho použít jen jednou."
+msgstr "Odkaz platí 24 hodin a lze ho použít jen jednou."
+
+#: apps/users/templates/users/email/verify.html:7 apps/users/templates/users/email/verify.txt:7
+msgid "Pokud jste o ověření nežádali, zprávu ignorujte. Nikomu neposílejte tento odkaz ani své heslo."
+msgstr "Pokud jste o ověření nežádali, zprávu ignorujte. Nikomu neposílejte tento odkaz ani své heslo."
+
+#: apps/users/templates/users/email/verify.txt:3
+msgid "Pro dokončení registrace nebo ověření adresy stávajícího účtu otevřete odkaz:"
+msgstr "Pro dokončení registrace nebo ověření adresy stávajícího účtu otevřete odkaz:"
+
+#: apps/users/templates/users/email/verify.txt:6
+msgid "Na stránce potvrďte ověření tlačítkem. Odkaz platí 24 hodin a lze ho použít jen jednou."
+msgstr "Na stránce potvrďte ověření tlačítkem. Odkaz platí 24 hodin a lze ho použít jen jednou."
+
+#: apps/users/tokens.py:32
+msgid "Na tuto sázku nemáš dostatek dostupných tokenů."
+msgstr "Na tuto sázku nemáš dostatek dostupných tokenů."
+
+#: apps/users/views.py:61
+msgid "Cannot revoke another user's session."
+msgstr "Cannot revoke another user's session."

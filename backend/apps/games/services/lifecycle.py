@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import Exists, OuterRef
 from django.http import Http404
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy
 from rest_framework.exceptions import APIException, PermissionDenied
 
 from apps.games.models import Game, GamePhase, GamePlayer, GameStake
@@ -18,7 +19,7 @@ INACTIVE_PHASE_LIMIT = 10
 
 class GameAlreadyStarted(APIException):
     status_code = 409
-    default_detail = "Smazat lze pouze hru, která ještě nebyla spuštěna."
+    default_detail = gettext_lazy("Smazat lze pouze hru, která ještě nebyla spuštěna.")
 
 
 def lobby_expires_at(game):
@@ -30,7 +31,7 @@ def lobby_expires_at(game):
 def cancel_waiting_game(game_id, *, actor=None, expired_before=None):
     game = lock_game(game_id)
     if actor is not None and game.creator_id != actor.pk:
-        raise PermissionDenied("Hru může smazat pouze její zakladatel.")
+        raise PermissionDenied(gettext("Hru může smazat pouze její zakladatel."))
     if game.status != "waiting":
         if expired_before is not None:
             return False

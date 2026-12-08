@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy
 
 
 class MapInstallation(models.Model):
@@ -27,9 +28,9 @@ class Country(models.Model):
 class Province(models.Model):
     map_key = models.CharField(max_length=32, default="standard", db_index=True)
     TYPE_CHOICES = [
-        ("inland", "Vnitrozemí"),
-        ("coastal", "Pobřeží"),
-        ("sea", "Moře"),
+        ("inland", gettext_lazy("Vnitrozemí")),
+        ("coastal", gettext_lazy("Pobřeží")),
+        ("sea", gettext_lazy("Moře")),
     ]
 
     code = models.CharField(
@@ -67,9 +68,9 @@ class Province(models.Model):
 
 class Coast(models.Model):
     COAST_CHOICES = [
-        ("nc", "Severní pobřeží"),
-        ("sc", "Jižní pobřeží"),
-        ("ec", "Východní pobřeží"),
+        ("nc", gettext_lazy("Severní pobřeží")),
+        ("sc", gettext_lazy("Jižní pobřeží")),
+        ("ec", gettext_lazy("Východní pobřeží")),
     ]
 
     province = models.ForeignKey(

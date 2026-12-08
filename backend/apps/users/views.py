@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework import serializers
@@ -27,7 +28,7 @@ class RegisterView(generics.CreateAPIView):
         data.is_valid(raise_exception=True)
         user = data.save()
         request_verification(user.pk)
-        return Response({"detail": REQUEST_MESSAGE}, status=201,
+        return Response({"detail": str(REQUEST_MESSAGE)}, status=201,
                         headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
 
 
@@ -57,7 +58,7 @@ class LogoutView(APIView):
             # Idempotent logout for expired/already-revoked tokens.
             return Response(status=204)
         if str(token[api_settings.USER_ID_CLAIM]) != str(request.user.pk):
-            raise PermissionDenied("Cannot revoke another user's session.")
+            raise PermissionDenied(gettext("Cannot revoke another user's session."))
         token.blacklist()
         return Response(status=204)
 

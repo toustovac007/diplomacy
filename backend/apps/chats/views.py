@@ -1,5 +1,6 @@
 from django.db.models import Count, F, Q, Prefetch
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 from rest_framework.pagination import CursorPagination
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -23,9 +24,9 @@ class ChatView(APIView):
     def player(self, request, game_id):
         player = get_object_or_404(GamePlayer.objects.select_related("game", "user"), game_id=game_id, user=request.user)
         if player.surrendered_at is not None:
-            raise PermissionDenied("Po vzdání hry už nemáš přístup k diplomacii.")
+            raise PermissionDenied(gettext("Po vzdání hry už nemáš přístup k diplomacii."))
         if player.game.gunboat:
-            raise PermissionDenied("Gunboat: chat je v této hře vypnutý.")
+            raise PermissionDenied(gettext("Gunboat: chat je v této hře vypnutý."))
         return player
 
     def conversations(self, player):

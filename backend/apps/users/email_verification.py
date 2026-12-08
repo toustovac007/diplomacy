@@ -13,11 +13,14 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from django.views.decorators.debug import sensitive_variables
+from django.utils.translation import gettext, gettext_lazy
 
 from .models import EmailVerification, User, VerificationRequestLimit
 
 logger = logging.getLogger(__name__)
-REQUEST_MESSAGE = "Pokud adresa patří účtu čekajícímu na ověření, odešleme na ni potvrzovací e-mail. Zkontrolujte i spam."
+REQUEST_MESSAGE = gettext_lazy(
+    "Pokud adresa patří účtu čekajícímu na ověření, odešleme na ni potvrzovací e-mail. Zkontrolujte i spam."
+)
 
 
 def digest(value):
@@ -67,7 +70,7 @@ def request_verification(user_id):
         context = {"verification_url": url}
         try:
             email = EmailMultiAlternatives(
-                subject="[Diplomacie] Ověřte svůj e-mail",
+                subject=gettext("[Diplomacie] Ověřte svůj e-mail"),
                 body=render_to_string("users/email/verify.txt", context),
                 from_email=settings.DEFAULT_FROM_EMAIL, to=[user.email],
             )

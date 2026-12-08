@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import Count, Exists, OuterRef, Subquery
 from django.http import Http404
 from django.utils import timezone
+from django.utils.translation import gettext
 from apps.games.models import Game, GamePlayer, SupplyCenterOwnership, Unit
 from apps.notifications.services import send_game_finished_notifications
 from apps.maps.definitions.standard import RULES as STANDARD_RULES
@@ -71,15 +72,15 @@ def finish_existing_last_survivor_games():
 def finish_game(game, winner=None, *, draw_participants=None, termination_reason=""):
     """Caller holds the game lock inside an atomic transaction."""
     if lock_game(game.pk).status != "active":
-        raise ValueError("Only an active game can finish.")
+        raise ValueError(gettext("Only an active game can finish."))
     participants = list(draw_participants or [])
     if termination_reason not in ("", "inactivity", "surrender", "last_survivor"):
-        raise ValueError("Unknown termination reason.")
+        raise ValueError(gettext("Unknown termination reason."))
     if termination_reason == "last_survivor" and winner is None:
-        raise ValueError("The last survivor must be the winner.")
+        raise ValueError(gettext("The last survivor must be the winner."))
     minimum = 0 if termination_reason in ("inactivity", "surrender") else 2
     if winner is None and (len(participants) < minimum or any(p.game_id != game.pk for p in participants)):
-        raise ValueError("A draw requires at least two players of this game.")
+        raise ValueError(gettext("A draw requires at least two players of this game."))
     game.status = "finished"
     game.result_type = "solo" if winner is not None else "draw"
     game.winner = winner

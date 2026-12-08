@@ -1,7 +1,7 @@
-<!doctype html>
-<html lang="cs"><body>
+{% load i18n %}<!doctype html>
+<html lang="{% get_current_language as email_language %}{{ email_language }}"><body>
 <h1>{{ heading }}</h1>
-<p><strong>Hra:</strong> {{ game_name }}</p>
+<p><strong>{% translate "Hra:" %}</strong> {{ game_name }}</p>
 {% for line in lines %}<p style="white-space: pre-wrap; overflow-wrap: anywhere">{{ line }}</p>{% endfor %}
-{% if game_url %}<p><a href="{{ game_url }}">Otevřít hru</a></p>{% endif %}
+{% if game_url %}<p><a href="{{ game_url }}">{% translate "Otevřít hru" %}</a></p>{% endif %}
 </body></html>

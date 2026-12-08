@@ -1,4 +1,5 @@
 """Exact minimum-rank assignment for at most seven players and seven countries."""
+from django.utils.translation import gettext
 from itertools import permutations
 from secrets import choice
 from secrets import randbelow
@@ -19,7 +20,7 @@ def valid_preferences(preferences, game=None):
 def assign_drafted_countries(players):
     game = getattr(players[0], "game", None)
     if not all(valid_preferences(player.country_preferences, game) for player in players):
-        raise ValidationError({"detail": "Před spuštěním musí všichni hráči uložit preference národů."})
+        raise ValidationError({"detail": gettext("Před spuštěním musí všichni hráči uložit preference národů.")})
     ranks = [{code: rank for rank, code in enumerate(player.country_preferences)} for player in players]
     countries = [code for code, _ in (game.map_definition.countries if game else GamePlayer.COUNTRY_CHOICES)]
     if len(countries) > 7:

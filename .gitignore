@@ -20,6 +20,7 @@ coverage/
 htmlcov/
 build/
 /backend/staticfiles/
+/backend/locale/*/LC_MESSAGES/*.mo
 
 # Local databases, uploads and optional Docker bind-mount data
 *.sqlite

@@ -2,6 +2,7 @@ from django.db import transaction
 from django.db.models import Count, F, OuterRef, Prefetch, Q, Subquery
 from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
@@ -102,7 +103,7 @@ class JoinGameView(APIView):
 
         if game.status != "waiting":
             return Response(
-                {"detail": "Do této hry už se nelze připojit."},
+                {"detail": gettext("Do této hry už se nelze připojit.")},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -111,13 +112,13 @@ class JoinGameView(APIView):
             user=request.user
         ).exists():
             return Response(
-                {"detail": "V této hře už jsi."},
+                {"detail": gettext("V této hře už jsi.")},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         if game.players.count() >= game.max_players:
             return Response(
-                {"detail": "Hra je plná."},
+                {"detail": gettext("Hra je plná.")},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -173,7 +174,7 @@ class StartGameView(APIView):
         if game.creator != request.user:
             return Response(
                 {
-                    "detail": "Hru může spustit pouze její zakladatel."
+                    "detail": gettext("Hru může spustit pouze její zakladatel.")
                 },
                 status=status.HTTP_403_FORBIDDEN
             )
@@ -181,7 +182,7 @@ class StartGameView(APIView):
         if game.status != "waiting":
             return Response(
                 {
-                    "detail": "Tuto hru už nelze spustit."
+                    "detail": gettext("Tuto hru už nelze spustit.")
                 },
                 status=status.HTTP_400_BAD_REQUEST
             )
@@ -193,13 +194,13 @@ class StartGameView(APIView):
         if len(players) < 2:
             return Response(
                 {
-                    "detail": "Pro spuštění hry jsou potřeba alespoň 2 hráči."
+                    "detail": gettext("Pro spuštění hry jsou potřeba alespoň 2 hráči.")
                 },
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         if len(players) > game.max_players:
-            return Response({"detail": "Počet hráčů přesahuje kapacitu hry."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": gettext("Počet hráčů přesahuje kapacitu hry.")}, status=status.HTTP_400_BAD_REQUEST)
 
         available_countries = [code for code, _ in game.map_definition.countries]
 

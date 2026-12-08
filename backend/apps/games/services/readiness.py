@@ -1,4 +1,5 @@
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.games.models import PhaseReadiness
@@ -64,24 +65,24 @@ def readiness_status(game, phase, player):
 def ensure_player_orders_editable(phase, player):
     """Caller holds game/phase locks through validation AND the order write."""
     if player.surrendered_at is not None:
-        raise PermissionDenied("Po vzdání hry už nemůžeš zadávat rozkazy.")
+        raise PermissionDenied(gettext("Po vzdání hry už nemůžeš zadávat rozkazy."))
     if phase.game.status != "active" or phase.status != "open":
-        raise ValidationError({"detail": "Tato fáze již není otevřená."})
+        raise ValidationError({"detail": gettext("Tato fáze již není otevřená.")})
     if phase.phase_type != "retreat" and PhaseReadiness.objects.filter(
         phase=phase, player=player, is_ready=True,
     ).exists():
-        raise ValidationError({"detail": "Nejdřív zruš připravenost, potom můžeš rozkazy změnit."})
+        raise ValidationError({"detail": gettext("Nejdřív zruš připravenost, potom můžeš rozkazy změnit.")})
 
 
 def set_ready(game, phase, player, ready):
     """Caller holds the game/phase locks for the complete transaction."""
     data = readiness_status(game, phase, player)
     if not data["readiness_supported"] or not data["is_required"]:
-        raise ValidationError({"detail": "V této fázi nemůžeš označit rozkazy jako hotové."})
+        raise ValidationError({"detail": gettext("V této fázi nemůžeš označit rozkazy jako hotové.")})
     if phase.deadline <= timezone.now():
-        raise ValidationError({"detail": "Lhůta pro tuto fázi již uplynula."})
+        raise ValidationError({"detail": gettext("Lhůta pro tuto fázi již uplynula.")})
     if ready and data["disbands_remaining"]:
-        raise ValidationError({"detail": "Nejdřív zadej všechny povinné DISBAND rozkazy."})
+        raise ValidationError({"detail": gettext("Nejdřív zadej všechny povinné DISBAND rozkazy.")})
     PhaseReadiness.objects.update_or_create(phase=phase, player=player, defaults={
         "is_ready": ready, "ready_at": timezone.now() if ready else None,
     })

@@ -160,6 +160,7 @@ def can_build_unit(
 from django.db import transaction
 from apps.orders.services.snapshots import adjustment_snapshot, save_snapshot, capture_resolved_phase_state
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.games.models import (
     GamePhase,
@@ -188,17 +189,17 @@ def resolve_adjustment_phase(
 
     if phase.status != "open" or phase.game.status != "active":
         raise AdjustmentError(
-            "Tato fáze už byla vyhodnocena."
+            gettext("Tato fáze už byla vyhodnocena.")
         )
 
     if phase.phase_type != "adjustment":
         raise AdjustmentError(
-            "Tato fáze není Adjustment."
+            gettext("Tato fáze není Adjustment.")
         )
 
     if phase.season != "winter":
         raise AdjustmentError(
-            "Adjustment lze vyhodnotit pouze v zimě."
+            gettext("Adjustment lze vyhodnotit pouze v zimě.")
         )
 
     players = list(
@@ -272,20 +273,20 @@ def resolve_adjustment_phase(
         if delta > 0:
             if disband_orders:
                 raise AdjustmentError(
-                    f"{player.country} má právo stavět, "
-                    "nemůže zadávat DISBAND."
+                    gettext("%(country)s má právo stavět, nemůže zadávat DISBAND.") % {"country": player.country}
                 )
 
             if len(build_orders) > delta:
                 raise AdjustmentError(
-                    f"{player.country} může postavit "
-                    f"maximálně {delta} jednotek."
+                    gettext(
+                        "%(country)s může postavit maximálně %(maximum)s jednotek."
+                    ) % {"country": player.country, "maximum": delta}
                 )
 
             for order in build_orders:
                 if order.province is None:
                     raise AdjustmentError(
-                        "BUILD nemá provincii."
+                        gettext("BUILD nemá provincii.")
                     )
 
                 if order.unit_type not in (
@@ -293,7 +294,7 @@ def resolve_adjustment_phase(
                     "fleet",
                 ):
                     raise AdjustmentError(
-                        "Neplatný typ jednotky pro BUILD."
+                        gettext("Neplatný typ jednotky pro BUILD.")
                     )
 
                 if not can_build_unit(
@@ -303,8 +304,7 @@ def resolve_adjustment_phase(
                     coast=order.coast,
                 ):
                     raise AdjustmentError(
-                        f"Neplatný BUILD v "
-                        f"{order.province.code}."
+                        gettext("Neplatný BUILD v %(province)s.") % {"province": order.province.code}
                     )
 
         # -----------------------------
@@ -316,14 +316,14 @@ def resolve_adjustment_phase(
 
             if build_orders:
                 raise AdjustmentError(
-                    f"{player.country} musí rozpouštět "
-                    "jednotky, nemůže stavět."
+                    gettext("%(country)s musí rozpouštět jednotky, nemůže stavět.") % {"country": player.country}
                 )
 
             if len(disband_orders) > required:
                 raise AdjustmentError(
-                    f"{player.country} může rozpustit "
-                    f"maximálně {required} jednotek."
+                    gettext(
+                        "%(country)s může rozpustit maximálně %(required)s jednotek."
+                    ) % {"country": player.country, "required": required}
                 )
 
             if (
@@ -331,8 +331,9 @@ def resolve_adjustment_phase(
                     and not allow_automatic_disbands
             ):
                 raise AdjustmentError(
-                    f"{player.country} musí zadat přesně "
-                    f"{required} DISBAND rozkazů."
+                    gettext(
+                        "%(country)s musí zadat přesně %(required)s DISBAND rozkazů."
+                    ) % {"country": player.country, "required": required}
                 )
 
             unit_ids = set()
@@ -340,7 +341,7 @@ def resolve_adjustment_phase(
             for order in disband_orders:
                 if order.unit is None:
                     raise AdjustmentError(
-                        "DISBAND nemá jednotku."
+                        gettext("DISBAND nemá jednotku.")
                     )
 
                 if (
@@ -348,7 +349,7 @@ def resolve_adjustment_phase(
                     != phase.game_id
                 ):
                     raise AdjustmentError(
-                        "Jednotka nepatří do této hry."
+                        gettext("Jednotka nepatří do této hry.")
                     )
 
                 if (
@@ -356,19 +357,23 @@ def resolve_adjustment_phase(
                     != player.id
                 ):
                     raise AdjustmentError(
-                        "Nelze rozpustit cizí jednotku."
+                        gettext("Nelze rozpustit cizí jednotku.")
                     )
 
                 if order.unit.is_dislodged:
                     raise AdjustmentError(
-                        "V zimní fázi nemůže být "
-                        "jednotka stále vytlačená."
+                        gettext(
+                            "V zimní fázi nemůže být "
+                            "jednotka stále vytlačená."
+                        )
                     )
 
                 if order.unit_id in unit_ids:
                     raise AdjustmentError(
-                        "Stejnou jednotku nelze "
-                        "rozpustit dvakrát."
+                        gettext(
+                            "Stejnou jednotku nelze "
+                            "rozpustit dvakrát."
+                        )
                     )
 
                 unit_ids.add(
@@ -382,8 +387,7 @@ def resolve_adjustment_phase(
         else:
             if player_orders:
                 raise AdjustmentError(
-                    f"{player.country} nemá žádnou "
-                    "zimní úpravu."
+                    gettext("%(country)s nemá žádnou zimní úpravu.") % {"country": player.country}
                 )
 
     # =====================================
@@ -463,8 +467,9 @@ def resolve_adjustment_phase(
         if missing_count > 0:
             if not allow_automatic_disbands:
                 raise AdjustmentError(
-                    f"{player.country} nemá zadaný "
-                    "dostatečný počet DISBAND rozkazů."
+                    gettext(
+                        "%(country)s nemá zadaný dostatečný počet DISBAND rozkazů."
+                    ) % {"country": player.country}
                 )
 
             automatic_units = (
@@ -477,8 +482,9 @@ def resolve_adjustment_phase(
 
             if len(automatic_units) != missing_count:
                 raise AdjustmentError(
-                    f"Nepodařilo se určit automatický "
-                    f"DISBAND pro {player.country}."
+                    gettext(
+                        "Nepodařilo se určit automatický DISBAND pro %(country)s."
+                    ) % {"country": player.country}
                 )
 
         # -------------------------------

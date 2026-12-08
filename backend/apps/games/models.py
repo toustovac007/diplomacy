@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.maps.models import Province, Coast
 from apps.maps.definitions.catalog import MAP_CHOICES, get_map
@@ -13,9 +14,9 @@ class Game(models.Model):
     STAKE_CHOICES = [(value, str(value)) for value in (100, 200, 300, 500, 800, 1000, 1500)]
     SCORING_CHOICES = [("dss", "DSS"), ("sos", "SoS"), ("unranked", "Unranked")]
     STATUS_CHOICES = [
-        ("waiting", "Čeká na hráče"),
-        ("active", "Probíhá"),
-        ("finished", "Dokončena"),
+        ("waiting", gettext_lazy("Čeká na hráče")),
+        ("active", gettext_lazy("Probíhá")),
+        ("finished", gettext_lazy("Dokončena")),
     ]
 
     map_key = models.CharField(max_length=32, choices=MAP_CHOICES, default="standard")
@@ -59,9 +60,15 @@ class Game(models.Model):
     token_pot = models.PositiveBigIntegerField(default=0, editable=False)
     tokens_settled_at = models.DateTimeField(null=True, blank=True, editable=False)
     inactive_phase_count = models.PositiveIntegerField(default=0, editable=False)
-    termination_reason = models.CharField(max_length=16, blank=True, default="", editable=False,
-        choices=[("", "Normal result"), ("inactivity", "Ten inactive phases"), ("surrender", "No surviving powers"),
-                 ("last_survivor", "Last surviving power")])
+    termination_reason = models.CharField(
+        max_length=16, blank=True, default="", editable=False,
+        choices=[
+            ("", gettext_lazy("Normal result")),
+            ("inactivity", gettext_lazy("Ten inactive phases")),
+            ("surrender", gettext_lazy("No surviving powers")),
+            ("last_survivor", gettext_lazy("Last surviving power")),
+        ],
+    )
     movement_duration_minutes = models.PositiveIntegerField(default=1440, validators=[MinValueValidator(1), MaxValueValidator(10080)])
     retreat_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1), MaxValueValidator(10080)])
     adjustment_duration_minutes = models.PositiveIntegerField(default=720, validators=[MinValueValidator(1), MaxValueValidator(10080)])
@@ -75,13 +82,16 @@ class Game(models.Model):
         related_name="won_games",
     )
     finished_at = models.DateTimeField(null=True, blank=True)
-    result_type = models.CharField(max_length=10, choices=[("solo", "Solo victory"), ("draw", "Draw")], null=True, blank=True)
+    result_type = models.CharField(
+        max_length=10, null=True, blank=True,
+        choices=[("solo", gettext_lazy("Solo victory")), ("draw", gettext_lazy("Draw"))],
+    )
     draw_participants = models.ManyToManyField("GamePlayer", blank=True, related_name="draw_results")
 
     def clean(self):
         super().clean()
         if self.winner_id and self.winner.game_id != self.pk:
-            raise ValidationError({"winner": "Vítěz musí být hráčem této hry."})
+            raise ValidationError({"winner": gettext("Vítěz musí být hráčem této hry.")})
 
     def save(self, *args, **kwargs):
         self.clean()
@@ -93,13 +103,13 @@ class Game(models.Model):
 
 class GamePlayer(models.Model):
     COUNTRY_CHOICES = [
-        ("AUS", "Rakousko-Uhersko"),
-        ("ENG", "Anglie"),
-        ("FRA", "Francie"),
-        ("GER", "Německo"),
-        ("ITA", "Itálie"),
-        ("RUS", "Rusko"),
-        ("TUR", "Turecko"),
+        ("AUS", gettext_lazy("Rakousko-Uhersko")),
+        ("ENG", gettext_lazy("Anglie")),
+        ("FRA", gettext_lazy("Francie")),
+        ("GER", gettext_lazy("Německo")),
+        ("ITA", gettext_lazy("Itálie")),
+        ("RUS", gettext_lazy("Rusko")),
+        ("TUR", gettext_lazy("Turecko")),
     ]
 
     game = models.ForeignKey(
@@ -145,8 +155,10 @@ class GameStake(models.Model):
     player = models.OneToOneField(GamePlayer, on_delete=models.CASCADE, related_name="token_reservation")
     amount = models.PositiveIntegerField()
     status = models.CharField(max_length=10, default="locked", choices=[
-        ("locked", "Frozen"), ("forfeited", "Lost, still in pot"), ("settled", "Settled"),
-        ("refunded", "Returned early"),
+        ("locked", gettext_lazy("Frozen")),
+        ("forfeited", gettext_lazy("Lost, still in pot")),
+        ("settled", gettext_lazy("Settled")),
+        ("refunded", gettext_lazy("Returned early")),
     ])
     payout = models.PositiveBigIntegerField(default=0)
 
@@ -161,21 +173,21 @@ class GamePhase(models.Model):
     resolved_orders_snapshot = models.JSONField(null=True, default=None, blank=True)
     resolved_state_snapshot = models.JSONField(null=True, default=None, blank=True)
     SEASON_CHOICES = [
-        ("spring", "Jaro"),
-        ("fall", "Podzim"),
-        ("winter", "Zima"),
+        ("spring", gettext_lazy("Jaro")),
+        ("fall", gettext_lazy("Podzim")),
+        ("winter", gettext_lazy("Zima")),
     ]
 
     PHASE_TYPE_CHOICES = [
-        ("movement", "Pohyby"),
-        ("retreat", "Ústupy"),
-        ("adjustment", "Úpravy jednotek"),
+        ("movement", gettext_lazy("Pohyby")),
+        ("retreat", gettext_lazy("Ústupy")),
+        ("adjustment", gettext_lazy("Úpravy jednotek")),
     ]
 
     STATUS_CHOICES = [
-        ("open", "Probíhá"),
-        ("resolved", "Vyhodnocena"),
-        ("cancelled", "Ukončena dohodou"),
+        ("open", gettext_lazy("Probíhá")),
+        ("resolved", gettext_lazy("Vyhodnocena")),
+        ("cancelled", gettext_lazy("Ukončena dohodou")),
     ]
 
     game = models.ForeignKey(
@@ -239,7 +251,11 @@ class DrawProposal(models.Model):
     game = models.ForeignKey(Game, on_delete=models.CASCADE, related_name="draw_proposals")
     proposer = models.ForeignKey(GamePlayer, on_delete=models.PROTECT, related_name="proposed_draws")
     status = models.CharField(max_length=10, default="open", choices=[
-        ("open", "Open"), ("accepted", "Accepted"), ("rejected", "Rejected"), ("cancelled", "Cancelled")])
+        ("open", gettext_lazy("Open")),
+        ("accepted", gettext_lazy("Accepted")),
+        ("rejected", gettext_lazy("Rejected")),
+        ("cancelled", gettext_lazy("Cancelled")),
+    ])
     participants = models.ManyToManyField(GamePlayer, related_name="proposed_draw_results")
     voters = models.ManyToManyField(GamePlayer, through="DrawVote", related_name="draw_proposals_to_vote")
     created_at = models.DateTimeField(auto_now_add=True)
@@ -253,7 +269,10 @@ class DrawVote(models.Model):
     # A row is an immutable voter snapshot; null vote means pending.
     proposal = models.ForeignKey(DrawProposal, on_delete=models.CASCADE, related_name="votes")
     player = models.ForeignKey(GamePlayer, on_delete=models.PROTECT, related_name="draw_votes")
-    vote = models.CharField(max_length=10, choices=[("accept", "Accept"), ("reject", "Reject")], null=True, blank=True)
+    vote = models.CharField(
+        max_length=10, null=True, blank=True,
+        choices=[("accept", gettext_lazy("Accept")), ("reject", gettext_lazy("Reject"))],
+    )
     voted_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -262,8 +281,8 @@ class DrawVote(models.Model):
 
 class Unit(models.Model):
     UNIT_TYPE_CHOICES = [
-        ("army", "Armáda"),
-        ("fleet", "Flotila"),
+        ("army", gettext_lazy("Armáda")),
+        ("fleet", gettext_lazy("Flotila")),
     ]
 
     game = models.ForeignKey(
@@ -320,7 +339,7 @@ class Unit(models.Model):
 
     def clean(self):
         if self.game_id and self.province_id and self.province.map_key != self.game.map_key:
-            raise ValidationError("Provincie nepatří k mapě této hry.")
+            raise ValidationError(gettext("Provincie nepatří k mapě této hry."))
         # ---------------------------------
         # Jedna jednotka na jednu provincii
         # ---------------------------------
@@ -337,7 +356,7 @@ class Unit(models.Model):
 
             if occupied.exists():
                 raise ValidationError(
-                    "V této provincii už je jiná aktivní jednotka."
+                    gettext("V této provincii už je jiná aktivní jednotka.")
                 )
 
 
@@ -351,7 +370,7 @@ class Unit(models.Model):
             and self.owner.game_id != self.game_id
         ):
             raise ValidationError(
-                "Vlastník jednotky nepatří do této hry."
+                gettext("Vlastník jednotky nepatří do této hry.")
             )
 
         if not self.province_id:
@@ -364,12 +383,12 @@ class Unit(models.Model):
         if self.unit_type == "army":
             if self.province.province_type == "sea":
                 raise ValidationError(
-                    "Armáda nemůže být v mořské provincii."
+                    gettext("Armáda nemůže být v mořské provincii.")
                 )
 
             if self.coast_id is not None:
                 raise ValidationError(
-                    "Armáda nepoužívá konkrétní pobřeží."
+                    gettext("Armáda nepoužívá konkrétní pobřeží.")
                 )
 
         # ---------------------------------
@@ -379,7 +398,7 @@ class Unit(models.Model):
         if self.unit_type == "fleet":
             if self.province.province_type == "inland":
                 raise ValidationError(
-                    "Flotila nemůže být ve vnitrozemské provincii."
+                    gettext("Flotila nemůže být ve vnitrozemské provincii.")
                 )
 
             if (
@@ -387,7 +406,7 @@ class Unit(models.Model):
                 and self.coast.province_id != self.province_id
             ):
                 raise ValidationError(
-                    "Pobřeží nepatří do provincie jednotky."
+                    gettext("Pobřeží nepatří do provincie jednotky.")
                 )
 
             # Spain, Bulgaria a St. Petersburg mají
@@ -397,8 +416,10 @@ class Unit(models.Model):
                 and self.coast_id is None
             ):
                 raise ValidationError(
-                    "Flotila v provincii s více pobřežími "
-                    "musí mít určené konkrétní pobřeží."
+                    gettext(
+                        "Flotila v provincii s více pobřežími "
+                        "musí mít určené konkrétní pobřeží."
+                    )
                 )
 
     def save(self, *args, **kwargs):
@@ -417,10 +438,8 @@ class Unit(models.Model):
         if self.coast:
             location += f"/{self.coast.code}"
 
-        return (
-            f"{unit_letter} {location} "
-            f"({self.owner.get_country_display() if self.owner else 'Neutrální armáda'})"
-        )
+        country = self.owner.get_country_display() if self.owner else gettext("Neutrální armáda")
+        return f"{unit_letter} {location} ({country})"
 
 
 class SupplyCenterOwnership(models.Model):

@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from apps.maps.models import Province, Coast
 
 from apps.games.models import Unit
@@ -6,7 +7,7 @@ from apps.games.models import Unit
 def create_starting_units(game):
     if game.units.exists():
         raise ValueError(
-            "Tato hra už obsahuje jednotky."
+            gettext("Tato hra už obsahuje jednotky.")
         )
 
     players = game.players.all()
@@ -18,7 +19,7 @@ def create_starting_units(game):
 
         if player.country not in dict(board.countries):
             raise ValueError(
-                f"Neznámý stát: {player.country}"
+                gettext("Neznámý stát: %(country)s") % {"country": player.country}
             )
 
         for unit_type, province_code, coast_code in placements:

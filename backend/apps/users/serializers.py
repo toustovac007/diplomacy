@@ -3,6 +3,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from rest_framework import serializers
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext
 
 
 User = get_user_model()
@@ -39,4 +40,4 @@ class RegisterSerializer(serializers.ModelSerializer):
             existing = User.objects.filter(email__iexact=validated_data["email"]).first()
             if existing:
                 return existing
-            raise serializers.ValidationError({"username": "Toto uživatelské jméno už existuje."}) from None
+            raise serializers.ValidationError({"username": gettext("Toto uživatelské jméno už existuje.")}) from None

@@ -8,6 +8,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 from django.template.loader import render_to_string
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from .models import EmailNotification, NotificationPreference
 
@@ -37,7 +38,9 @@ def local_time(value):
 
 
 def get_phase_name(phase):
-    return f"{phase.get_season_display()} {phase.year} — {phase.get_phase_type_display()}"
+    return gettext("%(season)s %(year)s — %(phase_type)s") % {
+        "season": phase.get_season_display(), "year": phase.year, "phase_type": phase.get_phase_type_display(),
+    }
 
 
 @safe_notification
@@ -84,10 +87,19 @@ def send_phase_started_notifications(phase_id):
     phase = GamePhase.objects.select_related("game").filter(pk=phase_id, status="open", game__status="active").first()
     if not phase:
         return 0
-    return sum(send_notification_once(player.user, "phase_started", f"phase:{phase.pk}:started", phase.game,
-        f"Nová fáze — {phase.get_season_display()} {phase.year}",
-        [f"Stát: {player.get_country_display()}", f"Nová fáze: {get_phase_name(phase)}", f"Deadline: {local_time(phase.deadline)}"],
-        phase_id=phase.pk) for player in phase.game.players.filter(surrendered_at__isnull=True).select_related("user"))
+    return sum(
+        send_notification_once(
+            player.user, "phase_started", f"phase:{phase.pk}:started", phase.game,
+            gettext("Nová fáze — %(season)s %(year)s") % {"season": phase.get_season_display(), "year": phase.year},
+            [
+                gettext("Stát: %(country)s") % {"country": player.get_country_display()},
+                gettext("Nová fáze: %(phase)s") % {"phase": get_phase_name(phase)},
+                gettext("Deadline: %(deadline)s") % {"deadline": local_time(phase.deadline)},
+            ],
+            phase_id=phase.pk,
+        )
+        for player in phase.game.players.filter(surrendered_at__isnull=True).select_related("user")
+    )
 
 
 def deadline_reminder_minutes(game, phase_type):
@@ -109,9 +121,16 @@ def process_deadline_reminders(now=None):
             # Recheck after prior deliveries in case the phase ended meanwhile.
             if not GamePhase.objects.filter(pk=phase.pk, status="open", game__status="active", deadline__gt=max(now, timezone.now())).exists():
                 break
-            sent += bool(send_notification_once(player.user, "deadline_reminder", f"phase:{phase.pk}:deadline", phase.game,
-                "Blíží se deadline", [f"Stát: {player.get_country_display()}", f"Fáze: {get_phase_name(phase)}",
-                f"Deadline: {local_time(phase.deadline)}"], phase_id=phase.pk))
+            sent += bool(send_notification_once(
+                player.user, "deadline_reminder", f"phase:{phase.pk}:deadline", phase.game,
+                gettext("Blíží se deadline"),
+                [
+                    gettext("Stát: %(country)s") % {"country": player.get_country_display()},
+                    gettext("Fáze: %(phase)s") % {"phase": get_phase_name(phase)},
+                    gettext("Deadline: %(deadline)s") % {"deadline": local_time(phase.deadline)},
+                ],
+                phase_id=phase.pk,
+            ))
     return sent
 
 
@@ -126,10 +145,21 @@ def send_chat_message_notifications(message_id):
     memberships = conversation.memberships.filter(player__surrendered_at__isnull=True).exclude(
         player_id=message.sender_id,
     ).select_related("player__user")
-    return sum(send_notification_once(m.player.user, "chat_message", f"chat-message:{message.pk}", conversation.game,
-        f"Nová zpráva — {message.sender_country_name}",
-        [f"Konverzace: {title}", f"Od: {message.sender_country_name} — {message.sender_username}",
-         f"Čas: {local_time(message.created_at)}", message.text]) for m in memberships)
+    return sum(
+        send_notification_once(
+            membership.player.user, "chat_message", f"chat-message:{message.pk}", conversation.game,
+            gettext("Nová zpráva — %(country)s") % {"country": message.sender_country_name},
+            [
+                gettext("Konverzace: %(title)s") % {"title": title},
+                gettext("Od: %(country)s — %(username)s") % {
+                    "country": message.sender_country_name, "username": message.sender_username,
+                },
+                gettext("Čas: %(created_at)s") % {"created_at": local_time(message.created_at)},
+                message.text,
+            ],
+        )
+        for membership in memberships
+    )
 
 
 @safe_notification
@@ -138,8 +168,11 @@ def send_draw_notifications(proposal_id, event_type):
     proposal = DrawProposal.objects.select_related("game", "proposer__user").filter(pk=proposal_id).first()
     if not proposal:
         return 0
-    subjects = {"draw_created": "Nový návrh sdíleného vítězství", "draw_rejected": "Návrh dohody byl zamítnut",
-                "draw_cancelled": "Návrh dohody byl zrušen"}
+    subjects = {
+        "draw_created": gettext("Nový návrh sdíleného vítězství"),
+        "draw_rejected": gettext("Návrh dohody byl zamítnut"),
+        "draw_cancelled": gettext("Návrh dohody byl zrušen"),
+    }
     expected = {"draw_created": "open", "draw_rejected": "rejected", "draw_cancelled": "cancelled"}
     if proposal.status != expected[event_type]:
         return 0
@@ -147,8 +180,14 @@ def send_draw_notifications(proposal_id, event_type):
     if event_type == "draw_created":
         voters = voters.exclude(pk=proposal.proposer_id)
     winners = ", ".join(f"{p.get_country_display()} — {p.user.username}" for p in proposal.participants.select_related("user"))
-    lines = [f"Navrhl: {proposal.proposer.get_country_display()} — {proposal.proposer.user.username}", f"Navržení vítězové: {winners}"]
-    lines.append("Je nutný jednomyslný souhlas všech hlasujících přeživších hráčů." if event_type == "draw_created" else "Hra pokračuje.")
+    lines = [
+        gettext("Navrhl: %(country)s — %(username)s") % {
+            "country": proposal.proposer.get_country_display(), "username": proposal.proposer.user.username,
+        },
+        gettext("Navržení vítězové: %(winners)s") % {"winners": winners},
+        gettext("Je nutný jednomyslný souhlas všech hlasujících přeživších hráčů.")
+        if event_type == "draw_created" else gettext("Hra pokračuje."),
+    ]
     return sum(send_notification_once(p.user, event_type, f"draw:{proposal.pk}:{event_type}", proposal.game,
                                       subjects[event_type], lines) for p in voters)
 
@@ -161,17 +200,21 @@ def send_game_finished_notifications(game_id):
     if not game:
         return 0
     if game.termination_reason == "surrender":
-        subject, lines = "Hra skončila bez vítěze", ["Poslední zbývající hráč se vzdal."]
+        subject, lines = gettext("Hra skončila bez vítěze"), [gettext("Poslední zbývající hráč se vzdal.")]
     elif game.result_type == "draw":
-        subject = "Hra skončila dohodou"
+        subject = gettext("Hra skončila dohodou")
         winners = ", ".join(f"{p.get_country_display()} — {p.user.username}" for p in game.draw_participants.select_related("user"))
-        lines = [f"Sdílené vítězství: {winners}"]
+        lines = [gettext("Sdílené vítězství: %(winners)s") % {"winners": winners}]
     elif game.winner:
-        subject = f"Hra skončila — vítěz {game.winner.get_country_display()}"
-        lines = [f"Vítěz: {game.winner.get_country_display()} — {game.winner.user.username}", f"Supply centra: {get_supply_center_count(game.winner)}"]
+        country = game.winner.get_country_display()
+        subject = gettext("Hra skončila — vítěz %(country)s") % {"country": country}
+        lines = [
+            gettext("Vítěz: %(country)s — %(username)s") % {"country": country, "username": game.winner.user.username},
+            gettext("Supply centra: %(centers)s") % {"centers": get_supply_center_count(game.winner)},
+        ]
     else:
-        subject, lines = "Hra skončila", []
+        subject, lines = gettext("Hra skončila"), []
     if game.finished_at:
-        lines.append(f"Ukončeno: {local_time(game.finished_at)}")
+        lines.append(gettext("Ukončeno: %(finished_at)s") % {"finished_at": local_time(game.finished_at)})
     return sum(send_notification_once(p.user, "game_finished", f"game:{game.pk}:finished", game, subject, lines)
                for p in game.players.select_related("user"))

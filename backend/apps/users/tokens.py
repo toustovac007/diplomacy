@@ -11,6 +11,7 @@ from django.db import models, transaction
 from django.db.models import F, Q, Sum, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from django.utils.translation import gettext_lazy
 from rest_framework.exceptions import APIException
 
 from apps.games.models import GameStake
@@ -28,7 +29,7 @@ def token_minimum(user):
 class InsufficientTokens(APIException):
     status_code = 409
     default_code = "insufficient_tokens"
-    default_detail = "Na tuto sázku nemáš dostatek dostupných tokenů."
+    default_detail = gettext_lazy("Na tuto sázku nemáš dostatek dostupných tokenů.")
 
 
 def account_balances():

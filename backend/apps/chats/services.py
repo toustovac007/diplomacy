@@ -3,6 +3,7 @@ from time import sleep
 
 from django.db import connection, OperationalError, transaction
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 
 from apps.games.models import Game
@@ -12,16 +13,16 @@ from apps.notifications.services import send_chat_message_notifications
 
 class ChatBusy(APIException):
     status_code = 503
-    default_detail = "Chat je právě zaneprázdněný. Zkus to prosím znovu."
+    default_detail = gettext_lazy("Chat je právě zaneprázdněný. Zkus to prosím znovu.")
 
 
 def lock_active_game(game_id):
     # Use the same game lock as phase transitions and game completion.
     game = Game.objects.select_for_update().get(pk=game_id)
     if game.gunboat:
-        raise PermissionDenied("Gunboat: chat je v této hře vypnutý.")
+        raise PermissionDenied(gettext("Gunboat: chat je v této hře vypnutý."))
     if game.status != "active":
-        raise ValidationError({"detail": "Diplomacie je dostupná pouze během aktivní hry."})
+        raise ValidationError({"detail": gettext("Diplomacie je dostupná pouze během aktivní hry.")})
     return game
 
 
@@ -48,7 +49,7 @@ def create_conversation(player, conversation_type, participant_ids, title=""):
     game = lock_active_game(player.game_id)
     ids = sorted([player.pk, *participant_ids])
     if game.players.filter(pk__in=ids, surrendered_at__isnull=False).exists():
-        raise PermissionDenied("Hráči, kteří se vzdali, se už diplomacie neúčastní.")
+        raise PermissionDenied(gettext("Hráči, kteří se vzdali, se už diplomacie neúčastní."))
     if conversation_type == "direct":
         # get_or_create handles a concurrent insert through the unique DB key.
         conversation, created = ChatConversation.objects.get_or_create(
@@ -68,7 +69,7 @@ def create_conversation(player, conversation_type, participant_ids, title=""):
 def send_message(conversation, player, text):
     game = lock_active_game(conversation.game_id)
     if game.players.filter(pk=player.pk, surrendered_at__isnull=False).exists():
-        raise PermissionDenied("Po vzdání hry už nemůžeš odesílat zprávy.")
+        raise PermissionDenied(gettext("Po vzdání hry už nemůžeš odesílat zprávy."))
     # A single creation service leaves room for a future on-commit hook.
     message = ChatMessage.objects.create(
         conversation=conversation, sender=player, text=text,

@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -21,7 +22,7 @@ class SurrenderGameView(APIView):
         if player.surrendered_at is not None:
             return Response(status=204)
         if game.status != "active" or not surviving_players(game).filter(pk=player.pk).exists():
-            raise ValidationError({"detail": "Vzdát se může pouze hráč, který je stále ve hře."})
+            raise ValidationError({"detail": gettext("Vzdát se může pouze hráč, který je stále ve hře.")})
 
         phase = game.phases.select_for_update().filter(status="open").first()
         if phase is not None:

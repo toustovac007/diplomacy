@@ -21,7 +21,7 @@ class ResendVerificationView(PublicView):
         user = User.objects.filter(email__iexact=data.validated_data["email"].strip()).first()
         if user:
             request_verification(user.pk)
-        return Response({"detail": REQUEST_MESSAGE}, status=202)
+        return Response({"detail": str(REQUEST_MESSAGE)}, status=202)
 
 
 class ConfirmVerificationView(PublicView):

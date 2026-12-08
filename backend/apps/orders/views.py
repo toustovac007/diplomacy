@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
@@ -138,7 +139,7 @@ class ResolvePhaseView(APIView):
     @phase_transaction
     def post(self, request, game_id):
         if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
-            return Response({"detail": "Ruční vyhodnocení fáze není povoleno."}, status=403)
+            return Response({"detail": gettext("Ruční vyhodnocení fáze není povoleno.")}, status=403)
         lock_game(game_id)
         game = get_object_or_404(
             Game,
@@ -152,7 +153,7 @@ class ResolvePhaseView(APIView):
             return Response(
                 {
                     "detail":
-                        "Fázi může ručně vyhodnotit pouze zakladatel hry."
+                        gettext("Fázi může ručně vyhodnotit pouze zakladatel hry.")
                 },
                 status=status.HTTP_403_FORBIDDEN,
             )
@@ -291,7 +292,7 @@ class ResolveRetreatPhaseView(APIView):
     @phase_transaction
     def post(self, request, game_id):
         if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
-            return Response({"detail": "Ruční vyhodnocení fáze není povoleno."}, status=403)
+            return Response({"detail": gettext("Ruční vyhodnocení fáze není povoleno.")}, status=403)
         lock_game(game_id)
         game = get_object_or_404(
             Game,
@@ -305,8 +306,10 @@ class ResolveRetreatPhaseView(APIView):
             return Response(
                 {
                     "detail":
-                        "Retreat fázi může ručně vyhodnotit "
-                        "pouze zakladatel hry."
+                        gettext(
+                            "Retreat fázi může ručně vyhodnotit "
+                            "pouze zakladatel hry."
+                        )
                 },
                 status=status.HTTP_403_FORBIDDEN,
             )
@@ -469,7 +472,7 @@ class ResolveAdjustmentPhaseView(APIView):
     @phase_transaction
     def post(self, request, game_id):
         if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
-            return Response({"detail": "Ruční vyhodnocení fáze není povoleno."}, status=403)
+            return Response({"detail": gettext("Ruční vyhodnocení fáze není povoleno.")}, status=403)
         lock_game(game_id)
         game = get_object_or_404(
             Game,
@@ -483,8 +486,10 @@ class ResolveAdjustmentPhaseView(APIView):
             return Response(
                 {
                     "detail":
-                        "Adjustment fázi může ručně "
-                        "vyhodnotit pouze zakladatel hry."
+                        gettext(
+                            "Adjustment fázi může ručně "
+                            "vyhodnotit pouze zakladatel hry."
+                        )
                 },
                 status=status.HTTP_403_FORBIDDEN,
             )

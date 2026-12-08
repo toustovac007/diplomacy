@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from rest_framework import generics, serializers
 from rest_framework.permissions import IsAuthenticated
 from .models import NotificationPreference
@@ -10,7 +11,7 @@ class PreferenceSerializer(serializers.ModelSerializer):
 
     def validate(self, data):
         if set(self.initial_data) - set(self.fields):
-            raise serializers.ValidationError("Lze upravovat pouze vlastní nastavení upozornění.")
+            raise serializers.ValidationError(gettext("Lze upravovat pouze vlastní nastavení upozornění."))
         return data
 
 

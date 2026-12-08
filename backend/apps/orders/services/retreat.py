@@ -2,6 +2,7 @@ from apps.games.services.phase_lock import lock_phase
 from django.db import transaction
 from apps.orders.services.snapshots import order_snapshot, save_snapshot, capture_resolved_phase_state
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.games.models import GamePhase, Unit
 from apps.games.services.phase_manager import (
@@ -100,12 +101,12 @@ def resolve_retreat_phase(phase):
 
     if phase.status != "open" or phase.game.status != "active":
         raise RetreatError(
-            "Tato fáze už byla vyhodnocena."
+            gettext("Tato fáze už byla vyhodnocena.")
         )
 
     if phase.phase_type != "retreat":
         raise RetreatError(
-            "Tato fáze není Retreat."
+            gettext("Tato fáze není Retreat.")
         )
 
     game = phase.game

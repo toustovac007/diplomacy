@@ -13,6 +13,7 @@ from apps.games.services.supply_centers import (
 )
 
 from django.db import transaction
+from django.utils.translation import gettext
 
 from apps.notifications.services import (
     send_phase_started_notifications,
@@ -136,18 +137,18 @@ def create_next_after_retreat(phase):
         )
 
     raise ValueError(
-        f"Neplatná sezóna pro přechod fáze: {phase.season}"
+        gettext("Neplatná sezóna pro přechod fáze: %(season)s") % {"season": phase.season}
     )
 @transaction.atomic
 def create_next_after_adjustment(phase):
     if phase.phase_type != "adjustment":
         raise ValueError(
-            "Fáze není Adjustment."
+            gettext("Fáze není Adjustment.")
         )
 
     if phase.season != "winter":
         raise ValueError(
-            "Adjustment musí být Winter fáze."
+            gettext("Adjustment musí být Winter fáze.")
         )
 
     game = Game.objects.select_for_update().get(pk=phase.game_id)
