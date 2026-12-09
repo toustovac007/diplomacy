@@ -30,6 +30,12 @@ Frontend:
 - Do not use:
   `from backend.apps...`
 
+## Repository search
+
+The local `diplomacie_index` MCP server supports symbol lookups, literal searches and short source reads.
+Use `find_symbol` for declarations and `search_text` for references or strings.
+See [MCP index setup](docs/MCP_INDEX.md) for installation and examples.
+
 ## Game rules
 Current backend supports:
 - HOLD
