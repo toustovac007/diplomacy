@@ -99,6 +99,17 @@ class EmailVerificationTests(APITestCase):
         self.assertEqual(verified.data,unknown.data)
         self.assertEqual(len(mail.outbox),1)
 
+    def test_resend_uses_account_language_even_when_request_uses_another_language(self):
+        english = User.objects.create_user(username="english", email="english@example.test", preferred_language="en")
+        self.client.post(REQUEST, {"email": self.user.email}, HTTP_ACCEPT_LANGUAGE="en")
+        self.client.post(REQUEST, {"email": english.email}, HTTP_ACCEPT_LANGUAGE="cs")
+        czech_email, english_email = mail.outbox
+        self.assertIn("Ověřte svůj e-mail", czech_email.subject)
+        self.assertIn('<html lang="cs">', czech_email.alternatives[0].content)
+        self.assertIn("Verify your email address", english_email.subject)
+        self.assertIn('<html lang="en">', english_email.alternatives[0].content)
+        self.assertEqual(self.client.post(CONFIRM, {"token": self.raw()}).status_code, 200)
+
     def test_existing_email_registration_never_replaces_password_or_activates(self):
         response = self.client.post("/api/users/register/",{"username":"attacker", "email":"PENDING@example.test",
             "password":"Different!password84"})

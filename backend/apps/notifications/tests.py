@@ -8,6 +8,7 @@ from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TransactionTestCase, override_settings
 from django.utils import timezone
+from django.utils.translation import get_language, override
 from rest_framework.test import APITestCase
 
 from apps.games.models import Game, GamePlayer, GamePhase, Unit, SupplyCenterOwnership
@@ -46,6 +47,13 @@ class NotificationTestCase(APITestCase):
     def recipients(self):
         return {message.to[0] for message in mail.outbox}
 
+    def set_english(self, user):
+        user.preferred_language = "en"
+        user.save(update_fields=["preferred_language"])
+
+    def mail_for(self, user):
+        return next(message for message in mail.outbox if message.to == [user.email])
+
     def deadline(self, minutes, duration=1440):
         self.game.movement_duration_minutes = duration
         self.game.save(update_fields=["movement_duration_minutes"])
@@ -79,9 +87,23 @@ class NotificationTestCase(APITestCase):
         self.assertEqual(self.client.get("/api/notifications/preferences/").status_code, 401)
 
     def test_phase_started_email_is_sent_once(self):
-        send_phase_started_notifications(self.phase.pk)
+        self.set_english(self.users[1])
+        with override("en"), override_settings(FRONTEND_BASE_URL="https://diplomacy.example"):
+            send_phase_started_notifications(self.phase.pk)
+            self.assertEqual(get_language(), "en")
         send_phase_started_notifications(self.phase.pk)
         self.assertEqual(len(mail.outbox), 4)
+        czech = self.mail_for(self.users[0])
+        english = self.mail_for(self.users[1])
+        self.assertIn("Nová fáze — Jaro 1901", czech.subject)
+        self.assertIn("Stát: Anglie", czech.body)
+        self.assertIn('<html lang="cs">', czech.alternatives[0].content)
+        self.assertIn("New phase — Spring 1901", english.subject)
+        self.assertIn("New phase: Spring 1901 — Moves", english.body)
+        self.assertIn("Country: France", english.body)
+        self.assertIn(f"Open game: https://diplomacy.example/games/{self.game.pk}", english.body)
+        self.assertIn('<html lang="en">', english.alternatives[0].content)
+        self.assertIn(">Open game</a>", english.alternatives[0].content)
         self.assertEqual(EmailNotification.objects.filter(event_type="phase_started", status="sent").count(), 4)
         with self.assertRaises(IntegrityError), transaction.atomic():
             EmailNotification.objects.create(recipient=self.users[0], event_type="phase_started", event_key=f"phase:{self.phase.pk}:started")
@@ -165,9 +187,15 @@ class NotificationTestCase(APITestCase):
         self.assertTrue(all("Úpravy jednotek" in message.body for message in mail.outbox))
 
     def test_deadline_reminder_is_sent_once(self):
+        self.set_english(self.users[1])
         self.deadline(60)
         self.assertEqual(process_deadline_reminders(), 4)
         self.assertEqual(process_deadline_reminders(), 0)
+        self.assertIn("Blíží se deadline", self.mail_for(self.users[0]).subject)
+        english = self.mail_for(self.users[1])
+        self.assertIn("Deadline approaching", english.subject)
+        self.assertIn("Phase: Spring 1901 — Moves", english.body)
+        self.assertRegex(english.body, r"Deadline: \d{1,2} [A-Z][a-z]+ \d{4}, \d{2}:\d{2} [A-Z]+")
         self.assertEqual(EmailNotification.objects.filter(event_type="deadline_reminder").count(), 4)
 
     def test_one_hour_phase_threshold_and_duration_selection(self):
@@ -226,6 +254,7 @@ class NotificationTestCase(APITestCase):
         self.assertTrue(EmailNotification.objects.filter(status="failed").exists())
 
     def test_chat_direct_privacy_sender_excluded_and_deduplicated(self):
+        self.set_english(self.users[2])
         conversation = self.direct()
         with self.captureOnCommitCallbacks(execute=True):
             message = send_message(conversation, self.players[1], "Secret diplomacy")
@@ -233,6 +262,11 @@ class NotificationTestCase(APITestCase):
         send_chat_message_notifications(message.pk)
         self.assertEqual(len(mail.outbox), 1)
         self.assertNotIn(self.users[0].email, self.recipients())
+        email = self.mail_for(self.users[2])
+        self.assertIn("New message — France", email.subject)
+        self.assertRegex(email.body, r"Conversation: (France, Germany|Germany, France)")
+        self.assertIn("From: France — notify1", email.body)
+        self.assertIn("Secret diplomacy", email.body)
 
     def test_group_notifies_all_other_members_and_honors_preference(self):
         conversation = create_conversation(self.players[1], "group", [self.players[2].pk, self.players[3].pk], "Alliance")[0]
@@ -270,10 +304,15 @@ class NotificationTestCase(APITestCase):
         self.assertNotIn("href=", mail.outbox[0].alternatives[0].content)
 
     def test_created_draw_only_other_snapshotted_voters(self):
+        self.set_english(self.users[2])
         with self.captureOnCommitCallbacks(execute=True):
             proposal = self.proposal()
         self.assertEqual(self.recipients(), {self.users[2].email, self.users[3].email})
-        self.assertIn("jednomyslný", mail.outbox[0].body)
+        self.assertIn("jednomyslný", self.mail_for(self.users[3]).body)
+        english = self.mail_for(self.users[2])
+        self.assertIn("New shared victory proposal", english.subject)
+        self.assertIn("Proposed by: France — notify1", english.body)
+        self.assertIn("Germany — notify2", english.body)
         send_draw_notifications(proposal.pk, "draw_created")
         self.assertEqual(len(mail.outbox), 2)
 
@@ -309,11 +348,14 @@ class NotificationTestCase(APITestCase):
         self.assertSetEqual(set(EmailNotification.objects.values_list("event_type", flat=True)), {"game_finished"})
 
     def test_solo_finish_all_players_once_with_winner(self):
+        self.set_english(self.users[2])
         with self.captureOnCommitCallbacks(execute=True):
             finish_game(self.game, self.players[1])
         send_game_finished_notifications(self.game.pk)
         self.assertEqual(len(mail.outbox), 4)
-        self.assertTrue(all("vítěz Francie" in m.subject for m in mail.outbox))
+        self.assertIn("vítěz Francie", self.mail_for(self.users[0]).subject)
+        self.assertIn("Game over — France wins", self.mail_for(self.users[2]).subject)
+        self.assertIn("Winner: France — notify1", self.mail_for(self.users[2]).body)
         self.assertTrue(all("notify1" in m.body for m in mail.outbox))
 
     def test_fall_solo_transition_sends_finish_not_phantom_phase(self):

@@ -13,7 +13,7 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from django.views.decorators.debug import sensitive_variables
-from django.utils.translation import gettext, gettext_lazy
+from django.utils.translation import gettext, gettext_lazy, override
 
 from .models import EmailVerification, User, VerificationRequestLimit
 
@@ -69,12 +69,13 @@ def request_verification(user_id):
         url = settings.EMAIL_VERIFICATION_FRONTEND_URL + "/verify-email#" + urlencode({"token": raw})
         context = {"verification_url": url}
         try:
-            email = EmailMultiAlternatives(
-                subject=gettext("[Diplomacie] Ověřte svůj e-mail"),
-                body=render_to_string("users/email/verify.txt", context),
-                from_email=settings.DEFAULT_FROM_EMAIL, to=[user.email],
-            )
-            email.attach_alternative(render_to_string("users/email/verify.html", context), "text/html")
+            with override(user.email_language):
+                email = EmailMultiAlternatives(
+                    subject=gettext("[Diplomacie] Ověřte svůj e-mail"),
+                    body=render_to_string("users/email/verify.txt", context),
+                    from_email=settings.DEFAULT_FROM_EMAIL, to=[user.email],
+                )
+                email.attach_alternative(render_to_string("users/email/verify.html", context), "text/html")
             if email.send(fail_silently=False) != 1:
                 raise RuntimeError("Email backend did not accept delivery")
         except Exception as error:

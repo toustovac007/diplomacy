@@ -1043,3 +1043,7 @@ msgstr "Na tuto sázku nemáš dostatek dostupných tokenů."
 #: apps/users/views.py:61
 msgid "Cannot revoke another user's session."
 msgstr "Cannot revoke another user's session."
+
+#: apps/notifications/services.py:38
+msgid "d. m. Y H:i T"
+msgstr "d. m. Y H:i T"

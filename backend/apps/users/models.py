@@ -1,5 +1,6 @@
 # Create your models here.
 
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models, transaction
 from django.utils import timezone
@@ -34,6 +35,12 @@ class User(AbstractUser):
     @property
     def is_premium(self):
         return self.account_type == self.AccountType.PREMIUM
+
+    @property
+    def email_language(self):
+        if self.preferred_language in self.Language.values:
+            return self.preferred_language
+        return settings.LANGUAGE_CODE
 
     @property
     def is_email_verified(self):

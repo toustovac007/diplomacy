@@ -65,7 +65,7 @@ class LanguagePreferenceTests(APITestCase):
         self.assertEqual(czech["Content-Language"], "cs")
         self.assertEqual(czech.data["detail"], str(REQUEST_MESSAGE))
 
-    def test_registration_saves_selected_language_but_email_is_still_czech(self):
+    def test_registration_saves_selected_language_and_sends_english_verification(self):
         response = self.client.post("/api/users/register/", {
             "username": "bilingual", "email": "bilingual@example.test", "password": "Bamboo!river83-moon",
             "preferred_language": "en",
@@ -73,4 +73,7 @@ class LanguagePreferenceTests(APITestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(User.objects.get(username="bilingual").preferred_language, "en")
         self.assertIn("awaiting verification", response.data["detail"])
-        self.assertIn("Ověřte svůj e-mail", mail.outbox[0].subject)
+        message = mail.outbox[0]
+        self.assertIn("Verify your email address", message.subject)
+        self.assertIn("The link is valid for 24 hours", message.body)
+        self.assertIn('<html lang="en">', message.alternatives[0].content)

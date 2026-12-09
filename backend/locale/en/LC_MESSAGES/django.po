@@ -764,3 +764,182 @@ msgstr "You do not have enough available tokens for this stake."
 #: apps/users/serializers.py:54
 msgid "Upravit lze pouze jazyk účtu."
 msgstr "You can only change your account language."
+
+#: apps/notifications/services.py:41
+#, python-format
+msgid "%(season)s %(year)s — %(phase_type)s"
+msgstr "%(season)s %(year)s — %(phase_type)s"
+
+#: apps/notifications/services.py:93
+#, python-format
+msgid "Nová fáze — %(season)s %(year)s"
+msgstr "New phase — %(season)s %(year)s"
+
+#: apps/notifications/services.py:95 apps/notifications/services.py:128
+#, python-format
+msgid "Stát: %(country)s"
+msgstr "Country: %(country)s"
+
+#: apps/notifications/services.py:96
+#, python-format
+msgid "Nová fáze: %(phase)s"
+msgstr "New phase: %(phase)s"
+
+#: apps/notifications/services.py:97 apps/notifications/services.py:130
+#, python-format
+msgid "Deadline: %(deadline)s"
+msgstr "Deadline: %(deadline)s"
+
+#: apps/notifications/services.py:126
+msgid "Blíží se deadline"
+msgstr "Deadline approaching"
+
+#: apps/notifications/services.py:129
+#, python-format
+msgid "Fáze: %(phase)s"
+msgstr "Phase: %(phase)s"
+
+#: apps/notifications/services.py:151
+#, python-format
+msgid "Nová zpráva — %(country)s"
+msgstr "New message — %(country)s"
+
+#: apps/notifications/services.py:153
+#, python-format
+msgid "Konverzace: %(title)s"
+msgstr "Conversation: %(title)s"
+
+#: apps/notifications/services.py:154
+#, python-format
+msgid "Od: %(country)s — %(username)s"
+msgstr "From: %(country)s — %(username)s"
+
+#: apps/notifications/services.py:157
+#, python-format
+msgid "Čas: %(created_at)s"
+msgstr "Time: %(created_at)s"
+
+#: apps/notifications/services.py:172
+msgid "Nový návrh sdíleného vítězství"
+msgstr "New shared victory proposal"
+
+#: apps/notifications/services.py:173
+msgid "Návrh dohody byl zamítnut"
+msgstr "Shared victory proposal rejected"
+
+#: apps/notifications/services.py:174
+msgid "Návrh dohody byl zrušen"
+msgstr "Shared victory proposal withdrawn"
+
+#: apps/notifications/services.py:184
+#, python-format
+msgid "Navrhl: %(country)s — %(username)s"
+msgstr "Proposed by: %(country)s — %(username)s"
+
+#: apps/notifications/services.py:187
+#, python-format
+msgid "Navržení vítězové: %(winners)s"
+msgstr "Proposed winners: %(winners)s"
+
+#: apps/notifications/services.py:188
+msgid "Je nutný jednomyslný souhlas všech hlasujících přeživších hráčů."
+msgstr "All surviving players eligible to vote must agree."
+
+#: apps/notifications/services.py:189
+msgid "Hra pokračuje."
+msgstr "The game continues."
+
+#: apps/notifications/services.py:203
+msgid "Hra skončila bez vítěze"
+msgstr "The game ended without a winner"
+
+#: apps/notifications/services.py:203
+msgid "Poslední zbývající hráč se vzdal."
+msgstr "The last remaining player surrendered."
+
+#: apps/notifications/services.py:205
+msgid "Hra skončila dohodou"
+msgstr "The game ended by agreement"
+
+#: apps/notifications/services.py:207
+#, python-format
+msgid "Sdílené vítězství: %(winners)s"
+msgstr "Shared victory: %(winners)s"
+
+#: apps/notifications/services.py:210
+#, python-format
+msgid "Hra skončila — vítěz %(country)s"
+msgstr "Game over — %(country)s wins"
+
+#: apps/notifications/services.py:212
+#, python-format
+msgid "Vítěz: %(country)s — %(username)s"
+msgstr "Winner: %(country)s — %(username)s"
+
+#: apps/notifications/services.py:213
+#, python-format
+msgid "Supply centra: %(centers)s"
+msgstr "Supply centers: %(centers)s"
+
+#: apps/notifications/services.py:216
+msgid "Hra skončila"
+msgstr "The game has ended"
+
+#: apps/notifications/services.py:218
+#, python-format
+msgid "Ukončeno: %(finished_at)s"
+msgstr "Finished: %(finished_at)s"
+
+#: apps/notifications/templates/notifications/email/event.html:4
+msgid "Hra:"
+msgstr "Game:"
+
+#: apps/notifications/templates/notifications/email/event.html:6
+msgid "Otevřít hru"
+msgstr "Open game"
+
+#: apps/notifications/templates/notifications/email/event.txt:2
+#, python-format
+msgid "Hra: %(game_name)s"
+msgstr "Game: %(game_name)s"
+
+#: apps/notifications/templates/notifications/email/event.txt:6
+#, python-format
+msgid "Otevřít hru: %(game_url)s"
+msgstr "Open game: %(game_url)s"
+
+#: apps/users/email_verification.py:73
+msgid "[Diplomacie] Ověřte svůj e-mail"
+msgstr "[Diplomacy] Verify your email address"
+
+#: apps/users/templates/users/email/verify.html:3 apps/users/templates/users/email/verify.txt:1
+msgid "Ověřte svůj e-mail pro Diplomacii"
+msgstr "Verify your email address for Diplomacy"
+
+#: apps/users/templates/users/email/verify.html:4
+msgid "Pro dokončení registrace nebo ověření adresy stávajícího účtu otevřete odkaz a na stránce potvrďte ověření tlačítkem."
+msgstr "To finish signing up or verify the address on your existing account, open the link and select the verification button."
+
+#: apps/users/templates/users/email/verify.html:5
+msgid "Ověřit e-mail"
+msgstr "Verify email address"
+
+#: apps/users/templates/users/email/verify.html:6
+msgid "Odkaz platí 24 hodin a lze ho použít jen jednou."
+msgstr "The link is valid for 24 hours and can be used once."
+
+#: apps/users/templates/users/email/verify.html:7 apps/users/templates/users/email/verify.txt:7
+msgid "Pokud jste o ověření nežádali, zprávu ignorujte. Nikomu neposílejte tento odkaz ani své heslo."
+msgstr "If you didn’t request verification, ignore this email. Keep this link and your password private."
+
+#: apps/users/templates/users/email/verify.txt:3
+msgid "Pro dokončení registrace nebo ověření adresy stávajícího účtu otevřete odkaz:"
+msgstr "To finish signing up or verify the address on your existing account, open this link:"
+
+#: apps/users/templates/users/email/verify.txt:6
+msgid "Na stránce potvrďte ověření tlačítkem. Odkaz platí 24 hodin a lze ho použít jen jednou."
+msgstr "Select the verification button on that page. The link is valid for 24 hours and can be used once."
+
+#: apps/notifications/services.py:38
+msgid "d. m. Y H:i T"
+msgstr "j M Y, H:i T"
