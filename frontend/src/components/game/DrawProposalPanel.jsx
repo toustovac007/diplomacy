@@ -1,11 +1,12 @@
 import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { cancelDraw, getCurrentDraw, proposeDraw, voteDraw } from "../../services/draws";
-
-const playerName = (player) => `${player.country_name || player.country} — ${player.username}`;
+import formatCountryName from "./formatCountryName";
 
 export default function DrawProposalPanel({ gameId, currentPlayer, onGameFinished }) {
-    const { t } = useTranslation("game");
+    const { t, i18n } = useTranslation("game");
+    const playerName = ({ country, country_name, username }) =>
+        `${formatCountryName(country, country_name, t, i18n.resolvedLanguage)} — ${username}`;
     const [data, setData] = useState(null);
     const [editing, setEditing] = useState(false);
     const [selected, setSelected] = useState([currentPlayer.id]);

@@ -12,7 +12,7 @@ const storageKey = 'diplomacie.language';
 const csTitle = 'Diplomacie – online strategická hra';
 const enTitle = 'Diplomacy – online strategy game';
 
-test('English catalogues cover the first screens and preserve interpolation', async () => {
+test('English catalogues cover the frontend and preserve interpolation', async () => {
     const load = async (language, namespace) => JSON.parse(await readFile(
         new URL(`../src/i18n/locales/${language}/${namespace}.json`, import.meta.url), 'utf8',
     ));
@@ -20,18 +20,18 @@ test('English catalogues cover the first screens and preserve interpolation', as
         typeof value === 'string' ? [[prefix + key, value]] : flatten(value, `${prefix}${key}.`));
     const baseKey = (key) => key.replace(/_(one|few|many|other)$/, '');
     const slots = (text) => [...text.matchAll(/\{\{\w+\}\}|<\w+\/>|\$t\([^)]+\)/g)].map(([slot]) => slot).sort();
-    for (const namespace of ['auth', 'common', 'dashboard', 'maps', 'game']) {
+    for (const namespace of ['auth', 'common', 'dashboard', 'maps', 'game', 'orders']) {
         const cs = new Map(flatten(await load('cs', namespace)));
         const en = new Map(flatten(await load('en', namespace)));
-        const sharedCs = (key) => {
-            if (namespace === 'maps') return key.startsWith('rules.');
-            if (namespace === 'game') return ['lobby.expired', 'lobby.deleted', 'surrender.completed'].includes(key);
+        const sharedEn = (key) => {
+            if (namespace === 'common') return !/^game\.(seasons|phaseTypes)\./.test(key);
+            if (namespace === 'maps') return !key.startsWith('neutralUnits.') &&
+                (!key.startsWith('countries.') || cs.has(key));
+            if (namespace === 'orders') return !key.startsWith('resultReasons.');
             return true;
         };
-        const sharedEn = (key) => sharedCs(key) &&
-            !(namespace === 'common' && /^game\.(seasons|phaseTypes)\./.test(key));
         const bases = (catalogue, shared) => [...new Set([...catalogue.keys()].filter(shared).map(baseKey))].sort();
-        assert.deepEqual(bases(en, sharedEn), bases(cs, sharedCs), namespace);
+        assert.deepEqual(bases(en, sharedEn), bases(cs, () => true), namespace);
         for (const [key, value] of en) {
             if (!sharedEn(key)) continue;
             const source = cs.get(key) ?? cs.get(baseKey(key)) ?? cs.get(`${baseKey(key)}_other`);
@@ -44,9 +44,13 @@ test('the production build changes language live and keeps the choice across rel
     const directory = await mkdtemp(resolve('node_modules', '.language-test-'));
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/', pretendToBeVisual: true });
     const { window } = dom;
+    const originalFetch = globalThis.fetch;
+    const svg = await readFile(resolve('public/maps/standard.svg'), 'utf8');
+    globalThis.fetch = async () => ({ ok: true, text: async () => svg });
     const storage = window.localStorage;
     const { sessionStorage } = window;
     Object.assign(globalThis, { window, document: window.document, Event: window.Event, localStorage: storage, sessionStorage,
+        DOMParser: window.DOMParser, XMLSerializer: window.XMLSerializer,
         IS_REACT_ACT_ENVIRONMENT: true });
     const { createRoot } = await import('react-dom/client');
     const { BrowserRouter } = await import('react-router-dom');
@@ -63,6 +67,10 @@ test('the production build changes language live and keeps the choice across rel
         ['get users/tokens/', { available: 1000, frozen: 100, total: 1100, minimum: 300 }],
         ['get games/', [game]],
         ['get games/public/', []],
+        ['get games/2/', { ...game, id: 2, status: 'waiting', current_phase: null, country_draft: true,
+            map_info: { key: 'standard', name: 'Standard Diplomacy', solo_centers: 18, initial_year: 1901 } }],
+        ['get games/3/', { ...game, id: 3, status: 'finished', gunboat: true, current_phase: null,
+            result_type: 'solo', winner: player, winner_supply_center_count: 18 }],
         ['get games/maps/', [{ key: 'standard', name: 'Standard Diplomacy', max_players: 7 }]],
         ['get notifications/preferences/', {}],
         ['post users/logout/', {}],
@@ -199,6 +207,26 @@ test('the production build changes language live and keeps the choice across rel
         assert.equal(requests.length, authenticatedCalls);
         assert.equal(window.location.href, currentUrl);
         assert.equal(sessionStorage.getItem('access_token'), 'test-access');
+
+        await mount(application, '/games/2');
+        assert.match(document.querySelector('.waiting-lobby').textContent, /France/);
+        assert.match(document.querySelector('.map-rules').textContent, /Solo victory requires 18 supply centers/);
+        assert.match(document.querySelector('.country-draft').textContent, /Save preferences/);
+        await click(button('Delete game'));
+        const dialog = document.querySelector('[role="alertdialog"]');
+        assert.match(dialog.textContent, /will be permanently deleted/);
+        const beforeDialogSwitch = requests.length;
+        await switchLanguage('cs');
+        assert.equal(document.querySelector('[role="alertdialog"]'), dialog);
+        assert.match(dialog.textContent, /bude trvale odstraněna/);
+        assert.equal(requests.length, beforeDialogSwitch);
+        await switchLanguage('en');
+        await click(button('Keep game'));
+
+        await mount(application, '/games/3');
+        assert.equal(document.querySelector('.victory-country').textContent, 'France');
+        assert.match(document.querySelector('.final-standings').textContent, /Final standings/);
+        await mount(application);
         await click(button('Sign out'));
         assert.ok(button('Sign in'));
         assert.equal(storage.getItem(storageKey), 'en');
@@ -237,6 +265,7 @@ test('the production build changes language live and keeps the choice across rel
     } finally {
         await unmount();
         axios.defaults.adapter = originalAdapter;
+        globalThis.fetch = originalFetch;
         delete globalThis.localStorage;
         window.close();
         await rm(directory, { recursive: true, force: true });

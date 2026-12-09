@@ -26,3 +26,10 @@ export default function historicalOrderLabel(order, t) {
     const key = order.order_type === "retreat" ? "retreat" : order.via_convoy ? "viaConvoy" : "move";
     return t(`orders:notation.${key}`, { unit: prefix, target });
 }
+
+export function historicalOrderReason(order, t, locale) {
+    if (order.result !== "failed" || !order.result_reason) return "";
+    return locale === "en"
+        ? t(`orders:resultReasons.${order.result_reason}`, { defaultValue: order.result_reason })
+        : order.result_reason;
+}

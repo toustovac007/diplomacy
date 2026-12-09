@@ -2,7 +2,8 @@ import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useState } from "react";
 import { getGameHistory, getGameHistoryPhase } from "../../services/history";
 import GameMap from "./GameBoard";
-import historicalOrderLabel from "./historicalOrderLabel";
+import historicalOrderLabel, { historicalOrderReason } from "./historicalOrderLabel";
+import formatCountryName from "./formatCountryName";
 import formatPhaseLabel from "./formatPhaseLabel";
 
 function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
@@ -25,7 +26,7 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
     if (error) return <p role="alert">{formatFeedback(error, t)} <button onClick={() => setAttempt(attempt + 1)}>{t("common:retry")}</button></p>;
     if (!data) return <p>{t("history.loadingPhase")}</p>;
     return <>
-        <h3>{formatPhaseLabel(data.phase, t)}</h3>
+        <h3>{formatPhaseLabel(data.phase, t, locale)}</h3>
         <p>{t("history.resolvedAt", { date: data.phase.resolved_at ? new Date(data.phase.resolved_at).toLocaleString(locale) : "—" })}</p>
         {data.state_available
             ? <GameMap mapKey={mapKey} mapInfo={mapInfo} phaseType="finished" units={data.state.units}
@@ -34,16 +35,18 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
             : <p>{t("history.mapUnavailable")}</p>}
         {!data.orders_available ? <p>{t("history.ordersUnavailable")}</p>
             : data.orders.length === 0 ? <p>{t("history.noOrders")}</p>
-                : <ul>{data.orders.map((order, index) => <li key={`${order.id}-${index}`}
-                    style={{ color: order.result === "failed" ? "#b91c1c" : undefined }}>
-                    {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order, t)}
-                    {order.result === "failed" && order.result_reason && ` (${order.result_reason})`}
-                </li>)}</ul>}
+                : <ul>{data.orders.map((order, index) => {
+                    const reason = historicalOrderReason(order, t, locale);
+                    return <li key={`${order.id}-${index}`} style={{ color: order.result === "failed" ? "#b91c1c" : undefined }}>
+                        {order.result === "failed" ? "✗" : "✓"} {formatCountryName(order.country, order.country_name, t, locale)}: {historicalOrderLabel(order, t)}
+                        {reason && ` (${reason})`}
+                    </li>;
+                })}</ul>}
     </>;
 }
 
 function HistoryBrowser({ gameId, mapKey, mapInfo }) {
-    const { t } = useTranslation("game");
+    const { t, i18n } = useTranslation("game");
     const [phases, setPhases] = useState(null);
     const [selectedId, setSelectedId] = useState(null);
     const [error, setError] = useState("");
@@ -67,7 +70,7 @@ function HistoryBrowser({ gameId, mapKey, mapInfo }) {
     return <>
         <label>{t("history.phaseField")}
             <select value={selectedId} onChange={(event) => setSelectedId(Number(event.target.value))}>
-                {phases.map((phase) => <option key={phase.id} value={phase.id}>{formatPhaseLabel(phase, t)}</option>)}
+                {phases.map((phase) => <option key={phase.id} value={phase.id}>{formatPhaseLabel(phase, t, i18n.resolvedLanguage)}</option>)}
             </select>
         </label>{" "}
         <button disabled={index <= 0} onClick={() => setSelectedId(phases[index - 1].id)}>{t("history.previous")}</button>{" "}

@@ -2,6 +2,7 @@ import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useState } from "react";
 
 import { submitOrder } from "../../services/orders";
+import { formatUnitCountryName } from "./formatCountryName";
 
 function OrderPanel({
     gameId,
@@ -13,7 +14,8 @@ function OrderPanel({
     ordersLocked = false,
 }) {
 
-    const { t } = useTranslation("orders");
+    const { t, i18n } = useTranslation("orders");
+    const locale = i18n.resolvedLanguage;
     const [supportedUnitId, setSupportedUnitId] = useState("");
     const [supportMode, setSupportMode] = useState("hold");
     const [supportTarget, setSupportTarget] = useState("");
@@ -319,7 +321,7 @@ useEffect(() => {
                                 <option value="">{t("form.chooseArmy")}</option>
                                 {allUnits.filter((other) => other.unit_type === "army").map((other) => (
                                     <option key={other.id} value={other.id}>
-                                        A {other.province_name} — {other.country_name}
+                                        A {other.province_name} — {formatUnitCountryName(other, t, locale)}
                                     </option>
                                 ))}
                             </select>
@@ -364,7 +366,7 @@ useEffect(() => {
                                                     : "F"}{" "}
                                                 {otherUnit.province_name}
                                                 {" — "}
-                                                {otherUnit.country_name}
+                                                {formatUnitCountryName(otherUnit, t, locale)}
                                             </option>
                                         ))}
                                 </select>

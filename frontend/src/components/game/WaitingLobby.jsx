@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import DashboardShell from "../DashboardShell";
 import GameStatusBadge from "./GameStatusBadge";
+import formatCountryName from "./formatCountryName";
 import formatDuration from "./formatDuration";
 import ConfirmGameDeletion from "./ConfirmGameDeletion";
 import CountryDraft from "./CountryDraft";
@@ -58,7 +59,7 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
                             <div className="waiting-lobby__player-labels">
                                 {player.username === game.creator && <span>{t("labels.creator")}</span>}
                                 {player.username === username && <span>{t("labels.you")}</span>}
-                                {player.country_name && <span>{player.country_name}</span>}
+                                {(player.country_name || player.country) && <span>{formatCountryName(player.country, player.country_name, t, locale)}</span>}
                                 {player.token_stake != null && <span>{t("lobby.playerStake", { amount: player.token_stake ?? "" })}</span>}
                                 {game.country_draft && <span>{player.preferences_submitted ? t("lobby.preferencesSaved") : t("lobby.preferencesPending")}</span>}
                             </div>

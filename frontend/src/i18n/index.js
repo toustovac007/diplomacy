@@ -11,6 +11,7 @@ import englishCommon from "./locales/en/common.json";
 import englishDashboard from "./locales/en/dashboard.json";
 import englishGame from "./locales/en/game.json";
 import englishMaps from "./locales/en/maps.json";
+import englishOrders from "./locales/en/orders.json";
 
 const defaultLanguage = "cs";
 const languageStorageKey = "diplomacie.language";
@@ -31,6 +32,7 @@ const en = {
     dashboard: englishDashboard,
     game: englishGame,
     maps: englishMaps,
+    orders: englishOrders,
 };
 
 i18next.use(initReactI18next).init({

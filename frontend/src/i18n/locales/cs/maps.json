@@ -64,6 +64,10 @@
     "buildFleet": "BUILD – Flotila",
     "moveViaConvoy": "MOVE VIA CONVOY"
   },
+  "unitTypes": {
+    "army": "Armáda",
+    "fleet": "Flotila"
+  },
   "label": "Herní mapa",
   "zoom": {
     "ariaLabel": "Přiblížení mapy",

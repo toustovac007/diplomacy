@@ -32,6 +32,11 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     let pendingGet = null;
     const calls = [];
     const savedMovement = [{ id: 1, saved_unit_id: 1, unit: 1, order_type: 'move', origin: 'PAR', target_code: 'BUR', result: 'pending' }];
+    const pastPhase = { id: 50, year: 1900, season: 'fall', season_name: 'Podzim', phase_type: 'movement', phase_type_name: 'Pohyby' };
+    const pastOrder = { id: 2, order_type: 'move', unit_type: 'army', origin: 'PAR', target_code: 'BUR',
+        country: 'FRA', result: 'failed', result_reason: 'standoff' };
+    const pastMessage = { id: 5, sender: 1, sender_country: 'FRA', sender_country_name: 'Francie',
+        sender_username: 'france', text: 'Tuhle zprávu neměnit.', created_at: '2026-12-01T10:00:00Z', phase: pastPhase };
     const savedWinter = [{ id: 2, order_type: 'build', unit_type: 'army', province_code: 'MAR' }];
     const center = { code: 'BRE', name: 'Brest', army_allowed: true, fleet_allowed: true, fleet_coast_codes: [] };
     const status = () => ({ game_status: 'active', phase: { id: phaseId, phase_type: phaseType },
@@ -52,7 +57,10 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
                 return { data: status() };
             }
             if (url.endsWith('/chats/')) return { data: [{ id: 1, conversation_type: 'public', participants: [player], unread_count: 0 }] };
-            if (url.endsWith('/messages/')) return { data: { results: [], next: null } };
+            if (url.endsWith('/messages/')) return { data: { results: [pastMessage], next: null } };
+            if (url === 'games/1/history/') return { data: { phases: [pastPhase] } };
+            if (url === 'games/1/history/50/') return { data: { phase: pastPhase, state_available: false,
+                orders_available: true, orders: [pastOrder, { ...pastOrder, id: 3, result_reason: 'legacy_reason' }] } };
             if (url.includes('draw-proposals')) return { data: { game_status: 'active', proposal: null, surviving_players: [] } };
             if (url.endsWith('/adjustment-status/')) return { data: { delta: disbands ? -1 : 2, disband_count: 1, build_count: 2,
                 disbands_remaining: disbands, builds_remaining: builds, buildable_home_centers: [center] } };
@@ -183,6 +191,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             slider.dispatchEvent(new window.Event('input', { bubbles: true }));
         });
         assert.equal(slider.getAttribute('aria-valuetext'), '175 %');
+        const viewBox = originalSvg.getAttribute('viewBox');
         const callsBeforeLanguageChange = calls.length;
         const focusLanguage = document.querySelector('.focus-toolbar .language-switcher__trigger');
         await click(focusLanguage);
@@ -191,7 +200,12 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
         assert.equal(document.querySelector('.game-chat'), chat);
         assert.equal(slider.value, '175');
-        assert.match(document.querySelector('.focus-status-panel').textContent, /Klikni na cílovou provincii/);
+        assert.equal(slider.getAttribute('aria-valuetext'), '175%');
+        assert.equal(originalSvg.getAttribute('viewBox'), viewBox);
+        assert.match(document.querySelector('.focus-status-panel').textContent, /Select the target province/);
+        assert.match(document.querySelector('.focus-title').textContent, /France$/);
+        assert.match(document.querySelector('.focus-toolbar').textContent, /Spring 1901 — Moves/);
+        assert.match(document.querySelector('#ReactUnitLayer > g').getAttribute('aria-label'), /^Army /);
         await click(focusLanguage);
         await click(document.querySelector('.focus-toolbar .language-switcher__option[lang="cs"]'));
         assert.equal(document.documentElement.lang, 'cs');
@@ -285,7 +299,32 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await click(button('Diplomacie'));
         assert.equal(document.querySelector('.game-chat'), chat);
         await click(document.querySelector('.game-chat button[aria-pressed]'));
-        assert.ok(document.querySelector('.chat-compose textarea'));
+        const composer = document.querySelector('.chat-compose textarea');
+        assert.equal(chat.querySelector('.chat-text').textContent, pastMessage.text);
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set.call(composer, 'Rozepsaná zpráva');
+            composer.dispatchEvent(new window.Event('input', { bubbles: true }));
+        });
+        const header = document.querySelector('.game-header');
+        const switchHeaderLanguage = async (code) => {
+            await click(header.querySelector('.language-switcher__trigger'));
+            await click(header.querySelector(`.language-switcher__option[lang="${code}"]`));
+        };
+        const chatRequests = calls.length;
+        await switchHeaderLanguage('en');
+        assert.equal(document.querySelector('.chat-compose textarea'), composer);
+        assert.equal(composer.value, 'Rozepsaná zpráva');
+        assert.equal(chat.querySelector('.chat-text').textContent, pastMessage.text);
+        assert.match(chat.querySelector('.chat-message strong').textContent, /France — france/);
+        assert.match(chat.querySelector('.chat-phase').textContent, /Fall 1900 · Moves/);
+        assert.equal(calls.length, chatRequests);
+        await click(document.getElementById('game-tab-history'));
+        const history = document.getElementById('game-panel-history');
+        assert.match(history.querySelector('select option').textContent, /Fall 1900 — Moves/);
+        assert.match(history.textContent, /France: A PAR → BUR \(Standoff\)/);
+        assert.match(history.textContent, /legacy_reason/);
+        await switchHeaderLanguage('cs');
+        assert.match(history.querySelector('select option').textContent, /Podzim 1900 — Pohyby/);
         await click(button('Hra'));
         assert.ok(button('Znovu upravovat'));
         await click(button('Znovu upravovat'));

@@ -1,6 +1,7 @@
 import { Trans, useTranslation } from "../../i18n";
 import { Link } from "react-router-dom";
 import { COUNTRY_COLORS } from "./countryColors";
+import formatCountryName from "./formatCountryName";
 
 function finalStandings(game) {
     const centers = new Map();
@@ -19,6 +20,7 @@ function finalStandings(game) {
 export default function VictorySummary({ game }) {
     const { t, i18n } = useTranslation("game");
     const locale = i18n.resolvedLanguage;
+    const countryName = (player) => formatCountryName(player.country, player.country_name, t, locale);
     const standings = finalStandings(game);
     const winner = game.winner;
     const isDraw = game.result_type === "draw";
@@ -40,13 +42,13 @@ export default function VictorySummary({ game }) {
                         <h3>{t("result.sharedVictory")}</h3>
                         <ul className="draw-result">{shared.map((player) => <li key={player.id}>
                             <span className="country-swatch" style={{ backgroundColor: COUNTRY_COLORS[player.country] }} />
-                            {player.country_name || player.country} — {player.username}
+                            {countryName(player)} — {player.username}
                         </li>)}</ul>
                     </div>
                 </div> : winner ? <div className="victory-result">
                     <div>
                         <p className="victory-eyebrow">{t("result.winner")}</p>
-                        <h3 className="victory-country">{winner.country_name ?? winner.country}</h3>
+                        <h3 className="victory-country">{countryName(winner)}</h3>
                         <span className="victory-country-code">{winner.country}</span>
                         <p className="victory-player"><Trans t={t} i18nKey="result.winnerPlayer" components={{ name: <strong>{winner.username}</strong> }} /></p>
                     </div>
@@ -68,7 +70,7 @@ export default function VictorySummary({ game }) {
                         <thead><tr><th scope="col">{t("labels.country")}</th><th scope="col">{t("dashboard:ranking.player")}</th><th scope="col">{t("labels.supplyCenters")}</th><th scope="col">{t("labels.units")}</th></tr></thead>
                         <tbody>{standings.map((row) => <tr key={row.id} className={row.id === winner?.id || shared.some((p) => p.id === row.id) ? "final-standings-winner" : undefined}>
                             <th scope="row"><span className="country-swatch" aria-hidden="true" style={{ backgroundColor: COUNTRY_COLORS[row.country] ?? "var(--border)" }} />
-                                {row.country_name ?? row.country ?? t("result.unassignedCountry")}
+                                {countryName(row) || t("result.unassignedCountry")}
                                 {row.id === winner?.id && <span className="victory-winner-label">{t("result.winner")}</span>}
                                 {isDraw && shared.some((p) => p.id === row.id) && <span className="victory-winner-label">{t("result.sharedVictory")}</span>}
                             </th>

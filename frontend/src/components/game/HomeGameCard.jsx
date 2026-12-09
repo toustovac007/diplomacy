@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import GameStatusBadge from "./GameStatusBadge";
+import formatCountryName from "./formatCountryName";
 import formatDuration from "./formatDuration";
+import { phaseLabelParts } from "./formatPhaseLabel";
 import { formatScoring, formatTokenAmount } from "../tokens/tokenRules";
 import { Trans, useTranslation } from "../../i18n";
 
@@ -15,17 +17,8 @@ export default function HomeGameCard({ game, variant, currentUsername, available
     const premiumMap = mapKey !== "standard";
     const joinStake = game.join_token_stake ?? game.token_stake ?? 100;
     const affordable = availableTokens != null && availableTokens >= joinStake;
-    const countryName = (entry) => {
-        const name = entry.country_name || entry.country;
-        if (locale === "cs" || premiumMap || !entry.country) return name;
-        return t(`maps:countries.${entry.country}`, { defaultValue: name });
-    };
-    const season = locale !== "cs" && phase?.season
-        ? t(`common:game.seasons.${phase.season}`, { defaultValue: phase.season_name ?? "" })
-        : phase?.season_name ?? "";
-    const phaseType = locale !== "cs" && phase?.phase_type
-        ? t(`common:game.phaseTypes.${phase.phase_type}`, { defaultValue: phase.phase_type_name ?? "" })
-        : phase?.phase_type_name;
+    const countryName = (entry) => formatCountryName(entry.country, entry.country_name, t, locale);
+    const { season, year, type } = phaseLabelParts(phase, t, locale);
     return <article className={`home-game-card home-game-card--${variant}`}>
         <div className="home-game-card__header">
             <h3>{game.name}</h3>
@@ -46,8 +39,8 @@ export default function HomeGameCard({ game, variant, currentUsername, available
         {variant === "active" && <div className="home-game-card__meta">
             {phase && <>
                 <p><Trans t={t} i18nKey="gameCard.phase" components={{
-                    season: <strong>{t("gameCard.season", { name: season, year: phase.year ?? "" })}</strong>,
-                    phaseType: <>{phaseType}</>,
+                    season: <strong>{t("gameCard.season", { name: season, year })}</strong>,
+                    phaseType: <>{type}</>,
                 }} /></p>
                 {phase.deadline && <p><Trans t={t} i18nKey="gameCard.deadline" components={{
                     deadline: <time dateTime={phase.deadline}>{new Date(phase.deadline).toLocaleString(locale)}</time>,

@@ -16,6 +16,75 @@
     "GER": "Germany",
     "ITA": "Italy",
     "RUS": "Russia",
-    "TUR": "Turkey"
+    "TUR": "Turkey",
+    "ARABIA": "Arabia",
+    "AXUM": "Axum",
+    "BYZANTINUM": "Byzantine Empire",
+    "CHINA": "China",
+    "DENMARK": "Denmark",
+    "EGYPT": "Egypt",
+    "FRANCE": "France",
+    "GERMANY": "Germany",
+    "KHAZARIA": "Khazaria",
+    "RUSSIA": "Russia",
+    "SPAIN": "Spain",
+    "TURAN": "Turan",
+    "SRIVIJAYA": "Srivijaya",
+    "WAGADU": "Wagadu",
+    "INDIA": "India",
+    "CARTHAGE": "Carthage",
+    "GREECE": "Greece",
+    "PERSIA": "Persia",
+    "ROME": "Rome",
+    "USSR": "USSR",
+    "NATO": "NATO",
+    "BRITAIN": "Britain",
+    "ITALY": "Italy",
+    "POLAND": "Poland",
+    "TURKEY": "Turkey",
+    "UKRAINE": "Ukraine",
+    "MEXICO": "Mexico",
+    "CUBA": "Cuba",
+    "CALIFORNIA": "California",
+    "BRITISH_COLUMBIA": "British Columbia",
+    "FLORIDA": "Florida",
+    "HEARTLAND": "Heartland",
+    "NEW_YORK": "New York",
+    "PERU": "Peru",
+    "QUEBEC": "Quebec",
+    "TEXAS": "Texas"
+  },
+  "load": {
+    "failed": "Could not load the map.",
+    "loading": "Loading map…",
+    "httpError": "Could not load the map ({{status}}).",
+    "invalidSvg": "The map file is not a valid SVG."
+  },
+  "orders": {
+    "cancelBuild": "Cancel {{unit}} build in {{province}}",
+    "dislodged": "Dislodged unit — must retreat or disband",
+    "buildArmy": "BUILD – Army",
+    "retreat": "RETREAT – Retreat",
+    "disband": "DISBAND – Disband",
+    "convoy": "CONVOY – Transport an army",
+    "transform": "TRANSFORM – Switch between army and fleet",
+    "coast": "Coast {{code}}",
+    "buildFleet": "BUILD – Fleet",
+    "moveViaConvoy": "MOVE VIA CONVOY"
+  },
+  "unitTypes": {
+    "army": "Army",
+    "fleet": "Fleet"
+  },
+  "neutralUnits": {
+    "army": "Neutral army",
+    "fleet": "Neutral fleet"
+  },
+  "label": "Game map",
+  "zoom": {
+    "ariaLabel": "Map zoom",
+    "reset": "Full map",
+    "label": "Zoom",
+    "percent": "{{zoom}}%"
   }
 }

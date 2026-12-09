@@ -810,7 +810,8 @@ function GameMap({
 
             group.dataset.unitId = unit.id;
             group.dataset.province = provinceCode;
-            group.setAttribute("aria-label", `${unit.unit_type_name ?? unit.unit_type} ${unit.province_name ?? provinceCode}`);
+            const unitType = t(`unitTypes.${unit.unit_type}`, { defaultValue: unit.unit_type_name ?? unit.unit_type ?? "" });
+            group.setAttribute("aria-label", `${unitType} ${unit.province_name ?? provinceCode}`);
 
             const circle =
                 createSvgElement("circle");

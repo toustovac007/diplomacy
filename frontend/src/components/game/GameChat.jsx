@@ -3,6 +3,8 @@ import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useR
 import { createConversation, getConversations, getMessages, markConversationRead, sendMessage } from "../../services/chat";
 import { COUNTRY_COLORS } from "./countryColors";
 import { chatError, conversationName, mergeMessages, nextCursor } from "./chatUtils";
+import formatCountryName from "./formatCountryName";
+import { phaseLabelParts } from "./formatPhaseLabel";
 
 function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visible }) {
     const { t, i18n } = useTranslation("game");
@@ -125,8 +127,11 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
     };
 
     return <section className="chat-thread" aria-label={t("chat.thread")}>
-        <h3>{conversationName(conversation, currentPlayer.id, t)}</h3>
-        <p className="chat-participants">{conversation.participants.map((p) => `${p.country_name || t("dashboard:ranking.player")} — ${p.username}`).join(", ")}</p>
+        <h3>{conversationName(conversation, currentPlayer.id, t, locale)}</h3>
+        <p className="chat-participants">{conversation.participants.map((p) => {
+            const name = formatCountryName(p.country, p.country_name, t, locale) || t("dashboard:ranking.player");
+            return `${name} — ${p.username}`;
+        }).join(", ")}</p>
         {error && <p role="alert">{formatFeedback(error, t)}</p>}
         <div className="chat-history" ref={scrollBox} aria-label={t("chat.history")} tabIndex={0}>
             {cursor && <button type="button" disabled={loadingOlder} onClick={() => loadRef.current?.(true)}>
@@ -135,11 +140,11 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
             {loading ? <p>{t("chat.loadingMessages")}</p> : !messages.length && <p>{t("chat.noMessages")}</p>}
             {messages.map((message, index) => <Fragment key={message.id}>
                 {(index === 0 || messages[index - 1].phase?.id !== message.phase?.id) && <p className="chat-phase">
-                    {message.phase ? t("chat.phase", { season: message.phase.season_name, year: message.phase.year, type: message.phase.phase_type_name }) : t("chat.withoutPhase")}
+                    {message.phase ? t("chat.phase", phaseLabelParts(message.phase, t, locale)) : t("chat.withoutPhase")}
                 </p>}
                 <article className={`chat-message ${message.sender === currentPlayer.id ? "chat-own" : ""}`}
                     style={{ "--chat-country": COUNTRY_COLORS[message.sender_country] || "var(--border)" }}>
-                    <strong>{message.sender_country_name || t("dashboard:ranking.player")} — {message.sender_username}</strong>
+                    <strong>{formatCountryName(message.sender_country, message.sender_country_name, t, locale) || t("dashboard:ranking.player")} — {message.sender_username}</strong>
                     <p className="chat-text">{message.text}</p>
                     <time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString(locale)}</time>
                 </article>
@@ -168,7 +173,8 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
 }
 
 export default function GameChat({ game, currentPlayer, visible = true, onUnreadCountChange }) {
-    const { t } = useTranslation("game");
+    const { t, i18n } = useTranslation("game");
+    const locale = i18n.resolvedLanguage;
     const [conversations, setConversations] = useState([]);
     const [selected, setSelected] = useState(null);
     const [creating, setCreating] = useState(false);
@@ -242,7 +248,7 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
                         {game.players.filter((player) => player.id !== currentPlayer.id && !player.surrendered_at).map((player) => <label key={player.id}>
                             <input type="checkbox" checked={participants.includes(player.id)} onChange={(event) =>
                                 setParticipants(event.target.checked ? [...participants, player.id] : participants.filter((id) => id !== player.id))} />
-                            {player.country_name} — {player.username}
+                            {formatCountryName(player.country, player.country_name, t, locale)} — {player.username}
                         </label>)}
                         {participants.length > 1 && <label>{t("chat.groupName")}
                             <input value={title} maxLength={100} onChange={(event) => setTitle(event.target.value)} />
@@ -254,7 +260,7 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
                 {!loading && !conversations.length && <p>{t("chat.noConversations")}</p>}
                 <ul>{conversations.map((conversation) => <li key={conversation.id}>
                     <button type="button" aria-pressed={selected === conversation.id} onClick={() => setSelected(conversation.id)}>
-                        <strong>{conversationName(conversation, currentPlayer.id, t)}</strong>
+                        <strong>{conversationName(conversation, currentPlayer.id, t, locale)}</strong>
                         {conversation.unread_count > 0 && <span className="chat-unread">{t("chat.unread", { unreadCount: conversation.unread_count ?? "" })}</span>}
                         {conversation.last_message && <span className="chat-preview">{conversation.last_message.text}</span>}
                     </button>

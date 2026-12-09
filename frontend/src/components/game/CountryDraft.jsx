@@ -2,6 +2,7 @@ import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import api from "../../services/api";
 import { COUNTRY_COLORS } from "./countryColors";
+import formatCountryName from "./formatCountryName";
 import "./countryDraft.css";
 
 const standardCountries = ["AUS", "ENG", "FRA", "GER", "ITA", "RUS", "TUR"];
@@ -16,15 +17,17 @@ function edgeSpeed(pointerX, list) {
 }
 
 export default function CountryDraft({ game, disabled, onSaved }) {
-    const { t } = useTranslation("game");
+    const { t, i18n } = useTranslation("game");
+    const locale = i18n.resolvedLanguage;
     const variant = game.map_key && game.map_key !== "standard";
-    const countries = game.map_info?.countries?.map(({ code, name }) => [code, name])
-        ?? standardCountries.map((code) => [code, t(`maps:countries.${code}`)]);
+    const countries = new Map(game.map_info?.countries?.map(({ code, name }) => [code, name])
+        ?? standardCountries.map((code) => [code, t(`maps:countries.${code}`)]));
     const countryName = (code) => {
-        const name = countries.find(([id]) => id === code)[1];
-        return variant ? t(`maps:countries.${code}`, { defaultValue: name }) : name;
+        const name = countries.get(code) ?? code;
+        if (variant && locale === "cs") return t(`maps:countries.${code}`, { defaultValue: name });
+        return formatCountryName(code, name, t, locale);
     };
-    const [order, setOrder] = useState(() => game.country_preferences ?? countries.map(([code]) => code));
+    const [order, setOrder] = useState(() => game.country_preferences ?? [...countries.keys()]);
     const [saved, setSaved] = useState(game.country_preferences ?? null);
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState("");
@@ -114,7 +117,7 @@ export default function CountryDraft({ game, disabled, onSaved }) {
 
     return <form className="country-draft" onSubmit={save} aria-labelledby="country-draft-title">
         <h2 id="country-draft-title">{t("dashboard:create.draft")}</h2>
-        <p id="country-draft-help">{t("draft.help", { countries: countries.length ?? "" })}</p>
+        <p id="country-draft-help">{t("draft.help", { countries: countries.size })}</p>
         <div className="country-draft-axis" aria-hidden="true"><span>{t("draft.mostWanted")}</span><span>{t("draft.leastWanted")}</span></div>
         <ol className="country-draft-list" ref={list} aria-describedby="country-draft-help"
             onDragOver={onDragOver} onDragEnd={finishDrag} onDragLeave={(event) => {
@@ -125,9 +128,8 @@ export default function CountryDraft({ game, disabled, onSaved }) {
                 }
             }}>
             {order.map((code, index) => {
-                const originalName = countries.find(([id]) => id === code)[1];
                 const name = countryName(code);
-                const heading = variant ? originalName : code;
+                const heading = !variant ? code : locale === "en" ? name : countries.get(code) ?? code;
                 return <li key={code} data-country={code} style={{ "--country-color": COUNTRY_COLORS[code] ?? "var(--app-gold)" }}
                     draggable={!locked} onDragStart={(event) => {
                         dragged.current = code;

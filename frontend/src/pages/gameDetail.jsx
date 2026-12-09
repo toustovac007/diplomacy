@@ -3,7 +3,8 @@ import WaitingLobby from "../components/game/WaitingLobby";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import PhaseReadinessPanel from "../components/game/PhaseReadinessPanel";
 import GameHistory from "../components/game/GameHistory";
-import historicalOrderLabel from "../components/game/historicalOrderLabel";
+import historicalOrderLabel, { historicalOrderReason } from "../components/game/historicalOrderLabel";
+import formatCountryName, { formatUnitCountryName } from "../components/game/formatCountryName";
 import formatPhaseLabel from "../components/game/formatPhaseLabel";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
@@ -46,6 +47,7 @@ const MULTI_COASTS = {
 function GameDetail() {
     const { t, i18n } = useTranslation("game");
     const locale = i18n.resolvedLanguage;
+    const countryName = (entry) => formatCountryName(entry.country, entry.country_name, t, locale);
 
     const [draftOrderType, setDraftOrderType] = useState(null);
     const [supportedUnit, setSupportedUnit] = useState(null);
@@ -902,13 +904,15 @@ const handleCoastSelect = async (coastCode) => {
             {history.data && (!history.data.history_available
                 ? <p>{t("previousOrders.unavailable")}</p>
                 : <>
-                    <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t) })}</h3>
+                    <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t, locale) })}</h3>
                     <p>{t("previousOrders.readOnly")}</p>
-                    <ul>{history.data.orders.map((order, index) => <li key={`${order.id}-${index}`}
-                        style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
-                        {order.result === "failed" ? "✗" : "✓"} {order.country}: {historicalOrderLabel(order, t)}
-                        {order.result === "failed" && ` — ${order.result_reason}`}
-                    </li>)}</ul>
+                    <ul>{history.data.orders.map((order, index) => {
+                        const reason = historicalOrderReason(order, t, locale);
+                        return <li key={`${order.id}-${index}`} style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
+                            {order.result === "failed" ? "✗" : "✓"} {countryName(order)}: {historicalOrderLabel(order, t)}
+                            {reason && ` — ${reason}`}
+                        </li>;
+                    })}</ul>
                 </>)}
         </section>
     );
@@ -947,10 +951,10 @@ const handleCoastSelect = async (coastCode) => {
                             t("settings.creatorTag")
                         }
 
-                        {player.country_name && (
+                        {(player.country_name || player.country) && (
                             <>
                                 {" — "}
-                                {player.country_name}
+                                {countryName(player)}
                             </>
                         )}
                         {player.surrendered_at && t("settings.surrenderedTag")}
@@ -992,7 +996,7 @@ const handleCoastSelect = async (coastCode) => {
         {draftOrderType === "convoy-unit" && <p>{t("orders:instructions.chooseConvoyUnit")}</p>}
         {(draftOrderType === "convoy-target" || draftOrderType === "move-convoy") &&
             <p>{t("orders:instructions.chooseConvoyTarget")}</p>}
-        {convoyedUnit && <p>{t("orders:instructions.convoyedArmy", { province: convoyedUnit.province_name ?? "", country: convoyedUnit.country_name ?? "" })}</p>}
+        {convoyedUnit && <p>{t("orders:instructions.convoyedArmy", { province: convoyedUnit.province_name ?? "", country: formatUnitCountryName(convoyedUnit, t, locale) })}</p>}
 
         {draftOrderType === "support-unit" && (
             <p>
@@ -1040,8 +1044,8 @@ const handleCoastSelect = async (coastCode) => {
             role={focusMode ? "dialog" : undefined} aria-modal={focusMode ? true : undefined}
             aria-label={focusMode ? t("focus.label") : undefined} tabIndex={focusMode ? undefined : -1}>
             <div className="focus-toolbar" hidden={!focusMode}>
-                <div><div className="focus-title"><strong title={game.name}>{game.name}</strong>{currentPlayer?.country_name && <span>{currentPlayer.country_name}</span>}</div>
-                    {game.current_phase && <span>{formatPhaseLabel(game.current_phase, t)}
+                <div><div className="focus-title"><strong title={game.name}>{game.name}</strong>{currentPlayer && <span>{countryName(currentPlayer)}</span>}</div>
+                    {game.current_phase && <span>{formatPhaseLabel(game.current_phase, t, locale)}
                         {game.current_phase.deadline && t("focus.deadline", { date: new Date(game.current_phase.deadline).toLocaleString(locale) })}</span>}
                     {readiness?.phase?.id === game.current_phase?.id && readiness?.readiness_supported &&
                         <span className="focus-ready">{t("focus.readiness", { ready: readiness.ready_count ?? "", required: readiness.required_count ?? "" })}{readiness.is_ready && t("focus.ready")}</span>}
@@ -1139,10 +1143,10 @@ const handleCoastSelect = async (coastCode) => {
                             </div>
                             <aside className="game-sidebar" aria-label={t("phase.sidebar")} hidden={focusMode}>
                                 <section className="game-card game-phase-card">
-                                    <h2>{formatPhaseLabel(game.current_phase, t)}</h2>
+                                    <h2>{formatPhaseLabel(game.current_phase, t, locale)}</h2>
                                     <dl className="game-phase-facts">
                                         {currentPlayer && <div><dt>{t("labels.yourCountry")}</dt>
-                                            <dd>{currentPlayer.country_name} ({currentPlayer.country})</dd></div>}
+                                            <dd>{countryName(currentPlayer)} ({currentPlayer.country})</dd></div>}
                                         <div><dt>{t("phase.deadline")}</dt><dd>{game.current_phase.deadline
                                             ? <time dateTime={game.current_phase.deadline}>
                                                 {new Date(game.current_phase.deadline).toLocaleString(locale)}
@@ -1294,7 +1298,7 @@ const handleCoastSelect = async (coastCode) => {
                                             }
 
                                             {" — "}
-                                            {unit.country_name || t("units.neutral")}
+                                            {formatUnitCountryName(unit, t, locale) || t("units.neutral")}
 
                                             {unit.owner_username && ` - ${unit.owner_username}`}
                                         </li>

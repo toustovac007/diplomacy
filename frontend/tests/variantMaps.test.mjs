@@ -40,9 +40,12 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
         const {GameBoard,CountryDraft}=await import(pathToFileURL(file).href);
         root=createRoot(document.getElementById('root'));
         const click=node=>act(async()=>node.dispatchEvent(new window.MouseEvent('click',{bubbles:true,cancelable:true})));
+        const englishMaps = JSON.parse(await readFile(resolve('src/i18n/locales/en/maps.json'), 'utf8'));
         for (const key of ['ancient_mediterranean','cold_war','empire4','known_world_901','modern2']) {
             await t.test(key, async()=>{
                 const {map}=JSON.parse(await readFile(resolve('public/maps/variants',`${key}.json`),'utf8'));
+                for (const [code] of map.countries) assert.ok(englishMaps.countries[code], code);
+                assert.match(await readFile(resolve('public/maps/variants', `${key}-rules.html`), 'utf8'), /<(p|h[1-6])\b/i);
                 const units=map.starting_units.map(([country,unit_type,province,coast],index)=>({id:index+1,country,unit_type,province,province_code:province,coast,
                     province_type:map.provinces.find(row=>row[0]===province)[2],province_name:province,country_name:country??'Neutrální armáda'}));
                 const myUnits=units.filter(unit=>unit.country===map.countries[0][0]);
