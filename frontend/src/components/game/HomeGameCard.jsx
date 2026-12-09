@@ -18,7 +18,7 @@ export default function HomeGameCard({ game, variant, currentUsername, available
     const joinStake = game.join_token_stake ?? game.token_stake ?? 100;
     const affordable = availableTokens != null && availableTokens >= joinStake;
     const countryName = (entry) => formatCountryName(entry.country, entry.country_name, t, locale);
-    const { season, year, type } = phaseLabelParts(phase, t, locale);
+    const { season, year, type } = phaseLabelParts(phase, t);
     return <article className={`home-game-card home-game-card--${variant}`}>
         <div className="home-game-card__header">
             <h3>{game.name}</h3>

@@ -11,10 +11,11 @@ User = get_user_model()
 
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, min_length=8)
+    preferred_language = serializers.ChoiceField(choices=User.Language.choices, required=False, write_only=True)
 
     class Meta:
         model = User
-        fields = ("username", "email", "password")
+        fields = ("username", "email", "password", "preferred_language")
         extra_kwargs = {"email": {"validators": []}, "username": {"max_length": User.NEW_USERNAME_MAX_LENGTH}}
 
     def validate_email(self, value):
@@ -41,3 +42,12 @@ class RegisterSerializer(serializers.ModelSerializer):
             if existing:
                 return existing
             raise serializers.ValidationError({"username": gettext("Toto uživatelské jméno už existuje.")}) from None
+
+
+class LanguagePreferenceSerializer(serializers.Serializer):
+    preferred_language = serializers.ChoiceField(choices=User.Language.choices)
+
+    def validate(self, data):
+        if set(self.initial_data) - data.keys():
+            raise serializers.ValidationError(gettext("Upravit lze pouze jazyk účtu."))
+        return data

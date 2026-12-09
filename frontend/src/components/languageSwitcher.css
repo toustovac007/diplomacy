@@ -58,6 +58,14 @@
 
 .language-switcher__options[hidden] { display: none; }
 
+.language-switcher__status {
+    display: block;
+    max-inline-size: 13rem;
+    margin-block-start: .35rem;
+    color: var(--language-trigger-color, var(--app-ink));
+    font: 500 .75rem/1.35 var(--sans);
+}
+
 .language-switcher__options > button.language-switcher__option {
     width: 100%;
     border-color: transparent;

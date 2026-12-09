@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { supportedLanguages, useTranslation } from "../i18n";
+import { useAuth } from "../context/AuthContext";
 import czechFlag from "../assets/flags/cz.svg";
 import usFlag from "../assets/flags/us.svg";
 import "./languageSwitcher.css";
@@ -15,6 +16,7 @@ function LanguageLabel({ language, name }) {
 
 export default function LanguageSwitcher() {
     const { t, i18n } = useTranslation("common");
+    const { chooseLanguage, languageSaveFailed } = useAuth() ?? {};
     const [open, setOpen] = useState(false);
     const container = useRef(null);
     const trigger = useRef(null);
@@ -63,11 +65,13 @@ export default function LanguageSwitcher() {
         <div id={optionsId} className="language-switcher__options" hidden={!open}>
             {supportedLanguages.map((language) => <button key={language} className="language-switcher__option"
                 type="button" lang={language} aria-pressed={current === language} onClick={() => {
-                    if (current !== language) void i18n.changeLanguage(language);
+                    if (chooseLanguage) chooseLanguage(language);
+                    else if (current !== language) void i18n.changeLanguage(language);
                     closeAndFocus();
                 }}>
                 <LanguageLabel language={language} name={t(`language.${language}`)} />
             </button>)}
         </div>
+        {languageSaveFailed && <small className="language-switcher__status" role="status">{t("language.saveFailed")}</small>}
     </div>;
 }

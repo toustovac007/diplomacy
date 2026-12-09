@@ -11,7 +11,7 @@ from .throttles import LoginThrottle, RegisterThrottle, RefreshThrottle
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .serializers import RegisterSerializer
+from .serializers import LanguagePreferenceSerializer, RegisterSerializer
 from .authentication import VerifiedTokenObtainPairSerializer, VerifiedTokenRefreshSerializer
 from .throttles import VerificationRequestThrottle
 from .email_verification import REQUEST_MESSAGE, request_verification
@@ -71,7 +71,15 @@ class MeView(APIView):
             "username": request.user.username,
             "email": request.user.email,
             "account_type": request.user.account_type,
-        })
+            "preferred_language": request.user.preferred_language,
+        }, headers={"Cache-Control": "no-store"})
+
+    def patch(self, request):
+        data = LanguagePreferenceSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        request.user.preferred_language = data.validated_data["preferred_language"]
+        request.user.save(update_fields=["preferred_language"])
+        return self.get(request)
 
 
 class TokensView(APIView):

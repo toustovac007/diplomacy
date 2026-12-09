@@ -4,7 +4,8 @@
   "language": {
     "label": "Language",
     "cs": "Čeština",
-    "en": "English"
+    "en": "English",
+    "saveFailed": "Could not save your language to your account. Your choice applies in this browser."
   },
   "loading": "Loading...",
   "sending": "Sending...",

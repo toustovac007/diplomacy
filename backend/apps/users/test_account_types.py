@@ -39,7 +39,7 @@ class AccountTypeTests(APITestCase):
             mark_verified(user)
             self.client.force_authenticate(user)
             self.assertEqual(self.client.get("/api/users/me/").data["account_type"], account_type)
-            self.assertEqual(self.client.patch("/api/users/me/", {"account_type": "premium"}).status_code, 405)
+            self.assertEqual(self.client.patch("/api/users/me/", {"account_type": "premium"}).status_code, 400)
             user.refresh_from_db()
             self.assertEqual(user.account_type, account_type)
             self.assertEqual(user.is_premium, account_type == "premium")

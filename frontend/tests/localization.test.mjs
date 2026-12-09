@@ -24,7 +24,6 @@ test('English catalogues cover the frontend and preserve interpolation', async (
         const cs = new Map(flatten(await load('cs', namespace)));
         const en = new Map(flatten(await load('en', namespace)));
         const sharedEn = (key) => {
-            if (namespace === 'common') return !/^game\.(seasons|phaseTypes)\./.test(key);
             if (namespace === 'maps') return !key.startsWith('neutralUnits.') &&
                 (!key.startsWith('countries.') || cs.has(key));
             if (namespace === 'orders') return !key.startsWith('resultReasons.');
@@ -63,7 +62,6 @@ test('the production build changes language live and keeps the choice across rel
     const endpoints = new Map([
         ['get users/oauth/providers/', { google: true }],
         ['post token/', { access: 'test-access', refresh: 'test-refresh' }],
-        ['get users/me/', { username: player.username, account_type: 'basic' }],
         ['get users/tokens/', { available: 1000, frozen: 100, total: 1100, minimum: 300 }],
         ['get games/', [game]],
         ['get games/public/', []],
@@ -77,11 +75,29 @@ test('the production build changes language live and keeps the choice across rel
         ['post users/email/verification/request/', { detail: 'Pokud adresa patří účtu čekajícímu na ověření.' }],
         ['post users/email/verification/confirm/', { detail: 'email_verified' }],
     ]);
+    let profile = { username: player.username, account_type: 'basic', preferred_language: null };
+    let rejectPreference = false;
+    let pausePreference = null;
     const requests = [];
     const originalAdapter = axios.defaults.adapter;
     axios.defaults.adapter = async (request) => {
         const endpoint = `${request.method} ${request.url}`;
-        requests.push({ endpoint, data: request.data });
+        requests.push({ endpoint, data: request.data, language: request.headers.get('Accept-Language') });
+        if (endpoint === 'post games/') {
+            throw new axios.AxiosError('Invalid game', undefined, request, undefined, {
+                status: 400, data: { detail: 'Tuto hru zatím nelze vytvořit.' }, config: request,
+            });
+        }
+        if (endpoint === 'patch users/me/') {
+            const pause = pausePreference;
+            pausePreference = null;
+            if (pause) await pause;
+            if (rejectPreference) throw new Error('Offline');
+            profile = { ...profile, ...JSON.parse(request.data) };
+        }
+        if (endpoint === 'get users/me/' || endpoint === 'patch users/me/') {
+            return { config: request, status: 200, statusText: 'OK', headers: {}, data: profile };
+        }
         assert.ok(endpoints.has(endpoint), endpoint);
         return { config: request, status: 200, statusText: 'OK', headers: {}, data: endpoints.get(endpoint) };
     };
@@ -178,6 +194,7 @@ test('the production build changes language live and keeps the choice across rel
         const verificationEmail = await input('verification-email', 'test@example.test');
         await click(button('Send verification email'));
         assert.match(document.querySelector('[role="status"]').textContent, /If this address belongs to an account/);
+        assert.equal(requests.at(-1).language, 'en');
         await switchLanguage('cs');
         assert.match(document.querySelector('[role="status"]').textContent, /Pokud adresa patří účtu/);
         assert.equal(verificationEmail.value, 'test@example.test');
@@ -197,6 +214,8 @@ test('the production build changes language live and keeps the choice across rel
 
         const draft = await input('game-name', 'Rozpracovaná nová hra');
         draft.closest('details').open = true;
+        await click(draft.form.querySelector('button[type="submit"]'));
+        assert.match(document.querySelector('.home-feedback [role="alert"]').textContent, /Tuto hru zatím nelze vytvořit/);
         const authenticatedCalls = requests.length;
         const currentUrl = window.location.href;
         await switchLanguage('en');
@@ -204,7 +223,9 @@ test('the production build changes language live and keeps the choice across rel
         assert.match(document.querySelector('.home-game-card').textContent, /Neměnit jméno hry.*France.*Fall 1901 — Moves.*1 hour.*2 hours.*Unread messages: 7/);
         assert.equal(draft.value, 'Rozpracovaná nová hra');
         assert.equal(draft.closest('details').open, true);
-        assert.equal(requests.length, authenticatedCalls);
+        assert.deepEqual(requests.slice(authenticatedCalls), [
+            { endpoint: 'patch users/me/', data: JSON.stringify({ preferred_language: 'en' }), language: 'en' },
+        ]);
         assert.equal(window.location.href, currentUrl);
         assert.equal(sessionStorage.getItem('access_token'), 'test-access');
 
@@ -219,7 +240,7 @@ test('the production build changes language live and keeps the choice across rel
         await switchLanguage('cs');
         assert.equal(document.querySelector('[role="alertdialog"]'), dialog);
         assert.match(dialog.textContent, /bude trvale odstraněna/);
-        assert.equal(requests.length, beforeDialogSwitch);
+        assert.deepEqual(requests.slice(beforeDialogSwitch).map(({ endpoint }) => endpoint), ['patch users/me/']);
         await switchLanguage('en');
         await click(button('Keep game'));
 
@@ -227,6 +248,28 @@ test('the production build changes language live and keeps the choice across rel
         assert.equal(document.querySelector('.victory-country').textContent, 'France');
         assert.match(document.querySelector('.final-standings').textContent, /Final standings/);
         await mount(application);
+        const rapidSwitchStart = requests.length;
+        let resumePreference;
+        pausePreference = new Promise((resolve) => { resumePreference = resolve; });
+        await switchLanguage('cs');
+        await switchLanguage('en');
+        assert.equal(document.querySelector('h1').textContent, 'Active games');
+        assert.deepEqual(requests.slice(rapidSwitchStart).map(({ language }) => language), ['cs']);
+        await act(async () => resumePreference());
+        assert.deepEqual(requests.slice(rapidSwitchStart).map(({ language }) => language), ['cs', 'en']);
+        assert.equal(profile.preferred_language, 'en');
+
+        rejectPreference = true;
+        await switchLanguage('cs');
+        assert.equal(storage.getItem(storageKey), 'cs');
+        assert.match(document.querySelector('.language-switcher__status').textContent, /Volba platí v tomto prohlížeči/);
+        assert.equal(profile.preferred_language, 'en');
+        rejectPreference = false;
+        const newSessionStart = requests.length;
+        await mount(application);
+        assert.equal(document.querySelector('h1').textContent, 'Active games');
+        assert.ok(!document.querySelector('.language-switcher__status'));
+        assert.ok(!requests.slice(newSessionStart).some(({ endpoint }) => endpoint === 'patch users/me/'));
         await click(button('Sign out'));
         assert.ok(button('Sign in'));
         assert.equal(storage.getItem(storageKey), 'en');

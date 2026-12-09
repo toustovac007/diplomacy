@@ -10,9 +10,14 @@ class User(AbstractUser):
         BASIC = "basic", "Basic"
         PREMIUM = "premium", "Premium"
 
+    class Language(models.TextChoices):
+        CZECH = "cs", "Čeština"
+        ENGLISH = "en", "English"
+
     NEW_USERNAME_MAX_LENGTH = 32
     email = models.EmailField(unique=True)
     account_type = models.CharField(max_length=7, choices=AccountType.choices, default=AccountType.BASIC)
+    preferred_language = models.CharField(max_length=2, choices=Language.choices, null=True, blank=True)
     last_game_created_at = models.DateTimeField(null=True, blank=True, editable=False)
     tokens_available = models.PositiveBigIntegerField(default=1000, editable=False)
     last_token_refill_at = models.DateTimeField(null=True, blank=True, editable=False)

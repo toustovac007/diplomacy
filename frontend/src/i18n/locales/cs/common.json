@@ -4,7 +4,8 @@
   "language": {
     "label": "Jazyk",
     "cs": "Čeština",
-    "en": "English"
+    "en": "English",
+    "saveFailed": "Jazyk se nepodařilo uložit k účtu. Volba platí v tomto prohlížeči."
   },
   "loading": "Načítání...",
   "sending": "Odesílám...",
@@ -22,6 +23,16 @@
     "gunboat": "Gunboat",
     "movement": "Pohyby",
     "retreat": "Ústupy",
+    "seasons": {
+      "spring": "Jaro",
+      "fall": "Podzim",
+      "winter": "Zima"
+    },
+    "phaseTypes": {
+      "movement": "$t(common:game.movement)",
+      "retreat": "$t(common:game.retreat)",
+      "adjustment": "Úpravy jednotek"
+    },
     "visibility": {
       "public": "Veřejná",
       "private": "Soukromá"

@@ -17,12 +17,12 @@ const defaultLanguage = "cs";
 const languageStorageKey = "diplomacie.language";
 export const supportedLanguages = ["cs", "en"];
 
-function initialLanguage() {
+export function getStoredLanguage() {
     try {
         const saved = globalThis.localStorage?.getItem(languageStorageKey);
         if (supportedLanguages.includes(saved)) return saved;
     } catch { /* The preference can still be changed for the current page. */ }
-    return defaultLanguage;
+    return null;
 }
 
 const cs = { auth, common, dashboard, game, maps, orders };
@@ -36,7 +36,7 @@ const en = {
 };
 
 i18next.use(initReactI18next).init({
-    lng: initialLanguage(),
+    lng: getStoredLanguage() ?? defaultLanguage,
     fallbackLng: defaultLanguage,
     supportedLngs: supportedLanguages,
     resources: { cs, en },

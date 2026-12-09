@@ -140,7 +140,7 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
             {loading ? <p>{t("chat.loadingMessages")}</p> : !messages.length && <p>{t("chat.noMessages")}</p>}
             {messages.map((message, index) => <Fragment key={message.id}>
                 {(index === 0 || messages[index - 1].phase?.id !== message.phase?.id) && <p className="chat-phase">
-                    {message.phase ? t("chat.phase", phaseLabelParts(message.phase, t, locale)) : t("chat.withoutPhase")}
+                    {message.phase ? t("chat.phase", phaseLabelParts(message.phase, t)) : t("chat.withoutPhase")}
                 </p>}
                 <article className={`chat-message ${message.sender === currentPlayer.id ? "chat-own" : ""}`}
                     style={{ "--chat-country": COUNTRY_COLORS[message.sender_country] || "var(--border)" }}>

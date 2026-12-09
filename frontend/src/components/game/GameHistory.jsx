@@ -26,7 +26,7 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
     if (error) return <p role="alert">{formatFeedback(error, t)} <button onClick={() => setAttempt(attempt + 1)}>{t("common:retry")}</button></p>;
     if (!data) return <p>{t("history.loadingPhase")}</p>;
     return <>
-        <h3>{formatPhaseLabel(data.phase, t, locale)}</h3>
+        <h3>{formatPhaseLabel(data.phase, t)}</h3>
         <p>{t("history.resolvedAt", { date: data.phase.resolved_at ? new Date(data.phase.resolved_at).toLocaleString(locale) : "—" })}</p>
         {data.state_available
             ? <GameMap mapKey={mapKey} mapInfo={mapInfo} phaseType="finished" units={data.state.units}
@@ -46,7 +46,7 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
 }
 
 function HistoryBrowser({ gameId, mapKey, mapInfo }) {
-    const { t, i18n } = useTranslation("game");
+    const { t } = useTranslation("game");
     const [phases, setPhases] = useState(null);
     const [selectedId, setSelectedId] = useState(null);
     const [error, setError] = useState("");
@@ -70,7 +70,7 @@ function HistoryBrowser({ gameId, mapKey, mapInfo }) {
     return <>
         <label>{t("history.phaseField")}
             <select value={selectedId} onChange={(event) => setSelectedId(Number(event.target.value))}>
-                {phases.map((phase) => <option key={phase.id} value={phase.id}>{formatPhaseLabel(phase, t, i18n.resolvedLanguage)}</option>)}
+                {phases.map((phase) => <option key={phase.id} value={phase.id}>{formatPhaseLabel(phase, t)}</option>)}
             </select>
         </label>{" "}
         <button disabled={index <= 0} onClick={() => setSelectedId(phases[index - 1].id)}>{t("history.previous")}</button>{" "}

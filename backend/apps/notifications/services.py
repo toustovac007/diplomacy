@@ -8,7 +8,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 from django.template.loader import render_to_string
 from django.utils import timezone
-from django.utils.translation import gettext
+from django.utils.translation import gettext, override
 
 from .models import EmailNotification, NotificationPreference
 
@@ -25,7 +25,8 @@ def safe_notification(function):
     @wraps(function)
     def wrapped(*args, **kwargs):
         try:
-            return function(*args, **kwargs)
+            with override(settings.LANGUAGE_CODE):
+                return function(*args, **kwargs)
         except Exception as error:
             # No exception messages/tracebacks: SMTP errors can contain secrets.
             logger.error("Notification %s failed (%s)", function.__name__, type(error).__name__)

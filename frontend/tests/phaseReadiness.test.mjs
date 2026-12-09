@@ -32,7 +32,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     let pendingGet = null;
     const calls = [];
     const savedMovement = [{ id: 1, saved_unit_id: 1, unit: 1, order_type: 'move', origin: 'PAR', target_code: 'BUR', result: 'pending' }];
-    const pastPhase = { id: 50, year: 1900, season: 'fall', season_name: 'Podzim', phase_type: 'movement', phase_type_name: 'Pohyby' };
+    const pastPhase = { id: 50, year: 1900, season: 'fall', season_name: 'Fall', phase_type: 'movement', phase_type_name: 'Moves' };
     const pastOrder = { id: 2, order_type: 'move', unit_type: 'army', origin: 'PAR', target_code: 'BUR',
         country: 'FRA', result: 'failed', result_reason: 'standoff' };
     const pastMessage = { id: 5, sender: 1, sender_country: 'FRA', sender_country_name: 'Francie',

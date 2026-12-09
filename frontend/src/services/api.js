@@ -1,4 +1,5 @@
 import axios from "axios";
+import i18n from "../i18n";
 
 // Legacy shared credentials must never authorize requests.
 try {
@@ -9,6 +10,14 @@ try {
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000/api/" : "/api/")).replace(/\/?$/, "/");
 const transport = axios.create({ baseURL: API_BASE_URL, timeout: 15000 });
 const api = axios.create({ baseURL: API_BASE_URL });
+
+function setRequestLanguage(config) {
+    config.headers.set("Accept-Language", i18n.resolvedLanguage);
+    return config;
+}
+
+transport.interceptors.request.use(setRequestLanguage);
+api.interceptors.request.use(setRequestLanguage);
 let sessionVersion = 0;
 let refreshFlight = null;
 export const getSessionVersion = () => sessionVersion;

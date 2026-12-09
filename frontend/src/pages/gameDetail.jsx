@@ -904,7 +904,7 @@ const handleCoastSelect = async (coastCode) => {
             {history.data && (!history.data.history_available
                 ? <p>{t("previousOrders.unavailable")}</p>
                 : <>
-                    <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t, locale) })}</h3>
+                    <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t) })}</h3>
                     <p>{t("previousOrders.readOnly")}</p>
                     <ul>{history.data.orders.map((order, index) => {
                         const reason = historicalOrderReason(order, t, locale);
@@ -1045,7 +1045,7 @@ const handleCoastSelect = async (coastCode) => {
             aria-label={focusMode ? t("focus.label") : undefined} tabIndex={focusMode ? undefined : -1}>
             <div className="focus-toolbar" hidden={!focusMode}>
                 <div><div className="focus-title"><strong title={game.name}>{game.name}</strong>{currentPlayer && <span>{countryName(currentPlayer)}</span>}</div>
-                    {game.current_phase && <span>{formatPhaseLabel(game.current_phase, t, locale)}
+                    {game.current_phase && <span>{formatPhaseLabel(game.current_phase, t)}
                         {game.current_phase.deadline && t("focus.deadline", { date: new Date(game.current_phase.deadline).toLocaleString(locale) })}</span>}
                     {readiness?.phase?.id === game.current_phase?.id && readiness?.readiness_supported &&
                         <span className="focus-ready">{t("focus.readiness", { ready: readiness.ready_count ?? "", required: readiness.required_count ?? "" })}{readiness.is_ready && t("focus.ready")}</span>}
@@ -1143,7 +1143,7 @@ const handleCoastSelect = async (coastCode) => {
                             </div>
                             <aside className="game-sidebar" aria-label={t("phase.sidebar")} hidden={focusMode}>
                                 <section className="game-card game-phase-card">
-                                    <h2>{formatPhaseLabel(game.current_phase, t, locale)}</h2>
+                                    <h2>{formatPhaseLabel(game.current_phase, t)}</h2>
                                     <dl className="game-phase-facts">
                                         {currentPlayer && <div><dt>{t("labels.yourCountry")}</dt>
                                             <dd>{countryName(currentPlayer)} ({currentPlayer.country})</dd></div>}

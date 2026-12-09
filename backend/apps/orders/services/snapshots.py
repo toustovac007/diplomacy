@@ -1,5 +1,8 @@
 """JSON-only historical records, captured before related units can be deleted."""
 
+from django.conf import settings
+from django.utils.translation import override
+
 
 def code(value):
     return value.code if value is not None else None
@@ -58,10 +61,11 @@ def capture_resolved_phase_state(phase):
         "owner__user", "province", "coast", "dislodged_from"
     ).order_by("pk")
     rows = []
-    for unit in units:
-        row = dict(UnitSerializer(unit).data)
-        row["dislodged_from"] = code(unit.dislodged_from)
-        rows.append(row)
+    with override(settings.LANGUAGE_CODE):
+        for unit in units:
+            row = dict(UnitSerializer(unit).data)
+            row["dislodged_from"] = code(unit.dislodged_from)
+            rows.append(row)
     centers = phase.game.supply_center_ownerships.select_related("province", "owner").order_by("province__code")
     phase.resolved_state_snapshot = {
         "units": rows,
