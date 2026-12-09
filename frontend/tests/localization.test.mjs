@@ -109,6 +109,7 @@ test('the production build changes language live and keeps the choice across rel
         await writeFile(entry, [
             'export { default } from "../../src/App.jsx";',
             'export { AuthProvider } from "../../src/context/AuthContext.jsx";',
+            'export { default as i18n } from "../../src/i18n";',
         ].join('\n'));
         const result = await build({
             logLevel: 'silent',
@@ -160,7 +161,9 @@ test('the production build changes language live and keeps the choice across rel
         const production = await bundle();
         storage.setItem(storageKey, 'fr');
         const application = await importApp(production);
+        const hourLabels = () => [1, 2, 5].map((count) => application.i18n.t('common:duration.hours', { count }));
         assert.equal(document.documentElement.lang, 'cs');
+        assert.deepEqual(hourLabels(), ['1 hodina', '2 hodiny', '5 hodin']);
         assert.equal(document.title, csTitle);
         await mount(application);
         const username = await input('login-username', player.username);
@@ -180,6 +183,7 @@ test('the production build changes language live and keeps the choice across rel
         const beforeSwitch = requests.length;
         await switchLanguage('en');
         assert.equal(document.documentElement.lang, 'en');
+        assert.deepEqual(hourLabels(), ['1 hour', '2 hours', '5 hours']);
         assert.equal(document.title, enTitle);
         assert.equal(languageTrigger().textContent.trim(), 'English');
         assert.equal(storage.getItem(storageKey), 'en');

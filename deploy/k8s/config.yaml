@@ -58,6 +58,13 @@ data:
         location /media/ {
             alias /srv/media/;
         }
+        location = /index.html {
+            expires -1;
+        }
+        location ^~ /assets/ {
+            expires 1y;
+            try_files $uri =404;
+        }
         location / {
             try_files $uri $uri/ /index.html;
         }
