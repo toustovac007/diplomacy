@@ -86,7 +86,6 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     let root;
     try {
         const bundle = await build({ logLevel: 'silent',
-            define: { 'import.meta.env.VITE_ENABLE_ENGLISH_PREVIEW': '"true"' },
             plugins: [{ name: 'readiness-network', enforce: 'pre', load(id) {
             const path = id.replaceAll('\\', '/');
             if (path.endsWith('/services/api.js')) return 'export default globalThis.__readinessTest.api;';

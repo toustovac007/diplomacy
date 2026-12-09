@@ -30,8 +30,6 @@ export default function LanguageSwitcher() {
         return () => document.removeEventListener("pointerdown", closeOutside);
     }, [open]);
 
-    if (supportedLanguages.length < 2) return null;
-
     const closeAndFocus = () => {
         setOpen(false);
         trigger.current?.focus();

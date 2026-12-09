@@ -12,7 +12,7 @@ const storageKey = 'diplomacie.language';
 const csTitle = 'Diplomacie – online strategická hra';
 const enTitle = 'Diplomacy – online strategy game';
 
-test('English preview catalogues cover the first screens and preserve interpolation', async () => {
+test('English catalogues cover the first screens and preserve interpolation', async () => {
     const load = async (language, namespace) => JSON.parse(await readFile(
         new URL(`../src/i18n/locales/${language}/${namespace}.json`, import.meta.url), 'utf8',
     ));
@@ -40,7 +40,7 @@ test('English preview catalogues cover the first screens and preserve interpolat
     }
 });
 
-test('language changes live, survives reload and logout, and stays gated in public builds', async () => {
+test('the production build changes language live and keeps the choice across reload and logout', async () => {
     const directory = await mkdtemp(resolve('node_modules', '.language-test-'));
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/', pretendToBeVisual: true });
     const { window } = dom;
@@ -80,7 +80,7 @@ test('language changes live, survives reload and logout, and stays gated in publ
 
     let root;
     const importApp = (filename) => import(pathToFileURL(filename).href);
-    async function bundle(preview) {
+    async function bundle() {
         const entry = resolve(directory, 'entry.jsx');
         await writeFile(entry, [
             'export { default } from "../../src/App.jsx";',
@@ -88,16 +88,13 @@ test('language changes live, survives reload and logout, and stays gated in publ
         ].join('\n'));
         const result = await build({
             logLevel: 'silent',
-            define: {
-                'import.meta.env.DEV': 'false',
-                'import.meta.env.VITE_ENABLE_ENGLISH_PREVIEW': JSON.stringify(String(preview)),
-            },
+            mode: 'production',
             build: {
                 write: false, minify: false, lib: { entry, formats: ['es'] },
                 rolldownOptions: { external: (id) => /^(react|react-dom|react-router-dom|axios)(\/|$)/.test(id) },
             },
         });
-        const file = resolve(directory, preview ? 'preview.mjs' : 'public.mjs');
+        const file = resolve(directory, 'production.mjs');
         await writeFile(file, (Array.isArray(result) ? result[0] : result).output.find((item) => item.type === 'chunk' && item.isEntry).code);
         return file;
     }
@@ -136,9 +133,9 @@ test('language changes live, survives reload and logout, and stays gated in publ
     }
 
     try {
-        const preview = await bundle(true);
+        const production = await bundle();
         storage.setItem(storageKey, 'fr');
-        const application = await importApp(preview);
+        const application = await importApp(production);
         assert.equal(document.documentElement.lang, 'cs');
         assert.equal(document.title, csTitle);
         await mount(application);
@@ -207,7 +204,7 @@ test('language changes live, survives reload and logout, and stays gated in publ
         assert.equal(storage.getItem(storageKey), 'en');
 
         const reload = resolve(directory, 'reload.mjs');
-        await copyFile(preview, reload);
+        await copyFile(production, reload);
         await unmount();
         document.documentElement.lang = 'cs';
         document.title = csTitle;
@@ -225,7 +222,7 @@ test('language changes live, survives reload and logout, and stays gated in publ
 
         await unmount();
         const blocked = resolve(directory, 'blocked.mjs');
-        await copyFile(preview, blocked);
+        await copyFile(production, blocked);
         Object.defineProperty(globalThis, 'localStorage', {
             configurable: true, get() { throw new window.DOMException('Storage disabled', 'SecurityError'); },
         });
@@ -236,12 +233,7 @@ test('language changes live, survives reload and logout, and stays gated in publ
         assert.ok(button('Sign in'));
         Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: storage });
 
-        const publicApp = await importApp(await bundle(false));
-        await mount(publicApp);
-        assert.equal(document.documentElement.lang, 'cs');
         assert.equal(storage.getItem(storageKey), 'en');
-        assert.equal(language('en'), null);
-        assert.ok(button('Přihlásit'));
     } finally {
         await unmount();
         axios.defaults.adapter = originalAdapter;

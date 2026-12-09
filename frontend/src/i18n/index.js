@@ -14,8 +14,7 @@ import englishMaps from "./locales/en/maps.json";
 
 const defaultLanguage = "cs";
 const languageStorageKey = "diplomacie.language";
-const englishPreview = import.meta.env.DEV || import.meta.env.VITE_ENABLE_ENGLISH_PREVIEW === "true";
-export const supportedLanguages = englishPreview ? ["cs", "en"] : ["cs"];
+export const supportedLanguages = ["cs", "en"];
 
 function initialLanguage() {
     try {
@@ -38,7 +37,7 @@ i18next.use(initReactI18next).init({
     lng: initialLanguage(),
     fallbackLng: defaultLanguage,
     supportedLngs: supportedLanguages,
-    resources: englishPreview ? { cs, en } : { cs },
+    resources: { cs, en },
     ns: ["common", "auth", "dashboard", "game", "maps", "orders"],
     defaultNS: "common",
     initAsync: false,

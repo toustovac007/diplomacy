@@ -108,7 +108,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const navbar = document.querySelector('.dashboard-navbar');
             assert.match(navbar.textContent, /Diplomacie/);
             assert.match(navbar.textContent, /france/);
-            assert.equal(navbar.querySelector('button').textContent, 'Odhlásit se');
+            assert.equal(navbar.querySelector('.dashboard-user > button').textContent, 'Odhlásit se');
             assert.ok(navbar.querySelector('img'));
             assert.equal(navbar.querySelector('.dashboard-brand img').getAttribute('src'), '/diplomacie-mark.svg');
             assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');

@@ -42,7 +42,7 @@ export {default as Register} from '../../src/pages/register.jsx';`);
         assert.equal(document.querySelector('input[name="username"]').maxLength,32);
         assert.equal(document.querySelectorAll('.login-artwork[aria-hidden="true"] img[alt=""]').length, 2);
         assert.equal(document.querySelector('button[type="submit"]').textContent.trim(), 'Vytvořit účet');
-        await act(async () => document.querySelector('button[type="button"]').click());
+        await act(async () => document.querySelector('.login-register button').click());
         assert.equal(back, 1);
         const fill = async (name, value) => act(async () => {
             const input = document.querySelector(`[name="${name}"]`);
