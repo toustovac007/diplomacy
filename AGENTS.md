@@ -1,82 +1,36 @@
-# Diplomacie – agent instructions
+# Diplomacie agent instructions
 
 ## Project
-Online asynchronous Diplomacy-like web application.
 
-Backend:
-- Django
-- Django REST Framework
-- SimpleJWT
-- Python
+- Asynchronous Diplomacy web app with a Django 6, Django REST Framework and SimpleJWT backend on Python 3.13.
+- React, React Router, Vite, Axios and i18next on the frontend. Maintain Czech and English together, including API messages and user-facing emails where relevant.
+- Development is on Windows with PyCharm. Deployment uses school Kubernetes and PostgreSQL. Do not start a local application database unless the task explicitly calls for it.
 
-Frontend:
-- React
-- Vite
-- Axios
+## Working in the repository
 
-## Working style
-- Before changing code, inspect the existing implementation.
-- Do not duplicate functionality that already exists.
-- Diagnose the exact cause of a bug before editing multiple files.
-- Prefer small, testable changes.
-- Preserve existing working behavior.
-- After changes, run relevant tests.
-- Do not introduce temporary hacks unless explicitly requested.
-
-## Imports
-- `backend` is not a Python package.
-- Use imports such as:
-  `from apps.maps.models import Province`
-- Do not use:
-  `from backend.apps...`
+- Inspect the implementation and relevant tests before changing behavior. Reuse existing code and keep changes focused.
+- Reproduce reported defects where possible. Record the map, phase, viewport and zoom for map UI issues. Report static findings separately from reproduced behavior.
+- Run relevant tests. PostgreSQL concurrency behavior must be verified on PostgreSQL.
+- In the handoff, name the affected files and describe where and what changed.
+- Use imports such as `from apps.maps.models import Province` from the backend. The `backend` directory is not a Python package.
 
 ## Repository search
 
-The local `diplomacie_index` MCP server supports symbol lookups, literal searches and short source reads.
-Use `find_symbol` for declarations and `search_text` for references or strings.
-See [MCP index setup](docs/MCP_INDEX.md) for installation and examples.
+- Use the local `diplomacie_index` MCP server when it is available. See [setup and examples](docs/MCP_INDEX.md).
+- Start with `find_symbol` for Python and JavaScript/JSX declarations or `search_text` for references. Use `read_source` for relevant lines.
+- The index reads the working versions of Git-tracked text files. Check new untracked files and map assets directly, and use `git grep` or `rg` when the index is unavailable.
+- When changing source formats or paths the index depends on, update its coverage and run `python -m unittest discover -s tools/mcp_index`.
 
-## Game rules
-Current backend supports:
-- HOLD
-- MOVE
-- SUPPORT HOLD
-- SUPPORT MOVE
-- retreats
-- supply-center ownership
-- winter adjustments
-- automatic deadline processing
+## Game rules and lifecycle
 
-Not implemented:
-- CONVOY
+- The backend supports HOLD, MOVE, SUPPORT HOLD/MOVE, CONVOY, retreats, supply-center ownership and winter adjustments. Known World 901 also supports TRANSFORM.
+- Order legality lives in `backend/apps/orders/serializers.py`; adjudication and snapshots live in `backend/apps/orders/services/`. Start with adjudication and convoy tests when changing order resolution.
+- Phase transitions, deadline processing, readiness, draws, surrender and game settlement live in `backend/apps/games/services/`. Production disables the creator's manual phase resolver. Preserve automatic resolution and phase-lock semantics.
+- Use server state and history snapshots for game outcomes. For token changes, reuse the existing reservation, settlement and ledger services.
 
-Do not enable convoy in the frontend until backend adjudication and tests exist.
+## Maps
 
-## Frontend map
-The map is:
-`frontend/public/maps/standard.svg`
-
-Special SVG aliases:
-- MAO -> mid
-- NAO -> nat
-- NWG -> nrg
-- TYS -> tyn
-
-Multi-coast provinces:
-- SPA: nc, sc
-- STP: nc, sc
-- BUL: ec, sc
-
-Saved valid orders are visualized on the map.
-Do not replace the existing map interaction model without a reason.
-
-## Development priority
-Work toward a complete playable game loop.
-
-When modifying order UI:
-1. inspect current GameMap.jsx
-2. inspect gameDetail.jsx
-3. inspect backend serializer/API
-4. only then edit
-
-Never assume a feature is missing without checking the existing code.
+- Classic Europe uses `frontend/public/maps/standard.svg`. The five additional production variants use `frontend/public/maps/variants/` and share the same `GameMap.jsx` interaction code.
+- Start with `backend/apps/maps/definitions/catalog.py`, `backend/apps/maps/variants/` and the variant tests for territory, coast, adjacency and policy data. SVG labels and positions are presentation data.
+- Classic SVG aliases include MAO to mid, NAO to nat, NWG to nrg and TYS to tyn. Classic split coasts are SPA nc/sc, STP nc/sc and BUL ec/sc.
+- For order UI changes, trace `frontend/src/components/game/GameMap.jsx`, `frontend/src/pages/gameDetail.jsx` and the orders API together. Preserve saved-order visualization and existing map interaction when possible.
