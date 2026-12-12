@@ -30,6 +30,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     let phaseId = 1, phaseType = 'movement', ready = false, manual = false, lastReady = false;
     let disbands = 0, builds = 0, required = true, failPost = false;
     let pendingGet = null;
+    let delayGameResponse, delayRetreatResponse;
     const calls = [];
     const savedMovement = [{ id: 1, saved_unit_id: 1, unit: 1, order_type: 'move', origin: 'PAR', target_code: 'BUR', result: 'pending' }];
     const pastPhase = { id: 50, year: 1900, season: 'fall', season_name: 'Fall', phase_type: 'movement', phase_type_name: 'Moves' };
@@ -50,7 +51,13 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     globalThis.__readinessTest = { api: {
         async get(url, config) {
             calls.push(['GET', url]);
-            if (url === 'games/1/') return { data: game() };
+            if (url === 'games/1/') {
+                const data = game();
+                const pending = delayGameResponse;
+                delayGameResponse = null;
+                if (pending) await pending;
+                return { data };
+            }
             if (url.endsWith('/readiness/')) {
                 if (pendingGet) await pendingGet;
                 if (config?.signal.aborted) throw new Error('aborted');
@@ -79,6 +86,11 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
                 return { data };
             }
             if (url.endsWith('/read/')) return { data: {} };
+            if (url.endsWith('/retreats/')) {
+                phaseId++; phaseType = 'adjustment'; builds = 2;
+                await delayRetreatResponse;
+                return { data: { phase_resolved: true } };
+            }
             if (url === 'orders/games/1/') {
                 if (payload.target === 'MOS') throw { response: { data: { detail: 'Neplatný pohyb do MOS.' } } };
                 return { data: { ...savedMovement[0], target_code: payload.target } };
@@ -380,7 +392,23 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await click(document.querySelector('#ReactUnitLayer > g'));
         assert.match(document.querySelector('#ReactOrderWheel').textContent, /RETREAT/);
 
-        phaseId++; phaseType = 'adjustment'; disbands = 1;
+        // The polling refresh and the last retreat can both load the same winter phase.
+        let finishRetreat, finishPoll;
+        delayRetreatResponse = new Promise((resolve) => { finishRetreat = resolve; });
+        await click(document.querySelector('#ReactOrderWheel [role="button"]'));
+        await click(document.querySelector('#MouseLayer #bur'));
+        assert.ok(calls.some(([method, url]) => method === 'POST' && url.endsWith('/retreats/')));
+        delayGameResponse = new Promise((resolve) => { finishPoll = resolve; });
+        await poll();
+        await act(async () => finishRetreat());
+        assert.equal(document.querySelector('#_bre').style.stroke, '#22c55e');
+        await act(async () => finishPoll());
+        assert.equal(document.querySelector('#_bre').style.stroke, '#22c55e',
+            'a delayed refresh must not clear the accepted winter build targets');
+        await click(document.querySelector('#MouseLayer #bre'));
+        assert.ok(document.querySelector('#ReactBuildWheel'));
+
+        phaseId++; phaseType = 'adjustment'; disbands = 1; builds = 0;
         await poll();
         assert.equal(document.querySelector('.game-manual-orders'), null);
         assert.ok(document.querySelector('.game-all-units'));

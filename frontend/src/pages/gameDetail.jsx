@@ -219,12 +219,19 @@ function GameDetail() {
     const [orders, setOrders] = useState([]);
     const [ordersLoading, setOrdersLoading] =
         useState(false);
+    const gameRefresh = useRef({ request: 0, phaseKey: null });
 
     const loadGame = async () => {
+        const request = ++gameRefresh.current.request;
+        const isCurrent = () => request === gameRefresh.current.request;
         try {
             const response = await api.get(`games/${gameId}/`);
+            if (!isCurrent()) return;
 
-            if (game?.current_phase?.id !== response.data.current_phase?.id) {
+            // Readiness polling and the last retreat can refresh the same phase concurrently.
+            const phaseKey = `${gameId}:${response.data.current_phase?.id ?? ""}`;
+            if (gameRefresh.current.phaseKey !== phaseKey) {
+                gameRefresh.current.phaseKey = phaseKey;
                 setOrders([]);
                 setAdjustmentStatus(null);
                 setMapOrderError("");
@@ -238,6 +245,7 @@ function GameDetail() {
             }
             setGame(response.data);
         } catch (error) {
+            if (!isCurrent()) return;
             console.error("API request failed", error.response?.status);
 
             if (error.response?.status === 404) {
@@ -248,7 +256,7 @@ function GameDetail() {
                 setError({ key: "feedback.loadFailed" });
             }
         } finally {
-            setLoading(false);
+            if (isCurrent()) setLoading(false);
         }
     };
 
@@ -300,6 +308,7 @@ function GameDetail() {
 
         useEffect(() => {
             loadGame();
+            return () => { gameRefresh.current.request++; };
         }, [gameId]);
 
         useEffect(() => {

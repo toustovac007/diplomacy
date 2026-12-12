@@ -15,6 +15,9 @@ const ACTION_RADIUS = 23;
 const ACTION_ACTIVE_STROKE_WIDTH = 5;
 const MAX_ACTION_SCALE = 1.2 * (2 * UNIT_RADIUS + UNIT_STROKE_WIDTH)
     / (2 * ACTION_RADIUS + ACTION_ACTIVE_STROKE_WIDTH);
+const COAST_BUTTON_SPACING = 52;
+const COAST_BUTTON_DIRECTIONS = { nc: [0, -1], wc: [-1, 0], ec: [1, 0], sc: [0, 1] };
+const COAST_BUTTON_ORDER = Object.keys(COAST_BUTTON_DIRECTIONS);
 
 const PROVINCE_CODES = [
     "ADR", "AEG", "ALB", "ANK", "APU", "ARM", "BAL", "BAR", "BEL", "BER",
@@ -640,6 +643,8 @@ function GameMap({
                 } else if (buildableCenters.some((center) => center.code === provinceCode)) {
                     onProvinceClick?.(provinceCode, unit);
                 }
+            } else if (draftOrderType === "support-mode" && unit && myUnitIds.has(unit.id)) {
+                onSelectUnit?.(unit);
             } else if (draftOrderType) {
                 onProvinceClick?.(provinceCode, unit);
             } else if (phaseType === "retreat") {
@@ -988,7 +993,7 @@ function GameMap({
             ? buildableCenters.find((center) => center.code === selectedTarget)
             : null;
         if (
-            interactive && !coastSelection && (buildCenter ||
+            interactive && !coastSelection && draftOrderType !== "support-mode" && (buildCenter ||
                 (selectedUnit && (phaseType !== "retreat" || selectedUnit.is_dislodged)
                     && myUnitIds.has(selectedUnit.id)))
         ) {
@@ -1447,23 +1452,18 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
             coastWheel
         );
 
-        const options =
-            coastSelection.options;
-
-        const spacing = 52;
+        const options = coastSelection.options.toSorted((a, b) =>
+            COAST_BUTTON_ORDER.indexOf(a) - COAST_BUTTON_ORDER.indexOf(b));
 
         options.forEach(
             (coastCode, index) => {
-                const offset =
-                    (
-                        index -
-                        (options.length - 1) / 2
-                    ) * spacing;
+                const [x, y] = COAST_BUTTON_DIRECTIONS[coastCode]
+                    ?? [index - (options.length - 1) / 2, 1];
 
                 const button =
                     createSvgElement("g");
 
-                positionActionButton(button, offset, 52);
+                positionActionButton(button, x * COAST_BUTTON_SPACING, y * COAST_BUTTON_SPACING);
 
                 button.setAttribute(
                     "pointer-events",

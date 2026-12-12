@@ -240,6 +240,29 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 await click(svg.querySelector('#ReactSupportModeWheel [aria-label="SUPPORT MOVE"]'));
                 assert.deepEqual(calls.at(-1), ['support', 'move']);
 
+                if (key === 'known_world_901') {
+                    const fleet = (id, province) => ({ id, province, province_code: province, unit_type: 'fleet',
+                        country: unit.country, province_type: province === 'NORTH_RED_SEA' ? 'sea' : 'coastal' });
+                    const alQattai = fleet(301, 'AL_QATTA_I');
+                    const redSea = fleet(302, 'NORTH_RED_SEA');
+                    await render({ units: [alQattai, redSea], myUnits: [alQattai, redSea],
+                        selectedUnit: alQattai, supportedUnit: redSea, draftOrderType: 'support-mode' });
+                    assert.equal(svg.querySelector('#ReactOrderWheel'), null, 'nearby radial menus must not stack');
+                    await click(svg.querySelector('#ReactSupportModeWheel [aria-label="SUPPORT HOLD"]'));
+                    assert.deepEqual(calls.at(-1), ['support', 'hold']);
+                    await click(svg.querySelector('[data-unit-id="301"]'));
+                    assert.deepEqual(calls.at(-1), ['select', 301]);
+
+                    await render({ units, myUnits, supportedUnit: null, draftOrderType: null,
+                        coastSelection: { provinceCode: 'JORVIK', options: ['ec', 'wc'] } });
+                    const coastButtons = [...svg.querySelectorAll('#ReactCoastSelector [role="button"]')];
+                    assert.deepEqual(coastButtons.map((node) => node.querySelector('text').textContent), ['WC', 'EC']);
+                    assert.match(coastButtons[0].style.transform, /^translate\(calc\(-52px/);
+                    assert.match(coastButtons[1].style.transform, /^translate\(calc\(52px/);
+                    await click(coastButtons[1]);
+                    assert.deepEqual(calls.at(-1), ['coast', 'ec']);
+                }
+
                 if (map.coasts.length) {
                     const [provinceCode, coast] = map.coasts[0];
                     await render({coastSelection:{provinceCode, options:[coast]}});
