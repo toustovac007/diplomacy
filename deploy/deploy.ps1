@@ -9,6 +9,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $Kubeconfig = (Resolve-Path -LiteralPath $Kubeconfig).Path
 $ManifestDirectory = Join-Path $PSScriptRoot 'k8s'
+$ImageRepository = 'toustovac007/diplomacy'
 
 function Invoke-Kube {
     & kubectl --kubeconfig $Kubeconfig --context student-cluster --namespace diplomacy @args
@@ -17,11 +18,38 @@ function Invoke-Kube {
 
 function Apply-Manifest([string]$Name) {
     $manifest = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $ManifestDirectory $Name)
-    $manifest = $manifest.Replace('ghcr.io/toustovac007/diplomacy-backend:master', "ghcr.io/toustovac007/diplomacy-backend:$ImageTag")
-    $manifest = $manifest.Replace('ghcr.io/toustovac007/diplomacy-frontend:master', "ghcr.io/toustovac007/diplomacy-frontend:$ImageTag")
+    $manifest = $manifest.Replace("ghcr.io/$ImageRepository-backend:master", "ghcr.io/$ImageRepository-backend:$ImageTag")
+    $manifest = $manifest.Replace("ghcr.io/$ImageRepository-frontend:master", "ghcr.io/$ImageRepository-frontend:$ImageTag")
     $manifest | & kubectl --kubeconfig $Kubeconfig --context student-cluster --namespace diplomacy apply -f -
     if ($LASTEXITCODE -ne 0) { throw "Applying $Name failed." }
 }
+
+function Assert-ImagePublished([string]$Component) {
+    $repository = "$ImageRepository-$Component"
+    $reference = "ghcr.io/${repository}:$ImageTag"
+    $scope = [Uri]::EscapeDataString("repository:${repository}:pull")
+    $manifestTypes = @(
+        'application/vnd.oci.image.index.v1+json'
+        'application/vnd.oci.image.manifest.v1+json'
+        'application/vnd.docker.distribution.manifest.list.v2+json'
+        'application/vnd.docker.distribution.manifest.v2+json'
+    )
+    try {
+        $auth = Invoke-RestMethod -Uri "https://ghcr.io/token?service=ghcr.io&scope=$scope" -TimeoutSec 15
+        $headers = @{ Authorization = "Bearer $($auth.token)"; Accept = $manifestTypes -join ', ' }
+        Invoke-WebRequest -Method Head -Uri "https://ghcr.io/v2/$repository/manifests/$ImageTag" `
+            -Headers $headers -UseBasicParsing -TimeoutSec 15 | Out-Null
+    } catch {
+        if ($_.Exception.Response.StatusCode -eq [System.Net.HttpStatusCode]::NotFound) {
+            throw "Image $reference has not been published. Wait for both GitHub Actions image jobs or use an already published tag."
+        }
+        throw "Could not verify image $reference in GHCR. $($_.Exception.Message)"
+    }
+}
+
+# Verify both public images before changing any Kubernetes resources.
+Assert-ImagePublished 'backend'
+Assert-ImagePublished 'frontend'
 
 # Preserve credentials and database contents across repeat deployments.
 $existingSecret = Invoke-Kube get secret diplomacy-secrets --ignore-not-found -o name

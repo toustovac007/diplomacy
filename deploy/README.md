@@ -34,6 +34,12 @@ Actions workflow builds both existing Dockerfiles and publishes
 `master`. Wait for both matrix jobs to succeed. Deploy the SHA tag so the web
 Pod, migrations and scheduler all use the same backend revision.
 
+Automatic builds run when a push changes `backend/`, `frontend/` or the image
+workflow. A documentation-only commit may have no image tag for its SHA.
+To publish images for that commit, run **Build deployment images** manually
+from GitHub Actions and wait for both jobs. If the application files have not
+changed, you can continue using the last published SHA.
+
 Both published packages were verified to support anonymous pulls for this
 deployment, so the manifests use public image pulls. If package visibility changes
 to private, create a namespace-scoped Docker registry Secret in Rancher for
@@ -80,10 +86,11 @@ kubectl --kubeconfig 'C:\Users\Dell\Downloads\student-cluster.yaml' -n diplomacy
 
 ## Subsequent deployments and persistence
 
-Use the same script with the new SHA after a successful image build. Updates
-pause the scheduler and scale the app to zero before migrations, so they cause
-a short outage. A migration/build failure stops the script. Inspect the failing
-Job and resolve it before rerunning. StatefulSet/PVCs and credentials are retained.
+Use the same script with the new SHA after a successful image build. The script
+first checks that GHCR serves both images with that tag before it changes the
+cluster. Updates pause the schedulers and scale the app to zero before migrations,
+so they cause a short outage. A migration failure stops the script. Inspect the
+failing Job and resolve it before rerunning. StatefulSet/PVCs and credentials are retained.
 Deleting the namespace or PVCs destroys the deployment's persistent data.
 
 Before a schema update, take a DB dump from the PostgreSQL Pod and copy it out
