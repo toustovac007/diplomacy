@@ -218,16 +218,11 @@
     "loadFailed": "Could not load the game."
   },
   "phase": {
-    "cannotResolve": "This type of phase cannot be resolved manually.",
-    "resolved": "The phase was resolved.",
-    "resolveFailed": "Could not resolve the phase.",
     "sidebar": "Game status",
     "deadline": "Deadline",
     "status": "Phase status",
-    "resolve": "Resolve phase now",
     "missing": "No active phase was found.",
-    "resolvedStatus": "Resolved",
-    "resolving": "Resolving…"
+    "resolvedStatus": "Resolved"
   },
   "loading": "Loading game…",
   "tabs": {

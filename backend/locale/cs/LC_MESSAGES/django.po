@@ -973,22 +973,6 @@ msgstr "Nepodařilo se určit automatický DISBAND pro %(country)s."
 msgid "Tato fáze není Retreat."
 msgstr "Tato fáze není Retreat."
 
-#: apps/orders/views.py:142 apps/orders/views.py:295 apps/orders/views.py:475
-msgid "Ruční vyhodnocení fáze není povoleno."
-msgstr "Ruční vyhodnocení fáze není povoleno."
-
-#: apps/orders/views.py:156
-msgid "Fázi může ručně vyhodnotit pouze zakladatel hry."
-msgstr "Fázi může ručně vyhodnotit pouze zakladatel hry."
-
-#: apps/orders/views.py:310
-msgid "Retreat fázi může ručně vyhodnotit pouze zakladatel hry."
-msgstr "Retreat fázi může ručně vyhodnotit pouze zakladatel hry."
-
-#: apps/orders/views.py:490
-msgid "Adjustment fázi může ručně vyhodnotit pouze zakladatel hry."
-msgstr "Adjustment fázi může ručně vyhodnotit pouze zakladatel hry."
-
 #: apps/users/email_verification.py:22
 msgid ""
 "Pokud adresa patří účtu čekajícímu na ověření, odešleme na ni potvrzovací e-mail. Zkontrolujte i "

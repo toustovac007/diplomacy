@@ -168,7 +168,7 @@ There is **no automatic deadline scheduler in this stack**. Existing
 commands. Explicitly run `docker compose exec backend python manage.py process_deadlines`
 to process expired phases/reminders; it mutates game state. Deployment must schedule
 one recurring flow, e.g. process_deadlines every minute. No Celery/Redis or ad-hoc loop
-was introduced. Readiness/manual resolution continue to use existing application logic.
+was introduced. Readiness and deadline resolution use the existing application logic.
 
 Next task: design and validate the actual HTTPS deployment: domain/TLS edge,
 DEBUG=false, secret store, DB runtime/migration privileges, backups with tested

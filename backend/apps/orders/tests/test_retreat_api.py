@@ -163,17 +163,3 @@ class RetreatApiTestCase(APITestCase):
         self.assertFalse(Unit.objects.filter(pk=missing.id).exists())
         first.refresh_from_db()
         self.assertEqual(first.province.code, "BEL")
-
-    def test_manual_resolve_remains_creator_only_and_defaults_to_disband(self):
-        unit = self.unit("BUR")
-        other = get_user_model().objects.create_user(username="retreat_other", email="other@example.test")
-        GamePlayer.objects.create(game=self.game, user=other, country="GER")
-        url = f"/api/orders/games/{self.game.id}/resolve-retreat/"
-        self.client.force_authenticate(other)
-        self.assertEqual(self.client.post(url).status_code, 403)
-        self.client.force_authenticate(self.user)
-        response = self.client.post(url)
-        self.assertEqual(response.status_code, 200, response.data)
-        self.assertFalse(Unit.objects.filter(pk=unit.pk).exists())
-        game = self.client.get(f"/api/games/{self.game.id}/").data
-        self.assertEqual(game["current_phase"]["phase_type"], "movement")

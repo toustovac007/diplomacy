@@ -8,7 +8,7 @@ import { build } from 'vite';
 import React, { act } from 'react';
 
 // Render the real page/chat/draw/history components. Only network/auth and the
-// unrelated SVG loader are replaced; clicks use the real resolve/loadGame path.
+// unrelated SVG loader are replaced; polling uses the real phase refresh path.
 test('one chat and polling owner survives phase transitions and navigation', async () => {
     const dir = await mkdtemp(resolve('node_modules', '.chat-test-'));
     const diagnostics = [];
@@ -47,7 +47,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     let finishMessage;
     const requests = [];
     const game = () => ({ id: 1, name: 'Lifecycle regression', creator: 'france', status: waiting ? 'waiting' : finished ? 'finished' : 'active',
-        is_public: isPublic, invite_code: inviteCode, manual_resolve_allowed: true, players, units: [], supply_centers: [], max_players: 7,
+        is_public: isPublic, invite_code: inviteCode, players, units: [], supply_centers: [], max_players: 7,
         gunboat, country_draft: countryDraft, country_preferences: countryPreferences,
         current_phase: finished ? null : { id: phase, sequence: phase, year: 1901, season: 'spring', season_name: 'Jaro', phase_type: 'movement', phase_type_name: 'Pohyby', status: 'open' } });
     globalThis.__chatTest = {
@@ -97,9 +97,8 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                     waiting = false;
                     return { data: game() };
                 }
-                if (url === 'orders/games/1/resolve/') phase += 1;
-                else if (url.endsWith('/read/')) unread = 0;
-                else if (!url.endsWith('/read/')) throw new Error(`Unexpected POST ${url}`);
+                if (url.endsWith('/read/')) unread = 0;
+                else throw new Error(`Unexpected POST ${url}`);
                 return { data: {} };
             },
         },
@@ -246,7 +245,10 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         proposal = null;
         const initialMounts = diagnostics.filter((e) => e[1] === 'MOUNT').length;
         for (let i = 0; i < 3; i++) {
-            await click('Vyhodnotit fázi nyní');
+            const beforePhaseChange = requests.length;
+            phase += 1;
+            await act(async () => { for (const timer of timers.values()) if (timer.ms === 10000) timer.callback(); });
+            assert.ok(requests.slice(beforePhaseChange).includes('games/1/'));
             counts.push(document.querySelectorAll('.game-chat').length);
         }
         originalLog('Phase DOM counts:', counts, 'root children:', document.querySelector('#root').children.length);

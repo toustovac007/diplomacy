@@ -27,7 +27,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     globalThis.clearInterval = (id) => timers.delete(id);
     const player = { id: 1, username: 'france', country: 'FRA', country_name: 'Francie' };
     const unit = { id: 1, country: 'FRA', owner_username: 'france', unit_type: 'army', province_code: 'PAR', province_name: 'Paříž', province_type: 'inland' };
-    let phaseId = 1, phaseType = 'movement', ready = false, manual = false, lastReady = false;
+    let phaseId = 1, phaseType = 'movement', ready = false, lastReady = false;
     let disbands = 0, builds = 0, required = true, failPost = false;
     let pendingGet = null;
     let delayGameResponse, delayRetreatResponse;
@@ -45,7 +45,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         ready_count: ready ? 1 : 0, required_count: 3, missing_order_count: phaseType === 'movement' ? 1 : 0,
         builds_remaining: builds, disbands_remaining: disbands, phase_resolved: false });
     const gameName = 'Readiness UI with a very long game name '.repeat(12);
-    const game = () => ({ id: 1, name: gameName, creator: 'france', status: 'active', manual_resolve_allowed: manual,
+    const game = () => ({ id: 1, name: gameName, creator: 'france', status: 'active',
         players: [player], units: [{ ...unit, is_dislodged: phaseType === 'retreat' }], supply_centers: [{ province_code: 'PAR', owner_country: 'FRA' }],
         current_phase: { id: phaseId, sequence: phaseId, year: 1901, season: 'spring', season_name: 'Jaro', phase_type: phaseType, phase_type_name: phaseType, status: 'open' } });
     globalThis.__readinessTest = { api: {
@@ -365,7 +365,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
 
         let previousGets = countGets();
         await click(button('Mapa na celou obrazovku'));
-        phaseId++; manual = true;
+        phaseId++;
         await poll();
         assert.ok(document.querySelector('[role="dialog"]'));
         assert.equal(document.querySelector('.game-map'), originalMap);
@@ -373,7 +373,6 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.game-chat'), chat);
         await click(button('Ukončit herní režim'));
         assert.ok(countGets() > previousGets);
-        assert.ok(button('Vyhodnotit fázi nyní'));
         previousGets = countGets();
         lastReady = true;
         await click(button('Označit rozkazy'));
@@ -382,7 +381,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('fieldset').disabled, false);
         lastReady = false;
 
-        phaseId++; phaseType = 'retreat'; manual = false;
+        phaseId++; phaseType = 'retreat';
         await poll();
         assert.equal(document.querySelector('.game-manual-orders'), null);
         assert.ok(document.querySelector('.game-all-units'));

@@ -25,7 +25,7 @@
 
 - The backend supports HOLD, MOVE, SUPPORT HOLD/MOVE, CONVOY, retreats, supply-center ownership and winter adjustments. Known World 901 also supports TRANSFORM.
 - Order legality lives in `backend/apps/orders/serializers.py`; adjudication and snapshots live in `backend/apps/orders/services/`. Start with adjudication and convoy tests when changing order resolution.
-- Phase transitions, deadline processing, readiness, draws, surrender and game settlement live in `backend/apps/games/services/`. Production disables the creator's manual phase resolver. Preserve automatic resolution and phase-lock semantics.
+- Phase transitions, deadline processing, readiness, draws, surrender and game settlement live in `backend/apps/games/services/`. Preserve automatic resolution and phase-lock semantics.
 - Use server state and history snapshots for game outcomes. For token changes, reuse the existing reservation, settlement and ledger services.
 
 ## Maps

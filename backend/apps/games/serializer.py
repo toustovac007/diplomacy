@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.utils.translation import gettext
 import unicodedata
 from rest_framework import serializers
@@ -228,12 +227,6 @@ class GameSerializer(serializers.ModelSerializer):
             data["invite_code"] = str(instance.invite_code)
             if instance.country_draft and instance.status == "waiting":
                 data["country_preferences"] = membership.country_preferences
-            data["manual_resolve_allowed"] = bool(
-                settings.ALLOW_MANUAL_PHASE_RESOLVE and instance.creator_id == request.user.id
-                and membership.surrendered_at is None
-                and instance.status == "active" and data["current_phase"]
-                and data["current_phase"]["status"] == "open"
-            )
         return data
 
     winner = GamePlayerSerializer(read_only=True)

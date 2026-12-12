@@ -279,11 +279,11 @@ class SoloVictoryTests(APITestCase):
             rows = listing.data if isinstance(listing.data, list) else listing.data["results"]
             self.assertIn(self.game.pk, [row["id"] for row in rows])
 
-    def test_finished_game_rejects_all_order_and_resolve_posts(self):
+    def test_finished_game_rejects_all_order_posts(self):
         army = self.capture()
         resolve_movement_phase(self.phase)
         self.client.force_authenticate(self.user)
-        for suffix in ["", "retreats/", "adjustments/", "resolve/", "resolve-retreat/", "resolve-adjustment/"]:
+        for suffix in ["", "retreats/", "adjustments/"]:
             with self.subTest(endpoint=suffix):
                 response = self.client.post(f"/api/orders/games/{self.game.pk}/{suffix}",
                     {"unit_id": army.pk, "order_type": "hold"})
@@ -640,7 +640,7 @@ class DrawTests(APITestCase):
         self.assertEqual(response.data["orders"], [])
         self.assertTrue(response.data["history_available"])
         self.assertEqual(process_expired_phases(now=timezone.now() + timedelta(days=2)), [])
-        for path in ("", "retreats/", "adjustments/", "resolve/", "resolve-retreat/", "resolve-adjustment/"):
+        for path in ("", "retreats/", "adjustments/"):
             self.assertEqual(self.client.post(f"/api/orders/games/{self.game.pk}/{path}", {"unit_id": self.army.pk, "order_type": "hold"}).status_code, 404)
 
     def test_finished_serializer_and_writes(self):

@@ -730,22 +730,6 @@ msgstr "Could not select a unit for %(country)s to disband automatically."
 msgid "Tato fáze není Retreat."
 msgstr "This is not a retreat phase."
 
-#: apps/orders/views.py:142 apps/orders/views.py:295 apps/orders/views.py:475
-msgid "Ruční vyhodnocení fáze není povoleno."
-msgstr "Manual phase resolution is disabled."
-
-#: apps/orders/views.py:156
-msgid "Fázi může ručně vyhodnotit pouze zakladatel hry."
-msgstr "Only the creator can manually resolve the phase."
-
-#: apps/orders/views.py:310
-msgid "Retreat fázi může ručně vyhodnotit pouze zakladatel hry."
-msgstr "Only the creator can manually resolve a retreat phase."
-
-#: apps/orders/views.py:490
-msgid "Adjustment fázi může ručně vyhodnotit pouze zakladatel hry."
-msgstr "Only the creator can manually resolve an adjustment phase."
-
 #: apps/users/email_verification.py:22
 msgid ""
 "Pokud adresa patří účtu čekajícímu na ověření, odešleme na ni potvrzovací e-mail. Zkontrolujte i "

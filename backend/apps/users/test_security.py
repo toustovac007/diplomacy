@@ -35,7 +35,6 @@ class EnvironmentTests(SimpleTestCase):
         dev = self.settings()
         self.assertTrue(dev.DEBUG)
         self.assertTrue(dev.SECRET_KEY.startswith("development-only"))
-        self.assertTrue(dev.ALLOW_MANUAL_PHASE_RESOLVE)
         self.assertFalse(dev.SECURE_SSL_REDIRECT)
         self.assertEqual(dev.SECURE_HSTS_SECONDS, 0)
         with self.assertRaises(ImproperlyConfigured):
@@ -49,7 +48,6 @@ class EnvironmentTests(SimpleTestCase):
         self.assertEqual(prod.CORS_ALLOWED_ORIGINS, ["https://game.example", "https://other.example"])
         self.assertTrue(prod.SECURE_SSL_REDIRECT and prod.CSRF_COOKIE_SECURE and prod.SESSION_COOKIE_SECURE)
         self.assertGreater(prod.SECURE_HSTS_SECONDS, 0)
-        self.assertFalse(prod.ALLOW_MANUAL_PHASE_RESOLVE)
         self.assertFalse(hasattr(prod, "SECURE_PROXY_SSL_HEADER"))
         self.assertEqual(self.settings(**env, DJANGO_TRUST_X_FORWARDED_PROTO="true").SECURE_PROXY_SSL_HEADER,
                          ("HTTP_X_FORWARDED_PROTO", "https"))

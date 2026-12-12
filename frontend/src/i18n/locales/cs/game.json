@@ -218,16 +218,11 @@
     "loadFailed": "Nepodařilo se načíst hru."
   },
   "phase": {
-    "cannotResolve": "Tento typ fáze nelze ručně vyhodnotit.",
-    "resolved": "Fáze byla vyhodnocena.",
-    "resolveFailed": "Fázi se nepodařilo vyhodnotit.",
     "sidebar": "Stav hry",
     "deadline": "Uzávěrka",
     "status": "Stav fáze",
-    "resolve": "Vyhodnotit fázi nyní",
     "missing": "Aktivní fáze nebyla nalezena.",
-    "resolvedStatus": "Vyhodnoceno",
-    "resolving": "Vyhodnocuji..."
+    "resolvedStatus": "Vyhodnoceno"
   },
   "loading": "Načítání hry...",
   "tabs": {

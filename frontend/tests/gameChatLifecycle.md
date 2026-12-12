@@ -38,8 +38,8 @@ One application root exists in main.jsx; one GameDetail route exists in App.jsx;
 one GameChat mount expression exists in GameDetail. No root/bootstrap, router,
 StrictMode, backend, or polling-interval changes were needed.
 
-The guard clicks the real manual-resolve control and exercises its POST then
-loadGame GET path using fixture responses. It asserts DOM counts, stable mounts,
+The guard advances the fixture's phase and exercises the game's polling and
+reload path. It asserts DOM counts, stable mounts,
 one chat request and one message request per simulated polling tick, finished
 read-only mode, route exit cleanup, and returning to the game.
 

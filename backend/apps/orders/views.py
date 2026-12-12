@@ -1,4 +1,3 @@
-from django.conf import settings
 from apps.games.services.phase_lock import lock_game, lock_phase, phase_transaction
 from apps.games.services.readiness import ensure_player_orders_editable
 from .services.adjustments import get_remaining_adjustments
@@ -19,13 +18,7 @@ from rest_framework.permissions import IsAuthenticated
 from apps.games.models import Game, GamePhase, GamePlayer
 
 from .models import AdjustmentOrder, Order
-from .services.adjudication import (
-    AdjudicationError,
-    resolve_movement_phase,
-)
 from .services.adjustments import (
-    AdjustmentError,
-    resolve_adjustment_phase,
     get_adjustment_delta,
     get_build_count,
     get_disband_count,
@@ -39,10 +32,7 @@ from .serializers import (
     AdjustmentOrderSerializer,
 )
 
-from .services.retreat import (
-    RetreatError,
-    resolve_retreat_phase,
-)
+from .services.retreat import resolve_retreat_phase
 
 
 
@@ -133,74 +123,6 @@ class OrderListCreateView(EditableOrdersMixin, generics.ListCreateAPIView):
 
         return context
 
-class ResolvePhaseView(APIView):
-    permission_classes = [IsAuthenticated]
-
-    @phase_transaction
-    def post(self, request, game_id):
-        if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
-            return Response({"detail": gettext("Ruční vyhodnocení fáze není povoleno.")}, status=403)
-        lock_game(game_id)
-        game = get_object_or_404(
-            Game,
-            id=game_id,
-            players__user=request.user,
-            players__surrendered_at__isnull=True,
-            status="active",
-        )
-
-        if game.creator_id != request.user.id:
-            return Response(
-                {
-                    "detail":
-                        gettext("Fázi může ručně vyhodnotit pouze zakladatel hry.")
-                },
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        phase = get_object_or_404(
-            GamePhase,
-            game=game,
-            status="open",
-        )
-
-        try:
-            resolve_movement_phase(phase)
-
-        except AdjudicationError as error:
-            return Response(
-                {
-                    "detail": str(error)
-                },
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        orders = (
-            Order.objects
-            .filter(phase=phase)
-            .select_related(
-                "unit",
-                "origin_province",
-                "origin_coast",
-                "target_province",
-                "target_coast",
-            )
-            .order_by("unit_id")
-        )
-
-        serializer = OrderSerializer(
-            orders,
-            many=True,
-        )
-
-        return Response(
-            {
-                "phase_id": phase.id,
-                "status": "resolved",
-                "orders": serializer.data,
-            }
-        )
-
 class RetreatOrderListCreateView(generics.ListCreateAPIView):
     serializer_class = RetreatOrderSerializer
     permission_classes = [IsAuthenticated]
@@ -285,76 +207,6 @@ class RetreatOrderListCreateView(generics.ListCreateAPIView):
 
         return context
 
-
-class ResolveRetreatPhaseView(APIView):
-    permission_classes = [IsAuthenticated]
-
-    @phase_transaction
-    def post(self, request, game_id):
-        if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
-            return Response({"detail": gettext("Ruční vyhodnocení fáze není povoleno.")}, status=403)
-        lock_game(game_id)
-        game = get_object_or_404(
-            Game,
-            id=game_id,
-            players__user=request.user,
-            players__surrendered_at__isnull=True,
-            status="active",
-        )
-
-        if game.creator_id != request.user.id:
-            return Response(
-                {
-                    "detail":
-                        gettext(
-                            "Retreat fázi může ručně vyhodnotit "
-                            "pouze zakladatel hry."
-                        )
-                },
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        phase = get_object_or_404(
-            GamePhase,
-            game=game,
-            status="open",
-            phase_type="retreat",
-        )
-
-        try:
-            resolve_retreat_phase(phase)
-
-        except RetreatError as error:
-            return Response(
-                {
-                    "detail": str(error)
-                },
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        orders = (
-            Order.objects
-            .filter(phase=phase)
-            .select_related(
-                "unit",
-                "origin_province",
-                "target_province",
-            )
-            .order_by("unit_id")
-        )
-
-        serializer = RetreatOrderSerializer(
-            orders,
-            many=True,
-        )
-
-        return Response(
-            {
-                "phase_id": phase.id,
-                "status": "resolved",
-                "orders": serializer.data,
-            }
-        )
 
 class AdjustmentOrderListCreateView(
     EditableOrdersMixin, generics.ListCreateAPIView
@@ -464,60 +316,3 @@ class AdjustmentOrderCancelView(AdjustmentOrderListCreateView):
         )
         order.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
-
-
-class ResolveAdjustmentPhaseView(APIView):
-    permission_classes = [IsAuthenticated]
-
-    @phase_transaction
-    def post(self, request, game_id):
-        if not settings.ALLOW_MANUAL_PHASE_RESOLVE:
-            return Response({"detail": gettext("Ruční vyhodnocení fáze není povoleno.")}, status=403)
-        lock_game(game_id)
-        game = get_object_or_404(
-            Game,
-            id=game_id,
-            players__user=request.user,
-            players__surrendered_at__isnull=True,
-            status="active",
-        )
-
-        if game.creator_id != request.user.id:
-            return Response(
-                {
-                    "detail":
-                        gettext(
-                            "Adjustment fázi může ručně "
-                            "vyhodnotit pouze zakladatel hry."
-                        )
-                },
-                status=status.HTTP_403_FORBIDDEN,
-            )
-
-        phase = get_object_or_404(
-            GamePhase,
-            game=game,
-            status="open",
-            phase_type="adjustment",
-            season="winter",
-        )
-
-        try:
-            resolve_adjustment_phase(
-                phase
-            )
-
-        except AdjustmentError as error:
-            return Response(
-                {
-                    "detail": str(error)
-                },
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        return Response(
-            {
-                "phase_id": phase.id,
-                "status": "resolved",
-            }
-        )

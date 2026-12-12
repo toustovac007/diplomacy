@@ -100,7 +100,7 @@ separate database. Never overwrite an existing database during a deployment.
 ## Initial feature configuration
 
 `DEBUG=false`, secure cookies, explicit allowed hosts/origins, and HTTPS are
-enabled. Manual phase resolution is disabled. Email defaults to Django's dummy
+enabled. Email defaults to Django's dummy
 backend until the optional SMTP Secret supplies production configuration.
 Notifications handled by the dummy backend are not delivered or replayed when
 SMTP is enabled.
@@ -135,11 +135,9 @@ included the repository with Admin permission.
   rejection of private numeric-ID joins, game start, HOLD orders, direct chat,
   readiness advancement and an expired phase processed by the scheduled CronJob.
   The temporary accounts and their game were deleted afterwards.
-- The full backend suite ran 261 tests against a separate PostgreSQL test DB.
-  256 passed initially. Five test methods had seven failing assertions because
-  they expected manual resolution while the production environment disabled it.
-  Those five methods passed when rerun with `ALLOW_MANUAL_PHASE_RESOLVE=true`
-  in the test process. Production keeps manual resolution disabled.
+- At initial deployment, 256 of 261 backend tests passed against a separate
+  PostgreSQL test DB. The five remaining tests then exercised the optional
+  creator-only resolution API, which has since been removed.
 - Django found no pending model migrations. Deployment checks reported existing
   warnings for an empty optional static directory and HSTS subdomain/preload
   options. HTTPS redirects, secure cookies and HSTS for this hostname are enabled.

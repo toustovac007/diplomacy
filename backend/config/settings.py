@@ -34,7 +34,6 @@ if not SECRET_KEY:
 if not DEBUG and (SECRET_KEY == "change-me" or SECRET_KEY.startswith("development-only")):
     raise ImproperlyConfigured("Configure a real production DJANGO_SECRET_KEY")
 
-ALLOW_MANUAL_PHASE_RESOLVE = env_bool("ALLOW_MANUAL_PHASE_RESOLVE", DEBUG)
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]" if DEBUG else "")
 if not DEBUG and (not ALLOWED_HOSTS or any("*" in host for host in ALLOWED_HOSTS)):
     raise ImproperlyConfigured("Production requires explicit DJANGO_ALLOWED_HOSTS without wildcards")

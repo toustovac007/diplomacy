@@ -1,15 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from threading import Barrier
-import os
-import runpy
-from pathlib import Path
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.db import close_old_connections
-from django.test import TransactionTestCase, override_settings
+from django.test import TransactionTestCase
 from django.utils import timezone
 from rest_framework.test import APITestCase, APIClient
 
@@ -35,7 +32,6 @@ def fixture():
     return game, players, phase
 
 
-@override_settings(ALLOW_MANUAL_PHASE_RESOLVE=False)
 class ReadinessTests(APITestCase):
     @classmethod
     def setUpTestData(cls):
@@ -294,27 +290,15 @@ class ReadinessTests(APITestCase):
         self.assertEqual(self.client.get(self.url).status_code, 404)
         self.assertEqual(self.client.post(self.url, {"ready": True}, format="json").status_code, 404)
 
-    def test_manual_disabled_all_endpoints_and_capability(self):
+    def test_creator_cannot_force_resolution_through_removed_endpoints(self):
         for endpoint in ("resolve", "resolve-retreat", "resolve-adjustment"):
-            self.assertEqual(self.client.post(self.orders_url + endpoint + "/").status_code, 403)
-        self.assertFalse(self.client.get(f"/api/games/{self.game.pk}/").data["manual_resolve_allowed"])
+            with self.subTest(endpoint=endpoint):
+                self.assertEqual(self.client.post(self.orders_url + endpoint + "/").status_code, 404)
+        self.assertNotIn("manual_resolve_allowed", self.client.get(f"/api/games/{self.game.pk}/").data)
+        self.phase.refresh_from_db()
+        self.assertEqual(self.phase.status, "open")
 
-    def test_manual_setting_defaults_and_safe_environment_override(self):
-        settings_path = Path(__file__).resolve().parents[2] / "config" / "settings.py"
-        for debug, override, expected in (("true", None, True), ("false", None, False),
-                                          ("true", "false", False), ("false", " YES ", True),
-                                          ("false", "0", False)):
-            with self.subTest(debug=debug, override=override), patch.dict(os.environ, {
-                "DJANGO_DEBUG": debug, "DJANGO_SECRET_KEY": "test-only-readiness-settings-key" * 3,
-                "DJANGO_ALLOWED_HOSTS": "game.example", "FRONTEND_BASE_URL": "https://game.example",
-                "POSTGRES_DB": "settings_test", "POSTGRES_USER": "settings_test", "POSTGRES_PASSWORD": "test-only",
-            }, clear=True):
-                os.environ.pop("ALLOW_MANUAL_PHASE_RESOLVE", None)
-                if override is not None:
-                    os.environ["ALLOW_MANUAL_PHASE_RESOLVE"] = override
-                self.assertEqual(runpy.run_path(str(settings_path))["ALLOW_MANUAL_PHASE_RESOLVE"], expected)
-
-    def test_retreat_and_adjustment_deadline_fallback_with_manual_disabled(self):
+    def test_retreat_and_adjustment_deadline_fallback(self):
         self.phase.phase_type = "retreat"
         self.phase.save()
         unit = self.unit(0, "BUR", is_dislodged=True)
@@ -326,23 +310,6 @@ class ReadinessTests(APITestCase):
             self.unit(0, code)
         self.assertEqual(process_expired_phases(now=self.phase.deadline)[0]["status"], "resolved")
         self.assertEqual(self.players[0].units.count(), 3)
-
-    @override_settings(ALLOW_MANUAL_PHASE_RESOLVE=True)
-    def test_manual_enabled_creator_only_all_endpoints_and_capability(self):
-        for phase_type, endpoint, season in (("movement", "resolve", "spring"), ("retreat", "resolve-retreat", "spring"),
-                                            ("adjustment", "resolve-adjustment", "winter")):
-            self.game.phases.exclude(pk=self.phase.pk).delete()
-            self.phase.status = "open"
-            self.phase.phase_type = phase_type
-            self.phase.season = season
-            self.phase.save()
-            self.client.force_authenticate(self.players[1].user)
-            self.assertFalse(self.client.get(f"/api/games/{self.game.pk}/").data["manual_resolve_allowed"])
-            self.assertEqual(self.client.post(self.orders_url + endpoint + "/").status_code, 403)
-            self.client.force_authenticate(self.players[0].user)
-            self.assertTrue(self.client.get(f"/api/games/{self.game.pk}/").data["manual_resolve_allowed"])
-            response = self.client.post(self.orders_url + endpoint + "/")
-            self.assertEqual(response.status_code, 200, response.data)
 
 
 class ReadinessRaceTests(TransactionTestCase):

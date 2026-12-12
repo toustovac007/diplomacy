@@ -35,8 +35,6 @@ reviewed routes. Existing controls were preserved rather than duplicated.
   cancellation also checks player, phase and deadline. New regression covers
   cross-account reads/writes in all three phases. Resolved history intentionally
   exposes all countries' resolved decisions to game members.
-- Manual resolve: all three endpoints check `ALLOW_MANUAL_PHASE_RESOLVE` and
-  creator ownership server-side. False always denies, including the creator.
 - History: requires membership and resolves phase IDs from the requested game's
   resolved phases. Existing foreign-phase and outsider tests retained.
 - Readiness: membership required, strict `{ready: boolean}` input; player comes

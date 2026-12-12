@@ -212,7 +212,6 @@ function GameDetail() {
     const [adjustmentStatus, setAdjustmentStatus] = useState(null);
     const [adjustmentSaving, setAdjustmentSaving] = useState(false);
     const [loading, setLoading] = useState(true);
-    const [resolving, setResolving] = useState(false);
 
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
@@ -329,7 +328,7 @@ function GameDetail() {
 
     const saveMapOrder = async (data) => {
         if (ordersLocked) return;
-        if (isAdjustment && (adjustmentSaving || resolving)) return;
+        if (isAdjustment && adjustmentSaving) return;
         if (isAdjustment) setAdjustmentSaving(true);
         setMapOrderError("");
         setMapOrderMessage("");
@@ -388,7 +387,7 @@ function GameDetail() {
 
     const handleCancelAdjustment = async (orderId) => {
         if (ordersLocked) return;
-        if (adjustmentSaving || resolving) return;
+        if (adjustmentSaving) return;
         setAdjustmentSaving(true);
         setMapOrderError("");
         setMapOrderMessage("");
@@ -411,7 +410,7 @@ function GameDetail() {
     const handleBuild = async (unitType) => {
         if (ordersLocked) return;
         const center = adjustmentStatus?.buildable_home_centers.find((item) => item.code === mapTarget);
-        if (!center || adjustmentSaving || resolving || adjustmentStatus.builds_remaining <= 0) return;
+        if (!center || adjustmentSaving || adjustmentStatus.builds_remaining <= 0) return;
         if (unitType === "fleet" && center.fleet_coast_codes.length) {
             setCoastSelection({ mode: "build", provinceCode: center.code, options: center.fleet_coast_codes });
             return;
@@ -758,63 +757,6 @@ const handleCoastSelect = async (coastCode) => {
             </div>
         )}
 
-
-
-
-    const handleResolvePhase = async () => {
-        if (
-            resolving || adjustmentSaving ||
-            game?.status !== "active" ||
-            game?.current_phase?.status !== "open" ||
-            game.manual_resolve_allowed !== true
-        ) {
-            return;
-        }
-
-        const endpoints = {
-            movement: "resolve",
-            retreat: "resolve-retreat",
-            adjustment: "resolve-adjustment",
-        };
-        const endpoint = endpoints[game.current_phase.phase_type];
-
-        setError("");
-        setMessage("");
-
-        if (!endpoint) {
-            setError({ key: "phase.cannotResolve" });
-            return;
-        }
-
-        setResolving(true);
-
-        try {
-            await api.post(`orders/games/${gameId}/${endpoint}/`);
-
-            setOrders([]);
-            setAdjustmentStatus(null);
-            setSelectedUnit(null);
-            setMapTarget("");
-            setDraftOrderType(null);
-            setSupportedUnit(null);
-            setConvoyedUnit(null);
-            setCoastSelection(null);
-            setMapOrderError("");
-            setMapOrderMessage("");
-
-            await loadGame();
-            setMessage({ key: "phase.resolved" });
-        } catch (error) {
-            setError(
-                error.response?.data?.detail ||
-                { key: "phase.resolveFailed" }
-            );
-        } finally {
-            setResolving(false);
-        }
-    };
-
-
     const handleStartGame = async () => {
         if (startPending.current || deletePending.current) return;
         startPending.current = true;
@@ -1118,7 +1060,7 @@ const handleCoastSelect = async (coastCode) => {
                                     showHistoricalOrders={showPreviousOrders}
                                     historicalOrders={history?.data?.orders ?? []}
                                     onBuildTypeSelect={handleBuild}
-                                    onCancelBuild={adjustmentSaving || resolving ? undefined : handleCancelAdjustment}
+                                    onCancelBuild={adjustmentSaving ? undefined : handleCancelAdjustment}
                                     buildableCenters={buildableCenters}
                                     phaseType={game.current_phase.phase_type}
                                     units={game.units}
@@ -1163,11 +1105,6 @@ const handleCoastSelect = async (coastCode) => {
                                         <div><dt>{t("phase.status")}</dt><dd>{game.current_phase.status === "open" ? t("common:game.status.active")
                                             : game.current_phase.status === "resolved" ? t("phase.resolvedStatus") : game.current_phase.status}</dd></div>
                                     </dl>
-                                    {game.manual_resolve_allowed === true && (
-                                        <button type="button" onClick={handleResolvePhase} disabled={resolving || adjustmentSaving}>
-                                            {resolving ? t("phase.resolving") : t("phase.resolve")}
-                                        </button>
-                                    )}
                                     {gameNotices}
                                 </section>
                                 {currentPlayer && <PhaseReadinessPanel
@@ -1212,7 +1149,7 @@ const handleCoastSelect = async (coastCode) => {
                                             : t("orders:notation.disband", {
                                                 unit: unit?.unit_type === "army" ? "A" : "F", origin: unit?.province_code ?? "?",
                                             });
-                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || adjustmentSaving || resolving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
+                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || adjustmentSaving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
                                     })}</ul>
                                     <p>{t("orders:winter.changeSaved")}</p>
                                 </section>

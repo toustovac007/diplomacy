@@ -6,6 +6,7 @@ from django.utils import timezone
 from rest_framework.test import APITestCase
 
 from apps.games.models import Game, GamePhase, GamePlayer, SupplyCenterOwnership, Unit
+from apps.games.services.deadlines import process_expired_phases
 from apps.games.services.supply_centers import initialize_supply_centers
 from apps.maps.models import Province
 from apps.orders.models import AdjustmentOrder
@@ -30,7 +31,6 @@ class AdjustmentUiApiTests(APITestCase):
         self.client.force_authenticate(self.user)
         self.url = f"/api/orders/games/{self.game.id}/adjustments/"
         self.status_url = f"/api/orders/games/{self.game.id}/adjustment-status/"
-        self.resolve_url = f"/api/orders/games/{self.game.id}/resolve-adjustment/"
 
     def army(self, code):
         return Unit.objects.create(game=self.game, owner=self.player, unit_type="army", province=Province.objects.get(code=code))
@@ -87,18 +87,17 @@ class AdjustmentUiApiTests(APITestCase):
         self.assertEqual(self.client.get(self.status_url).data["disbands_remaining"], 0)
         self.assertEqual(self.client.delete(f"{self.url}{response.data['id']}/").status_code, 204)
         self.assertEqual(self.client.get(self.status_url).data["disbands_remaining"], 1)
-        self.assertEqual(self.client.post(self.resolve_url).status_code, 400)
+        self.assertEqual(process_expired_phases(), [])
         self.assertEqual(self.client.post(self.url, {"order_type": "disband", "unit_id": units[1].id}).status_code, 201)
-        self.assertEqual(self.client.post(self.resolve_url).status_code, 200)
+        self.assertEqual(process_expired_phases(now=self.phase.deadline)[0]["status"], "resolved")
         self.assertFalse(Unit.objects.filter(pk=units[1].id).exists())
 
-    def test_cannot_cancel_foreign_order_or_resolve_as_noncreator(self):
+    def test_cannot_cancel_foreign_order(self):
         response = self.build("PAR")
         self.assertEqual(response.status_code, 201)
         order_id = response.data["id"]
         self.client.force_authenticate(self.other)
         self.assertEqual(self.client.delete(f"{self.url}{order_id}/").status_code, 404)
-        self.assertEqual(self.client.post(self.resolve_url).status_code, 403)
         self.assertTrue(AdjustmentOrder.objects.filter(pk=order_id).exists())
 
     def test_cannot_cancel_closed_or_expired_phase(self):

@@ -15,6 +15,7 @@ from apps.games.models import (
     Unit,
 )
 
+from apps.games.services.deadlines import process_expired_phases
 from apps.games.services.supply_centers import (
     initialize_supply_centers,
 )
@@ -189,7 +190,7 @@ class AdjustmentApiTestCase(APITestCase):
             unit1.id,
         )
 
-    def test_resolve_build_via_api_creates_unit_and_spring(self):
+    def test_saved_build_creates_unit_and_spring_at_deadline(self):
         rival = User.objects.create_user(username="germany_api", email="germany_api@test.cz")
         opponent = GamePlayer.objects.create(game=self.game, user=rival, country="GER")
         SupplyCenterOwnership.objects.filter(game=self.game, province__code="MUN").update(owner=opponent)
@@ -211,16 +212,7 @@ class AdjustmentApiTestCase(APITestCase):
             status.HTTP_201_CREATED,
         )
 
-        resolve_response = self.client.post(
-            f"/api/orders/games/{self.game.id}/resolve-adjustment/",
-            {},
-            format="json",
-        )
-
-        self.assertEqual(
-            resolve_response.status_code,
-            status.HTTP_200_OK,
-        )
+        self.assertEqual(process_expired_phases(now=self.phase.deadline)[0]["status"], "resolved")
 
         self.assertTrue(
             Unit.objects.filter(
