@@ -1,0 +1,83 @@
+.guide-page {
+  max-width: 1240px;
+  padding: clamp(24px, 4vw, 52px) clamp(12px, 3vw, 32px) 56px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.guide-page__heading { margin-bottom: 24px; }
+.guide-page__heading h1 {
+  color: var(--app-surface);
+  font: normal clamp(2.15rem, 5vw, 3.4rem)/1.08 Georgia, serif;
+  margin: 0 0 10px;
+}
+.guide-page__heading h1:focus { outline: none; }
+.guide-page__heading p { color: #dbd3c5; margin: 0; max-width: 62ch; }
+.guide-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: clamp(12px, 2.4vw, 26px);
+  align-items: start;
+}
+
+.guide-contents {
+  padding: 14px;
+  border: 1px solid #58616a;
+  border-radius: 8px;
+  background: var(--app-bg-elevated);
+}
+.guide-contents h2 { color: #f4cc7d; font-size: .94rem; margin: 0 0 8px; }
+.guide-contents ul { list-style: none; padding: 0; margin: 0; }
+.guide-contents a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 5px;
+  border-radius: 4px;
+  color: var(--app-surface);
+  font-size: .87rem;
+  text-decoration: none;
+}
+.guide-contents a:hover { background: #334151; text-decoration: underline; }
+
+.guide-document {
+  min-width: 0;
+  padding: clamp(17px, 4vw, 42px);
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  box-shadow: var(--app-shadow);
+  line-height: 1.65;
+}
+.guide-document section + section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--app-border);
+}
+.guide-document h2 {
+  margin: 0 0 12px;
+  color: var(--app-ink);
+  font: normal clamp(1.48rem, 3vw, 2rem)/1.2 Georgia, serif;
+  scroll-margin-top: 16px;
+}
+.guide-document h3 { margin: 22px 0 8px; color: var(--app-ink); line-height: 1.25; }
+.guide-document p { margin: 0 0 12px; }
+.guide-document ul, .guide-document ol { margin: 0 0 12px; padding-left: 1.45em; }
+.guide-document li + li { margin-top: .33em; }
+.guide-document section > :last-child { margin-bottom: 0; }
+.guide-document a { color: var(--app-burgundy); text-underline-offset: .15em; }
+.guide-document img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block: 16px 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+}
+.guide-document img[src$="-phase.webp"] { max-width: min(100%, 430px); }
+
+@media (max-width: 740px) {
+  .guide-page__layout { grid-template-columns: minmax(0, 1fr); }
+  .guide-contents ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+}

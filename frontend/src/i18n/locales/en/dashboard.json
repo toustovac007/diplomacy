@@ -4,7 +4,21 @@
     "label": "Headquarters",
     "eyebrow": "HEADQUARTERS",
     "logout": "Sign out",
+    "guides": "Help",
+    "controls": "Controls",
+    "rules": "Rules",
     "accountMinimum": "Safety net: {{minimum}} tokens"
+  },
+  "guides": {
+    "contents": "On this page",
+    "controls": {
+      "title": "Game controls",
+      "intro": "How to join a game, issue orders and know when you need to act."
+    },
+    "rules": {
+      "title": "Diplomacy rules",
+      "intro": "From basic orders on Classic Europe to unit transformation and special rules on other maps."
+    }
   },
   "views": {
     "active": {

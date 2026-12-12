@@ -44,6 +44,14 @@ export default function DashboardShell({ username, accountType, onLogout, headqu
                         {t(premium ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>}
                     {headquarters && <WalletBalance wallet={wallet} error={walletError} />}
                     <span className="dashboard-username" title={username}>{username}</span>
+                    {headquarters && <nav className="dashboard-guides" aria-label={t("navigation.guides")}>
+                        <Link to="/controls" aria-current={activeView === "controls" ? "page" : undefined}>
+                            {t("navigation.controls")}
+                        </Link>
+                        <Link to="/rules" aria-current={activeView === "rules" ? "page" : undefined}>
+                            {t("navigation.rules")}
+                        </Link>
+                    </nav>}
                     <button type="button" onClick={onLogout}>{t("navigation.logout")}</button>
                 </div>
             </div>

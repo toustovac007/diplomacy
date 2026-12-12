@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import axios from 'axios';
@@ -119,9 +119,11 @@ test('the production build changes language live and keeps the choice across rel
                 rolldownOptions: { external: (id) => /^(react|react-dom|react-router-dom|axios)(\/|$)/.test(id) },
             },
         });
-        const file = resolve(directory, 'production.mjs');
-        await writeFile(file, (Array.isArray(result) ? result[0] : result).output.find((item) => item.type === 'chunk' && item.isEntry).code);
-        return file;
+        const chunks = (Array.isArray(result) ? result[0] : result).output.filter((item) => item.type === 'chunk');
+        const outputDirectory = resolve(directory, 'production');
+        await mkdir(outputDirectory);
+        await Promise.all(chunks.map(({ fileName, code }) => writeFile(resolve(outputDirectory, fileName), code)));
+        return chunks.find((chunk) => chunk.isEntry).fileName;
     }
     async function unmount() {
         if (root) await act(async () => root.unmount());
@@ -158,7 +160,8 @@ test('the production build changes language live and keeps the choice across rel
     }
 
     try {
-        const production = await bundle();
+        const entryFile = await bundle();
+        const production = resolve(directory, 'production', entryFile);
         storage.setItem(storageKey, 'fr');
         const application = await importApp(production);
         const hourLabels = () => [1, 2, 5].map((count) => application.i18n.t('common:duration.hours', { count }));
@@ -278,12 +281,11 @@ test('the production build changes language live and keeps the choice across rel
         assert.ok(button('Sign in'));
         assert.equal(storage.getItem(storageKey), 'en');
 
-        const reload = resolve(directory, 'reload.mjs');
-        await copyFile(production, reload);
+        await cp(resolve(directory, 'production'), resolve(directory, 'reload'), { recursive: true });
         await unmount();
         document.documentElement.lang = 'cs';
         document.title = csTitle;
-        const reloaded = await importApp(reload);
+        const reloaded = await importApp(resolve(directory, 'reload', entryFile));
         assert.equal(document.documentElement.lang, 'en');
         assert.equal(document.title, enTitle);
         await mount(reloaded, '/verify-email#token=test-proof');
@@ -296,12 +298,11 @@ test('the production build changes language live and keeps the choice across rel
         assert.deepEqual(JSON.parse(requests.at(-1).data), { token: 'test-proof' });
 
         await unmount();
-        const blocked = resolve(directory, 'blocked.mjs');
-        await copyFile(production, blocked);
+        await cp(resolve(directory, 'production'), resolve(directory, 'blocked'), { recursive: true });
         Object.defineProperty(globalThis, 'localStorage', {
             configurable: true, get() { throw new window.DOMException('Storage disabled', 'SecurityError'); },
         });
-        const withoutStorage = await importApp(blocked);
+        const withoutStorage = await importApp(resolve(directory, 'blocked', entryFile));
         await mount(withoutStorage);
         assert.ok(button('Přihlásit'));
         await switchLanguage('en');

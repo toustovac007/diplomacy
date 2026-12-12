@@ -4,7 +4,21 @@
     "label": "Velitelství",
     "eyebrow": "VELITELSTVÍ",
     "logout": "Odhlásit se",
+    "guides": "Nápověda",
+    "controls": "Ovládání",
+    "rules": "Pravidla",
     "accountMinimum": "Záchytná síť: {{minimum}} tokenů"
+  },
+  "guides": {
+    "contents": "Na této stránce",
+    "controls": {
+      "title": "Ovládání hry",
+      "intro": "Jak se připojit ke hře, zadat rozkazy a poznat, kdy je na tobě řada."
+    },
+    "rules": {
+      "title": "Pravidla Diplomacie",
+      "intro": "Od základních rozkazů na mapě Classic Europe po přeměny jednotek a zvláštnosti dalších map."
+    }
   },
   "views": {
     "active": {

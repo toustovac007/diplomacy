@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import Login from "./pages/login";
@@ -12,6 +12,7 @@ import Ranking from "./pages/Ranking";
 import { useAuth } from "./context/AuthContext";
 import { useTranslation } from "./i18n";
 
+const GuidePage = lazy(() => import("./pages/GuidePage"));
 
 function AuthenticatedApp() {
     const { user, loading } = useAuth();
@@ -49,6 +50,8 @@ function AuthenticatedApp() {
     return (
         <Routes>
             <Route path="/ranking" element={<Ranking />} />
+            <Route path="/controls" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="controls" /></Suspense>} />
+            <Route path="/rules" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="rules" /></Suspense>} />
             <Route
                 path="/"
                 element={<Home />}
