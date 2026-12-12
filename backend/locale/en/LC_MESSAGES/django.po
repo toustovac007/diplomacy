@@ -222,14 +222,15 @@ msgstr "Only Premium accounts can create variant games."
 msgid "Tato mapa podporuje 2 až %(max_players)s hráčů."
 msgstr "This map supports 2 to %(max_players)s players."
 
-#: apps/games/services/creation.py:55
+#: apps/games/services/participation.py
 #, python-format
-msgid ""
-"Můžete mít nejvýše %(limit)s vlastních čekajících nebo probíhajících her. Před založením další "
-"hry nejdříve dokončete některou ze stávajících."
-msgstr ""
-"You can have at most %(limit)s pending or active games that you created. Finish one before creating "
-"another."
+msgid "Můžeš být nejvýše v %(limit)s čekajících nebo probíhajících hrách současně."
+msgstr "You can be in at most %(limit)s waiting or active games at once."
+
+#: apps/games/serializer.py
+#, python-format
+msgid "Minimální vklad do nové hry je %(minimum)s tokenů."
+msgstr "The minimum stake for a new game is %(minimum)s tokens."
 
 #: apps/games/services/creation.py:70
 msgid "Další hru zatím nelze vytvořit."

@@ -20,7 +20,7 @@ const defaultSettings = {
     is_public: true,
     gunboat: false,
     country_draft: false,
-    token_stake: 100,
+    token_stake: TOKEN_STAKES[0],
     scoring: "dss",
     movement_duration_minutes: 1440,
     retreat_duration_minutes: 720,

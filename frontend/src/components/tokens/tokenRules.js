@@ -1,4 +1,4 @@
-export const TOKEN_STAKES = [100, 200, 300, 500, 800, 1000, 1500];
+export const TOKEN_STAKES = [200, 300, 500, 800, 1000, 1500];
 export const SCORING_SYSTEMS = ["dss", "sos", "unranked"];
 
 export function formatTokenAmount(amount, t) {

@@ -23,7 +23,7 @@ class SurrenderTests(TestCase):
         cls.fra = User.objects.create_user(username="fra", email="fra@example.test")
 
     def create_game(self, scoring="dss"):
-        game = Game.objects.create(name="Surrender", creator=self.eng, scoring=scoring, status="active")
+        game = Game.objects.create(name="Surrender", creator=self.eng, scoring=scoring, status="active", token_stake=100)
         eng = GamePlayer.objects.create(game=game, user=self.eng, country="ENG")
         fra = GamePlayer.objects.create(game=game, user=self.fra, country="FRA")
         for player in (eng, fra):

@@ -12,9 +12,10 @@ from rest_framework.views import APIView
 from .models import Game, GamePlayer, GamePhase
 from .serializer import GameSerializer, MyGameListSerializer, PublicGameSerializer, JoinByCodeSerializer
 from apps.chats.models import ChatMessage
-from apps.users.tokens import reserve_stake
+from apps.users.tokens import lock_users, reserve_stake
 from .services.lifecycle import cancel_waiting_game
-from .services.phase_lock import phase_transaction
+from .services.participation import check_game_participation_limit
+from .services.phase_lock import lock_game, phase_transaction
 from .services.country_draft import assign_drafted_countries
 
 import random
@@ -92,12 +93,9 @@ class JoinGameView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get_game(self, request, game_id):
-        return get_object_or_404(
-            Game.objects.select_for_update(),
-            id=game_id, is_public=True,
-        )
+        return lock_game(game_id, is_public=True)
 
-    @transaction.atomic
+    @phase_transaction
     def post(self, request, game_id=None):
         game = self.get_game(request, game_id)
 
@@ -122,11 +120,10 @@ class JoinGameView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        player = GamePlayer.objects.create(
-            game=game,
-            user=request.user
-        )
-        reserve_stake(game, player)
+        user = lock_users([request.user.pk])[request.user.pk]
+        check_game_participation_limit(user)
+        player = GamePlayer.objects.create(game=game, user=user)
+        reserve_stake(game, player, locked_user=user)
 
         serializer = GameSerializer(game, context={"request": request})
 
@@ -140,7 +137,7 @@ class JoinByCodeView(JoinGameView):
     def get_game(self, request, game_id):
         serializer = JoinByCodeSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return get_object_or_404(Game.objects.select_for_update(), **serializer.validated_data)
+        return lock_game(**serializer.validated_data)
 
 
 class GameDetailView(generics.RetrieveDestroyAPIView):

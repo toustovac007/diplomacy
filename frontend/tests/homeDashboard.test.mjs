@@ -194,6 +194,9 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(document.getElementById('invite-code').value, '');
             assert.match(panel('waiting').textContent, /Game 6/);
             await input('game-name', 'Private creation');
+            const stake = document.getElementById('token-stake');
+            assert.equal(stake.value, '200');
+            assert.equal([...stake.options].some(option => option.value === '100'), false);
             await select('max-players', '3'); await select('visibility', 'false');
             await select('movement_duration_minutes', '360'); await select('retreat_duration_minutes', '60'); await select('adjustment_duration_minutes', '1440');
             const form = document.getElementById('game-name').closest('form');
@@ -207,7 +210,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             await submit(form);
             assert.deepEqual(calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2], {
                 name: 'Private creation', map_key: 'standard', max_players: 3, is_public: false,
-                token_stake: 100, scoring: 'dss', gunboat: false, country_draft: false,
+                token_stake: 200, scoring: 'dss', gunboat: false, country_draft: false,
                 movement_duration_minutes: 360, retreat_duration_minutes: 60, adjustment_duration_minutes: 1440,
             });
             assert.match(panel('waiting').textContent, /created-private-code/);
@@ -311,7 +314,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             await render();
             assert.match(document.querySelector('.token-wallet').textContent, /200Dostupné100Zmražené/);
             assert.ok(document.querySelector('.token-amount--frozen img'));
-            assert.deepEqual([...document.getElementById('token-stake').options].map(option => Number(option.value)), [100, 200, 300, 500, 800, 1000, 1500]);
+            assert.deepEqual([...document.getElementById('token-stake').options].map(option => Number(option.value)), [200, 300, 500, 800, 1000, 1500]);
             assert.equal(document.querySelector('#token-stake option[value="500"]').disabled, true);
             assert.equal(panel('public').querySelector('button').disabled, true);
             const before = calls.filter(([method, url]) => method === 'POST' && url === 'games/').length;

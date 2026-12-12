@@ -7,12 +7,14 @@ the grant. Tokens have no payment integration.
 
 ## Reservations and accounting
 
-Game creation accepts `token_stake` of 100, 200, 300, 500, 800, 1000 or 1500 and
+Game creation accepts `token_stake` of 200, 300, 500, 800, 1000 or 1500 (default 200) and
 `scoring` (`dss`, `sos`, `unranked`). Settings cannot be changed through the API
-after creation. Creation/public join/private invitation join reserve a stake,
+after creation, so a lobby created with a 100-token base stake still uses it.
+Creation/public join/private invitation join reserve a stake,
 including the creator. Insufficient available funds return 409 and roll back
-membership, pot, balance and creation timestamp. The existing 10-second creation
-cooldown and 10-open-created-game safeguard remain.
+membership, pot, balance and creation timestamp. The creation cooldown defaults
+to 10 seconds, and all three entry points enforce the same participation cap
+(20 waiting and active games combined by default).
 
 Frozen funds are the sum of `GameStake` rows in state `locked`; available tokens
 live on `User`. `Game.token_pot` preserves the historical accepted stakes, and

@@ -11,6 +11,7 @@ from apps.maps.definitions.catalog import MAP_CHOICES, get_map
 
 
 class Game(models.Model):
+    MIN_NEW_GAME_STAKE = 200
     STAKE_CHOICES = [(value, str(value)) for value in (100, 200, 300, 500, 800, 1000, 1500)]
     SCORING_CHOICES = [("dss", "DSS"), ("sos", "SoS"), ("unranked", "Unranked")]
     STATUS_CHOICES = [
@@ -55,7 +56,7 @@ class Game(models.Model):
     gunboat = models.BooleanField(default=False)
     country_draft = models.BooleanField(default=False)
     invite_code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    token_stake = models.PositiveIntegerField(default=100, choices=STAKE_CHOICES)
+    token_stake = models.PositiveIntegerField(default=MIN_NEW_GAME_STAKE, choices=STAKE_CHOICES)
     scoring = models.CharField(max_length=8, default="dss", choices=SCORING_CHOICES)
     token_pot = models.PositiveBigIntegerField(default=0, editable=False)
     tokens_settled_at = models.DateTimeField(null=True, blank=True, editable=False)

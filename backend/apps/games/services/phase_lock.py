@@ -9,12 +9,17 @@ from rest_framework.exceptions import APIException
 from apps.games.models import Game, GamePhase
 
 
-def lock_game(game_id):
+def lock_game(game_id=None, *, invite_code=None, **lookup):
+    if invite_code is None:
+        lookup["pk"] = game_id
+    else:
+        lookup["invite_code"] = invite_code
+    games = Game.objects.filter(**lookup)
     # SQLite has no SELECT FOR UPDATE. Obtain its write lock before any reads
     # in this transaction; a contending writer must wait or fail, never bypass.
     if connection.vendor == "sqlite":
-        Game.objects.filter(pk=game_id).update(status=F("status"))
-    return get_object_or_404(Game.objects.select_for_update(), pk=game_id)
+        games.update(status=F("status"))
+    return get_object_or_404(games.select_for_update())
 
 
 def lock_phase(phase):

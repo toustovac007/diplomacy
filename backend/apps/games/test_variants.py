@@ -92,7 +92,7 @@ class VariantGameTests(TestCase):
                     peer = self.user(f"{key}-{index}")
                     response = self.client_for(peer).post(f"/api/games/{game.pk}/join/")
                     self.assertEqual(response.status_code, 200, response.data)
-                    self.assertEqual(GameStake.objects.get(player__game=game, player__user=peer).amount, 200)
+                    self.assertEqual(GameStake.objects.get(player__game=game, player__user=peer).amount, 400)
                 response = self.client_for(self.premium).post(f"/api/games/{game.pk}/start/")
                 self.assertEqual(response.status_code, 200, response.data)
                 game.refresh_from_db()
@@ -254,15 +254,16 @@ class VariantGameTests(TestCase):
 
     def test_mixed_stakes_ranked_and_unranked_settlement_uses_reserved_amounts(self):
         for scoring in ("dss", "sos", "unranked"):
-            game = self.create(scoring=scoring, token_stake=100)
-            self.assertEqual(self.client_for(self.basic).post(f"/api/games/{game.pk}/join/").status_code, 200)
+            game = self.create(scoring=scoring, token_stake=200)
+            basic = self.user(f"basic-{scoring}")
+            self.assertEqual(self.client_for(basic).post(f"/api/games/{game.pk}/join/").status_code, 200)
             game.refresh_from_db()
             players = list(game.players.order_by("pk"))
             game.status = "active"
             game.save()
             finish_game(game, players[0])
             payouts = list(GameStake.objects.filter(player__game=game).order_by("player_id").values_list("payout", flat=True))
-            self.assertEqual(payouts, [100, 200] if scoring == "unranked" else [300, 0])
+            self.assertEqual(payouts, [200, 400] if scoring == "unranked" else [600, 0])
             before = list(User.objects.values_list("pk", "tokens_available"))
             settle_game(game.pk)
             self.assertEqual(list(User.objects.values_list("pk", "tokens_available")), before)

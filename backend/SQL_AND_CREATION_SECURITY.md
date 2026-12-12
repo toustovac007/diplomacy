@@ -27,20 +27,24 @@ game names containing quotes remain supported. Parameterized queries keep text
 separate from SQL syntax. HTML output must independently remain escaped: React
 renders names as text and Django HTML mail templates use autoescaping.
 
-## Creation policy
+## Creation and participation policy
 
 The public creation path delegates to `apps.games.services.creation.create_game`.
 It locks the creator's database row, checks quota/cooldown, inserts the game and
 its creator membership, then records the timestamp in the same transaction.
-PostgreSQL row locking serializes concurrent requests across workers/replicas.
-SQLite development obtains a write lock first and returns a retryable 503 if
-another writer holds it. Cache resets/new JWTs do not reset the policy.
+Public and invitation joins lock the lobby and then the same user row before
+checking the quota and reserving the stake. PostgreSQL row locking serializes
+concurrent requests across workers. SQLite obtains a write lock first and
+returns a retryable 503 for lock contention. Cache resets and new JWTs do not
+reset the policy.
 
 - Default: one successful creation every 10 seconds per account.
-- Default: at most 10 created games with status `waiting` or `active`, combined.
-- Finished games and membership in games created by someone else do not count.
-- Joining games is unaffected. Existing accounts/games are not deleted or renamed.
-  Creators already above quota cannot create more until their open count drops.
+- Default: at most 20 waiting and active memberships combined, including
+  games created by someone else. A non-surrendered active member counts while
+  they own a supply center or a unit, including a dislodged unit.
+- Finished games, surrendered players and fully eliminated players free a slot.
+  Accounts above the cap keep their memberships and can create or join again
+  once their participation count is below the cap.
 - Cooldown rejection returns HTTP 429 and `Retry-After`. Quota rejection returns
   HTTP 409 with a user-facing message. Polling/list/detail requests are not throttled
   by this policy.
@@ -52,7 +56,7 @@ another writer holds it. Cache resets/new JWTs do not reset the policy.
   values cannot create outside the policy.
 
 `GAME_CREATE_COOLDOWN_SECONDS` defaults to 10 (environment range 1–3600).
-`GAME_MAX_OPEN_CREATED` defaults to 10 (environment range 1–1000). They are
+`GAME_MAX_OPEN_PARTICIPATIONS` defaults to 20 (environment range 1-1000). They are
 documented in `.env.example`; tests can override cooldown to isolate quota checks.
 The point/stake system can later change this policy in this service. The current
 rules are application quotas, not volumetric denial-of-service protection.

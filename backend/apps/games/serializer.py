@@ -212,6 +212,14 @@ class GameSerializer(serializers.ModelSerializer):
             )
         return value
 
+    def validate_token_stake(self, value):
+        if value < Game.MIN_NEW_GAME_STAKE:
+            raise serializers.ValidationError(
+                gettext("Minimální vklad do nové hry je %(minimum)s tokenů.")
+                % {"minimum": Game.MIN_NEW_GAME_STAKE}
+            )
+        return value
+
     def to_representation(self, instance):
         data = super().to_representation(instance)
         request = self.context.get("request")

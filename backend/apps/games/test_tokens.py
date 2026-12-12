@@ -82,11 +82,24 @@ class TokenTests(TestCase):
 
     def test_stake_and_scoring_choices_are_enforced(self):
         client = self.client_for(self.user("choices"))
-        for data in ({"token_stake": 0}, {"token_stake": -100}, {"token_stake": 101},
+        for data in ({"token_stake": 0}, {"token_stake": -100}, {"token_stake": 100}, {"token_stake": 101},
                      {"token_stake": 100.5}, {"token_stake": True}, {"scoring": "bogus"}):
             response = client.post("/api/games/", {"name": "Invalid", **data}, format="json")
             self.assertEqual(response.status_code, 400, data)
         self.assertFalse(Game.objects.exists())
+
+    def test_default_stake_is_200_and_legacy_lobby_keeps_its_stake(self):
+        user = self.user("joiner")
+        client = self.client_for(user)
+        created = client.post("/api/games/", {"name": "Default"}, format="json")
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual((created.data["token_stake"], created.data["token_pot"]), (200, 200))
+
+        legacy, _ = self.game(count=1, stake=100, status="waiting")
+        joined = client.post(f"/api/games/{legacy.pk}/join/")
+        self.assertEqual(joined.status_code, 200)
+        self.assertEqual((joined.data["token_stake"], joined.data["token_pot"]), (100, 200))
+        self.assertEqual(wallet_snapshot(user.pk)["frozen"], 300)
 
     def test_join_reserves_once_and_duplicate_is_not_charged(self):
         game, _ = self.game(count=2, stake=500, status="waiting")
