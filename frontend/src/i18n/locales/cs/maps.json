@@ -61,6 +61,12 @@
     "convoy": "CONVOY – přeprava armády",
     "transform": "TRANSFORM – přeměnit armádu nebo flotilu",
     "coast": "Pobřeží {{code}}",
+    "coastNames": {
+      "nc": "Severní pobřeží",
+      "sc": "Jižní pobřeží",
+      "ec": "Východní pobřeží",
+      "wc": "Západní pobřeží"
+    },
     "buildFleet": "BUILD – Flotila",
     "moveViaConvoy": "MOVE VIA CONVOY"
   },

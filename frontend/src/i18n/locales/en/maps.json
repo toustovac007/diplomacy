@@ -69,6 +69,12 @@
     "convoy": "CONVOY – Transport an army",
     "transform": "TRANSFORM – Switch between army and fleet",
     "coast": "Coast {{code}}",
+    "coastNames": {
+      "nc": "North coast",
+      "sc": "South coast",
+      "ec": "East coast",
+      "wc": "West coast"
+    },
     "buildFleet": "BUILD – Fleet",
     "moveViaConvoy": "MOVE VIA CONVOY"
   },

@@ -245,9 +245,32 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                         country: unit.country, province_type: province === 'NORTH_RED_SEA' ? 'sea' : 'coastal' });
                     const alQattai = fleet(301, 'AL_QATTA_I');
                     const redSea = fleet(302, 'NORTH_RED_SEA');
-                    await render({ units: [alQattai, redSea], myUnits: [alQattai, redSea],
+                    const mecca = fleet(303, 'MECCA');
+                    const nearbyUnits = [alQattai, redSea, mecca];
+                    const ownUnits = [alQattai, redSea];
+                    const translation = (group) => group.getAttribute('transform').match(/translate\((.*)\)/)[1].split(' ').map(Number);
+                    const radius = (circle) => Number(circle.getAttribute('r')) + Number(circle.getAttribute('stroke-width')) / 2;
+                    const assertClearOfMecca = (selector) => {
+                        const button = svg.querySelector(selector);
+                        const [x, y] = translation(button.parentElement);
+                        const [dx, dy, cap] = button.style.transform.match(
+                            /translate\(([-.\de+]+)px, ([-.\de+]+)px\) scale\(min\(var\(--map-action-scale, 1\), ([\d.]+)\)\)/,
+                        ).slice(1).map(Number);
+                        const marker = svg.querySelector('[data-unit-id="303"]');
+                        const [mx, my] = translation(marker);
+                        assert.ok(Math.hypot(x + dx - mx, y + dy - my) >
+                            cap * radius(button.querySelector('circle')) + radius(marker.querySelector('circle')));
+                    };
+                    await render({ units: nearbyUnits, myUnits: ownUnits, selectedUnit: redSea,
+                        supportedUnit: null, draftOrderType: null });
+                    assertClearOfMecca('#ReactOrderWheel [aria-label="MOVE"]');
+                    await click(svg.querySelector('#ReactOrderWheel [aria-label="MOVE"]'));
+                    assert.deepEqual(calls.at(-1), ['order', 'move']);
+
+                    await render({ units: nearbyUnits, myUnits: ownUnits,
                         selectedUnit: alQattai, supportedUnit: redSea, draftOrderType: 'support-mode' });
                     assert.equal(svg.querySelector('#ReactOrderWheel'), null, 'nearby radial menus must not stack');
+                    assertClearOfMecca('#ReactSupportModeWheel [aria-label="SUPPORT MOVE"]');
                     await click(svg.querySelector('#ReactSupportModeWheel [aria-label="SUPPORT HOLD"]'));
                     assert.deepEqual(calls.at(-1), ['support', 'hold']);
                     await click(svg.querySelector('[data-unit-id="301"]'));
@@ -257,10 +280,13 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                         coastSelection: { provinceCode: 'JORVIK', options: ['ec', 'wc'] } });
                     const coastButtons = [...svg.querySelectorAll('#ReactCoastSelector [role="button"]')];
                     assert.deepEqual(coastButtons.map((node) => node.querySelector('text').textContent), ['WC', 'EC']);
-                    assert.match(coastButtons[0].style.transform, /^translate\(calc\(-52px/);
-                    assert.match(coastButtons[1].style.transform, /^translate\(calc\(52px/);
-                    await click(coastButtons[1]);
-                    assert.deepEqual(calls.at(-1), ['coast', 'ec']);
+                    assert.match(coastButtons[0].style.transform, /^translate\(-/);
+                    assert.match(coastButtons[1].style.transform, /^translate\(\d/);
+                    assert.deepEqual(coastButtons.map(node => node.getAttribute('aria-label')), ['Západní pobřeží', 'Východní pobřeží']);
+                    for (const [index, code] of ['wc', 'ec'].entries()) {
+                        await click(coastButtons[index]);
+                        assert.deepEqual(calls.at(-1), ['coast', code]);
+                    }
                 }
 
                 if (map.coasts.length) {

@@ -11,10 +11,19 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const EMPTY_LIST = [];
 const UNIT_RADIUS = 22;
 const UNIT_STROKE_WIDTH = 3;
+const SAVED_UNIT_STROKE_WIDTH = 5;
+const SELECTION_RING_RADIUS = 29;
+const SELECTION_RING_STROKE_WIDTH = 5;
 const ACTION_RADIUS = 23;
 const ACTION_ACTIVE_STROKE_WIDTH = 5;
-const MAX_ACTION_SCALE = 1.2 * (2 * UNIT_RADIUS + UNIT_STROKE_WIDTH)
-    / (2 * ACTION_RADIUS + ACTION_ACTIVE_STROKE_WIDTH);
+const MAX_ACTION_RADIUS = 1.2 * (UNIT_RADIUS + UNIT_STROKE_WIDTH / 2);
+const MAX_ACTION_SCALE = MAX_ACTION_RADIUS / (ACTION_RADIUS + ACTION_ACTIVE_STROKE_WIDTH / 2);
+const ACTION_MARKER_GAP = 3;
+const ACTION_ROTATIONS = [0, -15, 15, -30, 30, -45, 45].map((degrees) => {
+    const radians = degrees * Math.PI / 180;
+    return [Math.cos(radians), Math.sin(radians)];
+});
+const ACTION_SPREADS = [1, 1.25, 1.5, 1.75, 2];
 const COAST_BUTTON_SPACING = 52;
 const COAST_BUTTON_DIRECTIONS = { nc: [0, -1], wc: [-1, 0], ec: [1, 0], sc: [0, 1] };
 const COAST_BUTTON_ORDER = Object.keys(COAST_BUTTON_DIRECTIONS);
@@ -264,8 +273,36 @@ function bindMapAction(element, action) {
 
 function positionActionButton(button, x, y) {
     const scale = `min(var(--map-action-scale, 1), ${MAX_ACTION_SCALE})`;
-    const spacing = `max(1, ${scale})`;
-    button.style.transform = `translate(calc(${x}px * ${spacing}), calc(${y}px * ${spacing})) scale(${scale})`;
+    button.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+}
+
+function placeMapActions(anchor, offsets, markers) {
+    // Place at the maximum button size so zoom changes keep the same clearances.
+    // Rotate and spread the wheel together to preserve the order of its buttons.
+    let bestOffsets = offsets;
+    let bestCrowding = Infinity;
+    for (const spread of ACTION_SPREADS) {
+        for (const [cos, sin] of ACTION_ROTATIONS) {
+            const candidate = offsets.map(([x, y]) => [
+                spread * (x * cos - y * sin),
+                spread * (x * sin + y * cos),
+            ]);
+            let crowding = 0;
+            for (const [x, y] of candidate) {
+                for (const marker of markers) {
+                    const distance = Math.hypot(anchor.x + x - marker.x, anchor.y + y - marker.y);
+                    const clearance = MAX_ACTION_RADIUS + marker.radius + ACTION_MARKER_GAP;
+                    crowding += Math.max(0, clearance - distance) ** 2;
+                }
+            }
+            if (crowding === 0) return candidate;
+            if (crowding < bestCrowding) {
+                bestOffsets = candidate;
+                bestCrowding = crowding;
+            }
+        }
+    }
+    return bestOffsets;
 }
 
 function drawOrderBadge(layer, position, label, color, cancelBuild) {
@@ -786,6 +823,7 @@ function GameMap({
 
         uiLayer.appendChild(unitLayer);
 
+        const unitMarkers = [];
         for (const unit of units) {
             const provinceCode =
                 unit.province_code
@@ -804,6 +842,14 @@ function GameMap({
                 !showHistoricalOrders && ordersByUnitId.has(
                     Number(unit.id)
                 );
+            const hasSelectionRing = !showHistoricalOrders &&
+                (selectedUnit?.id === unit.id || convoyedUnit?.id === unit.id);
+            unitMarkers.push({
+                ...position,
+                radius: hasSelectionRing
+                    ? SELECTION_RING_RADIUS + SELECTION_RING_STROKE_WIDTH / 2
+                    : UNIT_RADIUS + (hasSavedOrder ? SAVED_UNIT_STROKE_WIDTH : UNIT_STROKE_WIDTH) / 2,
+            });
 
             const group =
                 createSvgElement("g");
@@ -853,7 +899,7 @@ function GameMap({
 
                 circle.setAttribute(
                     "stroke-width",
-                    "5"
+                    String(SAVED_UNIT_STROKE_WIDTH)
                 );
 
                 circle.style.filter =
@@ -891,9 +937,7 @@ function GameMap({
                 else group.addEventListener("click", select);
             }
 
-            if (
-                !showHistoricalOrders && (selectedUnit?.id === unit.id || convoyedUnit?.id === unit.id)
-            ) {
+            if (hasSelectionRing) {
                 const selectionRing =
                     createSvgElement(
                         "circle"
@@ -911,7 +955,7 @@ function GameMap({
 
                 selectionRing.setAttribute(
                     "r",
-                    "29"
+                    String(SELECTION_RING_RADIUS)
                 );
 
                 selectionRing.setAttribute(
@@ -926,7 +970,7 @@ function GameMap({
 
                 selectionRing.setAttribute(
                     "stroke-width",
-                    "5"
+                    String(SELECTION_RING_STROKE_WIDTH)
                 );
 
                 group.appendChild(
@@ -1103,24 +1147,18 @@ function GameMap({
 
                 const orbitRadius = options.length > 4 ? 65 : 60;
 
+                const actionOffsets = options.map((option, index) => {
+                    const angle = options.length > 4 ? -90 + index * 72 : option.angle;
+                    const radians = angle * Math.PI / 180;
+                    return [Math.cos(radians) * orbitRadius, Math.sin(radians) * orbitRadius];
+                });
+                const positions = placeMapActions(selectedPosition, actionOffsets, unitMarkers);
+
                 for (const [index, option] of options.entries()) {
-                    const radians =
-                        (options.length > 4 ? -90 + index * 72 : option.angle) *
-                        Math.PI /
-                        180;
-
-                    const cx =
-                        Math.cos(radians) *
-                        orbitRadius;
-
-                    const cy =
-                        Math.sin(radians) *
-                        orbitRadius;
-
                     const button =
                         createSvgElement("g");
 
-                    positionActionButton(button, cx, cy);
+                    positionActionButton(button, ...positions[index]);
 
                     button.setAttribute(
                         "pointer-events",
@@ -1319,11 +1357,12 @@ if (
             },
         ];
 
-        for (const option of options) {
+        const positions = placeMapActions(position, options.map(({ x, y }) => [x, y]), unitMarkers);
+        for (const [index, option] of options.entries()) {
             const button =
                 createSvgElement("g");
 
-            positionActionButton(button, option.x, option.y);
+            positionActionButton(button, ...positions[index]);
 
             button.style.cursor =
                 "pointer";
@@ -1454,16 +1493,19 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
 
         const options = coastSelection.options.toSorted((a, b) =>
             COAST_BUTTON_ORDER.indexOf(a) - COAST_BUTTON_ORDER.indexOf(b));
+        const offsets = options.map((coastCode, index) => {
+            const [x, y] = COAST_BUTTON_DIRECTIONS[coastCode]
+                ?? [index - (options.length - 1) / 2, 1];
+            return [x * COAST_BUTTON_SPACING, y * COAST_BUTTON_SPACING];
+        });
+        const positions = placeMapActions(position, offsets, unitMarkers);
 
         options.forEach(
             (coastCode, index) => {
-                const [x, y] = COAST_BUTTON_DIRECTIONS[coastCode]
-                    ?? [index - (options.length - 1) / 2, 1];
-
                 const button =
                     createSvgElement("g");
 
-                positionActionButton(button, x * COAST_BUTTON_SPACING, y * COAST_BUTTON_SPACING);
+                positionActionButton(button, ...positions[index]);
 
                 button.setAttribute(
                     "pointer-events",
@@ -1540,8 +1582,9 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
                 const title =
                     createSvgElement("title");
 
-                title.textContent =
-                    t("orders.coast", { code: coastCode.toUpperCase() });
+                title.textContent = t(`orders.coastNames.${coastCode}`, {
+                    defaultValue: t("orders.coast", { code: coastCode.toUpperCase() }),
+                });
 
                 button.appendChild(
                     title
