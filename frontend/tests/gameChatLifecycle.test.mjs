@@ -33,6 +33,8 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     let isPublic = false;
     let inviteCode = '71c8ebae-dbc0-4f43-a5cf-0db0435246da';
     let players = [player];
+    let units = [], supplyCenters = [];
+    let countsRequests = 0;
     let gameRequest;
     let startRequest;
     let rejectStart = false;
@@ -47,7 +49,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     let finishMessage;
     const requests = [];
     const game = () => ({ id: 1, name: 'Lifecycle regression', creator: 'france', status: waiting ? 'waiting' : finished ? 'finished' : 'active',
-        is_public: isPublic, invite_code: inviteCode, players, units: [], supply_centers: [], max_players: 7,
+        is_public: isPublic, invite_code: inviteCode, players, units, supply_centers: supplyCenters, max_players: 7,
         gunboat, country_draft: countryDraft, country_preferences: countryPreferences,
         current_phase: finished ? null : { id: phase, sequence: phase, year: 1901, season: 'spring', season_name: 'Jaro', phase_type: 'movement', phase_type_name: 'Pohyby', status: 'open' } });
     globalThis.__chatTest = {
@@ -80,7 +82,17 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                 if (url.endsWith('/messages/')) return { data: { results: [{ id: 1, sender: 2, sender_username: 'england',
                     text: '<script>alert(1)</script>', created_at: '2026-01-01T12:00:00Z' }], next: null } };
                 if (url.includes('draw-proposals')) return { data: { game_status: finished ? 'finished' : 'active', proposal, surviving_players: [] } };
-                if (url.endsWith('/history/')) return { data: { phases: [{ id: 99, season_name: 'Podzim', year: 1900, phase_type_name: 'Pohyby' }] } };
+                if (url.endsWith('/history/')) {
+                    if (config?.params?.include === 'counts') {
+                        countsRequests += 1;
+                        return { data: { phases: [
+                            { id: 98, season: 'spring', year: 1900, phase_type: 'movement', counts: {} },
+                            { id: 99, season: 'fall', year: 1900, phase_type: 'movement', counts: null },
+                            { id: 100, season: 'spring', year: 1901, phase_type: 'movement', counts: { FRA: {units: 2, centers: 4} } },
+                        ] } };
+                    }
+                    return { data: { phases: [{ id: 99, season_name: 'Podzim', year: 1900, phase_type_name: 'Pohyby' }] } };
+                }
                 if (url.endsWith('/history/99/')) return { data: { phase: { id: 99, season_name: 'Podzim', year: 1900, phase_type_name: 'Pohyby' }, orders: [], orders_available: true, state_available: false } };
                 if (url === 'orders/games/1/') return { data: [] };
                 throw new Error(`Unexpected GET ${url}`);
@@ -243,6 +255,8 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         await act(async () => { for (const timer of timers.values()) if (timer.ms === 10000) timer.callback(); });
         assert.deepEqual(drawButtons(), ['Souhlasím', 'Nesouhlasím']);
         proposal = null;
+        units = [{id: 20, country: 'FRA', owner_username: 'france', is_dislodged: true}, {id: 21, country: null}];
+        supplyCenters = [{owner_country: 'FRA'}, {owner_country: 'FRA'}, {owner_country: null}];
         const initialMounts = diagnostics.filter((e) => e[1] === 'MOUNT').length;
         for (let i = 0; i < 3; i++) {
             const beforePhaseChange = requests.length;
@@ -258,6 +272,9 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.deepEqual(counts, [1, 1, 1, 1]);
         assert.equal(diagnostics.filter((e) => e[1] === 'MOUNT').length, initialMounts);
         assert.equal(document.querySelector('#root').children.length, 1);
+        const totals = (selector) => [...document.querySelectorAll(`${selector} tbody td`)].map(node => node.textContent);
+        assert.deepEqual(totals('.game-live-counts'), ['1', '2']);
+        assert.equal(countsRequests, 0);
         const before = requests.length;
         await act(async () => { for (const timer of timers.values()) timer.callback(); });
         assert.equal(requests.slice(before).filter((url) => url.endsWith('/chats/')).length, 1);
@@ -276,6 +293,24 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.equal(document.querySelector('.game-lobby-invitation'), null);
         assert.ok(!document.body.textContent.includes(inviteCode));
         assert.equal(tab('Výsledek').getAttribute('aria-selected'), 'true');
+        assert.ok(countsRequests > 0);
+        assert.deepEqual(totals('.game-trends'), ['1', '2']);
+        const [metric, , phaseSelect] = document.querySelectorAll('.game-trends select');
+        const change = (element, value) => act(async () => {
+            element.value = value;
+            element.dispatchEvent(new window.Event('change', { bubbles: true }));
+        });
+        const getPlotPath = () => document.querySelector('.game-trends-plot path').getAttribute('d');
+        const centersPath = getPlotPath();
+        assert.equal(centersPath.match(/M/g).length, 2, 'missing phase breaks the plot line');
+        await change(metric, 'units');
+        assert.notEqual(getPlotPath(), centersPath);
+        await change(phaseSelect, '2');
+        assert.deepEqual(totals('.game-trends'), ['2', '4']);
+        await change(phaseSelect, '1');
+        assert.equal(totals('.game-trends').length, 0);
+        assert.match(document.querySelector('.game-trends').textContent, /Pro tuto fázi nejsou počty k dispozici/);
+        units = []; supplyCenters = [];
         assert.equal(panel('Diplomacie').hidden, true);
         await click('Diplomacie');
         assert.equal(panel('Diplomacie').hidden, false);

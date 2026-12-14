@@ -187,6 +187,20 @@
     "finishedAt": "Finished: <date/>",
     "finalMap": "Final map position"
   },
+  "statistics": {
+    "current": "Board strength",
+    "trends": "Game progression",
+    "centers": "Centers",
+    "measure": "Show",
+    "allCountries": "All countries",
+    "point": "Phase in chart",
+    "final": "End of game",
+    "gaps": "Gaps in the chart mark phases without a saved board state.",
+    "phaseUnavailable": "Counts are unavailable for this phase.",
+    "noHistory": "This game has no saved board states to chart.",
+    "loading": "Loading game progression…",
+    "loadFailed": "Could not load game progression."
+  },
   "history": {
     "phaseFailed": "Could not load this phase.",
     "loadingPhase": "Loading phase…",

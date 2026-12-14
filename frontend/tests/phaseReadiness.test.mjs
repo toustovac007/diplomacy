@@ -167,7 +167,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const mapToolbar = mapArea.querySelector('.game-map-toolbar');
         const sidebar = document.querySelector('.game-sidebar');
         assert.equal(sidebar, mapArea.nextElementSibling);
-        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel', '.surrender-panel']
+        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel', '.surrender-panel', '.game-live-counts']
             .map((selector) => document.querySelector(selector)));
         const surrenderDialog = sidebar.querySelector('dialog');
         surrenderDialog.showModal = () => { surrenderDialog.open = true; };

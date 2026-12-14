@@ -1,3 +1,5 @@
+from collections import Counter
+
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -7,12 +9,26 @@ from .models import Game
 from .serializer import GamePhaseSerializer
 
 
-def history_phase(phase):
+def board_counts(snapshot):
+    if snapshot is None:
+        return None
+    units = Counter(row["country"] for row in snapshot["units"] if row.get("country"))
+    centers = Counter(row["owner_country"] for row in snapshot["supply_centers"] if row.get("owner_country"))
     return {
+        country: {"units": units[country], "centers": centers[country]}
+        for country in sorted(units.keys() | centers.keys())
+    }
+
+
+def history_phase(phase, *, include_counts=False):
+    data = {
         **GamePhaseSerializer(phase).data,
         "orders_available": phase.resolved_orders_snapshot is not None,
         "state_available": phase.resolved_state_snapshot is not None,
     }
+    if include_counts:
+        data["counts"] = board_counts(phase.resolved_state_snapshot)
+    return data
 
 
 class GameHistoryView(APIView):
@@ -25,7 +41,10 @@ class GameHistoryView(APIView):
         )
         phases = game.phases.filter(status="resolved").order_by("sequence")
         if phase_id is None:
-            return Response({"phases": [history_phase(phase) for phase in phases]})
+            include_counts = request.query_params.get("include") == "counts"
+            return Response({
+                "phases": [history_phase(phase, include_counts=include_counts) for phase in phases.iterator()],
+            })
         phase = get_object_or_404(phases, pk=phase_id)
         return Response({
             "phase": history_phase(phase),

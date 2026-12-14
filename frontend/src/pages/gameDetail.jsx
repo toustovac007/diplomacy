@@ -31,6 +31,9 @@ import GameMap from "../components/game/GameBoard";
 import { recordGameVisit } from "../components/game/dashboardGameOrder";
 import GameSettingsSummary from "../components/game/GameSettingsSummary";
 import VictorySummary from "../components/game/VictorySummary";
+import BoardCountsTable from "../components/game/BoardCountsTable";
+import GameTrends from "../components/game/GameTrends";
+import boardCounts from "../components/game/boardCounts";
 import GameChat from "../components/game/GameChat";
 import DrawProposalPanel from "../components/game/DrawProposalPanel";
 import SurrenderPanel from "../components/game/SurrenderPanel";
@@ -1042,7 +1045,10 @@ const handleCoastSelect = async (coastCode) => {
                             phaseType="finished" units={game.units ?? []} supplyCenters={game.supply_centers ?? []} />
                         {previousOrdersPanel}
                     </section>
-                    {game.status === "finished" && <VictorySummary game={game} />}
+                    {game.status === "finished" && <>
+                        <VictorySummary game={game} />
+                        {currentPlayer && <GameTrends key={game.id} game={game} />}
+                    </>}
                 </section>
             )}
 
@@ -1116,6 +1122,13 @@ const handleCoastSelect = async (coastCode) => {
                                     gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
                                 {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
                                     onSurrendered={() => navigate("/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
+                                <section className="game-card game-live-counts">
+                                    <h3>{t("statistics.current")}</h3>
+                                    <div className="game-live-counts-scroll" role="region" aria-label={t("statistics.current")} tabIndex={0}>
+                                        <BoardCountsTable players={game.players}
+                                            counts={boardCounts(game.units ?? [], game.supply_centers ?? [])} label={t("statistics.current")} />
+                                    </div>
+                                </section>
                             </aside>
 
                             {isAdjustment && (

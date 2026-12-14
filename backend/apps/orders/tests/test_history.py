@@ -410,6 +410,30 @@ class ResolvedHistoryTests(APITestCase):
         self.game.save()
         self.assertEqual(self.history().status_code, 404)
 
+    def test_history_counts_from_snapshots_keep_legacy_gaps_and_permissions(self):
+        GamePhase.objects.filter(pk=self.phase.pk).update(status="resolved", resolved_state_snapshot={
+            "units": [{"country": "ENG"}, {"country": "ENG", "is_dislodged": True}, {"country": None}],
+            "supply_centers": [{"owner_country": "FRA"}, {"owner_country": None}],
+        })
+        for sequence, phase_status, snapshot in (
+            (2, "resolved", None), (3, "resolved", {"units": [], "supply_centers": []}), (4, "cancelled", None),
+        ):
+            GamePhase.objects.create(game=self.game, sequence=sequence, year=1902, season="spring",
+                                     phase_type="movement", status=phase_status, deadline=timezone.now(),
+                                     resolved_state_snapshot=snapshot)
+        url = f"/api/games/{self.game.pk}/history/"
+        self.client.force_authenticate(self.user)
+        self.assertNotIn("counts", self.client.get(url).data["phases"][0])
+        phases = self.client.get(url, {"include": "counts"}).data["phases"]
+        self.assertEqual([phase["sequence"] for phase in phases], [1, 2, 3])
+        self.assertEqual([phase["counts"] for phase in phases], [
+            {"ENG": {"units": 2, "centers": 0}, "FRA": {"units": 0, "centers": 1}}, None, {},
+        ])
+        self.assertNotIn("state", phases[0])
+        outsider = get_user_model().objects.create_user(username="counts_outside")
+        self.client.force_authenticate(outsider)
+        self.assertEqual(self.client.get(url, {"include": "counts"}).status_code, 404)
+
     def test_draw_cancelled_phase_has_no_snapshots_or_history(self):
         from apps.games.services.draws import propose, vote
         self.unit('LON')

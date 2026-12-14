@@ -187,6 +187,20 @@
     "finishedAt": "Ukončeno: <date/>",
     "finalMap": "Konečný stav mapy"
   },
+  "statistics": {
+    "current": "Přehled sil",
+    "trends": "Vývoj hry",
+    "centers": "Centra",
+    "measure": "Zobrazit",
+    "allCountries": "Všechny země",
+    "point": "Fáze v grafu",
+    "final": "Konec hry",
+    "gaps": "Mezery v grafu označují fáze bez uloženého stavu mapy.",
+    "phaseUnavailable": "Pro tuto fázi nejsou počty k dispozici.",
+    "noHistory": "Pro graf této hry nejsou k dispozici uložené stavy mapy.",
+    "loading": "Načítám vývoj hry…",
+    "loadFailed": "Vývoj hry se nepodařilo načíst."
+  },
   "history": {
     "phaseFailed": "Historii fáze se nepodařilo načíst.",
     "loadingPhase": "Načítání fáze…",

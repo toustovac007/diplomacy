@@ -2,26 +2,13 @@ import { Trans, useTranslation } from "../../i18n";
 import { Link } from "react-router-dom";
 import { COUNTRY_COLORS } from "./countryColors";
 import formatCountryName from "./formatCountryName";
-
-function finalStandings(game) {
-    const centers = new Map();
-    const units = new Map();
-    for (const center of game.supply_centers ?? []) {
-        if (center.owner_country) centers.set(center.owner_country, (centers.get(center.owner_country) ?? 0) + 1);
-    }
-    for (const unit of game.units ?? []) {
-        if (unit.country) units.set(unit.country, (units.get(unit.country) ?? 0) + 1);
-    }
-    return (game.players ?? []).map((player) => ({
-        ...player, centers: centers.get(player.country) ?? 0, units: units.get(player.country) ?? 0,
-    })).sort((a, b) => b.centers - a.centers || a.id - b.id);
-}
+import boardCounts, { boardStandings } from "./boardCounts";
 
 export default function VictorySummary({ game }) {
     const { t, i18n } = useTranslation("game");
     const locale = i18n.resolvedLanguage;
     const countryName = (player) => formatCountryName(player.country, player.country_name, t, locale);
-    const standings = finalStandings(game);
+    const standings = boardStandings(game.players ?? [], boardCounts(game.units ?? [], game.supply_centers ?? []));
     const winner = game.winner;
     const isDraw = game.result_type === "draw";
     const shared = game.draw_participants ?? [];

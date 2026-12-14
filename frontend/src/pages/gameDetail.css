@@ -184,6 +184,41 @@
 
 .game-sidebar[hidden] { display: none; }
 
+.game-live-counts-scroll { max-block-size: 17rem; overflow: auto; }
+.game-counts-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .84rem;
+  font-variant-numeric: tabular-nums;
+}
+.game-counts-table :is(th, td) {
+  padding: .4rem .3rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.game-counts-table thead th { color: var(--app-ink); background: var(--bg); }
+.game-live-counts-scroll thead th { position: sticky; inset-block-start: 0; }
+.game-counts-table tr > :not(:first-child) { text-align: right; }
+.game-counts-table tbody tr:last-child > * { border-bottom: 0; }
+.game-counts-table small { display: block; color: var(--app-muted); font-weight: normal; }
+.game-trends-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem 1rem;
+  margin-block: .7rem;
+}
+.game-trends-controls label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; font-size: .84rem; }
+.game-trends-controls select { max-width: 100%; }
+.game-trends-plot { display: block; width: 100%; max-width: 840px; height: auto; margin-inline: auto; }
+.game-trends-plot text { fill: var(--app-ink); font-size: 12px; }
+.game-trends-grid { stroke: var(--border); }
+.game-trends-cursor { stroke: var(--app-muted); stroke-dasharray: 3 3; }
+@media (max-width: 600px) {
+  .game-trends-plot text { font-size: 15px; }
+}
+
 .game-card,
 .game-detail-page .draw-panel,
 .game-detail-page:not(.focus-mode) .game-chat,
