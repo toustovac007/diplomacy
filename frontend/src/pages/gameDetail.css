@@ -211,6 +211,9 @@
 }
 .game-trends-controls label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; font-size: .84rem; }
 .game-trends-controls select { max-width: 100%; }
+.game-active-trends { margin-block: 1rem; }
+.game-trends-grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .75rem; }
+.game-trends-grid-layout h4 { margin: .4rem 0; color: var(--app-ink); }
 .game-trends-plot { display: block; width: 100%; max-width: 840px; height: auto; margin-inline: auto; }
 .game-trends-plot text { fill: var(--app-ink); font-size: 12px; }
 .game-trends-grid { stroke: var(--border); }

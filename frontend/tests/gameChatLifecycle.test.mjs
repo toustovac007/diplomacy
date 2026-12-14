@@ -74,7 +74,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                 return { data: {} };
             },
             async get(url, config) {
-                requests.push(url);
+                requests.push(config?.params?.include === 'counts' ? url + '?include=counts' : url);
                 if (url === 'games/1/' && gameRequest) return gameRequest(config);
                 if (url === 'games/1/') return { data: game() };
                 if (url.endsWith('/readiness/')) return { data: { game_status: finished ? 'finished' : 'active', phase: finished ? null : { id: phase }, readiness_supported: true, is_required: false, is_ready: false, ready_count: 0, required_count: 0 } };
@@ -274,7 +274,9 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.equal(document.querySelector('#root').children.length, 1);
         const totals = (selector) => [...document.querySelectorAll(`${selector} tbody td`)].map(node => node.textContent);
         assert.deepEqual(totals('.game-live-counts'), ['1', '2']);
-        assert.equal(countsRequests, 0);
+        assert.ok(countsRequests > 0);
+        assert.equal(document.querySelectorAll('.game-trends-plot').length, 2);
+        assert.deepEqual(totals('.game-trends'), ['1', '2']);
         const before = requests.length;
         await act(async () => { for (const timer of timers.values()) timer.callback(); });
         assert.equal(requests.slice(before).filter((url) => url.endsWith('/chats/')).length, 1);
@@ -295,16 +297,16 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.equal(tab('Výsledek').getAttribute('aria-selected'), 'true');
         assert.ok(countsRequests > 0);
         assert.deepEqual(totals('.game-trends'), ['1', '2']);
-        const [metric, , phaseSelect] = document.querySelectorAll('.game-trends select');
+        const [, phaseSelect] = document.querySelectorAll('.game-trends select');
         const change = (element, value) => act(async () => {
             element.value = value;
             element.dispatchEvent(new window.Event('change', { bubbles: true }));
         });
-        const getPlotPath = () => document.querySelector('.game-trends-plot path').getAttribute('d');
-        const centersPath = getPlotPath();
+        const [centersPath, unitsPath] = [...document.querySelectorAll('.game-trends-plot path')]
+            .map(path => path.getAttribute('d'));
         assert.equal(centersPath.match(/M/g).length, 2, 'missing phase breaks the plot line');
-        await change(metric, 'units');
-        assert.notEqual(getPlotPath(), centersPath);
+        assert.equal(unitsPath.match(/M/g).length, 2);
+        assert.notEqual(unitsPath, centersPath);
         await change(phaseSelect, '2');
         assert.deepEqual(totals('.game-trends'), ['2', '4']);
         await change(phaseSelect, '1');

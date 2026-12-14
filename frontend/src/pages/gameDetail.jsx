@@ -1128,6 +1128,7 @@ const handleCoastSelect = async (coastCode) => {
                                         <BoardCountsTable players={game.players}
                                             counts={boardCounts(game.units ?? [], game.supply_centers ?? [])} label={t("statistics.current")} />
                                     </div>
+                                    {currentPlayer && <p><a href="#game-trends">{t("statistics.trends")}</a></p>}
                                 </section>
                             </aside>
 
@@ -1285,6 +1286,9 @@ const handleCoastSelect = async (coastCode) => {
                             {t("phase.missing")}
                         </p>
                     )}
+                    {currentPlayer && <div className="game-active-trends" hidden={focusMode}>
+                        <GameTrends key={game.id} game={game} />
+                    </div>}
                 </>
             )}
             </section>}

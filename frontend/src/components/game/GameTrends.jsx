@@ -23,7 +23,8 @@ function TrendPlot({ points, players, colors, metric, index, label, endLabel }) 
         for (const { country } of players) highest = Math.max(highest, amount(point, country));
     }
     const step = Math.max(1, Math.ceil(highest / 4));
-    const x = (n) => VIEW.left + (VIEW.right - VIEW.left) * n / (points.length - 1);
+    const x = (n) => points.length === 1 ? (VIEW.left + VIEW.right) / 2
+        : VIEW.left + (VIEW.right - VIEW.left) * n / (points.length - 1);
     const y = (value) => VIEW.bottom - (VIEW.bottom - VIEW.top) * value / (4 * step);
     return <svg className="game-trends-plot" viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
         role="img" aria-labelledby={titleId}>
@@ -32,7 +33,7 @@ function TrendPlot({ points, players, colors, metric, index, label, endLabel }) 
             <line className="game-trends-grid" x1={VIEW.left} x2={VIEW.right} y1={y(tick * step)} y2={y(tick * step)} />
             <text x={VIEW.left - 7} y={y(tick * step)} dominantBaseline="middle" textAnchor="end">{tick * step}</text>
         </g>)}
-        <text x={VIEW.left} y={VIEW.height - 6}>{points[0].year}</text>
+        {points.length > 1 && <text x={VIEW.left} y={VIEW.height - 6}>{points[0].year}</text>}
         <text x={VIEW.right} y={VIEW.height - 6} textAnchor="end">{endLabel}</text>
         <line className="game-trends-cursor" x1={x(index)} x2={x(index)} y1={VIEW.top} y2={VIEW.bottom} />
         {players.map(({ id, country }) => {
@@ -60,16 +61,15 @@ function TrendPlot({ points, players, colors, metric, index, label, endLabel }) 
 
 function Trends({ phases, game }) {
     const { t, i18n } = useTranslation("game");
-    const [metric, setMetric] = useState("centers");
     const [country, setCountry] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(null);
     const players = game.players.filter((player) => player.country);
-    if (!players.length || !phases.some((phase) => phase.counts != null)) {
+    if (!players.length) {
         return <p>{t("statistics.noHistory")}</p>;
     }
 
     const points = [...phases, { id: "final", counts: boardCounts(game.units ?? [], game.supply_centers ?? []) }];
-    const index = selectedIndex ?? points.length - 1;
+    const index = Math.min(selectedIndex ?? points.length - 1, points.length - 1);
     const selected = points[index];
     const visible = country ? players.filter((player) => player.country === country) : players;
     const colors = Object.fromEntries(players.map((player, index) => [player.country, {
@@ -77,17 +77,11 @@ function Trends({ phases, game }) {
         dash: DASHES[index % DASHES.length],
     }]));
     const name = (player) => formatCountryName(player.country, player.country_name, t, i18n.resolvedLanguage);
-    const pointLabel = (point) => point.id === "final" ? t("statistics.final") : formatPhaseLabel(point, t);
-    const metricLabel = metric === "units" ? t("labels.units") : t("labels.supplyCenters");
+    const endLabel = t(game.status === "finished" ? "statistics.final" : "statistics.now");
+    const pointLabel = (point) => point.id === "final" ? endLabel : formatPhaseLabel(point, t);
 
     return <>
         <div className="game-trends-controls">
-            <label>{t("statistics.measure")}
-                <select value={metric} onChange={(event) => setMetric(event.target.value)}>
-                    <option value="centers">{t("labels.supplyCenters")}</option>
-                    <option value="units">{t("labels.units")}</option>
-                </select>
-            </label>
             <label>{t("labels.country")}
                 <select value={country} onChange={(event) => setCountry(event.target.value)}>
                     <option value="">{t("statistics.allCountries")}</option>
@@ -95,9 +89,16 @@ function Trends({ phases, game }) {
                 </select>
             </label>
         </div>
-        <TrendPlot points={points} players={visible} colors={colors} metric={metric} index={index}
-            label={metricLabel} endLabel={t("statistics.final")} />
-        {phases.some((phase) => phase.counts == null) && <p>{t("statistics.gaps")}</p>}
+        <div className="game-trends-grid-layout">
+            {[["centers", t("labels.supplyCenters")], ["units", t("labels.units")]].map(([metric, label]) =>
+                <div key={metric}>
+                    <h4>{label}</h4>
+                    <TrendPlot points={points} players={visible} colors={colors} metric={metric} index={index}
+                        label={label} endLabel={endLabel} />
+                </div>)}
+        </div>
+        {!phases.some((phase) => phase.counts != null) ? <p>{t("statistics.noHistory")}</p>
+            : phases.some((phase) => phase.counts == null) && <p>{t("statistics.gaps")}</p>}
         <div className="game-trends-controls">
             <label>{t("statistics.point")}
                 <select value={index} onChange={(event) => setSelectedIndex(Number(event.target.value))}>
@@ -118,17 +119,18 @@ export default function GameTrends({ game }) {
     const [error, setError] = useState("");
     const [attempt, setAttempt] = useState(0);
     const gameId = game.id;
+    const phaseId = game.current_phase?.id;
     useEffect(() => {
         const controller = new AbortController();
         getGameHistory(gameId, controller.signal, true).then((data) => {
-            if (!controller.signal.aborted) setPhases(data.phases);
+            if (!controller.signal.aborted) { setPhases(data.phases); setError(""); }
         }).catch((failure) => {
             if (!controller.signal.aborted) setError(failure.response?.data?.detail || { key: "statistics.loadFailed" });
         });
         return () => controller.abort();
-    }, [gameId, attempt]);
+    }, [gameId, phaseId, attempt]);
 
-    return <section className="game-card game-trends" aria-labelledby={titleId}>
+    return <section id="game-trends" className="game-card game-trends" aria-labelledby={titleId}>
         <h3 id={titleId}>{t("statistics.trends")}</h3>
         {error ? <p role="alert">{formatFeedback(error, t)}{" "}
             <button type="button" onClick={() => { setError(""); setAttempt(attempt + 1); }}>{t("common:retry")}</button>
