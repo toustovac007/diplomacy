@@ -1056,6 +1056,7 @@ const handleCoastSelect = async (coastCode) => {
                 <>
                     {game.current_phase ? (
                         <div className="active-game-content">
+                            <div className="game-board-column">
                             <div className="focus-map-area" hidden={focusMode && narrowFocus && focusPane === "chat"}>
                                 <GameMap
                                     mapKey={game.map_key}
@@ -1098,40 +1099,6 @@ const handleCoastSelect = async (coastCode) => {
                                 {!focusMode && <div className="game-map-feedback">{mapFeedback}</div>}
                                 {!focusMode && previousOrdersPanel}
                             </div>
-                            <aside className="game-sidebar" aria-label={t("phase.sidebar")} hidden={focusMode}>
-                                <section className="game-card game-phase-card">
-                                    <h2>{formatPhaseLabel(game.current_phase, t)}</h2>
-                                    <dl className="game-phase-facts">
-                                        {currentPlayer && <div><dt>{t("labels.yourCountry")}</dt>
-                                            <dd>{countryName(currentPlayer)} ({currentPlayer.country})</dd></div>}
-                                        <div><dt>{t("phase.deadline")}</dt><dd>{game.current_phase.deadline
-                                            ? <time dateTime={game.current_phase.deadline}>
-                                                {new Date(game.current_phase.deadline).toLocaleString(locale)}
-                                            </time> : "—"}</dd></div>
-                                        <div><dt>{t("phase.status")}</dt><dd>{game.current_phase.status === "open" ? t("common:game.status.active")
-                                            : game.current_phase.status === "resolved" ? t("phase.resolvedStatus") : game.current_phase.status}</dd></div>
-                                    </dl>
-                                    {gameNotices}
-                                </section>
-                                {currentPlayer && <PhaseReadinessPanel
-                                    key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
-                                    gameId={game.id} phaseId={game.current_phase.id} orders={orders}
-                                    surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
-                                    onChange={handleReadinessChange} onGameChange={loadGame} />}
-                                {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
-                                    gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
-                                {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
-                                    onSurrendered={() => navigate("/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
-                                <section className="game-card game-live-counts">
-                                    <h3>{t("statistics.current")}</h3>
-                                    <div className="game-live-counts-scroll" role="region" aria-label={t("statistics.current")} tabIndex={0}>
-                                        <BoardCountsTable players={game.players}
-                                            counts={boardCounts(game.units ?? [], game.supply_centers ?? [])} label={t("statistics.current")} />
-                                    </div>
-                                    {currentPlayer && <p><a href="#game-trends">{t("statistics.trends")}</a></p>}
-                                </section>
-                            </aside>
-
                             {isAdjustment && (
                                 <section className="game-card game-special-orders">
                                     <h3>{t("dashboard:create.winterAdjustments")}</h3>
@@ -1208,6 +1175,14 @@ const handleCoastSelect = async (coastCode) => {
                                 </section>
                             )}
 
+                            <div className="game-board-panels" hidden={focusMode}>
+                                <section className="game-card game-live-counts">
+                                    <h3>{t("statistics.current")}</h3>
+                                    <div className="game-live-counts-scroll" role="region" aria-label={t("statistics.current")} tabIndex={0}>
+                                        <BoardCountsTable players={game.players}
+                                            counts={boardCounts(game.units ?? [], game.supply_centers ?? [])} label={t("statistics.current")} />
+                                    </div>
+                                </section>
                             <div className="game-secondary-panels" hidden={focusMode}>
                             {game.current_phase?.phase_type === "movement" && (
                                 <details className="game-secondary-panel game-manual-orders">
@@ -1280,6 +1255,33 @@ const handleCoastSelect = async (coastCode) => {
                                 {gameInfoPanel}
                             </div>
 
+                            </div>
+                            </div>
+                            <aside className="game-sidebar" aria-label={t("phase.sidebar")} hidden={focusMode}>
+                                <section className="game-card game-phase-card">
+                                    <h2>{formatPhaseLabel(game.current_phase, t)}</h2>
+                                    <dl className="game-phase-facts">
+                                        {currentPlayer && <div><dt>{t("labels.yourCountry")}</dt>
+                                            <dd>{countryName(currentPlayer)} ({currentPlayer.country})</dd></div>}
+                                        <div><dt>{t("phase.deadline")}</dt><dd>{game.current_phase.deadline
+                                            ? <time dateTime={game.current_phase.deadline}>
+                                                {new Date(game.current_phase.deadline).toLocaleString(locale)}
+                                            </time> : "—"}</dd></div>
+                                        <div><dt>{t("phase.status")}</dt><dd>{game.current_phase.status === "open" ? t("common:game.status.active")
+                                            : game.current_phase.status === "resolved" ? t("phase.resolvedStatus") : game.current_phase.status}</dd></div>
+                                    </dl>
+                                    {gameNotices}
+                                </section>
+                                {currentPlayer && <PhaseReadinessPanel
+                                    key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
+                                    gameId={game.id} phaseId={game.current_phase.id} orders={orders}
+                                    surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
+                                    onChange={handleReadinessChange} onGameChange={loadGame} />}
+                                {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
+                                    gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
+                                {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
+                                    onSurrendered={() => navigate("/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
+                            </aside>
                         </div>
                     ) : (
                         <p>

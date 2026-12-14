@@ -263,7 +263,9 @@ code {
 .focus-toolbar span { font-size: .75rem; line-height: 1.4; }
 .focus-toolbar button { padding: 6px 8px; cursor: pointer; flex-shrink: 0; }
 .focus-mode #game-panel-game, .focus-mode .active-game-content { display: contents; }
-.focus-mode .active-game-content > :not(.focus-map-area) { display: none; }
+.focus-mode .game-board-column { display: contents; }
+.focus-mode .active-game-content > .game-sidebar,
+.focus-mode .game-board-column > :not(.focus-map-area) { display: none; }
 .focus-mode .focus-map-area { grid-column: 1; grid-row: 1 / 3; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .focus-mode .focus-map-area[hidden] { display: none; }
 .focus-status-panel { grid-column: 2; grid-row: 2; min-width: 0; max-height: 28dvh; overflow-y: auto; overflow-wrap: anywhere; box-sizing: border-box; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--bg); text-align: left; }

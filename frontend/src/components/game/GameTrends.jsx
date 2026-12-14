@@ -11,10 +11,11 @@ const COLORS = [
     "#097383", "#b73976", "#596918", "#4b5360", "#8d563a",
     "#2771ae", "#6f2449", "#267568", "#795623", "#5353ac",
 ];
+const COLD_WAR_COLORS = { NATO: "#4169e1", USSR: "#a8665b" };
 const DASHES = [undefined, "6 3", "2 3"];
 const VIEW = { width: 480, height: 184, left: 36, right: 464, top: 12, bottom: 157 };
 
-function TrendPlot({ points, players, colors, metric, index, label, endLabel }) {
+function TrendPlot({ points, yearStarts, players, colors, metric, index, label }) {
     const titleId = useId();
     const amount = (point, country) => point.counts[country]?.[metric] ?? 0;
     let highest = 0;
@@ -26,6 +27,13 @@ function TrendPlot({ points, players, colors, metric, index, label, endLabel }) 
     const x = (n) => points.length === 1 ? (VIEW.left + VIEW.right) / 2
         : VIEW.left + (VIEW.right - VIEW.left) * n / (points.length - 1);
     const y = (value) => VIEW.bottom - (VIEW.bottom - VIEW.top) * value / (4 * step);
+    let lastYearX = -Infinity;
+    const ticks = yearStarts.filter(({ position }) => {
+        const tickX = x(position);
+        if (tickX - lastYearX < 44) return false;
+        lastYearX = tickX;
+        return true;
+    });
     return <svg className="game-trends-plot" viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
         role="img" aria-labelledby={titleId}>
         <title id={titleId}>{label}</title>
@@ -33,8 +41,10 @@ function TrendPlot({ points, players, colors, metric, index, label, endLabel }) 
             <line className="game-trends-grid" x1={VIEW.left} x2={VIEW.right} y1={y(tick * step)} y2={y(tick * step)} />
             <text x={VIEW.left - 7} y={y(tick * step)} dominantBaseline="middle" textAnchor="end">{tick * step}</text>
         </g>)}
-        {points.length > 1 && <text x={VIEW.left} y={VIEW.height - 6}>{points[0].year}</text>}
-        <text x={VIEW.right} y={VIEW.height - 6} textAnchor="end">{endLabel}</text>
+        {ticks.map(({ year, position }) => <g key={year} className="game-trends-year">
+            <line x1={x(position)} x2={x(position)} y1={VIEW.bottom} y2={VIEW.bottom + 5} />
+            <text x={x(position)} y={VIEW.height - 7} textAnchor="middle">{year}</text>
+        </g>)}
         <line className="game-trends-cursor" x1={x(index)} x2={x(index)} y1={VIEW.top} y2={VIEW.bottom} />
         {players.map(({ id, country }) => {
             let path = "";
@@ -69,11 +79,24 @@ function Trends({ phases, game }) {
     }
 
     const points = [...phases, { id: "final", counts: boardCounts(game.units ?? [], game.supply_centers ?? []) }];
+    // Resolved snapshots are taken after transition effects. If winter is
+    // skipped, the last fall snapshot is the board entering spring.
+    const yearStarts = phases.flatMap((phase, position) => {
+        const next = phases[position + 1] ?? game.current_phase;
+        const nextIsSpring = next?.season === "spring" && next.phase_type === "movement" &&
+            next.year === phase.year + 1 && next.sequence === phase.sequence + 1;
+        return phase.season === "winter" || (phase.season === "fall" && nextIsSpring)
+            ? [{ year: phase.year + 1, position }] : [];
+    });
+    if (!phases.length && game.current_phase?.season === "spring" && game.current_phase.phase_type === "movement") {
+        yearStarts.push({ year: game.current_phase.year, position: 0 });
+    }
     const index = Math.min(selectedIndex ?? points.length - 1, points.length - 1);
     const selected = points[index];
     const visible = country ? players.filter((player) => player.country === country) : players;
     const colors = Object.fromEntries(players.map((player, index) => [player.country, {
-        color: COLORS[index % COLORS.length],
+        color: (game.map_key === "cold_war" ? COLD_WAR_COLORS[player.country] : undefined)
+            ?? COLORS[index % COLORS.length],
         dash: DASHES[index % DASHES.length],
     }]));
     const name = (player) => formatCountryName(player.country, player.country_name, t, i18n.resolvedLanguage);
@@ -93,8 +116,8 @@ function Trends({ phases, game }) {
             {[["centers", t("labels.supplyCenters")], ["units", t("labels.units")]].map(([metric, label]) =>
                 <div key={metric}>
                     <h4>{label}</h4>
-                    <TrendPlot points={points} players={visible} colors={colors} metric={metric} index={index}
-                        label={label} endLabel={endLabel} />
+                    <TrendPlot points={points} yearStarts={yearStarts} players={visible} colors={colors}
+                        metric={metric} index={index} label={label} />
                 </div>)}
         </div>
         {!phases.some((phase) => phase.counts != null) ? <p>{t("statistics.noHistory")}</p>

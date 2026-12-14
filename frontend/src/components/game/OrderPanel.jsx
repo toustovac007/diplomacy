@@ -28,6 +28,8 @@ function OrderPanel({
     const [target, setTarget] = useState("");
     const [transformCoast, setTransformCoast] = useState("");
     const transformCoasts = mapInfo?.coasts?.[unit.province] ?? [];
+    const variant = Boolean(mapInfo?.key && mapInfo.key !== "standard");
+    const targetPlaceholder = variant ? t("form.provinceCode") : "BUR";
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -300,8 +302,8 @@ useEffect(() => {
                             <input
                                 type="text"
                                 value={target}
-                                maxLength={3}
-                                placeholder="BUR"
+                                maxLength={64}
+                                placeholder={targetPlaceholder}
                                 onChange={(event) =>
                                     setTarget(
                                         event.target.value
@@ -328,7 +330,7 @@ useEffect(() => {
                         </label>
                         <label>
                             {t("form.coastalTarget")}
-                            <input type="text" value={convoyTarget} maxLength={3} placeholder="BEL"
+                            <input type="text" value={convoyTarget} maxLength={64} placeholder={variant ? targetPlaceholder : "BEL"}
                                 onChange={(event) => setConvoyTarget(event.target.value)} />
                         </label>
                     </div>
@@ -407,9 +409,9 @@ useEffect(() => {
                                     {t("form.target")}
                                     <input
                                         type="text"
-                                        maxLength={3}
+                                        maxLength={64}
                                         value={supportTarget}
-                                        placeholder="BUR"
+                                        placeholder={targetPlaceholder}
                                         onChange={(event) =>
                                             setSupportTarget(
                                                 event.target.value

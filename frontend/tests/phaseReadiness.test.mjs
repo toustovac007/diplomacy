@@ -166,8 +166,13 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const mapCanvas = mapArea.querySelector('.game-map-canvas');
         const mapToolbar = mapArea.querySelector('.game-map-toolbar');
         const sidebar = document.querySelector('.game-sidebar');
-        assert.equal(sidebar, mapArea.nextElementSibling);
-        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel', '.surrender-panel', '.game-live-counts']
+        const boardColumn = mapArea.parentElement;
+        const boardPanels = secondaryPanels.parentElement;
+        assert.equal(sidebar, boardColumn.nextElementSibling);
+        assert.equal(boardPanels.parentElement, boardColumn);
+        assert.equal(boardPanels.firstElementChild, document.querySelector('.game-live-counts'));
+        assert.equal(boardPanels.querySelector('a[href="#game-trends"]'), null);
+        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel', '.surrender-panel']
             .map((selector) => document.querySelector(selector)));
         const surrenderDialog = sidebar.querySelector('dialog');
         surrenderDialog.showModal = () => { surrenderDialog.open = true; };
@@ -184,7 +189,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.ok(before(document.querySelector('.game-tabs'), mapCanvas));
         assert.ok(before(mapCanvas, mapToolbar));
         assert.ok(before(mapToolbar, document.querySelector('.game-phase-card')));
-        assert.ok(before(document.querySelector('.phase-readiness'), document.querySelector('.game-info-details')));
+        assert.ok(before(mapToolbar, document.querySelector('.game-info-details')));
         assert.equal(document.querySelector('.game-header .game-phase-facts'), null);
         assert.equal(button('Zobrazit poslední rozkazy').closest('.game-map-toolbar'), mapToolbar);
         await mapClick();

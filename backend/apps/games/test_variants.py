@@ -241,6 +241,15 @@ class VariantGameTests(TestCase):
         resolve_adjustment_phase(winter)
         self.assertEqual(game.units.filter(owner__isnull=True).count(), len(board.neutral_centers))
 
+    def test_cold_war_move_accepts_full_province_code(self):
+        game = Game.objects.create(name="Cold War", creator=self.premium, map_key="cold_war", status="active")
+        unit = self.position(game, "NATO", "GREECE", user=self.premium)
+        self.phase(game)
+        response = self.client_for(self.premium).post(f"/api/orders/games/{game.pk}/",
+            {"unit_id": unit.pk, "order_type": "move", "target": "ALBANIA"})
+        self.assertEqual(response.status_code, 201, response.data)
+        self.assertEqual(response.data["target_code"], "ALBANIA")
+
     def test_cross_map_unit_and_order_targets_are_rejected(self):
         game = Game.objects.create(name="Isolation", creator=self.premium, map_key="cold_war", status="active")
         code = next(code for country, kind, code, coast in game.map_definition.starting_units if kind == "army")

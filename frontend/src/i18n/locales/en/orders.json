@@ -11,6 +11,7 @@
     "chooseCoast": "Choose a coast",
     "viaConvoy": "Via convoy",
     "target": "Target province: ",
+    "provinceCode": "Province code",
     "convoyedArmy": "Army to convoy: ",
     "chooseArmy": "-- choose an army --",
     "coastalTarget": "Target coastal province: ",

@@ -89,6 +89,10 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                             { id: 98, season: 'spring', year: 1900, phase_type: 'movement', counts: {} },
                             { id: 99, season: 'fall', year: 1900, phase_type: 'movement', counts: null },
                             { id: 100, season: 'spring', year: 1901, phase_type: 'movement', counts: { FRA: {units: 2, centers: 4} } },
+                            { id: 101, sequence: 4, season: 'winter', year: 1901, phase_type: 'adjustment', counts: {} },
+                            { id: 102, sequence: 5, season: 'spring', year: 1902, phase_type: 'movement', counts: {} },
+                            { id: 103, sequence: 6, season: 'fall', year: 1902, phase_type: 'retreat', counts: {} },
+                            { id: 104, sequence: 7, season: 'spring', year: 1903, phase_type: 'movement', counts: {} },
                         ] } };
                     }
                     return { data: { phases: [{ id: 99, season_name: 'Podzim', year: 1900, phase_type_name: 'Pohyby' }] } };
@@ -307,6 +311,9 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.equal(centersPath.match(/M/g).length, 2, 'missing phase breaks the plot line');
         assert.equal(unitsPath.match(/M/g).length, 2);
         assert.notEqual(unitsPath, centersPath);
+        for (const plot of document.querySelectorAll('.game-trends-plot')) {
+            assert.deepEqual([...plot.querySelectorAll('.game-trends-year text')].map(node => node.textContent), ['1902', '1903']);
+        }
         await change(phaseSelect, '2');
         assert.deepEqual(totals('.game-trends'), ['2', '4']);
         await change(phaseSelect, '1');
