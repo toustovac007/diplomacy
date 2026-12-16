@@ -169,18 +169,25 @@
 .order-draft-actions button { padding: 6px 10px; }
 .order-draft-actions button:last-child { background: var(--app-burgundy); border-color: #ce8b90; color: white; }
 .game-detail-page .order-draft-actions button:last-child:hover:not(:disabled) { background: #682030; }
-.focus-mode .order-draft-bar { position: static; margin: 0; border-radius: 0; }
+.focus-mode .order-draft-bar { margin: 0; border-radius: 0; }
 
-/* In focus mode the original floating header would cover the order controls. */
+/* Overlay both toolbars. The SVG always spans the same rows, even during a draft. */
 @media (min-width: 851px) {
-  .game-detail-page.focus-mode:has(.order-draft-bar) {
+  .game-detail-page.focus-mode {
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
-  .focus-mode:has(.order-draft-bar) .focus-toolbar { position: static; grid-area: 1 / 1; }
-  .game-detail-page.focus-mode:has(.order-draft-bar) .focus-map-area { grid-area: 2 / 1 / 4; }
-  .game-detail-page.focus-mode.gunboat-game:has(.order-draft-bar) .focus-map-area { grid-row: 2; }
-  .focus-mode:has(.order-draft-bar) #game-panel-diplomacy { grid-row: 1 / 3; }
-  .focus-mode:has(.order-draft-bar) .focus-status-panel { grid-row: 3; }
+  .game-detail-page.focus-mode .focus-toolbar { position: static; grid-area: 1 / 1; }
+  .focus-mode .focus-map-area:not([hidden]) { display: contents; }
+  .focus-mode .game-map--focus { grid-area: 1 / 1 / 4; overflow: hidden; }
+  .focus-mode.gunboat-game .game-map--focus { grid-row-end: 3; }
+  .focus-mode .order-draft-bar { position: static; grid-area: 2 / 1; align-self: start; }
+  .game-detail-page.focus-mode #game-panel-diplomacy { grid-row: 1 / 3; }
+  .game-detail-page.focus-mode .focus-status-panel { grid-row: 3; }
+}
+
+@media (max-width: 850px) {
+  .focus-mode .focus-map-area { position: relative; }
+  .focus-mode .order-draft-bar { position: absolute; inset: 0 0 auto; }
 }
 
 .game-detail-page:not(.focus-mode) .game-map {
@@ -261,6 +268,87 @@
 @media (max-width: 600px) {
   .game-trends-plot text { font-size: 15px; }
 }
+
+/* Shared by the Diplomacy tab and the narrow map sidebar. */
+.game-detail-page .game-chat {
+  font: 400 .86rem/1.45 var(--sans);
+  overflow-wrap: anywhere;
+}
+.game-detail-page .game-chat > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  font: 700 1rem/1.3 var(--sans);
+  color: var(--app-ink);
+}
+.game-chat > h2::before {
+  content: "";
+  width: 1.1em;
+  height: .78em;
+  border: 1.5px solid var(--app-gold);
+  border-radius: 3px;
+  background: linear-gradient(34deg, transparent 48%, var(--app-gold) 49% 55%, transparent 56%) left top / 51% 80% no-repeat,
+              linear-gradient(-34deg, transparent 48%, var(--app-gold) 49% 55%, transparent 56%) right top / 51% 80% no-repeat;
+}
+.game-detail-page .chat-sidebar > button {
+  width: 100%;
+  color: var(--app-surface);
+  background: var(--app-bg-elevated);
+  border-color: var(--app-bg-elevated);
+}
+.chat-sidebar > button::before { content: "+ "; color: #f1cb85; }
+.game-detail-page .chat-sidebar > button:hover:not(:disabled) { background: #304558; }
+.game-detail-page .chat-sidebar li button[aria-pressed="true"] {
+  outline: none;
+  background: #f6eddb;
+  border-color: var(--app-gold);
+  box-shadow: inset 4px 0 var(--app-burgundy);
+}
+.game-detail-page .chat-sidebar li button:focus-visible { outline: 2px solid var(--app-burgundy); }
+.game-chat .chat-preview { margin-top: 3px; font-weight: 400; }
+.game-chat .chat-unread { margin-left: 6px; background: var(--accent); color: white; }
+.chat-sidebar > p, .chat-history > p { margin: 12px 0; text-align: center; font-size: .79rem; }
+.game-chat .chat-layout > p, .game-chat .chat-history {
+  border: 1px solid #e3daca;
+  border-radius: 10px;
+  background: #f5f1e9;
+  padding: 10px;
+}
+.game-chat .chat-layout > p {
+  display: grid;
+  place-content: center;
+  min-height: 6rem;
+  margin: 0;
+  text-align: center;
+}
+.game-chat .chat-thread h3 { margin: 0 0 2px; font-size: .92rem; }
+.game-chat .chat-participants { margin: 0; }
+.game-chat .chat-message {
+  box-sizing: border-box;
+  margin-block: 8px;
+  padding: 8px 11px;
+  border-radius: 3px 12px 12px;
+  background: white;
+  box-shadow: 0 1px 3px #30251118;
+}
+.game-chat .chat-own {
+  background: #e0ebef;
+  border-radius: 12px 3px 12px 12px;
+  border-left: 0;
+  border-right: 3px solid var(--chat-country);
+}
+.game-chat .chat-text { margin: 3px 0 0; color: var(--app-ink); }
+.game-chat .chat-message time { text-align: right; }
+.game-chat .chat-compose {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 10px;
+}
+.chat-compose > :is(label, textarea, .chat-send-error) { grid-column: 1 / -1; }
+.chat-compose > label { color: var(--app-ink); font-size: .78rem; font-weight: 600; }
+.game-detail-page .chat-compose textarea { padding: 9px 11px; border-radius: 10px; background: white; }
+.game-chat .chat-compose > span { line-height: 1.3; }
 
 .game-card,
 .game-detail-page .draw-panel,
