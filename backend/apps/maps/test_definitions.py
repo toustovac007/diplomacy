@@ -118,6 +118,17 @@ class StandardDefinitionTests(TestCase):
 
 
 class VariantRuleProfileTests(TestCase):
+    def test_cold_war_malacca_strait(self):
+        board = get_map("cold_war")
+        for unit in ("army", "fleet"):
+            self.assertFalse(board.can_move(unit, "SOUTH_EAST_ASIA", "INDONESIA"))
+        for island in ("PHILIPPINES", "AUSTRALIA"):
+            self.assertTrue(board.can_move("army", island, "INDONESIA"))
+        self.assertTrue(board.can_move("fleet", "SOUTH_CHINA_SEA", "BAY_OF_BENGAL"))
+        for sea in ("SOUTH_CHINA_SEA", "BAY_OF_BENGAL"):
+            for shore in ("SOUTH_EAST_ASIA", "INDONESIA"):
+                self.assertTrue(board.can_move("fleet", sea, shore))
+
     def test_requested_profiles_match_source_player_counts_and_victory_thresholds(self):
         self.assertEqual({profile.key: (profile.players, profile.rules.solo_centers) for profile in PROFILES}, {
             "ancient_mediterranean": (5, 18), "cold_war": (2, 17), "empire4": (10, 34),

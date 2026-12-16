@@ -27,6 +27,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
     globalThis.clearInterval = (id) => timers.delete(id);
     const player = { id: 1, username: 'france', country: 'FRA', country_name: 'Francie' };
     const unit = { id: 1, country: 'FRA', owner_username: 'france', unit_type: 'army', province_code: 'PAR', province_name: 'Paříž', province_type: 'inland' };
+    let extraUnits = [];
     let phaseId = 1, phaseType = 'movement', ready = false, lastReady = false;
     let disbands = 0, builds = 0, required = true, failPost = false;
     let pendingGet = null;
@@ -46,7 +47,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         builds_remaining: builds, disbands_remaining: disbands, phase_resolved: false });
     const gameName = 'Readiness UI with a very long game name '.repeat(12);
     const game = () => ({ id: 1, name: gameName, creator: 'france', status: 'active',
-        players: [player], units: [{ ...unit, is_dislodged: phaseType === 'retreat' }], supply_centers: [{ province_code: 'PAR', owner_country: 'FRA' }],
+        players: [player], units: [{ ...unit, is_dislodged: phaseType === 'retreat' }, ...extraUnits], supply_centers: [{ province_code: 'PAR', owner_country: 'FRA' }],
         current_phase: { id: phaseId, sequence: phaseId, year: 1901, season: 'spring', season_name: 'Jaro', phase_type: phaseType, phase_type_name: phaseType, status: 'open' } });
     globalThis.__readinessTest = { api: {
         async get(url, config) {
@@ -92,6 +93,8 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
                 return { data: { phase_resolved: true } };
             }
             if (url === 'orders/games/1/') {
+                if (payload.order_type === 'support') throw { response: { data: { support_target: ['Neplatná podpora.'] } } };
+                if (payload.target_coast_code === 'nc') throw { response: { data: { detail: 'Nedostupné pobřeží.' } } };
                 if (payload.target === 'MOS') throw { response: { data: { detail: 'Neplatný pohyb do MOS.' } } };
                 return { data: { ...savedMovement[0], target_code: payload.target } };
             }
@@ -122,7 +125,15 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const button = (text) => [...document.querySelectorAll('button')].find((node) => !node.closest('[hidden]') && node.textContent.includes(text));
         const click = async (node) => { assert.ok(node); await act(async () => node.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))); };
         const poll = async () => { await act(async () => { for (const timer of [...timers.values()]) timer.fn(); }); };
-        const mapClick = () => click(document.querySelector('#MouseLayer #par'));
+        const mapClick = (code = 'par') => click(document.querySelector(`#MouseLayer #${code}`));
+        const wheel = title => click(document.querySelector(`#ReactUiLayer [aria-label="${title}"]`));
+        const draft = () => document.querySelector('.order-draft-bar');
+        const escape = (target = document) => act(async () => target.dispatchEvent(
+            new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })));
+        const assertDraftCleared = () => {
+            assert.equal(draft(), null);
+            assert.equal(document.querySelector('#ReactCoastSelector, #ReactOrderWheel, #ReactSupportModeWheel, #ReactBuildWheel'), null);
+        };
         const countGets = () => calls.filter(([method, url]) => method === 'GET' && url === 'games/1/').length;
         const chat = document.querySelector('.game-chat');
         assert.ok(chat);
@@ -201,14 +212,35 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await click(button('Mapa na celou obrazovku'));
         assert.equal(document.querySelectorAll('.game-map').length, 1);
         assert.equal(document.querySelector('.game-map'), originalMap);
-        assert.match(document.querySelector('.focus-status-panel').textContent, /Klikni na cílovou provincii/);
+        assert.match(draft().textContent, /Klikni na cílovou provincii/);
+        const floatingBar = draft();
+        assert.equal(floatingBar.parentElement, mapArea);
         const slider = originalMap.querySelector('input[type="range"]');
         await act(async () => {
             Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(slider, '175');
             slider.dispatchEvent(new window.Event('input', { bubbles: true }));
         });
         assert.equal(slider.getAttribute('aria-valuetext'), '175 %');
+        assert.equal(draft(), floatingBar);
+        assert.equal(originalSvg.contains(draft()), false);
+        const beforePan = originalSvg.getAttribute('viewBox');
+        const canvas = originalSvg.parentElement;
+        originalSvg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 900, height: 700 });
+        canvas.setPointerCapture = () => {};
+        const pointer = (type, button, buttons, clientX) => {
+            const event = new window.MouseEvent(type, { button, buttons, clientX, clientY: 210, bubbles: true, cancelable: true });
+            Object.assign(event, { isPrimary: true, pointerId: 1, pointerType: 'mouse' });
+            canvas.dispatchEvent(event);
+        };
+        await act(async () => {
+            pointer('pointerdown', 2, 2, 400);
+            pointer('pointermove', -1, 2, 340);
+            pointer('pointerup', 2, 0, 340);
+        });
         const viewBox = originalSvg.getAttribute('viewBox');
+        assert.notEqual(viewBox, beforePan);
+        assert.equal(draft(), floatingBar);
+        assert.match(draft().textContent, /Klikni na cílovou provincii/);
         const callsBeforeLanguageChange = calls.length;
         const focusLanguage = document.querySelector('.focus-toolbar .language-switcher__trigger');
         await click(focusLanguage);
@@ -219,7 +251,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(slider.value, '175');
         assert.equal(slider.getAttribute('aria-valuetext'), '175%');
         assert.equal(originalSvg.getAttribute('viewBox'), viewBox);
-        assert.match(document.querySelector('.focus-status-panel').textContent, /Select the target province/);
+        assert.match(draft().textContent, /Select the target province/);
         assert.match(document.querySelector('.focus-title').textContent, /France$/);
         assert.match(document.querySelector('.focus-toolbar').textContent, /Spring 1901 — Moves/);
         assert.match(document.querySelector('#ReactUnitLayer > g').getAttribute('aria-label'), /^Army /);
@@ -234,9 +266,9 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             assert.equal(document.querySelectorAll('.game-map').length, 1);
             assert.equal(document.querySelectorAll('.game-chat').length, 1);
             assert.equal(document.querySelector('.game-chat'), chat);
-            assert.deepEqual([...document.querySelector('.focus-map-area').children], [originalMap]);
+            assert.deepEqual([...mapArea.children], draft() ? [draft(), originalMap] : [originalMap]);
             assert.doesNotMatch(document.querySelector('.focus-map-area').textContent,
-                /Klikni na cílovou|Vybraná jednotka|Vybraný cíl|Neplatný pohyb|Rozkaz byl uložen/);
+                /Neplatný pohyb|Rozkaz byl uložen/);
         };
         assertStableMap();
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
@@ -263,11 +295,17 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         } finally { console.error = previousError; }
         const statusPanel = document.querySelector('.focus-status-panel');
         assert.match(statusPanel.textContent, /Neplatný pohyb do MOS/);
-        assert.match(statusPanel.textContent, /Vybraná jednotka: A Paříž/);
-        assert.match(statusPanel.textContent, /Vybraný cíl: MOS/);
+        assertDraftCleared();
+        assert.equal(document.querySelector('#ReactOrderLayer').innerHTML, initialArrows);
         assert.ok(statusPanel.querySelector('[role="alert"]'));
         assertStableMap();
-        await click(document.querySelector('#MouseLayer #bur'));
+        const orderPosts = () => calls.filter(([method, url]) => method === 'POST' && url === 'orders/games/1/');
+        const beforeRetry = orderPosts().length;
+        await mapClick('bur');
+        assert.equal(orderPosts().length, beforeRetry);
+        await mapClick();
+        await wheel('MOVE');
+        await mapClick('bur');
         assert.deepEqual(calls.findLast(([method, url]) => method === 'POST' && url === 'orders/games/1/'),
             ['POST', 'orders/games/1/', { unit_id: 1, order_type: 'move', target: 'BUR' }]);
         assert.match(document.querySelector('.focus-status-panel').textContent, /Rozkaz byl uložen/);
@@ -370,6 +408,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
 
         let previousGets = countGets();
         await click(button('Mapa na celou obrazovku'));
+        extraUnits = [{ ...unit, id: 2, unit_type: 'fleet', province_code: 'BOT', province_name: 'Botnický záliv', province_type: 'sea' }];
         phaseId++;
         await poll();
         assert.ok(document.querySelector('[role="dialog"]'));
@@ -378,6 +417,69 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.game-chat'), chat);
         await click(button('Ukončit herní režim'));
         assert.ok(countGets() > previousGets);
+        // Real SVG wheels: a rejected split-coast move or support must not trap later clicks.
+        const arrows = document.querySelector('#ReactOrderLayer').innerHTML;
+        const chooseNorth = () => click([...document.querySelectorAll('#ReactCoastSelector [role=button]')]
+            .find(node => node.querySelector('text').textContent === 'NC'));
+        const back = () => click(draft().querySelector('button:first-child'));
+        await mapClick('bot');
+        await wheel('MOVE');
+        await mapClick('stp');
+        assert.match(draft().textContent, /Vyber cílové pobřeží/);
+        await back();
+        assert.equal(document.querySelector('#ReactCoastSelector'), null);
+        assert.match(draft().textContent, /Klikni na cílovou provincii/);
+        await mapClick('stp');
+        await chooseNorth();
+        assert.equal(orderPosts().at(-1)[2].target_coast_code, 'nc');
+        assertDraftCleared();
+        assert.match(mapArea.textContent, /Nedostupné pobřeží/);
+        await mapClick();
+        await wheel('SUPPORT');
+        await mapClick('bot');
+        await wheel('SUPPORT MOVE');
+        await mapClick('stp');
+        await back();
+        await back();
+        assert.ok(document.querySelector('#ReactSupportModeWheel'));
+        await wheel('SUPPORT MOVE');
+        await mapClick('stp');
+        await chooseNorth();
+        assert.deepEqual(orderPosts().at(-1)[2], { unit_id: 1, order_type: 'support', supported_unit_id: 2,
+            support_target: 'STP', support_target_coast_code: 'nc' });
+        assertDraftCleared();
+        assert.match(mapArea.textContent, /Neplatná podpora/);
+        const beforeCancel = orderPosts().length;
+        await mapClick();
+        await wheel('SUPPORT');
+        await mapClick();
+        assertDraftCleared();
+        assert.match(mapArea.textContent, /nemůže podporovat sama sebe/);
+        await mapClick('bot');
+        await wheel('CONVOY – přeprava armády');
+        await mapClick();
+        assert.match(draft().textContent, /F BOT → A PAR/);
+        await back();
+        assert.match(draft().textContent, /Klikni na armádu/);
+        await mapClick('bur');
+        assertDraftCleared();
+        assert.match(mapArea.textContent, /Pro CONVOY klikni na armádu/);
+        await mapClick('bot');
+        await wheel('MOVE');
+        await mapClick('stp');
+        await click(draft().querySelector('[aria-keyshortcuts=Escape]'));
+        assertDraftCleared();
+        await click(button('Mapa na celou obrazovku'));
+        await mapClick();
+        await wheel('SUPPORT');
+        await escape(slider);
+        assertDraftCleared();
+        assert.ok(document.querySelector('.focus-mode'));
+        await escape();
+        assert.equal(document.querySelector('.focus-mode'), null);
+        assert.equal(orderPosts().length, beforeCancel);
+        assert.equal(document.querySelector('#ReactOrderLayer').innerHTML, arrows);
+        extraUnits = [];
         previousGets = countGets();
         lastReady = true;
         await click(button('Označit rozkazy'));

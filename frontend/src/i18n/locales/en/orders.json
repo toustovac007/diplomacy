@@ -34,6 +34,12 @@
     "cancelFailed": "Could not cancel the order."
   },
   "instructions": {
+    "chooseOrder": "Choose an order.",
+    "chooseCoast": "Choose the destination coast.",
+    "chooseSupportMode": "Choose whether to support a hold or a move.",
+    "chooseRetreat": "Choose a retreat destination.",
+    "chooseBuild": "Choose the new unit type.",
+    "back": "Back",
     "convoyUnitError": "Select an army to convoy.",
     "supportUnitError": "Select a unit to support first.",
     "supportSelfError": "A unit cannot support itself.",

@@ -34,6 +34,12 @@
     "cancelFailed": "Rozkaz se nepodařilo zrušit."
   },
   "instructions": {
+    "chooseOrder": "Vyber typ rozkazu.",
+    "chooseCoast": "Vyber cílové pobřeží.",
+    "chooseSupportMode": "Vyber podporu obrany nebo přesunu.",
+    "chooseRetreat": "Vyber cíl ústupu.",
+    "chooseBuild": "Vyber typ nové jednotky.",
+    "back": "Zpět",
     "convoyUnitError": "Pro CONVOY klikni na armádu, kterou chceš konvojovat.",
     "supportUnitError": "Pro SUPPORT nejdřív klikni na jednotku.",
     "supportSelfError": "Jednotka nemůže podporovat sama sebe.",

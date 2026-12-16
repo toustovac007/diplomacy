@@ -6,13 +6,14 @@ import GameHistory from "../components/game/GameHistory";
 import historicalOrderLabel, { historicalOrderReason } from "../components/game/historicalOrderLabel";
 import formatCountryName, { formatUnitCountryName } from "../components/game/formatCountryName";
 import formatPhaseLabel from "../components/game/formatPhaseLabel";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
 
+import OrderDraftBar from "../components/game/OrderDraftBar";
 import OrderPanel from "../components/game/OrderPanel";
 
 import {
@@ -146,10 +147,7 @@ function GameDetail() {
         document.documentElement.style.overflow = "hidden";
         focusExitRef.current?.focus();
         const keydown = (event) => {
-            if (event.key === "Escape") {
-                event.preventDefault();
-                setFocusGameId(null);
-            } else if (event.key === "Tab") {
+            if (event.key === "Tab") {
                 const controls = [...pageRef.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex="0"]')]
                     .filter((node) => node.getClientRects().length && !node.closest('[hidden]'));
                 const first = controls[0], last = controls.at(-1);
@@ -170,17 +168,20 @@ function GameDetail() {
     const ordersLocked = !["retreat", undefined].includes(game?.current_phase?.phase_type)
         && readiness?.phase?.id === game?.current_phase?.id
         && (readiness.is_ready || readiness.pending || readiness.phase_resolved);
+    const clearDraft = (unit = null) => {
+        setSelectedUnit(unit);
+        setMapTarget("");
+        setDraftOrderType(null);
+        setSupportedUnit(null);
+        setConvoyedUnit(null);
+        setCoastSelection(null);
+    };
+
     const handleReadinessChange = (value) => {
         setReadiness(value);
-        if (value.is_ready || value.pending) {
-            setSelectedUnit(null);
-            setMapTarget("");
-            setDraftOrderType(null);
-            setSupportedUnit(null);
-            setConvoyedUnit(null);
-            setCoastSelection(null);
-        }
+        if (value.is_ready || value.pending) clearDraft();
     };
+
     const [tabSelection, setTabSelection] = useState(null);
     const [unreadCount, setUnreadCount] = useState(0);
     const tabScope = gameId + ":" + game?.status;
@@ -213,7 +214,7 @@ function GameDetail() {
     const isRetreat = game?.current_phase?.phase_type === "retreat";
     const isAdjustment = game?.current_phase?.phase_type === "adjustment";
     const [adjustmentStatus, setAdjustmentStatus] = useState(null);
-    const [adjustmentSaving, setAdjustmentSaving] = useState(false);
+    const [mapSaving, setMapSaving] = useState(false);
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
@@ -222,6 +223,62 @@ function GameDetail() {
     const [ordersLoading, setOrdersLoading] =
         useState(false);
     const gameRefresh = useRef({ request: 0, phaseKey: null });
+
+    const mapVisible = focusMode ? !narrowFocus || focusPane === "map" : activeTab === "game";
+    const editingDraft = activeGameId != null && game?.current_phase && mapVisible && !showPreviousOrders
+        && !ordersLocked && Boolean(selectedUnit || coastSelection || (isAdjustment && mapTarget));
+
+    const selectMapUnit = (unit) => {
+        if (ordersLocked || mapSaving) return;
+        clearDraft(unit);
+        setMapOrderError("");
+        setMapOrderMessage("");
+    };
+
+    const cancelDraft = () => selectMapUnit(null);
+
+    const rejectDraft = (error) => {
+        clearDraft();
+        setMapOrderMessage("");
+        setMapOrderError(error);
+    };
+
+    const stepBack = () => {
+        if (ordersLocked || mapSaving) return;
+        if (coastSelection) {
+            setCoastSelection(null);
+            // A build starts at a center, not at a unit. Keep its build menu open.
+            if (coastSelection.mode !== "build") setMapTarget("");
+        } else if (draftOrderType === "support-target") {
+            setDraftOrderType("support-mode");
+        } else if (draftOrderType === "support-mode") {
+            setSupportedUnit(null);
+            setDraftOrderType("support-unit");
+        } else if (draftOrderType === "convoy-target") {
+            setConvoyedUnit(null);
+            setDraftOrderType("convoy-unit");
+        } else {
+            clearDraft(selectedUnit);
+        }
+    };
+
+    const handleEscape = useEffectEvent(event => {
+        if (event.key !== "Escape" || event.isComposing || event.defaultPrevented || event.repeat) return;
+        if (event.target.closest?.("dialog, [role=alertdialog]")) return;
+        if (editingDraft) {
+            if (event.target.closest?.("input:not([type=range]), textarea, select, [contenteditable=true]")) return;
+            event.preventDefault();
+            cancelDraft();
+        } else if (focusMode) {
+            event.preventDefault();
+            setFocusGameId(null);
+        }
+    });
+    useEffect(() => {
+        const keydown = event => handleEscape(event);
+        document.addEventListener("keydown", keydown);
+        return () => document.removeEventListener("keydown", keydown);
+    }, []);
 
     const loadGame = async () => {
         const request = ++gameRefresh.current.request;
@@ -238,12 +295,7 @@ function GameDetail() {
                 setAdjustmentStatus(null);
                 setMapOrderError("");
                 setMapOrderMessage("");
-                setSelectedUnit(null);
-                setDraftOrderType(null);
-                setSupportedUnit(null);
-                setConvoyedUnit(null);
-                setMapTarget("");
-                setCoastSelection(null);
+                clearDraft();
             }
             setGame(response.data);
         } catch (error) {
@@ -295,125 +347,79 @@ function GameDetail() {
     };
 
 
-        const handleOrderSaved = async () => {
-            setConvoyedUnit(null);
-            setSupportedUnit(null);
-            setSelectedUnit(null);
-            setDraftOrderType(null);
-            setMapTarget("");
-            setCoastSelection(null);
-            await loadOrders();
-        };
+    const handleOrderSaved = async () => {
+        clearDraft();
+        await loadOrders();
+    };
 
+    const loadGameOnNavigation = useEffectEvent(loadGame);
+    const loadPhaseOrders = useEffectEvent(loadOrders);
 
+    useEffect(() => {
+        const refresh = gameRefresh.current;
+        loadGameOnNavigation();
+        return () => { refresh.request++; };
+    }, [gameId]);
 
-
-        useEffect(() => {
-            loadGame();
-            return () => { gameRefresh.current.request++; };
-        }, [gameId]);
-
-        useEffect(() => {
-            if (
-                activeGameId != null &&
-                ["movement", "retreat", "adjustment"].includes(game?.current_phase?.phase_type)
-            ) {
-                loadOrders();
-            }
-        }, [
-            gameId,
-            activeGameId,
-            game?.current_phase?.id,
-            game?.current_phase?.phase_type,
-        ]);
-
-
+    useEffect(() => {
+        if (activeGameId != null && ["movement", "retreat", "adjustment"].includes(game?.current_phase?.phase_type)) {
+            loadPhaseOrders();
+        }
+    }, [gameId, activeGameId, game?.current_phase?.id, game?.current_phase?.phase_type]);
 
     const saveMapOrder = async (data) => {
-        if (ordersLocked) return;
-        if (isAdjustment && adjustmentSaving) return;
-        if (isAdjustment) setAdjustmentSaving(true);
+        if (ordersLocked || mapSaving) return;
+        const phaseKey = gameRefresh.current.phaseKey;
+        setMapSaving(true);
         setMapOrderError("");
         setMapOrderMessage("");
 
         try {
-            const savedOrder = await (isAdjustment ? submitAdjustmentOrder : isRetreat ? submitRetreatOrder : submitOrder)(
-                gameId,
-                data
-            );
+            const submit = isAdjustment ? submitAdjustmentOrder : isRetreat ? submitRetreatOrder : submitOrder;
+            const savedOrder = await submit(gameId, data);
+            if (phaseKey !== gameRefresh.current.phaseKey) return;
 
-            const retreatResolved = isRetreat && savedOrder.phase_resolved === true;
-            if (retreatResolved) {
+            clearDraft();
+            if (isRetreat && savedOrder.phase_resolved === true) {
                 setOrders([]);
-            } else {
-                await loadOrders();
-            }
-
-            setDraftOrderType(null);
-            setMapTarget("");
-            setSupportedUnit(null);
-            setConvoyedUnit(null);
-            setCoastSelection(null);
-
-            // Po úspěšném uložení výběr zavřeme.
-            // Bílý okraj a šipka už ukážou uložený stav.
-            setSelectedUnit(null);
-
-            if (retreatResolved) {
                 await loadGame();
                 setMapOrderMessage({ key: "orders:feedback.lastRetreatSaved" });
             } else {
-                setMapOrderMessage({ key: "orders:feedback.saved" });
+                await loadOrders();
+                if (phaseKey === gameRefresh.current.phaseKey) setMapOrderMessage({ key: "orders:feedback.saved" });
             }
-
         } catch (error) {
-            console.error("API request failed", error.response?.status);
-
-            const backendData =
-                error.response?.data;
-
-            if (backendData) {
-                setMapOrderError(
-                    typeof backendData === "string"
-                        ? backendData
-                        : Object.values(backendData).flat().join(" ")
-                );
-            } else {
-                setMapOrderError(
-                    { key: "orders:feedback.saveFailed" }
-                );
-            }
+            if (phaseKey !== gameRefresh.current.phaseKey) return;
+            const payload = error.response?.data;
+            const reason = typeof payload === "string" ? payload : Object.values(payload ?? {}).flat().join(" ");
+            rejectDraft(reason || { key: "orders:feedback.saveFailed" });
         } finally {
-            if (isAdjustment) setAdjustmentSaving(false);
+            setMapSaving(false);
         }
     };
 
     const handleCancelAdjustment = async (orderId) => {
         if (ordersLocked) return;
-        if (adjustmentSaving) return;
-        setAdjustmentSaving(true);
+        if (mapSaving) return;
+        setMapSaving(true);
         setMapOrderError("");
         setMapOrderMessage("");
         try {
             await cancelAdjustmentOrder(gameId, orderId);
-            setSelectedUnit(null);
-            setMapTarget("");
-            setDraftOrderType(null);
-            setConvoyedUnit(null);
-            setCoastSelection(null);
+            clearDraft();
             await loadOrders();
             setMapOrderMessage({ key: "orders:feedback.cancelled" });
         } catch (error) {
             setMapOrderError(error.response?.data?.detail || { key: "orders:feedback.cancelFailed" });
         } finally {
-            setAdjustmentSaving(false);
+            setMapSaving(false);
         }
     };
 
     const handleBuild = async (unitType) => {
         if (ordersLocked) return;
         const center = adjustmentStatus?.buildable_home_centers.find((item) => item.code === mapTarget);
-        if (!center || adjustmentSaving || adjustmentStatus.builds_remaining <= 0) return;
+        if (!center || mapSaving || adjustmentStatus.builds_remaining <= 0) return;
         if (unitType === "fleet" && center.fleet_coast_codes.length) {
             setCoastSelection({ mode: "build", provinceCode: center.code, options: center.fleet_coast_codes });
             return;
@@ -422,216 +428,78 @@ function GameDetail() {
     };
 
 
-    const handleMapProvinceClick = async (
-        provinceCode,
-        clickedUnit
-    ) => {
-        if (ordersLocked) return;
+    const handleMapProvinceClick = async (provinceCode, clickedUnit) => {
+        if (ordersLocked || mapSaving) return;
         if (isAdjustment) {
-            if (adjustmentSaving || !adjustmentStatus || adjustmentStatus.builds_remaining <= 0) return;
-            if (!adjustmentStatus.buildable_home_centers.some((center) => center.code === provinceCode)) return;
+            if (!adjustmentStatus || adjustmentStatus.builds_remaining <= 0) return;
+            if (!adjustmentStatus.buildable_home_centers.some(center => center.code === provinceCode)) return;
+            cancelDraft();
             setMapTarget(provinceCode);
-            setSelectedUnit(null);
-            setDraftOrderType(null);
-            setConvoyedUnit(null);
-            setCoastSelection(null);
-            setMapOrderError("");
             return;
         }
-        if (!selectedUnit) {
+        if (!selectedUnit) return;
+
+        if (draftOrderType === "convoy-unit") {
+            if (clickedUnit?.unit_type !== "army") {
+                rejectDraft({ key: "orders:instructions.convoyUnitError" });
+                return;
+            }
+            setConvoyedUnit(clickedUnit);
+            setDraftOrderType("convoy-target");
             return;
         }
-
-        setMapOrderError("");
-
-        if (game.current_phase.phase_type === "movement") {
-            if (draftOrderType === "move-convoy") {
-                setMapTarget(provinceCode);
-                await saveMapOrder({ unit_id: selectedUnit.id, order_type: "move",
-                    target: provinceCode, via_convoy: true });
-                return;
-            }
-            if (draftOrderType === "convoy-unit") {
-                if (!clickedUnit || clickedUnit.unit_type !== "army") {
-                    setMapOrderError({ key: "orders:instructions.convoyUnitError" });
-                    return;
-                }
-                setConvoyedUnit(clickedUnit);
-                setDraftOrderType("convoy-target");
-                return;
-            }
-            if (draftOrderType === "convoy-target" && convoyedUnit) {
-                setMapTarget(provinceCode);
-                await saveMapOrder({ unit_id: selectedUnit.id, order_type: "convoy",
-                    convoyed_unit_id: convoyedUnit.id, convoy_target: provinceCode });
-                return;
-            }
-        }
-
-        // MOVE
-if (draftOrderType === "move" || draftOrderType === "retreat") {
-    setMapTarget(provinceCode);
-    setCoastSelection(null);
-
-    const coastOptions =
-        (game.map_info?.coasts ?? MULTI_COASTS)[provinceCode];
-
-    if (
-        selectedUnit.unit_type === "fleet" &&
-        coastOptions
-    ) {
-        setCoastSelection({
-            mode: draftOrderType,
-            provinceCode,
-            options: coastOptions,
-        });
-
-        return;
-    }
-
-    await saveMapOrder({
-        unit_id: selectedUnit.id,
-        order_type: draftOrderType,
-        target: provinceCode,
-    });
-
-    return;
-}
-
-        // SUPPORT - nejdřív vybírám jednotku
         if (draftOrderType === "support-unit") {
-            if (!clickedUnit) {
-                setMapOrderError(
-                    { key: "orders:instructions.supportUnitError" }
-                );
-
+            if (!clickedUnit || clickedUnit.id === selectedUnit.id) {
+                rejectDraft({ key: clickedUnit ? "orders:instructions.supportSelfError" : "orders:instructions.supportUnitError" });
                 return;
             }
-
-            if (clickedUnit.id === selectedUnit.id) {
-                setMapOrderError(
-                    { key: "orders:instructions.supportSelfError" }
-                );
-
-                return;
-            }
-
             setSupportedUnit(clickedUnit);
             setDraftOrderType("support-mode");
-
             return;
         }
 
-        // SUPPORT MOVE - vybírám cíl
-if (
-    draftOrderType === "support-target"
-) {
-    if (!supportedUnit) {
-        return;
-    }
+        const unit_id = selectedUnit.id;
+        if (draftOrderType === "move-convoy") {
+            await saveMapOrder({ unit_id, order_type: "move", target: provinceCode, via_convoy: true });
+            return;
+        }
+        if (draftOrderType === "convoy-target" && convoyedUnit) {
+            await saveMapOrder({ unit_id, order_type: "convoy", convoyed_unit_id: convoyedUnit.id, convoy_target: provinceCode });
+            return;
+        }
 
-    setMapTarget(provinceCode);
-
-    const coastOptions =
-        (game.map_info?.coasts ?? MULTI_COASTS)[provinceCode];
-
-    if (
-        supportedUnit.unit_type === "fleet" &&
-        coastOptions
-    ) {
-        setCoastSelection({
-            mode: "support",
-            provinceCode,
-            options: coastOptions,
-        });
-
-        return;
-    }
-
-    await saveMapOrder({
-        unit_id: selectedUnit.id,
-        order_type: "support",
-        supported_unit_id:
-            supportedUnit.id,
-        support_target:
-            provinceCode,
-    });
-
-    return;
-}
+        const support = draftOrderType === "support-target";
+        if (!support && draftOrderType !== "move" && draftOrderType !== "retreat") return;
+        const movingUnit = support ? supportedUnit : selectedUnit;
+        if (!movingUnit) return;
+        const order = support
+            ? { unit_id, order_type: "support", supported_unit_id: movingUnit.id, support_target: provinceCode }
+            : { unit_id, order_type: draftOrderType, target: provinceCode };
+        const options = (game.map_info?.coasts ?? MULTI_COASTS)[provinceCode];
+        if (movingUnit.unit_type === "fleet" && options?.length) {
+            setMapTarget(provinceCode);
+            setCoastSelection({ mode: order.order_type, provinceCode, options, order });
+            return;
+        }
+        await saveMapOrder(order);
     };
 
-
-const handleCoastSelect = async (coastCode) => {
-        if (ordersLocked) return;
-    if (coastSelection?.mode === "transform" && selectedUnit) {
-        await saveMapOrder({unit_id: selectedUnit.id, order_type: "transform", transform_to: "fleet", target_coast_code: coastCode});
-        return;
-    }
-    if (isAdjustment && coastSelection?.mode === "build") {
-        await saveMapOrder({
-            order_type: "build", unit_type: "fleet",
-            province: coastSelection.provinceCode, coast_code: coastCode,
-        });
-        return;
-    }
-    if (
-        !coastSelection ||
-        !selectedUnit
-    ) {
-        return;
-    }
-
-    const {
-        mode,
-        provinceCode,
-    } = coastSelection;
-
-    if (mode === "move" || mode === "retreat") {
-        await saveMapOrder({
-            unit_id: selectedUnit.id,
-            order_type: mode,
-            target: provinceCode,
-            target_coast_code:
-                coastCode,
-        });
-
-        return;
-    }
-
-    if (
-        mode === "support" &&
-        supportedUnit
-    ) {
-        await saveMapOrder({
-            unit_id: selectedUnit.id,
-            order_type: "support",
-            supported_unit_id:
-                supportedUnit.id,
-            support_target:
-                provinceCode,
-            support_target_coast_code:
-                coastCode,
-        });
-    }
-};
-
-
-
+    const handleCoastSelect = async (coastCode) => {
+        if (ordersLocked || mapSaving || !coastSelection) return;
+        const { mode, provinceCode, order } = coastSelection;
+        if (mode === "transform" && selectedUnit) {
+            await saveMapOrder({ unit_id: selectedUnit.id, order_type: "transform", transform_to: "fleet", target_coast_code: coastCode });
+        } else if (mode === "build" && isAdjustment) {
+            await saveMapOrder({ order_type: "build", unit_type: "fleet", province: provinceCode, coast_code: coastCode });
+        } else if (order) {
+            const field = mode === "support" ? "support_target_coast_code" : "target_coast_code";
+            await saveMapOrder({ ...order, [field]: coastCode });
+        }
+    };
 
     const handleMapOrderType = async (orderType) => {
-        if (ordersLocked) return;
-        if (!selectedUnit) {
-            return;
-        }
-
-        setMapOrderError("");
-        setMapOrderMessage("");
-        setMapTarget("");
-        setSupportedUnit(null);
-        setConvoyedUnit(null);
-        setCoastSelection(null);
-
+        if (ordersLocked || mapSaving || !selectedUnit) return;
+        selectMapUnit(selectedUnit);
 
         if (isAdjustment) {
             if (orderType === "disband" && !selectedUnit.is_dislodged && adjustmentStatus?.disbands_remaining > 0) {
@@ -692,7 +560,7 @@ const handleCoastSelect = async (coastCode) => {
 
 
     const handleSupportModeSelect = async (mode) => {
-        if (ordersLocked) return;
+        if (ordersLocked || mapSaving) return;
         if (!selectedUnit || !supportedUnit) {
             return;
         }
@@ -713,52 +581,6 @@ const handleCoastSelect = async (coastCode) => {
         }
     };
 
-
-    {draftOrderType === "support-mode" &&
-        supportedUnit && (
-            <div>
-                <p>
-                    {t("orders:form.supportedUnit")}
-                    <strong>
-                        {supportedUnit.unit_type === "army"
-                            ? "A"
-                            : "F"}{" "}
-                        {supportedUnit.province_name}
-                    </strong>
-                </p>
-
-                <button
-                    onClick={() =>
-                        saveMapOrder({
-                            unit_id:
-                                selectedUnit.id,
-
-                            order_type:
-                                "support",
-
-                            supported_unit_id:
-                                supportedUnit.id,
-                        })
-                    }
-                >
-                    {t("orders:form.supportHold")}
-                </button>
-
-                {" "}
-
-                <button
-                    onClick={() => {
-                        setDraftOrderType(
-                            "support-target"
-                        );
-
-                        setMapTarget("");
-                    }}
-                >
-                    {t("orders:form.supportMove")}
-                </button>
-            </div>
-        )}
 
     const handleStartGame = async () => {
         if (startPending.current || deletePending.current) return;
@@ -939,31 +761,7 @@ const handleCoastSelect = async (coastCode) => {
         event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[enabled[next].position].focus();
     };
 
-    const mapFeedback = (
-        <>
-        {(draftOrderType === "move" || draftOrderType === "retreat") && (
-            <p>
-                {t("orders:instructions.chooseTarget")}
-            </p>
-        )}
-
-        {draftOrderType === "convoy-unit" && <p>{t("orders:instructions.chooseConvoyUnit")}</p>}
-        {(draftOrderType === "convoy-target" || draftOrderType === "move-convoy") &&
-            <p>{t("orders:instructions.chooseConvoyTarget")}</p>}
-        {convoyedUnit && <p>{t("orders:instructions.convoyedArmy", { province: convoyedUnit.province_name ?? "", country: formatUnitCountryName(convoyedUnit, t, locale) })}</p>}
-
-        {draftOrderType === "support-unit" && (
-            <p>
-                {t("orders:instructions.chooseSupportedUnit")}
-            </p>
-        )}
-
-        {draftOrderType === "support-target" && (
-            <p>
-                {t("orders:instructions.chooseSupportTarget")}
-            </p>
-        )}
-
+    const mapFeedback = <>
         {mapOrderError && (
             <p className="map-feedback-error" role="alert">
                 {formatFeedback(mapOrderError, t)}
@@ -975,23 +773,7 @@ const handleCoastSelect = async (coastCode) => {
                 {formatFeedback(mapOrderMessage, t)}
             </p>
         )}
-
-
-        {selectedUnit && (
-            <p>
-                <Trans t={t} i18nKey="orders:instructions.selectedUnit" components={{
-                    unit: <strong>{selectedUnit.unit_type === "army" ? "A" : "F"} {selectedUnit.province_name}</strong>,
-                }} />
-            </p>
-        )}
-
-        {mapTarget && (
-            <p>
-                <Trans t={t} i18nKey="orders:instructions.selectedTarget" components={{ target: <strong>{mapTarget}</strong> }} />
-            </p>
-        )}
-        </>
-    );
+    </>;
 
     return (
         <div ref={pageRef} className={`game-detail-page${focusMode ? " focus-mode" : ""}${game.gunboat ? " gunboat-game" : ""}`}
@@ -1058,6 +840,10 @@ const handleCoastSelect = async (coastCode) => {
                         <div className="active-game-content">
                             <div className="game-board-column">
                             <div className="focus-map-area" hidden={focusMode && narrowFocus && focusPane === "chat"}>
+                                {editingDraft && <OrderDraftBar
+                                    unit={selectedUnit} type={draftOrderType} target={mapTarget}
+                                    supported={supportedUnit} convoyed={convoyedUnit} coast={coastSelection}
+                                    saving={mapSaving} onBack={stepBack} onCancel={cancelDraft} />}
                                 <GameMap
                                     mapKey={game.map_key}
                                     mapInfo={game.map_info}
@@ -1067,7 +853,7 @@ const handleCoastSelect = async (coastCode) => {
                                     showHistoricalOrders={showPreviousOrders}
                                     historicalOrders={history?.data?.orders ?? []}
                                     onBuildTypeSelect={handleBuild}
-                                    onCancelBuild={adjustmentSaving ? undefined : handleCancelAdjustment}
+                                    onCancelBuild={mapSaving ? undefined : handleCancelAdjustment}
                                     buildableCenters={buildableCenters}
                                     phaseType={game.current_phase.phase_type}
                                     units={game.units}
@@ -1080,17 +866,7 @@ const handleCoastSelect = async (coastCode) => {
                                     selectedTarget={mapTarget}
                                     draftOrderType={draftOrderType}
                                     coastSelection={coastSelection}
-                                    onSelectUnit={(unit) => {
-                                        if (ordersLocked || (isAdjustment && adjustmentSaving)) return;
-                                        setSelectedUnit(unit);
-                                        setSupportedUnit(null);
-                                        setConvoyedUnit(null);
-                                        setMapTarget("");
-                                        setDraftOrderType(null);
-                                        setCoastSelection(null);
-                                        setMapOrderError("");
-                                        setMapOrderMessage("");
-                                    }}
+                                    onSelectUnit={selectMapUnit}
                                     onOrderTypeSelect={handleMapOrderType}
                                     onSupportModeSelect={handleSupportModeSelect}
                                     onProvinceClick={handleMapProvinceClick}
@@ -1108,7 +884,7 @@ const handleCoastSelect = async (coastCode) => {
                                         {adjustmentStatus.delta > 0 && <>
                                             <p>{t("orders:winter.buildCount", { allowed: adjustmentStatus.build_count ?? "", remaining: adjustmentStatus.builds_remaining ?? "" })}</p>
                                             <p>{t("orders:winter.chooseCenter")}</p>
-                                            {buildableCenters.map((center) => <button type="button" key={center.code} disabled={ordersLocked || adjustmentSaving} onClick={() => handleMapProvinceClick(center.code)}>{center.name} ({center.code})</button>)}
+                                            {buildableCenters.map((center) => <button type="button" key={center.code} disabled={ordersLocked || mapSaving} onClick={() => handleMapProvinceClick(center.code)}>{center.name} ({center.code})</button>)}
                                             {buildableCenters.length === 0 && <p>{t("orders:winter.noCenters")}</p>}
                                         </>}
                                         {adjustmentStatus.delta < 0 && <>
@@ -1130,7 +906,7 @@ const handleCoastSelect = async (coastCode) => {
                                             : t("orders:notation.disband", {
                                                 unit: unit?.unit_type === "army" ? "A" : "F", origin: unit?.province_code ?? "?",
                                             });
-                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || adjustmentSaving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
+                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || mapSaving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
                                     })}</ul>
                                     <p>{t("orders:winter.changeSaved")}</p>
                                 </section>
@@ -1147,16 +923,7 @@ const handleCoastSelect = async (coastCode) => {
                                             const order = orders.find((item) => item.saved_unit_id === unit.id);
                                             return (
                                                 <li key={unit.id}>
-                                                    <button type="button" onClick={() => {
-                                                        setSelectedUnit(unit);
-                                                        setDraftOrderType(null);
-                                                        setMapTarget("");
-                                                        setSupportedUnit(null);
-                                                        setConvoyedUnit(null);
-                                                        setCoastSelection(null);
-                                                        setMapOrderError("");
-                                                        setMapOrderMessage("");
-                                                    }}>
+                                                    <button type="button" disabled={mapSaving} onClick={() => selectMapUnit(unit)}>
                                                         {unit.unit_type === "army" ? "A" : "F"} {unit.province_name}
                                                         {unit.coast && ` (${unit.coast.toUpperCase()})`}
                                                     </button>

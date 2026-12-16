@@ -120,6 +120,20 @@ def cold_war_lake_pixels(image):
     return (offset for offset, pixel in enumerate(pixels()) if pixel == marker)
 
 
+def open_malacca_strait(labels, width, provinces, lakes):
+    """Keep the two playable seas connected after the reference borders expand."""
+    regions = {row[0]: index for index, row in enumerate(provinces, 1)}
+    # Reference pixels. Trim the peninsula, leaving the Indonesian islands intact.
+    # Assign the trapped water at the southern end to the bay as well.
+    for y in range(218, 270):
+        shore = 1174 - max(0, y - 236) // 4
+        sea = regions["SOUTH_CHINA_SEA" if y < 242 else "BAY_OF_BENGAL"]
+        for x in range(shore, 1190):
+            offset = y * width + x
+            if labels[offset] in (regions["SOUTH_EAST_ASIA"], lakes):
+                labels[offset] = sea
+
+
 def province_label(code, name, terrain, label, positions, labels, size, occupied):
     """Place a readable vector label beside the piece's anchor."""
     width, height = size
@@ -219,6 +233,8 @@ def write_svg(key, document, destination, source):
     labels = label_pixels(image, provinces, positions, impassable_color)
     lake_pixels = cold_war_lake_pixels(image) if key == "cold_war" else ()
     lakes = join_raster_gaps(labels, width, height, lake_pixels=lake_pixels)
+    if key == "cold_war":
+        open_malacca_strait(labels, width, provinces, lakes)
     paths, borders = province_paths(labels, width, height)
     if not set(range(1, len(provinces) + 1)).issubset(paths):
         raise ValueError(f"{key}: incomplete province geometry")

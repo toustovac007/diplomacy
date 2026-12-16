@@ -143,6 +143,46 @@
 
 .game-map { min-width: 0; }
 
+/* Keep the draft controls outside the panned SVG and its pointer handlers. */
+.order-draft-bar {
+  position: sticky;
+  top: 6px;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+  padding: 7px 12px;
+  background: var(--app-bg-elevated);
+  border: 1px solid var(--app-gold);
+  border-radius: 9px;
+  box-shadow: var(--app-shadow);
+  color: var(--app-surface);
+  font: 500 .85rem/1.35 var(--sans);
+}
+.order-draft-bar [role="status"] { flex: 1 1 12rem; overflow-wrap: anywhere; }
+.order-draft-bar strong { display: block; color: #f1cb85; }
+.order-draft-actions { display: flex; gap: 6px; margin-inline-start: auto; }
+.order-draft-actions button { padding: 6px 10px; }
+.order-draft-actions button:last-child { background: var(--app-burgundy); border-color: #ce8b90; color: white; }
+.game-detail-page .order-draft-actions button:last-child:hover:not(:disabled) { background: #682030; }
+.focus-mode .order-draft-bar { position: static; margin: 0; border-radius: 0; }
+
+/* In focus mode the original floating header would cover the order controls. */
+@media (min-width: 851px) {
+  .game-detail-page.focus-mode:has(.order-draft-bar) {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .focus-mode:has(.order-draft-bar) .focus-toolbar { position: static; grid-area: 1 / 1; }
+  .game-detail-page.focus-mode:has(.order-draft-bar) .focus-map-area { grid-area: 2 / 1 / 4; }
+  .game-detail-page.focus-mode.gunboat-game:has(.order-draft-bar) .focus-map-area { grid-row: 2; }
+  .focus-mode:has(.order-draft-bar) #game-panel-diplomacy { grid-row: 1 / 3; }
+  .focus-mode:has(.order-draft-bar) .focus-status-panel { grid-row: 3; }
+}
+
 .game-detail-page:not(.focus-mode) .game-map {
   overflow: hidden;
   border: 1px solid var(--border);
