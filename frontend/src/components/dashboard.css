@@ -358,7 +358,6 @@
 .hq-tabs [aria-current] { color: var(--gold); border-color: currentColor; font-weight: 700; }
 .hq-tabs label { gap: 9px; min-height: 40px; cursor: pointer; font-size: 15px; }
 .hq-tabs input { accent-color: var(--gold); width: 18px; height: 18px; margin: 0; cursor: inherit; }
-.hq .game-card-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .hq .dashboard-view-panel { min-width: 0; container-type: inline-size; }
 .hq .ranking-scroll { background: #101d2aeb; }
 .hq .home-empty-state { border-radius: 10px; }
@@ -397,7 +396,7 @@
 .hq-flag { width: 36px; border-radius: 3px; box-shadow: 0 1px 5px #0003; flex: none; }
 .hq-row-title { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .hq-row-title strong { font-size: 18px; }
-.hq-row-title time { font-size: 14px; color: #dae0e5; }
+.hq-row-title small, .hq-row-title time { font-size: 14px; color: #dae0e5; }
 .hq-row-title .tab-badge { background: var(--gold); color: #152231; border-radius: 10px; padding: 0 5px; }
 .hq-list span[role="img"] { display: flex; }
 .hq-list .pending { color: var(--gold); }
@@ -419,6 +418,15 @@
 .hq-detail header .hq-flag { width: 30px; margin-right: 5px; }
 .hq-detail-body { padding: 12px 24px 20px; }
 .hq-status { display: flex; gap: 14px; align-items: center; border: 1px solid; border-radius: 8px; padding: 12px 16px; }
+.hq-status svg, .hq-list button > svg { flex: none; }
+.hq-list button > svg:first-child { color: var(--gold); }
+.hq-status.surrendered { background: #fae5e3; border-color: #dfb4af; color: #752931; }
+.hq .hq-detail .hq-status p { font-size: 15px; margin: 0; }
+.hq .hq-detail .hq-status p:first-child { font-size: 16px; font-weight: 650; }
+.hq-detail .hq-status p time, .hq-status.surrendered time { display: inline; }
+.hq .hq-detail .hq-status code { user-select: all; overflow-wrap: anywhere; }
+.hq .hq-detail-body > .home-game-modes { margin: 0 0 12px; }
+.hq .hq-detail-body > .hq-stake-note { color: var(--app-burgundy); font-size: 14px; }
 .hq-status.pending { color: #69300b; background: #fae5be; border-color: #e5bf82; }
 .hq-status.done { color: #234a36; background: #e1efdf; border-color: #a7c7aa; }
 .hq-status time { display: block; font-size: 15px; }
@@ -437,7 +445,7 @@
 }
 .hq-detail summary:hover { text-decoration: underline; }
 .hq-detail details[open] summary svg { transform: rotate(180deg); }
-.hq .hq-detail .home-game-card__action a {
+.hq .hq-detail .home-game-card__action :is(a, button) {
   min-height: 46px;
   padding: 10px 24px;
   font-size: 16px;
@@ -451,7 +459,7 @@
   .hq-row-title strong { font-size: 16px; }
   .hq-list .hq-flag { width: 28px; }
   .hq-detail-body { padding: 12px 14px; }
-  .hq .hq-detail .home-game-card__action a { padding-inline: 12px; }
+  .hq .hq-detail .home-game-card__action :is(a, button) { padding-inline: 12px; }
 }
 @container (max-width: 650px) {
   .hq-workspace { grid-template-columns: minmax(0, 1fr); }
@@ -507,7 +515,7 @@
   .hq-actions { gap: 8px; }
   .hq .hq-actions button { padding-inline: 8px; gap: 5px; font-size: 13px; }
   .hq-actions svg { width: 15px; }
-  .hq .hq-detail .home-game-card__action a { width: 100%; }
+  .hq .hq-detail .home-game-card__action :is(a, button) { width: 100%; }
   .hq .hq-detail { font-size: 15px; }
   .hq-detail header { padding: 16px; }
   .hq-tabs { gap: 2px; }

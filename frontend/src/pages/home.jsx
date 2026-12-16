@@ -4,11 +4,10 @@ import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
 import DashboardShell from "../components/DashboardShell";
 import PublicLayout from "../components/PublicLayout";
-import HomeGameCard from "../components/game/HomeGameCard";
 import { compareActiveGames, compareLobbyOccupancy, readGameVisits } from "../components/game/dashboardGameOrder";
 import DashboardDialog from "../components/DashboardDialog";
 import DashboardIcon from "../components/DashboardIcon";
-import ActiveGames from "../components/game/ActiveGames";
+import GameWorkspace from "../components/game/GameWorkspace";
 import PremiumCheckout from "../components/PremiumCheckout";
 import Leaderboard from "../components/Leaderboard";
 import useTokenWallet from "../hooks/useTokenWallet";
@@ -274,13 +273,8 @@ function SignedInHome({ user, logout }) {
     function renderGames(tab) {
         if (tab.id === "ranking") return selectedTab === "ranking" && <Leaderboard username={user.username} />;
         if (!tab.games.length) return <p className="home-empty-state">{t(`views.${tab.id}.empty`)}</p>;
-        if (tab.id === "active") {
-            return <ActiveGames games={tab.games} username={user.username} pendingOnly={pendingOnly} />;
-        }
-        return <div className="game-card-grid">
-            {tab.games.map(game => <HomeGameCard key={game.id} game={game} variant={tab.id === "public" ? "join" : tab.id}
-                currentUsername={user.username} availableTokens={availableTokens} onJoin={handleJoinGame} />)}
-        </div>;
+        return <GameWorkspace games={tab.games} view={tab.id} username={user.username}
+            pendingOnly={tab.id === "active" && pendingOnly} availableTokens={availableTokens} onJoin={handleJoinGame} />;
     }
 
     return (

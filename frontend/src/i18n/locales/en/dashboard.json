@@ -11,6 +11,9 @@
     "error": "Checkout could not open. Please try again."
   },
   "menu": {
+    "payout": "Your payout",
+    "vacancies_one": "{{count}} open spot",
+    "vacancies_other": "{{count}} open spots",
     "games": "My games",
     "create": "Create game",
     "join": "Join by code",

@@ -11,6 +11,10 @@
     "error": "Platební bránu se nepodařilo otevřít. Zkus to znovu."
   },
   "menu": {
+    "payout": "Tvoje výplata",
+    "vacancies_one": "{{count}} volné místo",
+    "vacancies_few": "{{count}} volná místa",
+    "vacancies_other": "{{count}} volných míst",
     "games": "Moje hry",
     "create": "Založit hru",
     "join": "Připojit se kódem",

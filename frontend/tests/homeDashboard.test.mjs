@@ -92,6 +92,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         const tab = (id) => document.getElementById(`home-nav-${id}`);
         const panel = (id) => document.getElementById(`home-panel-${id}`);
         const click = (node) => act(async () => node.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true })));
+        const selectGame = (view, name) => click([...panel(view).querySelectorAll('.hq-list button')]
+            .find(row => row.querySelector('strong').textContent === name));
         const submit = (form) => act(async () => form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
         const input = async (id, value) => act(async () => {
             const node = document.getElementById(id);
@@ -136,8 +138,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(panel('public').querySelector('code'), null);
             assert.equal(tab('active').getAttribute('aria-current'), 'page');
             for (const [id, count, names] of [['active', 1, ['Game 1']], ['waiting', 1, ['Game 2']], ['finished', 2, ['Game 4', 'Game 3']]]) {
-                assert.equal(panel(id).querySelectorAll('.home-game-card').length, count);
-                assert.deepEqual([...panel(id).querySelectorAll('h3')].map((node) => node.textContent), names);
+                assert.equal(panel(id).querySelectorAll('.hq-list button').length, count);
+                assert.deepEqual([...panel(id).querySelectorAll('.hq-row-title strong')].map((node) => node.textContent), names);
             }
             assert.match(panel('active').textContent, /Francie/);
             assert.match(panel('active').textContent, /Jaro 1902/);
@@ -156,10 +158,19 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(panel('public').querySelector('a'), null);
             assert.equal(gameGets(), 2);
             assert.equal(panel('waiting').querySelector('code').textContent, 'private-code');
-            assert.match(panel('finished').textContent, /Vítěz: Francie — france/);
             assert.match(panel('finished').textContent, /Sdílené vítězství: Francie, Anglie/);
             const before = gameGets();
-            await click(tab('finished')); await click(tab('waiting')); await click(tab('active'));
+            await click(tab('finished'));
+            assert.equal(panel('finished').querySelectorAll('.hq-detail').length, 1);
+            assert.equal(panel('finished').querySelector('.hq-detail a').getAttribute('href'), '/games/4');
+            await selectGame('finished', 'Game 3');
+            assert.match(panel('finished').textContent, /Vítěz: Francie — france/);
+            assert.equal(panel('finished').querySelector('.hq-detail a').getAttribute('href'), '/games/3');
+            await click(tab('waiting'));
+            assert.match(panel('waiting').textContent, /6 volných míst/);
+            await click(tab('finished'));
+            assert.equal(panel('finished').querySelector('h3').textContent, 'Game 3');
+            await click(tab('active'));
             await act(async () => tab('active').dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
             assert.equal(document.activeElement, tab('waiting'));
             assert.equal(tab('waiting').getAttribute('aria-current'), 'page');
@@ -198,7 +209,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(panel('public').hidden, false);
             assert.equal(panel('waiting').hidden, true);
             const before = gameGets();
-            await click(panel('public').querySelector('button'));
+            await click(panel('public').querySelector('.home-game-card__action button'));
             assert.ok(calls.some(([method, url]) => method === 'POST' && url === 'games/5/join/'));
             assert.equal(gameGets() - before, 2);
             assert.equal(tab('public').getAttribute('aria-current'), 'page');
@@ -234,7 +245,10 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 movement_duration_minutes: 360, retreat_duration_minutes: 60, adjustment_duration_minutes: 1440,
             });
             assert.equal(form.closest('dialog').open, false);
+            await selectGame('waiting', 'Private creation');
             assert.match(panel('waiting').textContent, /created-private-code/);
+            await selectGame('waiting', 'Game 5');
+            assert.equal(panel('waiting').querySelector('code'), null);
             await input('game-name', 'Public creation');
             await submit(form);
             assert.equal(calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2].is_public, true);
@@ -272,8 +286,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const payload = calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2];
             assert.equal(payload.gunboat, true);
             assert.equal(payload.country_draft, true);
-            const modeCard = [...panel('waiting').querySelectorAll('.home-game-card')]
-                .find((card) => card.querySelector('h3').textContent === 'Gunboat draft');
+            await selectGame('waiting', 'Gunboat draft');
+            const modeCard = panel('waiting').querySelector('.home-game-card');
             assert.deepEqual([...modeCard.querySelectorAll('.home-game-modes span')].map((badge) => badge.textContent),
                 ['Gunboat', 'Draft národů']);
             assert.equal(gunboat.checked, false);
@@ -339,7 +353,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.ok(document.querySelector('.token-amount--frozen img'));
             assert.deepEqual([...document.getElementById('token-stake').options].map(option => Number(option.value)), [200, 300, 500, 800, 1000, 1500]);
             assert.equal(document.querySelector('#token-stake option[value="500"]').disabled, true);
-            assert.equal(panel('public').querySelector('button').disabled, true);
+            assert.equal(panel('public').querySelector('.home-game-card__action button').disabled, true);
             const before = calls.filter(([method, url]) => method === 'POST' && url === 'games/').length;
             await input('game-name', 'Too expensive');
             await select('token-stake', '500');
@@ -398,7 +412,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             joinable = [make(301,'waiting',{creator:'other',players:[],map_key:'cold_war',map_info:{name:'Cold War'},country_draft:true,token_stake:200,join_token_stake:400})];
             await render('/?view=public');
             assert.equal(document.querySelector('#map-key option[value="cold_war"]').disabled, true);
-            assert.equal(document.querySelector('#home-panel-public button').disabled, true);
+            assert.equal(document.querySelector('#home-panel-public .home-game-card__action button').disabled, true);
             assert.match(panel('public').textContent, /400 tokenů/);
             assert.match(panel('public').textContent, /dvojnásobný vklad/);
             assert.equal(panel('public').querySelector('.home-game-card__map').textContent, 'Cold War');
@@ -424,7 +438,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 make(42, 'waiting', { players: [player], max_players: 2 }),
             ];
             await render('/?view=active');
-            const names = (id) => [...panel(id).querySelectorAll(id === 'active' ? '.hq-row-title strong' : 'h3')].map((name) => name.textContent);
+            const names = (id) => [...panel(id).querySelectorAll('.hq-row-title strong')].map((name) => name.textContent);
             assert.deepEqual(names('active'), ['Game 24', 'Game 23', 'Game 25', 'Game 22', 'Game 26', 'Game 21']);
             assert.deepEqual(names('waiting'), ['Game 32', 'Game 31']);
             assert.deepEqual(names('public'), ['Game 42', 'Game 41']);
