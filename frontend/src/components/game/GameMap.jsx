@@ -371,6 +371,7 @@ function GameMap({
     supportedUnit = null,
     convoyedUnit = null,
     selectedTarget = "",
+    targetFeedback = null,
     draftOrderType = null,
 
     coastSelection = null,
@@ -1693,6 +1694,11 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
             }
         }
 
+        if (targetFeedback && !showHistoricalOrders) {
+            highlightProvince(targetFeedback.code, targetFeedback.accepted ? "#f59e0b" : "#ef4444",
+                "7", "brightness(1.10)");
+        }
+
         const mouseLayer = svg.querySelector(variant ? "#ProvinceLayer" : "#MouseLayer");
         const hitShapes = mouseLayer?.querySelectorAll(variant ? "[data-province]" : "path, polygon, rect, circle, ellipse, g");
         for (const shape of hitShapes ?? []) {
@@ -1756,6 +1762,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         ordersByUnitId,
         selectedUnit,
         selectedTarget,
+        targetFeedback,
         draftOrderType,
         onSelectUnit,
         onProvinceClick,

@@ -154,7 +154,6 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 12px;
-  margin-bottom: 6px;
   padding: 7px 12px;
   background: var(--app-bg-elevated);
   border: 1px solid var(--app-gold);
@@ -169,7 +168,19 @@
 .order-draft-actions button { padding: 6px 10px; }
 .order-draft-actions button:last-child { background: var(--app-burgundy); border-color: #ce8b90; color: white; }
 .game-detail-page .order-draft-actions button:last-child:hover:not(:disabled) { background: #682030; }
-.focus-mode .order-draft-bar { margin: 0; border-radius: 0; }
+.focus-mode .order-draft-bar { border-radius: 0; }
+
+/* Share the map's row so the sticky bar never inserts space above the board. */
+.game-detail-page:not(.focus-mode) .focus-map-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.game-detail-page:not(.focus-mode) .focus-map-area > :is(.game-map, .order-draft-bar) {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.game-detail-page:not(.focus-mode) .order-draft-bar { align-self: start; }
 
 /* Overlay both toolbars. The SVG always spans the same rows, even during a draft. */
 @media (min-width: 851px) {

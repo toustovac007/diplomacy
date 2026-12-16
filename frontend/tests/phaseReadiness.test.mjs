@@ -126,6 +126,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const click = async (node) => { assert.ok(node); await act(async () => node.dispatchEvent(new window.MouseEvent('click', { bubbles: true }))); };
         const poll = async () => { await act(async () => { for (const timer of [...timers.values()]) timer.fn(); }); };
         const mapClick = (code = 'par') => click(document.querySelector(`#MouseLayer #${code}`));
+        const stroke = code => document.querySelector(`#_${code}`).style.stroke;
         const wheel = title => click(document.querySelector(`#ReactUiLayer [aria-label="${title}"]`));
         const draft = () => document.querySelector('.order-draft-bar');
         const escape = (target = document) => act(async () => target.dispatchEvent(
@@ -207,6 +208,15 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.ok(document.querySelector('#ReactOrderWheel'));
         const originalMap = document.querySelector('.game-map');
         const originalSvg = document.querySelector('.game-map svg');
+        // The inline bar must overlay the board even before the page is scrolled.
+        const styles = document.createElement('style');
+        styles.textContent = await readFile(resolve('src/pages/gameDetail.css'), 'utf8');
+        document.head.append(styles);
+        assert.equal(window.getComputedStyle(mapArea).display, 'grid');
+        assert.equal(window.getComputedStyle(draft()).position, 'sticky');
+        assert.equal(window.getComputedStyle(draft()).gridArea, '1 / 1');
+        assert.equal(window.getComputedStyle(originalMap).gridArea, '1 / 1');
+        styles.remove();
         await click([...document.querySelectorAll('#ReactOrderWheel title')].find((node) => node.textContent === 'MOVE').parentElement);
         assert.match(document.querySelector('.focus-map-area').textContent, /Klikni na cílovou provincii/);
         await click(button('Mapa na celou obrazovku'));
@@ -296,6 +306,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const statusPanel = document.querySelector('.focus-status-panel');
         assert.match(statusPanel.textContent, /Neplatný pohyb do MOS/);
         assertDraftCleared();
+        assert.equal(stroke('mos'), '#ef4444');
         assert.equal(document.querySelector('#ReactOrderLayer').innerHTML, initialArrows);
         assert.ok(statusPanel.querySelector('[role="alert"]'));
         assertStableMap();
@@ -304,11 +315,17 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await mapClick('bur');
         assert.equal(orderPosts().length, beforeRetry);
         await mapClick();
+        assert.equal(stroke('mos'), '', 'selecting another unit clears the old error');
         await wheel('MOVE');
         await mapClick('bur');
         assert.deepEqual(calls.findLast(([method, url]) => method === 'POST' && url === 'orders/games/1/'),
             ['POST', 'orders/games/1/', { unit_id: 1, order_type: 'move', target: 'BUR' }]);
         assert.match(document.querySelector('.focus-status-panel').textContent, /Rozkaz byl uložen/);
+        assertDraftCleared();
+        assert.equal(stroke('bur'), '#f59e0b');
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 1100)); });
+        assert.equal(stroke('bur'), '', 'the result highlight expires without another click');
+        assert.match(statusPanel.textContent, /Rozkaz byl uložen/);
         assertStableMap();
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
         await click(button('Ukončit herní režim'));
@@ -434,6 +451,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(orderPosts().at(-1)[2].target_coast_code, 'nc');
         assertDraftCleared();
         assert.match(mapArea.textContent, /Nedostupné pobřeží/);
+        assert.equal(stroke('stp'), '#ef4444');
         await mapClick();
         await wheel('SUPPORT');
         await mapClick('bot');
@@ -449,12 +467,14 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             support_target: 'STP', support_target_coast_code: 'nc' });
         assertDraftCleared();
         assert.match(mapArea.textContent, /Neplatná podpora/);
+        assert.equal(stroke('stp'), '#ef4444');
         const beforeCancel = orderPosts().length;
         await mapClick();
         await wheel('SUPPORT');
         await mapClick();
         assertDraftCleared();
         assert.match(mapArea.textContent, /nemůže podporovat sama sebe/);
+        assert.equal(stroke('par'), '#ef4444');
         await mapClick('bot');
         await wheel('CONVOY – přeprava armády');
         await mapClick();
@@ -464,6 +484,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await mapClick('bur');
         assertDraftCleared();
         assert.match(mapArea.textContent, /Pro CONVOY klikni na armádu/);
+        assert.equal(stroke('bur'), '#ef4444');
         await mapClick('bot');
         await wheel('MOVE');
         await mapClick('stp');

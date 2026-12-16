@@ -67,6 +67,13 @@ function GameDetail() {
         useState(null);
     const [mapTarget, setMapTarget] =
         useState("");
+    // The result outlives the draft, without becoming a zoom anchor or a selectable order.
+    const [targetFeedback, setTargetFeedback] = useState(null);
+    useEffect(() => {
+        if (!targetFeedback) return;
+        const timer = setTimeout(() => setTargetFeedback(null), 1000);
+        return () => clearTimeout(timer);
+    }, [targetFeedback]);
     const { gameId } = useParams();
     const navigate = useNavigate();
     const { user, logout } = useAuth();
@@ -168,7 +175,8 @@ function GameDetail() {
     const ordersLocked = !["retreat", undefined].includes(game?.current_phase?.phase_type)
         && readiness?.phase?.id === game?.current_phase?.id
         && (readiness.is_ready || readiness.pending || readiness.phase_resolved);
-    const clearDraft = (unit = null) => {
+    const clearDraft = (unit = null, feedback = null) => {
+        setTargetFeedback(feedback);
         setSelectedUnit(unit);
         setMapTarget("");
         setDraftOrderType(null);
@@ -237,8 +245,8 @@ function GameDetail() {
 
     const cancelDraft = () => selectMapUnit(null);
 
-    const rejectDraft = (error) => {
-        clearDraft();
+    const rejectDraft = (error, target) => {
+        clearDraft(null, target ? { code: target, accepted: false } : null);
         setMapOrderMessage("");
         setMapOrderError(error);
     };
@@ -370,6 +378,8 @@ function GameDetail() {
     const saveMapOrder = async (data) => {
         if (ordersLocked || mapSaving) return;
         const phaseKey = gameRefresh.current.phaseKey;
+        const target = data.target ?? data.support_target ?? data.convoy_target ?? data.province
+            ?? (data.order_type === "support" ? supportedUnit?.province_code : null);
         setMapSaving(true);
         setMapOrderError("");
         setMapOrderMessage("");
@@ -379,7 +389,7 @@ function GameDetail() {
             const savedOrder = await submit(gameId, data);
             if (phaseKey !== gameRefresh.current.phaseKey) return;
 
-            clearDraft();
+            clearDraft(null, target ? { code: target, accepted: true } : null);
             if (isRetreat && savedOrder.phase_resolved === true) {
                 setOrders([]);
                 await loadGame();
@@ -392,7 +402,7 @@ function GameDetail() {
             if (phaseKey !== gameRefresh.current.phaseKey) return;
             const payload = error.response?.data;
             const reason = typeof payload === "string" ? payload : Object.values(payload ?? {}).flat().join(" ");
-            rejectDraft(reason || { key: "orders:feedback.saveFailed" });
+            rejectDraft(reason || { key: "orders:feedback.saveFailed" }, target);
         } finally {
             setMapSaving(false);
         }
@@ -441,7 +451,7 @@ function GameDetail() {
 
         if (draftOrderType === "convoy-unit") {
             if (clickedUnit?.unit_type !== "army") {
-                rejectDraft({ key: "orders:instructions.convoyUnitError" });
+                rejectDraft({ key: "orders:instructions.convoyUnitError" }, provinceCode);
                 return;
             }
             setConvoyedUnit(clickedUnit);
@@ -450,7 +460,7 @@ function GameDetail() {
         }
         if (draftOrderType === "support-unit") {
             if (!clickedUnit || clickedUnit.id === selectedUnit.id) {
-                rejectDraft({ key: clickedUnit ? "orders:instructions.supportSelfError" : "orders:instructions.supportUnitError" });
+                rejectDraft({ key: clickedUnit ? "orders:instructions.supportSelfError" : "orders:instructions.supportUnitError" }, provinceCode);
                 return;
             }
             setSupportedUnit(clickedUnit);
@@ -864,6 +874,7 @@ function GameDetail() {
                                     supportedUnit={supportedUnit}
                                     convoyedUnit={convoyedUnit}
                                     selectedTarget={mapTarget}
+                                    targetFeedback={targetFeedback}
                                     draftOrderType={draftOrderType}
                                     coastSelection={coastSelection}
                                     onSelectUnit={selectMapUnit}

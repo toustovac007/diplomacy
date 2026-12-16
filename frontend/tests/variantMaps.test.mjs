@@ -210,6 +210,20 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 await render({orders: [order], selectedTarget: target.dataset.province});
                 assert.ok(svg.querySelector('#ReactOrderLayer [marker-end^="url(#move-arrow-"]'));
                 assert.equal(target.style.stroke, '#ef4444');
+                if (key === 'cold_war') {
+                    await render({selectedUnit: null, selectedTarget: ''});
+                    await zoomTo('147');
+                    const beforeFeedback = view();
+                    const province = svg.querySelector('[data-province="MANCHURIA"]');
+                    for (const accepted of [true, false]) {
+                        await render({targetFeedback: {code: 'MANCHURIA', accepted}});
+                        assert.equal(province.style.stroke, accepted ? '#f59e0b' : '#ef4444');
+                        assertNear(view(), beforeFeedback);
+                    }
+                    await render({targetFeedback: null});
+                    assert.equal(province.style.stroke, '');
+                    assertNear(view(), beforeFeedback);
+                }
                 if (key === 'known_world_901') {
                     await render({coastSelection:{provinceCode:target.dataset.province, options:['nc']}});
                     const position = svg.querySelector('#ReactCoastSelector').getAttribute('transform')
