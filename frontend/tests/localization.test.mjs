@@ -197,7 +197,7 @@ test('the production build changes language live and keeps the choice across rel
         assert.equal(requests.length, beforeSwitch);
         assert.ok(button('Continue with Google'));
 
-        await click(button('Verify your email or request a new link'));
+        await click(button('Verify email'));
         const verificationEmail = await input('verification-email', 'test@example.test');
         await click(button('Send verification email'));
         assert.match(document.querySelector('[role="status"]').textContent, /If this address belongs to an account/);

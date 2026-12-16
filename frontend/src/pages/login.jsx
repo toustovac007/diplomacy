@@ -50,47 +50,51 @@ function Login({ onRegisterClick }) {
                     <h1 id="login-title">{t("common:appName")}</h1>
                     <p>{t("login.subtitle")}</p>
                 </header>
-                <h2>{t("login.title")}</h2>
+                <div className="login-card__body">
+                    <SocialLogin />
+                    <section className="login-card__credentials" aria-labelledby="login-form-title">
+                        <h2 id="login-form-title">{t("login.title")}</h2>
+                        <form className="login-form" onSubmit={handleLogin}>
+                            <div className="login-field">
+                                <label htmlFor="login-username">{t("fields.username")}</label>
+                                <input
+                                    id="login-username"
+                                    name="username"
+                                    autoComplete="username"
+                                    type="text"
+                                    value={username}
+                                    onChange={(event) => setUsername(event.target.value)}
+                                />
+                            </div>
 
-                <form className="login-form" onSubmit={handleLogin}>
-                    <div className="login-field">
-                        <label htmlFor="login-username">{t("fields.username")}</label>
-                        <input
-                            id="login-username"
-                            name="username"
-                            autoComplete="username"
-                            type="text"
-                            value={username}
-                            onChange={(event) => setUsername(event.target.value)}
-                        />
-                    </div>
+                            <div className="login-field">
+                                <label htmlFor="login-password">{t("fields.password")}</label>
+                                <input
+                                    id="login-password"
+                                    name="password"
+                                    autoComplete="current-password"
+                                    type="password"
+                                    value={password}
+                                    onChange={(event) => setPassword(event.target.value)}
+                                />
+                            </div>
 
-                    <div className="login-field">
-                        <label htmlFor="login-password">{t("fields.password")}</label>
-                        <input
-                            id="login-password"
-                            name="password"
-                            autoComplete="current-password"
-                            type="password"
-                            value={password}
-                            onChange={(event) => setPassword(event.target.value)}
-                        />
-                    </div>
-
-                    <button className="login-submit" type="submit">
-                        {t("login.submit")}
-                    </button>
-                </form>
-
-                {error && <p className="login-error" role="alert">{t(error)}</p>}
-                {verification && <VerificationRequest />}
-                {!verification && <p className="login-register"><button type="button" onClick={() => setVerification(true)}>{t("login.verifyLink")}</button></p>}
-                <SocialLogin />
-
-                <p className="login-register">
-                    {t("login.registerPrompt")}{" "}
-                    <button type="button" onClick={onRegisterClick}>{t("login.registerLink")}</button>
-                </p>
+                            <button className="login-submit" type="submit">
+                                {t("login.submit")}
+                            </button>
+                        </form>
+                        {error && <p className="login-error" role="alert">{t(error)}</p>}
+                        <div className="login-account-links">
+                            <span>{t("login.registerPrompt")}{" "}
+                                <button type="button" onClick={onRegisterClick}>{t("login.registerLink")}</button>
+                            </span>
+                            <button type="button" aria-expanded={verification} onClick={() => setVerification((visible) => !visible)}>
+                                {t("login.verifyLink")}
+                            </button>
+                        </div>
+                        {verification && <VerificationRequest />}
+                    </section>
+                </div>
             </section>
         </main>
     );

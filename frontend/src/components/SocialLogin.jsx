@@ -21,8 +21,8 @@ export default function SocialLogin() {
         try { await startOAuth(provider); }
         catch { setError("oauth.errors.oauth_failed"); setBusy(false); }
     }
-    return <section className="social-login" aria-label={t("oauth.optionsLabel")}>
-        <p>{t("oauth.separator")}</p>
+    return <section className="social-login" aria-labelledby="social-login-title">
+        <h2 id="social-login-title">{t("login.quickAccess")}</h2>
         {enabled.map((provider) => <button key={provider} disabled={busy} onClick={() => start(provider)}>
             {t("oauth.continueWith", { provider: providerNames[provider] })}
         </button>)}

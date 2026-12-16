@@ -61,6 +61,8 @@ export {default as Account} from '../../src/components/AccountLogin.jsx';`);
         let registrations = 0;
         await render(React.createElement(Login, { onRegisterClick: () => registrations++ }));
         assert.equal(document.querySelector('h1').textContent, 'Diplomacie');
+        assert.deepEqual([...document.querySelector('.login-card__body').children].map((node) => node.className),
+            ['social-login', 'login-card__credentials']);
         assert.equal(document.querySelector('label[for="login-username"]').control.name, 'username');
         assert.equal(document.querySelector('label[for="login-password"]').control.autocomplete, 'current-password');
         assert.equal(document.querySelectorAll('.login-artwork[aria-hidden="true"] img[alt=""]').length, 2);
@@ -75,6 +77,7 @@ export {default as Account} from '../../src/components/AccountLogin.jsx';`);
         enabled = { google: false, github: false };
         await render(React.createElement(Login));
         assert.equal(document.querySelector('.social-login'), null);
+        assert.equal(document.querySelector('.login-card__body').children.length, 1);
         enabled = { google: false, github: true };
         await render(React.createElement(Login));
         await click(button('Pokračovat přes GitHub'));
