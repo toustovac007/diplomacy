@@ -1,4 +1,15 @@
 {
+  "premium": {
+    "title": "Premium · testovací nákup",
+    "sandbox": "Testovací platba kartou ve Stripe.",
+    "purchase": "Vyzkoušet nákup Premium za {{price}}",
+    "opening": "Otevírám platební bránu…",
+    "confirmed": "Premium je aktivní.",
+    "pending": "Čekáme na potvrzení platby. Aktualizuj stav za chvíli.",
+    "cancelled": "Vrátil ses z platební brány. Nákup můžeš znovu otevřít.",
+    "refresh": "Aktualizovat stav",
+    "error": "Platební bránu se nepodařilo otevřít. Zkus to znovu."
+  },
   "navigation": {
     "brandLink": "Diplomacie – aktivní hry",
     "label": "Velitelství",

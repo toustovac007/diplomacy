@@ -7,6 +7,7 @@ import HomeGameCard from "../components/game/HomeGameCard";
 import { compareActiveGames, compareLobbyOccupancy, readGameVisits } from "../components/game/dashboardGameOrder";
 import NotificationSettings from "../components/NotificationSettings";
 import AccountLogin from "../components/AccountLogin";
+import PremiumCheckout from "../components/PremiumCheckout";
 import Leaderboard from "../components/Leaderboard";
 import useTokenWallet from "../hooks/useTokenWallet";
 import { TokenRefillNotice } from "../components/tokens/WalletBalance";
@@ -378,6 +379,9 @@ function Home() {
                     <NotificationSettings key={user?.username} />
                     <AccountLogin key={`account-${user?.username}`} />
                 </details>
+                {user?.premium_test_price_czk > 0 && <PremiumCheckout key={`premium-${user.username}`}
+                    accountType={user.account_type} price={user.premium_test_price_czk}
+                    outcome={new URLSearchParams(location.search).get("premium")} />}
             </div>
                 </aside>
                 <section className="dashboard-owned" aria-label={t("gamesOverview")}>

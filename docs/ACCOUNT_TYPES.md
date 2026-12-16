@@ -12,7 +12,8 @@
 Migrace `users/0007` jednorázově nastaví existujícím účtům premium. Modelový
 výchozí stav nových účtů je basic, včetně registrací přes OAuth. Registrace
 nepřijímá typ účtu a profilové API jej vrací pouze pro čtení. Správce ho může
-měnit v Django administraci. Platební brána ani nákup premium nejsou zapojené.
+měnit v Django administraci. Jednorázový nákup lze vyzkoušet v testovacím
+prostředí Stripe Checkout podle [návodu](PREMIUM_CHECKOUT.md).
 
 Záchytná síť se nadále počítá z dostupných i zmražených tokenů. Vyhodnocuje se
 po dokončení hry; další doplnění lze získat nejdříve za 48 hodin. Pokud doplnění

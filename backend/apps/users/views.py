@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.utils.translation import gettext
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -72,6 +73,8 @@ class MeView(APIView):
             "email": request.user.email,
             "account_type": request.user.account_type,
             "preferred_language": request.user.preferred_language,
+            **({"premium_test_price_czk": settings.STRIPE_TEST_PREMIUM_CZK}
+               if settings.STRIPE_TEST_CHECKOUT_ENABLED and request.user.is_email_verified else {}),
         }, headers={"Cache-Control": "no-store"})
 
     def patch(self, request):

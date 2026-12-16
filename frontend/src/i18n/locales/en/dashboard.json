@@ -1,4 +1,15 @@
 {
+  "premium": {
+    "title": "Premium · test purchase",
+    "sandbox": "Test card payment with Stripe.",
+    "purchase": "Try buying Premium for {{price}}",
+    "opening": "Opening Checkout…",
+    "confirmed": "Premium is active.",
+    "pending": "Payment confirmation is pending. Refresh the status shortly.",
+    "cancelled": "You returned from Checkout. You can reopen your purchase.",
+    "refresh": "Refresh status",
+    "error": "Checkout could not open. Please try again."
+  },
   "navigation": {
     "brandLink": "Diplomacy – active games",
     "label": "Headquarters",

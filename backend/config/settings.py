@@ -187,7 +187,8 @@ REST_FRAMEWORK = {
     "NUM_PROXIES": 0,  # Ignore untrusted X-Forwarded-For for auth throttling.
     "DEFAULT_THROTTLE_RATES": {"login": "10/min", "register": "5/hour", "refresh": "30/min",
                                "verification_request": "20/hour",
-                               "oauth_start": "20/hour", "oauth_exchange": "30/min"},
+                               "oauth_start": "20/hour", "oauth_exchange": "30/min",
+                               "premium_checkout": "10/min"},
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "apps.users.authentication.VerifiedJWTAuthentication",
     ),
@@ -218,6 +219,16 @@ EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
 EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "10"))
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "diplomacie@localhost")
 FRONTEND_BASE_URL = os.environ.get("FRONTEND_BASE_URL", "").strip()
+STRIPE_TEST_CHECKOUT_ENABLED = env_bool("STRIPE_TEST_CHECKOUT_ENABLED")
+STRIPE_TEST_SECRET_KEY = os.environ.get("STRIPE_TEST_SECRET_KEY", "").strip()
+STRIPE_TEST_WEBHOOK_SECRET = os.environ.get("STRIPE_TEST_WEBHOOK_SECRET", "").strip()
+STRIPE_TEST_PREMIUM_CZK = env_int("STRIPE_TEST_PREMIUM_CZK", 0, maximum=999999)
+if STRIPE_TEST_CHECKOUT_ENABLED and (
+    not STRIPE_TEST_SECRET_KEY.startswith(("sk_test_", "rk_test_", "rkcs_test_"))
+    or not STRIPE_TEST_WEBHOOK_SECRET.startswith("whsec_")
+    or not STRIPE_TEST_PREMIUM_CZK
+):
+    raise ImproperlyConfigured("Test checkout requires Stripe test credentials and a positive Premium price in CZK")
 EMAIL_VERIFICATION_FRONTEND_URL = (FRONTEND_BASE_URL or "http://127.0.0.1:5173").rstrip("/")
 verification_origin = urlsplit(EMAIL_VERIFICATION_FRONTEND_URL)
 if (verification_origin.scheme not in ({"http", "https"} if DEBUG else {"https"}) or

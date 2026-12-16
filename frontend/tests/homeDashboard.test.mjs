@@ -52,6 +52,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         },
         async post(url, payload) {
             calls.push(['POST', url, payload]);
+            if (url === 'users/premium/checkout/') return { data: { url: 'https://other.example/checkout' } };
             if (url === 'games/5/join/') { own = [...own, { ...publicGame, players: [player] }]; joinable = []; }
             else if (url === 'games/join-by-code/') own = [...own, make(6, 'waiting', { is_public: false, invite_code: payload.invite_code })];
             else if (url === 'games/') {
@@ -447,6 +448,25 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             await render();
             assert.equal(tab('active').getAttribute('aria-current'), 'page');
             assert.match(panel('active').querySelector('.home-game-card').textContent, /Game 1.*Probíhá/);
+        });
+        await t.test('Premium checkout is opt-in and a return URL never grants Premium', async () => {
+            const checkout = () => [...document.querySelectorAll('.dashboard-quick-actions details')]
+                .find((details) => details.querySelector('summary').textContent.startsWith('Premium'));
+            await render('/?premium=returned');
+            assert.equal(checkout(), undefined);
+
+            globalThis.__homeTest.user = { username: 'england', account_type: 'basic', premium_test_price_czk: 79 };
+            await render('/?premium=returned');
+            assert.match(checkout().querySelector('[role=status]').textContent, /potvrzení platby/);
+            assert.match(checkout().querySelector('button').textContent, /79/);
+            await click(checkout().querySelector('button'));
+            assert.deepEqual(calls.at(-1), ['POST', 'users/premium/checkout/', {}]);
+            assert.ok(checkout().querySelector('[role=alert]'));
+
+            globalThis.__homeTest.user.account_type = 'premium';
+            await render('/?premium=returned');
+            assert.match(checkout().querySelector('[role=status]').textContent, /Premium je aktivní/);
+            assert.equal(checkout().querySelector('button'), null);
         });
     } finally {
         console.error = originalError;

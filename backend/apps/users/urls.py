@@ -3,9 +3,12 @@ from django.urls import path
 from .views import RegisterView, MeView, LogoutView, TokensView, RankingView
 from .oauth_views import ProvidersView, IdentitiesView, StartView, LinkStartView, CallbackView, ExchangeView
 from .verification_views import ResendVerificationView, ConfirmVerificationView
+from .payment_views import PremiumCheckoutView, StripeWebhookView
 
 
 urlpatterns = [
+    path("premium/checkout/", PremiumCheckoutView.as_view(), name="premium-checkout"),
+    path("premium/webhook/", StripeWebhookView.as_view(), name="stripe-webhook"),
     path("tokens/", TokensView.as_view()),
     path("ranking/", RankingView.as_view()),
     path("email/verification/request/", ResendVerificationView.as_view()),
