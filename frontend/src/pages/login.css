@@ -115,16 +115,23 @@
 .login-submit:hover:not(:disabled) { background: #61202a; }
 .login-page button:disabled { opacity: .55; cursor: not-allowed; }
 .login-page .social-login button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   margin: 0 0 8px;
-  padding: 11px 14px;
+  padding: 7px 12px;
   border: 1px solid var(--login-border);
   border-radius: 6px;
   color: var(--login-ink);
-  background: #fff;
-  font-weight: 500;
+  background: #fffefa;
+  box-shadow: 0 1px 2px #30221412;
+  font-size: 14px;
+  font-weight: 600;
 }
+.login-page .social-login button svg { flex: none; }
 .login-page .social-login button:hover:not(:disabled) { background: #f5eee3; border-color: #b5a184; }
 .login-page .login-error, .login-page .social-login [role="alert"] {
   margin-top: 16px;
