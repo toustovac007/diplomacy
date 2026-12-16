@@ -12,6 +12,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
     const dir = await mkdtemp(resolve('node_modules', '.home-test-'));
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/', pretendToBeVisual: true });
     Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
+    dom.window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+    dom.window.HTMLDialogElement.prototype.close ??= function () { this.open = false; };
     const { createRoot } = await import('react-dom/client');
     const { MemoryRouter, Routes, Route, useNavigate } = await import('react-router-dom');
     function HistoryNavigation() {
@@ -24,7 +26,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
     const make = (id, status, extra = {}) => ({ id, name: `Game ${id}`, status, creator: 'france', players: [player],
         max_players: 7, is_public: true, movement_duration_minutes: 1440, retreat_duration_minutes: 720,
         adjustment_duration_minutes: 720, ...extra });
-    const active = make(1, 'active', { current_phase: { season_name: 'Jaro', year: 1902, phase_type_name: 'Pohyby', deadline: '2026-10-22T12:00:00Z' } });
+    const active = make(1, 'active', { pending_action: 'movement', current_phase: { season_name: 'Jaro', year: 1902, phase_type_name: 'Pohyby', deadline: '2026-10-22T12:00:00Z' } });
     const waiting = make(2, 'waiting', { is_public: false, invite_code: 'private-code' });
     const solo = make(3, 'finished', { result_type: 'solo', winner: player, finished_at: '2026-10-19T12:00:00Z' });
     const draw = make(4, 'finished', { result_type: 'draw', draw_participants: [player, { country_name: 'Anglie' }], finished_at: '2026-10-20T12:00:00Z' });
@@ -102,26 +104,35 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         });
         const gameGets = () => calls.filter(([method, url]) => method === 'GET' && ['games/', 'games/public/'].includes(url)).length;
         await render();
-        await t.test('five navbar views, separate public view, keyboard navigation and no filter fetches', async () => {
+        await t.test('sidebar, profile, game tabs, keyboard navigation and no filter fetches', async () => {
             assert.equal(document.querySelectorAll('[role=tab]').length, 0);
-            assert.deepEqual([...document.querySelectorAll('.dashboard-navigation a')].map(node => node.textContent), ['Aktivní', 'Čekající', 'Dokončené', 'Veřejné hry', 'Žebříček']);
+            assert.deepEqual([...document.querySelectorAll('.dashboard-navigation a')].map(node => node.textContent), ['Moje hry', 'Veřejné hry', 'Žebříček', 'Ovládání', 'Pravidla']);
             assert.equal(document.querySelectorAll('.dashboard-navigation [aria-current=page]').length, 1);
             const navbar = document.querySelector('.dashboard-navbar');
             assert.match(navbar.textContent, /Diplomacie/);
             assert.match(navbar.textContent, /france/);
-            assert.equal(navbar.querySelector('.dashboard-user > button').textContent, 'Odhlásit se');
+            assert.equal(navbar.querySelector('.hq-logout').textContent, 'Odhlásit se');
             assert.ok(navbar.querySelector('img'));
             assert.equal(navbar.querySelector('.dashboard-brand img').getAttribute('src'), '/diplomacie-mark.svg');
-            assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');
-            const grid = document.querySelector('.dashboard-main-grid');
-            assert.deepEqual([...grid.children].map((node) => node.className), ['dashboard-quick-actions', 'dashboard-owned']);
-            assert.equal(grid.nextElementSibling, null);
-            assert.equal(document.querySelector('.dashboard-public'), null);
-            assert.ok(grid.querySelector('.dashboard-owned').contains(panel('public')));
+            assert.equal(document.querySelector('h1').textContent, 'Moje hry');
+            const sidebar = document.querySelector('.hq-sidebar');
+            await click(sidebar.querySelector('.hq-toggle'));
+            assert.equal(sidebar.dataset.expanded, 'true');
+            await click(sidebar.querySelector('.hq-toggle'));
+            assert.equal(sidebar.dataset.expanded, 'false');
+            assert.equal(tab('controls').getAttribute('href'), '/controls');
+            assert.equal(tab('rules').getAttribute('href'), '/rules');
+            await click(navbar.querySelector('.hq-avatar'));
+            assert.equal(document.querySelector('#hq-profile-menu').hidden, false);
+            await click(document.querySelector('#hq-profile-menu > button'));
+            const notifications = document.querySelector('.notification-settings').closest('dialog');
+            assert.equal(notifications.open, true);
+            assert.equal(document.querySelector('#hq-profile-menu').hidden, true);
+            await click(notifications.querySelector('header button'));
+            assert.equal(notifications.open, false);
             assert.equal(panel('public').hidden, true);
             assert.equal(document.querySelectorAll('#game-name').length, 1);
             assert.equal(document.querySelectorAll('#invite-code').length, 1);
-            assert.ok(grid.querySelector('.dashboard-quick-actions .notification-settings'));
             assert.equal(panel('public').querySelector('code'), null);
             assert.equal(tab('active').getAttribute('aria-current'), 'page');
             for (const [id, count, names] of [['active', 1, ['Game 1']], ['waiting', 1, ['Game 2']], ['finished', 2, ['Game 4', 'Game 3']]]) {
@@ -130,7 +141,12 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             }
             assert.match(panel('active').textContent, /Francie/);
             assert.match(panel('active').textContent, /Jaro 1902/);
-            assert.match(panel('active').textContent, /Deadline/);
+            assert.match(panel('active').textContent, /Termín/);
+            assert.equal(panel('active').querySelector('time').dateTime, active.current_phase.deadline);
+            assert.equal(panel('active').querySelector('.hq-order').textContent.trim(), 'Zadat rozkazy');
+            assert.equal(panel('active').querySelector('.hq-flag').getAttribute('aria-label'), 'Francie');
+            await click(panel('active').querySelector('summary'));
+            assert.ok(panel('active').querySelector('details').open);
             assert.equal(panel('active').querySelector('.home-game-modes').textContent, 'Classic');
             assert.equal(panel('active').querySelector('.home-game-card__map').textContent, 'Classic Europe');
             assert.equal(panel('active').querySelector('a').getAttribute('href'), '/games/1');
@@ -152,16 +168,17 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         await t.test('all five views and browser history preserve quick-action drafts without game refetches', async () => {
             const before = gameGets();
             const form = document.getElementById('game-name').closest('form');
-            form.closest('details').open = true;
+            await click(document.querySelector('.hq-create'));
             await input('game-name', 'Rozpracovaná hra');
             await input('invite-code', 'draft-invitation');
             await select('max-players', '3');
+            form.closest('dialog').close();
             await click(tab('public'));
             await click(tab('ranking'));
             assert.equal(document.querySelector('h1').textContent, 'Žebříček hráčů');
             assert.ok(document.querySelector('.token-ranking'));
             assert.equal(document.getElementById('game-name').closest('form'), form);
-            assert.equal(form.closest('details').open, true);
+            assert.equal(form.closest('dialog').open, false);
             await click(document.querySelector('[data-history=back]'));
             assert.equal(tab('public').getAttribute('aria-current'), 'page');
             await click(document.querySelector('[data-history=forward]'));
@@ -174,7 +191,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(gameGets(), before);
             assert.equal(document.querySelectorAll('#game-name').length, 1);
             await input('game-name', ''); await input('invite-code', ''); await select('max-players', '7');
-            form.closest('details').open = false;
+            form.closest('dialog').open = false;
         });
         await t.test('public join reloads both lists and preserves public view', async () => {
             await click(tab('public'));
@@ -189,11 +206,13 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(panel('waiting').textContent, /Game 5/);
         });
         await t.test('private invite, complete creation form, errors and notification preferences preserved', async () => {
+            await click(document.querySelector('.hq-join'));
             await input('invite-code', '  invite-test  ');
             await submit(document.getElementById('invite-code').closest('form'));
             assert.deepEqual(calls.find(([, url]) => url === 'games/join-by-code/')[2], { invite_code: 'invite-test' });
             assert.equal(document.getElementById('invite-code').value, '');
             assert.match(panel('waiting').textContent, /Game 6/);
+            await click(document.querySelector('.hq-create'));
             await input('game-name', 'Private creation');
             const stake = document.getElementById('token-stake');
             assert.equal(stake.value, '200');
@@ -205,7 +224,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             console.error = () => {};
             await submit(form);
             console.error = originalError;
-            assert.ok(form.closest('details').open);
+            assert.ok(form.closest('dialog').open);
             assert.match(document.querySelector('[role="alert"]').textContent, /Název hry: Tento název/);
             failCreate = false;
             await submit(form);
@@ -214,11 +233,15 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 token_stake: 200, scoring: 'dss', gunboat: false, country_draft: false,
                 movement_duration_minutes: 360, retreat_duration_minutes: 60, adjustment_duration_minutes: 1440,
             });
+            assert.equal(form.closest('dialog').open, false);
             assert.match(panel('waiting').textContent, /created-private-code/);
             await input('game-name', 'Public creation');
             await submit(form);
             assert.equal(calls.filter(([method, url]) => method === 'POST' && url === 'games/').at(-1)[2].is_public, true);
+            await click(document.querySelector('.hq-avatar'));
+            await click(document.querySelector('#hq-profile-menu > button'));
             await submit(document.querySelector('.notification-settings form'));
+            await click(document.querySelector('.notification-settings').closest('dialog').querySelector('header button'));
             assert.ok(calls.some(([method, url]) => method === 'PATCH' && url === 'notifications/preferences/'));
         });
         await t.test('status badges and duration formatting', () => {
@@ -237,10 +260,9 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(gunboat.checked, false);
             assert.equal(draft.checked, false);
             await click(gunboat); await click(draft);
-            for (const [view, text] of [['waiting', 'Tvé plány a ambice čekající na uskutečnění.'],
-                ['finished', 'Záznam o tvých prohrách a triumfech'], ['ranking', 'Top 10 hráčů podle součtu tokenů.']]) {
+            for (const view of ['waiting', 'finished', 'ranking']) {
                 await click(tab(view));
-                assert.equal(document.querySelector('.home-header > div > p:last-child').textContent, text);
+                assert.equal(document.querySelector('h1').textContent, view === 'ranking' ? 'Žebříček hráčů' : 'Moje hry');
                 assert.equal(document.getElementById('gunboat'), gunboat);
                 assert.equal(gunboat.checked, true);
                 assert.equal(draft.checked, true);
@@ -283,10 +305,10 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             createDetail='';
         });
         await t.test('initial priority and all empty states', async () => {
-            for (const [games, publicGames, expected] of [[[waiting, solo], [publicGame], 'waiting'], [[solo], [publicGame], 'finished'], [[solo], [], 'finished'], [[], [], 'finished']]) {
+            for (const [games, publicGames] of [[[waiting, solo], [publicGame]], [[solo], [publicGame]], [[solo], []], [[], []]]) {
                 own = games; joinable = publicGames;
                 await render();
-                assert.equal(tab(expected).getAttribute('aria-current'), 'page');
+                assert.equal(tab('public').getAttribute('aria-current'), 'page');
             }
             assert.ok(panel('public').querySelector('.home-empty-state'));
             for (const id of ['active', 'waiting', 'finished']) {
@@ -402,7 +424,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 make(42, 'waiting', { players: [player], max_players: 2 }),
             ];
             await render('/?view=active');
-            const names = (id) => [...panel(id).querySelectorAll('h3')].map((name) => name.textContent);
+            const names = (id) => [...panel(id).querySelectorAll(id === 'active' ? '.hq-row-title strong' : 'h3')].map((name) => name.textContent);
             assert.deepEqual(names('active'), ['Game 24', 'Game 23', 'Game 25', 'Game 22', 'Game 26', 'Game 21']);
             assert.deepEqual(names('waiting'), ['Game 32', 'Game 31']);
             assert.deepEqual(names('public'), ['Game 42', 'Game 41']);
@@ -411,6 +433,17 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(panel('active').querySelector('.tab-badge').textContent, '7');
             assert.equal(panel('active').querySelector('.home-game-card__unread').textContent.trim(), 'Nepřečtené zprávy: 7');
             assert.equal(panel('active').querySelector('.home-game-card__creator strong').textContent, 'france');
+            const filter = document.querySelector('.hq-tabs input');
+            const before = gameGets();
+            await click(panel('active').querySelector('.hq-list button:last-child'));
+            assert.equal(panel('active').querySelector('.hq-open').textContent.trim(), 'Otevřít hru');
+            assert.equal(panel('active').querySelector('.hq-open').getAttribute('href'), '/games/21');
+            await click(filter);
+            assert.deepEqual(names('active'), ['Game 24', 'Game 23', 'Game 25', 'Game 22']);
+            assert.equal(panel('active').querySelector('.hq-order').getAttribute('href'), '/games/24');
+            assert.equal(gameGets(), before);
+            await click(filter);
+            assert.equal(panel('active').querySelector('.hq-open').getAttribute('href'), '/games/21');
         });
         await t.test('unread counts update without reloading the dashboard', async () => {
             const originalInterval = window.setInterval;
@@ -429,6 +462,11 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 await act(refresh);
                 assert.equal(panel('active').querySelector('.home-game-card__unread').textContent.trim(), 'Nepřečtené zprávy: 2');
 
+                own = [{ ...active, pending_action: null }];
+                await act(refresh);
+                assert.ok(panel('active').querySelector('.hq-open'));
+                await click(document.querySelector('.hq-tabs input'));
+                assert.ok(panel('active').querySelector('.home-empty-state'));
                 own = [active];
                 await act(async () => document.dispatchEvent(new window.Event('visibilitychange')));
                 assert.equal(panel('active').querySelector('.home-game-card__unread'), null);
@@ -441,19 +479,18 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const other = { id: 2, username: 'england', country: 'ENG', country_name: 'Anglie' };
             own = [{ ...active, players: [surrenderedPlayer, other] }, solo];
             await render();
-            assert.equal(tab('finished').getAttribute('aria-current'), 'page');
+            assert.equal(tab('public').getAttribute('aria-current'), 'page');
             assert.equal(panel('active').querySelector('.home-game-card'), null);
             assert.match(panel('finished').querySelector('.home-game-card').textContent, /Game 1.*Prohra vzdáním/);
             globalThis.__homeTest.user = { username: 'england', account_type: 'basic' };
             await render();
             assert.equal(tab('active').getAttribute('aria-current'), 'page');
-            assert.match(panel('active').querySelector('.home-game-card').textContent, /Game 1.*Probíhá/);
+            assert.match(panel('active').querySelector('.home-game-card').textContent, /Game 1.*Čeká na tvoje rozkazy/);
         });
         await t.test('Premium checkout is opt-in and a return URL never grants Premium', async () => {
-            const checkout = () => [...document.querySelectorAll('.dashboard-quick-actions details')]
-                .find((details) => details.querySelector('summary').textContent.startsWith('Premium'));
+            const checkout = () => document.querySelector('.premium-checkout');
             await render('/?premium=returned');
-            assert.equal(checkout(), undefined);
+            assert.equal(checkout(), null);
 
             globalThis.__homeTest.user = { username: 'england', account_type: 'basic', premium_test_price_czk: 79 };
             await render('/?premium=returned');

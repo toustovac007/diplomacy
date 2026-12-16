@@ -10,6 +10,25 @@
     "refresh": "Aktualizovat stav",
     "error": "Platební bránu se nepodařilo otevřít. Zkus to znovu."
   },
+  "menu": {
+    "games": "Moje hry",
+    "create": "Založit hru",
+    "join": "Připojit se kódem",
+    "filter": "Jen hry bez rozkazů",
+    "noPending": "Žádná hra teď nečeká na tvoje rozkazy.",
+    "pending": "Čeká na tvoje rozkazy",
+    "done": "Žádné chybějící rozkazy",
+    "deadline": "Termín {{date}}",
+    "phase": "Fáze",
+    "stake": "Vklad",
+    "details": "Další podrobnosti",
+    "order": "Zadat rozkazy",
+    "open": "Otevřít hru",
+    "expand": "Rozbalit navigaci",
+    "collapse": "Sbalit navigaci",
+    "close": "Zavřít",
+    "profile": "Profil uživatele {{username}}"
+  },
   "navigation": {
     "brandLink": "Diplomacie – aktivní hry",
     "label": "Velitelství",

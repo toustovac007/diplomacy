@@ -30,8 +30,8 @@ export default function PremiumCheckout({ accountType, price, outcome }) {
         }
     }
 
-    return <details className="home-action-panel" open={returned || cancelled || undefined}>
-        <summary>{t("premium.title")}</summary>
+    return <section className="premium-checkout">
+        <strong>{t("premium.title")}</strong>
         <p>{t("premium.sandbox")}</p>
         {returned && <p role="status">{t(premium ? "premium.confirmed" : "premium.pending")}</p>}
         {cancelled && !premium && <p role="status">{t("premium.cancelled")}</p>}
@@ -44,5 +44,5 @@ export default function PremiumCheckout({ accountType, price, outcome }) {
                 {t("premium.refresh")}
             </button>}
         </div>}
-    </details>;
+    </section>;
 }

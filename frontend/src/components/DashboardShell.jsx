@@ -1,58 +1,137 @@
 import "./dashboard.css";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { WalletBalance } from "./tokens/WalletBalance";
 import LanguageSwitcher from "./LanguageSwitcher";
+import DashboardIcon from "./DashboardIcon";
+import DashboardDialog from "./DashboardDialog";
+import NotificationSettings from "./NotificationSettings";
+import AccountLogin from "./AccountLogin";
 import { useTranslation } from "../i18n";
 
-const views = [
-    ["active", "/?view=active"],
-    ["waiting", "/?view=waiting"],
-    ["finished", "/?view=finished"],
-    ["public", "/?view=public"],
-    ["ranking", "/ranking"],
+const sections = [
+    ["games", "/?view=active", "menu.games"],
+    ["public", "/?view=public", "views.public.tab"],
+    ["ranking", "/ranking", "views.ranking.tab"],
+    ["controls", "/controls", "navigation.controls"],
+    ["rules", "/rules", "navigation.rules"],
 ];
 
-export default function DashboardShell({ username, accountType, onLogout, headquarters = false, activeView = "active", wallet, walletError, children }) {
+function Sidebar({ activeView, onPremium }) {
     const { t } = useTranslation("dashboard");
-    const premium = accountType === "premium";
-    return <div className="dashboard-shell">
+    const [expanded, setExpanded] = useState(() => {
+        try { return window.localStorage.getItem("diplomacie.sidebar") === "open"; }
+        catch { return false; }
+    });
+    const [mobile, setMobile] = useState(false);
+    const menuButton = useRef(null);
+    const section = ["active", "waiting", "finished"].includes(activeView) ? "games" : activeView;
+    const toggle = () => {
+        setExpanded(!expanded);
+        try { window.localStorage.setItem("diplomacie.sidebar", expanded ? "closed" : "open"); }
+        catch { /* The preference still works for the current page. */ }
+    };
+    return <div className="hq-sidebar" data-expanded={expanded} data-mobile={mobile}
+        onKeyDown={event => {
+            if (event.key === "Escape" && mobile) {
+                setMobile(false);
+                menuButton.current.focus();
+            }
+        }}
+        onBlur={event => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setMobile(false);
+        }}>
+        <button className="hq-mobile-menu" ref={menuButton} aria-label={t("navigation.label")}
+            aria-controls="hq-nav" aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
+            <DashboardIcon name={mobile ? "close" : "menu"} />
+        </button>
+        {mobile && <button className="hq-scrim" tabIndex={-1} aria-label={t("menu.close")} onClick={() => setMobile(false)} />}
+        <nav className="dashboard-navigation" id="hq-nav" aria-label={t("navigation.label")}>
+            <button className="hq-toggle" aria-expanded={expanded} onClick={toggle}
+                title={t(expanded ? "menu.collapse" : "menu.expand")} aria-label={t(expanded ? "menu.collapse" : "menu.expand")}>
+                <DashboardIcon name="expand" size={18} />
+            </button>
+            {sections.map(([key, to, label]) => <Link key={key} id={`home-nav-${key}`} to={to}
+                aria-current={section === key ? "page" : undefined} aria-label={t(label)} title={t(label)}
+                onClick={() => setMobile(false)}>
+                <DashboardIcon name={key} /><span>{t(label)}</span>
+            </Link>)}
+            {onPremium && <button className="hq-premium" title={t("common:accountTypes.premium")}
+                aria-label={t("common:accountTypes.premium")} onClick={() => { setMobile(false); onPremium(); }}>
+                <DashboardIcon name="crown" /><span>{t("common:accountTypes.premium")}</span>
+            </button>}
+        </nav>
+    </div>;
+}
+
+function Profile({ username, accountType, onLogout }) {
+    const { t } = useTranslation("dashboard");
+    const [open, setOpen] = useState(false);
+    const [showNotifications, setShowNotifications] = useState(false);
+    const profile = useRef(null);
+    const trigger = useRef(null);
+    const notifications = useRef(null);
+    useEffect(() => {
+        if (!open) return;
+        const outside = event => {
+            if (!profile.current?.contains(event.target)) setOpen(false);
+        };
+        document.addEventListener("pointerdown", outside);
+        return () => document.removeEventListener("pointerdown", outside);
+    }, [open]);
+    const initials = username?.split(/[.\s_-]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+    return <>
+        <div ref={profile} className="hq-profile" onBlur={event => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }} onKeyDown={event => {
+            if (event.key === "Escape") { setOpen(false); trigger.current.focus(); }
+        }}>
+            <button ref={trigger} className="hq-avatar" aria-expanded={open} aria-controls="hq-profile-menu"
+                aria-label={t("menu.profile", { username })} onClick={() => setOpen(!open)}>
+                <span>{initials}</span><DashboardIcon name="down" size={16} />
+            </button>
+            <div id="hq-profile-menu" hidden={!open}>
+                <strong>{username}</strong>
+                <span className="dashboard-account-type" title={t("navigation.accountMinimum", { minimum: accountType === "premium" ? 500 : 300 })}>
+                    {t(accountType === "premium" ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>
+                <AccountLogin />
+                <button onClick={() => {
+                    setOpen(false);
+                    trigger.current.focus();
+                    setShowNotifications(true);
+                    notifications.current.showModal();
+                }}>{t("notifications.title")}</button>
+                <LanguageSwitcher />
+                <button className="hq-logout" onClick={onLogout}>{t("navigation.logout")}</button>
+            </div>
+        </div>
+        <DashboardDialog ref={notifications} title={t("notifications.title")}>
+            {showNotifications && <NotificationSettings key={username} />}
+        </DashboardDialog>
+    </>;
+}
+
+export default function DashboardShell({ username, accountType, onLogout, headquarters = false, activeView = "active",
+    wallet, walletError, onPremium, children }) {
+    const { t } = useTranslation("dashboard");
+    return <div className={headquarters ? "dashboard-shell hq" : "dashboard-shell"}>
+        {headquarters && <Sidebar activeView={activeView} onPremium={onPremium} />}
         <header className="dashboard-navbar">
             <div className="dashboard-navbar__inner">
                 <div className="dashboard-brand-area">
-                    <Link className="dashboard-brand" to="/?view=active" aria-label={t("navigation.brandLink")}>
+                    <Link className="dashboard-brand" to="/" aria-label={t("common:appName")}>
                         <img src="/diplomacie-mark.svg" width="40" height="40" alt="" /> <span>{t("common:appName")}</span>
                     </Link>
-                    <LanguageSwitcher />
+                    {!headquarters && <LanguageSwitcher />}
                 </div>
-                {headquarters && <nav className="dashboard-navigation" aria-label={t("navigation.label")}>
-                    {views.map(([id, to], index) => <Link key={id} id={`home-nav-${id}`} to={to}
-                        className={activeView === id ? "active" : undefined}
-                        aria-current={activeView === id ? "page" : undefined}
-                        onKeyDown={(event) => {
-                            const next = event.key === "ArrowRight" ? (index + 1) % views.length
-                                : event.key === "ArrowLeft" ? (index + views.length - 1) % views.length
-                                : event.key === "Home" ? 0 : event.key === "End" ? views.length - 1 : null;
-                            if (next === null) return;
-                            event.preventDefault();
-                            const target = event.currentTarget.parentElement.querySelectorAll("a")[next];
-                            target.focus();
-                            target.click();
-                        }}>{t(`views.${id}.tab`)}</Link>)}
-                </nav>}
                 <div className="dashboard-user">
-                    {accountType && <span className="dashboard-account-type" title={t("navigation.accountMinimum", { minimum: premium ? 500 : 300 })}>
-                        {t(premium ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>}
-                    {headquarters && <WalletBalance wallet={wallet} error={walletError} />}
-                    <span className="dashboard-username" title={username}>{username}</span>
-                    {headquarters && <nav className="dashboard-guides" aria-label={t("navigation.guides")}>
-                        <Link to="/controls" aria-current={activeView === "controls" ? "page" : undefined}>
-                            {t("navigation.controls")}
-                        </Link>
-                        <Link to="/rules" aria-current={activeView === "rules" ? "page" : undefined}>
-                            {t("navigation.rules")}
-                        </Link>
-                    </nav>}
-                    <button type="button" onClick={onLogout}>{t("navigation.logout")}</button>
+                    {headquarters ? <>
+                        <WalletBalance wallet={wallet} error={walletError} />
+                        <Profile username={username} accountType={accountType} onLogout={onLogout} />
+                    </> : <>
+                        <span className="dashboard-username" title={username}>{username}</span>
+                        <button type="button" onClick={onLogout}>{t("navigation.logout")}</button>
+                    </>}
                 </div>
             </div>
         </header>

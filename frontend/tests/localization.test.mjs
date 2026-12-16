@@ -43,6 +43,8 @@ test('the production build changes language live and keeps the choice across rel
     const directory = await mkdtemp(resolve('node_modules', '.language-test-'));
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/', pretendToBeVisual: true });
     const { window } = dom;
+    window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+    window.HTMLDialogElement.prototype.close ??= function () { this.open = false; };
     const originalFetch = globalThis.fetch;
     const svg = await readFile(resolve('public/maps/standard.svg'), 'utf8');
     globalThis.fetch = async () => ({ ok: true, text: async () => svg });
@@ -239,20 +241,24 @@ test('the production build changes language live and keeps the choice across rel
         await input('login-password', 'test-password');
         await click(button('Přihlásit'));
         assert.ok(requests.some(({ endpoint }) => endpoint === 'post users/presence/'));
-        assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');
-        assert.equal(languageTrigger().closest('.dashboard-brand-area').querySelector('a').textContent.trim(), 'Diplomacie');
+        assert.equal(document.querySelector('h1').textContent, 'Moje hry');
+        assert.equal(document.querySelector('.dashboard-brand').textContent.trim(), 'Diplomacie');
 
+        await click(document.querySelector('.hq-create'));
         const draft = await input('game-name', 'Rozpracovaná nová hra');
-        draft.closest('details').open = true;
+        assert.ok(draft.closest('dialog').open);
         await click(draft.form.querySelector('button[type="submit"]'));
-        assert.match(document.querySelector('.home-feedback [role="alert"]').textContent, /Tuto hru zatím nelze vytvořit/);
+        assert.match(document.querySelector('dialog[open] [role="alert"]').textContent, /Tuto hru zatím nelze vytvořit/);
+        await click(draft.closest('dialog').querySelector('header button'));
+        await click(document.querySelector('.hq-avatar'));
         const authenticatedCalls = requests.length;
         const currentUrl = window.location.href;
         await switchLanguage('en');
-        assert.equal(document.querySelector('h1').textContent, 'Active games');
-        assert.match(document.querySelector('.home-game-card').textContent, /Neměnit jméno hry.*France.*Fall 1901 — Moves.*1 hour.*2 hours.*Unread messages: 7/);
+        assert.equal(document.querySelector('h1').textContent, 'My games');
+        assert.match(document.querySelector('.home-game-card').textContent, /Neměnit jméno hry.*France.*Fall 1901 — Moves.*1 hour.*2 hours/);
+        assert.match(document.querySelector('.hq-list').textContent, /Unread messages: 7/);
         assert.equal(draft.value, 'Rozpracovaná nová hra');
-        assert.equal(draft.closest('details').open, true);
+        assert.equal(draft.closest('dialog').open, false);
         assert.deepEqual(requests.slice(authenticatedCalls), [
             { endpoint: 'patch users/me/', data: JSON.stringify({ preferred_language: 'en' }), language: 'en' },
         ]);
@@ -283,7 +289,7 @@ test('the production build changes language live and keeps the choice across rel
         pausePreference = new Promise((resolve) => { resumePreference = resolve; });
         await switchLanguage('cs');
         await switchLanguage('en');
-        assert.equal(document.querySelector('h1').textContent, 'Active games');
+        assert.equal(document.querySelector('h1').textContent, 'My games');
         assert.deepEqual(requests.slice(rapidSwitchStart).map(({ language }) => language), ['cs']);
         await act(async () => resumePreference());
         assert.deepEqual(requests.slice(rapidSwitchStart).map(({ language }) => language), ['cs', 'en']);
@@ -297,11 +303,12 @@ test('the production build changes language live and keeps the choice across rel
         rejectPreference = false;
         const newSessionStart = requests.length;
         await mount(application);
-        assert.equal(document.querySelector('h1').textContent, 'Active games');
+        assert.equal(document.querySelector('h1').textContent, 'My games');
         assert.ok(!document.querySelector('.language-switcher__status'));
         assert.ok(!requests.slice(newSessionStart).some(({ endpoint }) => endpoint === 'patch users/me/'));
         await click(document.querySelector('.dashboard-navigation a[href="/ranking"]'));
         assert.ok(document.querySelector('.dashboard-shell .token-ranking .ranking-current'));
+        await click(document.querySelector('.hq-avatar'));
         await click(button('Sign out'));
         assert.ok(document.querySelector('.public-shell .public-ranking .token-ranking'));
         assert.equal(document.querySelector('.token-ranking .ranking-current'), null);

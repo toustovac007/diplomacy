@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
 import DashboardShell from "../components/DashboardShell";
 import PublicLayout from "../components/PublicLayout";
 import HomeGameCard from "../components/game/HomeGameCard";
 import { compareActiveGames, compareLobbyOccupancy, readGameVisits } from "../components/game/dashboardGameOrder";
-import NotificationSettings from "../components/NotificationSettings";
-import AccountLogin from "../components/AccountLogin";
+import DashboardDialog from "../components/DashboardDialog";
+import DashboardIcon from "../components/DashboardIcon";
+import ActiveGames from "../components/game/ActiveGames";
 import PremiumCheckout from "../components/PremiumCheckout";
 import Leaderboard from "../components/Leaderboard";
 import useTokenWallet from "../hooks/useTokenWallet";
@@ -51,14 +52,14 @@ function formatError({ data, key }, t) {
 }
 
 
-function HomeHeading({ view, headquarters = false }) {
+function HomeHeading({ view, children }) {
     const { t } = useTranslation("dashboard");
     return <header className="home-header">
         <div>
-            {headquarters && <p className="dashboard-eyebrow">{t("navigation.eyebrow")}</p>}
-            <h1>{t(`views.${view}.title`)}</h1>
-            <p>{t(`views.${view}.subtitle`)}</p>
+            <h1>{t(view === "games" ? "menu.games" : `views.${view}.title`)}</h1>
+            {view !== "games" && <p>{t(`views.${view}.subtitle`)}</p>}
         </div>
+        {children}
     </header>;
 }
 
@@ -72,31 +73,33 @@ function SignedInHome({ user, logout }) {
     const [games, setGames] = useState([]);
     const [publicGames, setPublicGames] = useState([]);
     const [initialTab, setInitialTab] = useState(null);
-    const [loaded, setLoaded] = useState(false);
+    const loaded = initialTab !== null;
     const [gameVisits] = useState(() => readGameVisits(user?.username));
-    const quickActions = useRef(null);
+    const [pendingOnly, setPendingOnly] = useState(false);
+    const premiumPanel = useRef(null);
+    const premiumOutcome = new URLSearchParams(location.search).get("premium");
+    const hasPremiumCheckout = user?.premium_test_price_czk > 0;
     useEffect(() => {
-        const panel = quickActions.current;
-        if (!panel || typeof ResizeObserver === "undefined") return;
-        const page = panel.closest(".home-page");
-        const updateHeight = () => page.style.setProperty("--quick-actions-height", `${panel.offsetHeight}px`);
-        updateHeight();
-        const observer = new ResizeObserver(updateHeight);
-        observer.observe(panel);
-        return () => observer.disconnect();
-    }, []);
+        if (hasPremiumCheckout && ["returned", "cancelled"].includes(premiumOutcome)) {
+            premiumPanel.current.showModal();
+        }
+    }, [hasPremiumCheckout, premiumOutcome]);
     const createPanel = useRef(null);
     const invitePanel = useRef(null);
-    const surrenderedAt = (game) => game.players?.find((player) => player.username === user?.username)?.surrendered_at;
+    const surrenderedAt = useCallback(game => game.players?.find(player =>
+        player.username === user?.username)?.surrendered_at, [user?.username]);
     const activeGames = games.filter((game) => game.status === "active" && !surrenderedAt(game))
         .sort((a, b) => compareActiveGames(a, b, gameVisits));
     const waitingGames = games.filter((game) => game.status === "waiting").sort(compareLobbyOccupancy);
     const finishedGames = games.filter((game) => game.status === "finished" || surrenderedAt(game))
         .sort((a, b) => (Date.parse(surrenderedAt(b) || b.finished_at) || 0) - (Date.parse(surrenderedAt(a) || a.finished_at) || 0));
-    const tabs = [
+    const ownTabs = [
         { id: "active", games: activeGames },
         { id: "waiting", games: waitingGames },
         { id: "finished", games: finishedGames },
+    ];
+    const tabs = [
+        ...ownTabs,
         { id: "public", games: publicGames.toSorted(compareLobbyOccupancy) },
         { id: "ranking", games: [] },
     ];
@@ -116,6 +119,7 @@ function SignedInHome({ user, logout }) {
     }, []);
     const [inviteCode, setInviteCode] = useState("");
 
+    const [formError, setFormError] = useState(null);
     const [error, setError] = useState(null);
     const [message, setMessage] = useState("");
     const [creating, setCreating] = useState(false);
@@ -123,47 +127,40 @@ function SignedInHome({ user, logout }) {
 
 
     const gameListVersion = useRef({ requested: 0, applied: 0 });
-    const loadGames = useCallback(async (signal) => {
+    const loadGames = useCallback((signal) => {
         const versions = gameListVersion.current;
         const version = ++versions.requested;
-        try {
-            const response = await api.get("games/", { signal });
+        return api.get("games/", { signal }).then(({ data }) => {
             if (!signal?.aborted && version > versions.applied) {
                 versions.applied = version;
-                setGames(response.data);
+                setGames(data);
             }
-            return response.data;
-        } catch (error) {
+            return data;
+        }).catch(error => {
             if (signal || version < versions.applied) return;
             console.error("API request failed", error.response?.status);
             setError({ key: "feedback.loadGamesFailed" });
-        }
+        });
     }, []);
 
+    const loadPublicGames = useCallback(() => api.get("games/public/").then(({ data }) => {
+        setPublicGames(data);
+        return data;
+    }).catch(error => {
+        console.error("API request failed", error.response?.status);
+        setError({ key: "feedback.loadPublicGamesFailed" });
+    }), []);
 
-    const loadPublicGames = async () => {
-        try {
-            const response = await api.get("games/public/");
-            setPublicGames(response.data);
-            return response.data;
-        } catch (error) {
-            console.error("API request failed", error.response?.status);
-            setError({ key: "feedback.loadPublicGamesFailed" });
-        }
-    };
-
-
-    const loadAllGames = async () => {
-        const [own = []] = await Promise.all([loadGames(), loadPublicGames()]);
-        setInitialTab((current) => current ?? (own.some((game) => game.status === "active" && !surrenderedAt(game)) ? "active"
-            : own.some((game) => game.status === "waiting") ? "waiting" : "finished"));
-        setLoaded(true);
-    };
-
+    const loadAllGames = useCallback(() => Promise.all([loadGames(), loadPublicGames()]), [loadGames, loadPublicGames]);
 
     useEffect(() => {
-        loadAllGames();
-    }, []);
+        let current = true;
+        loadAllGames().then(([own = []]) => {
+            if (!current) return;
+            setInitialTab(own.some(game => game.status === "active" && !surrenderedAt(game)) ? "active" : "public");
+        });
+        return () => { current = false; };
+    }, [loadAllGames, surrenderedAt]);
 
     useEffect(() => {
         if (!loaded) return;
@@ -191,17 +188,17 @@ function SignedInHome({ user, logout }) {
     const handleCreateGame = async (event) => {
         event.preventDefault();
         if (creationFlight.current) return;
-        createPanel.current.open = true;
 
         setError(null);
+        setFormError(null);
         setMessage("");
 
         if (!name.trim()) {
-            setError({ key: "feedback.missingName" });
+            setFormError({ panel: "create", key: "feedback.missingName" });
             return;
         }
         if (availableTokens == null || settings.token_stake > availableTokens) {
-            setError({ key: availableTokens == null ? "feedback.walletLoading" : "feedback.unaffordableStake" });
+            setFormError({ panel: "create", key: availableTokens == null ? "feedback.walletLoading" : "feedback.unaffordableStake" });
             return;
         }
 
@@ -216,14 +213,14 @@ function SignedInHome({ user, logout }) {
             setName("");
             setSettings(defaultSettings);
 
+            createPanel.current.close();
             setMessage("feedback.gameCreated");
 
             await Promise.all([loadAllGames(), refreshWallet()]);
 
         } catch (error) {
             console.error("API request failed", error.response?.status);
-            createPanel.current.open = true;
-            setError({ key: "feedback.createFailed", data: error.response?.data });
+            setFormError({ panel: "create", key: "feedback.createFailed", data: error.response?.data });
         } finally {
             creationFlight.current = false;
             setCreating(false);
@@ -253,23 +250,73 @@ function SignedInHome({ user, logout }) {
 
     const handleJoinByCode = async (event) => {
         event.preventDefault();
-        invitePanel.current.open = true;
         setError(null);
+        setFormError(null);
         setMessage("");
         try {
             await api.post("games/join-by-code/", { invite_code: inviteCode.trim() });
+            invitePanel.current.close();
             setInviteCode("");
             setMessage("feedback.gameJoined");
             await Promise.all([loadAllGames(), refreshWallet()]);
         } catch (error) {
-            setError({ key: "feedback.joinFailed", data: error.response?.data });
+            setFormError({ panel: "join", key: "feedback.joinFailed", data: error.response?.data });
         }
     };
 
+    const ownView = ownTabs.some(tab => tab.id === selectedTab);
+    const showForm = panel => {
+        setFormError(null);
+        panel.current.showModal();
+    };
+    const formFeedback = formError && <p role="alert">{formatError(formError, t)}</p>;
+
+    function renderGames(tab) {
+        if (tab.id === "ranking") return selectedTab === "ranking" && <Leaderboard username={user.username} />;
+        if (!tab.games.length) return <p className="home-empty-state">{t(`views.${tab.id}.empty`)}</p>;
+        if (tab.id === "active") {
+            return <ActiveGames games={tab.games} username={user.username} pendingOnly={pendingOnly} />;
+        }
+        return <div className="game-card-grid">
+            {tab.games.map(game => <HomeGameCard key={game.id} game={game} variant={tab.id === "public" ? "join" : tab.id}
+                currentUsername={user.username} availableTokens={availableTokens} onJoin={handleJoinGame} />)}
+        </div>;
+    }
+
     return (
-        <DashboardShell username={user?.username} accountType={user?.account_type} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
+        <DashboardShell onPremium={hasPremiumCheckout ? () => premiumPanel.current.showModal() : undefined}
+            username={user?.username} accountType={user?.account_type} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
         <main className="home-page">
-            <HomeHeading view={selectedTab} headquarters />
+            <HomeHeading view={ownView ? "games" : selectedTab}>
+                {selectedTab !== "ranking" && <div className="hq-actions">
+                    <button className="hq-join" onClick={() => showForm(invitePanel)}>
+                        <DashboardIcon name="key" />{t("menu.join")}
+                    </button>
+                    <button className="hq-create" onClick={() => showForm(createPanel)}>
+                        <DashboardIcon name="plus" />{t("menu.create")}
+                    </button>
+                </div>}
+            </HomeHeading>
+            <div className="hq-tabs" hidden={!ownView}>
+                <nav aria-label={t("menu.games")}>
+                    {ownTabs.map(({ id, games }, index) => <Link key={id} id={`home-nav-${id}`} to={`/?view=${id}`}
+                        aria-current={selectedTab === id ? "page" : undefined}
+                        onKeyDown={event => {
+                            const next = event.key === "ArrowRight" ? (index + 1) % ownTabs.length
+                                : event.key === "ArrowLeft" ? (index + ownTabs.length - 1) % ownTabs.length
+                                : event.key === "Home" ? 0 : event.key === "End" ? ownTabs.length - 1 : null;
+                            if (next === null) return;
+                            event.preventDefault();
+                            const target = event.currentTarget.parentElement.children[next];
+                            target.focus();
+                            target.click();
+                        }}>{t(`views.${id}.tab`)} {loaded && games.length}</Link>)}
+                </nav>
+                {selectedTab === "active" && <label>
+                    <input type="checkbox" checked={pendingOnly} onChange={event => setPendingOnly(event.target.checked)} />
+                    {t("menu.filter")}
+                </label>}
+            </div>
             <div className="home-feedback">
                 {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>{t("common:retry")}</button></p>}
                 {error && <p role="alert">{formatError(error, t)}</p>}
@@ -277,135 +324,117 @@ function SignedInHome({ user, logout }) {
                 {!message && notice && <p role="status">{notice}</p>}
             </div>
             <TokenRefillNotice wallet={wallet} />
-            <div className="dashboard-main-grid">
-                <aside className="dashboard-quick-actions" aria-labelledby="quick-actions-title" ref={quickActions}>
-                    <h2 id="quick-actions-title">{t("quickActions")}</h2>
-            <div className="home-actions">
-                <details className="home-action-panel" ref={createPanel}>
-                    <summary>{t("create.open")}</summary>
-            <form className="dashboard-create-form" onSubmit={handleCreateGame}>
-                <div>
-                    <label htmlFor="map-key">{t("create.map")}</label>
-                    <select id="map-key" value={settings.map_key} onChange={event => {
-                        const map = maps.find(item => item.key === event.target.value);
-                        setSettings({...settings, map_key: map.key, max_players: map.max_players});
-                    }}>
-                        {maps.map(map => <option key={map.key} value={map.key}
-                            disabled={map.key !== "standard" && (user?.account_type !== "premium" || !map.can_create)}>
-                            {t(map.key !== "standard" && user?.account_type !== "premium" ? "create.premiumMapOption" : "create.mapOption", {
-                                name: map === fallbackMap ? t("create.defaultMap") : map.name ?? "",
-                                players: map.max_players ?? "",
-                            })}
-                        </option>)}
-                    </select>
-                    <small className="token-form-help">{t("create.premiumMapHelp")}</small>
-                    {mapLoadFailed && <p role="status">{t("create.mapLoadFailed")}</p>}
-                    <MapRules map={selectedMap.solo_centers ? selectedMap : null} />
-                </div>
-                <div>
-                    <label htmlFor="game-name">{t("create.name")}</label>
-                    <br />
+            <DashboardDialog ref={createPanel} title={t("menu.create")}>
+                <form className="dashboard-create-form" onSubmit={handleCreateGame}>
+                    <div>
+                        <label htmlFor="map-key">{t("create.map")}</label>
+                        <select id="map-key" value={settings.map_key} onChange={event => {
+                            const map = maps.find(item => item.key === event.target.value);
+                            setSettings({...settings, map_key: map.key, max_players: map.max_players});
+                        }}>
+                            {maps.map(map => <option key={map.key} value={map.key}
+                                disabled={map.key !== "standard" && (user?.account_type !== "premium" || !map.can_create)}>
+                                {t(map.key !== "standard" && user?.account_type !== "premium" ? "create.premiumMapOption" : "create.mapOption", {
+                                    name: map === fallbackMap ? t("create.defaultMap") : map.name ?? "",
+                                    players: map.max_players ?? "",
+                                })}
+                            </option>)}
+                        </select>
+                        <small className="token-form-help">{t("create.premiumMapHelp")}</small>
+                        {mapLoadFailed && <p role="status">{t("create.mapLoadFailed")}</p>}
+                        <MapRules map={selectedMap.solo_centers ? selectedMap : null} />
+                    </div>
+                    <div>
+                        <label htmlFor="game-name">{t("create.name")}</label>
+                        <br />
 
-                    <input
-                        id="game-name"
-                        maxLength={100}
-                        type="text"
-                        value={name}
-                        onChange={(event) =>
-                            setName(event.target.value)
-                        }
-                    />
-                </div>
+                        <input
+                            id="game-name"
+                            maxLength={100}
+                            type="text"
+                            value={name}
+                            onChange={(event) =>
+                                setName(event.target.value)
+                            }
+                        />
+                    </div>
 
-                <div>
-                    <label htmlFor="max-players">{t("create.playerCount")}</label>{" "}
-                    <select id="max-players" value={settings.max_players}
-                        onChange={(event) => setSettings({ ...settings, max_players: Number(event.target.value) })}>
-                        {Array.from({length: selectedMap.max_players - 1}, (_, index) => index + 2).map((count) => <option key={count} value={count}>{count}</option>)}
-                    </select>
-                </div>
-                <div>
-                    <label htmlFor="visibility">{t("create.visibility")}</label>{" "}
-                    <select id="visibility" value={String(settings.is_public)}
-                        onChange={(event) => setSettings({ ...settings, is_public: event.target.value === "true" })}>
-                        <option value="true">{t("common:game.visibility.public")}</option>
-                        <option value="false">{t("common:game.visibility.private")}</option>
-                    </select>
-                </div>
-                <div>
-                    <label htmlFor="token-stake">{t("create.playerStake")}</label>
-                    <select id="token-stake" value={settings.token_stake}
-                        onChange={(event) => setSettings({ ...settings, token_stake: Number(event.target.value) })}>
-                        {TOKEN_STAKES.map((amount) => <option key={amount} value={amount}
-                            disabled={availableTokens != null && amount > availableTokens}>{formatTokenAmount(amount, t)}</option>)}
-                    </select>
-                </div>
-                <div>
-                    <label htmlFor="scoring">{t("create.bankDistribution")}</label>
-                    <select id="scoring" value={settings.scoring}
-                        onChange={(event) => setSettings({ ...settings, scoring: event.target.value })}>
-                        {SCORING_SYSTEMS.map((scoring) => <option key={scoring} value={scoring}>{t(`create.scoring.${scoring}`)}</option>)}
-                    </select>
-                </div>
-                <fieldset className="game-mode-options">
-                    <legend>{t("create.modes")}</legend>
-                    <label><input id="gunboat" type="checkbox" checked={settings.gunboat}
-                        onChange={(event) => setSettings({ ...settings, gunboat: event.target.checked })} /> {t("create.gunboat")}</label>
-                    <label><input id="country-draft" type="checkbox" checked={settings.country_draft}
-                        onChange={(event) => setSettings({ ...settings, country_draft: event.target.checked })} /> {t("create.draft")}</label>
-                    <small>{t("create.draftHelp", { players: selectedMap.max_players ?? "" })}</small>
-                </fieldset>
-                <p className="token-form-help">{t("create.stakeHelp")}</p>
-                {durationFields.map(([field, label, values]) => <div key={field}>
-                    <label htmlFor={field}>{t(label)}</label>{" "}
-                    <select id={field} value={settings[field]}
-                        onChange={(event) => setSettings({ ...settings, [field]: Number(event.target.value) })}>
-                        {values.map((minutes) => <option key={minutes} value={minutes}>{t("common:duration.shortHours", { hours: minutes / 60 })}</option>)}
-                    </select>
-                </div>)}
+                    <div>
+                        <label htmlFor="max-players">{t("create.playerCount")}</label>{" "}
+                        <select id="max-players" value={settings.max_players}
+                            onChange={(event) => setSettings({ ...settings, max_players: Number(event.target.value) })}>
+                            {Array.from({length: selectedMap.max_players - 1}, (_, index) => index + 2).map((count) => <option key={count} value={count}>{count}</option>)}
+                        </select>
+                    </div>
+                    <div>
+                        <label htmlFor="visibility">{t("create.visibility")}</label>{" "}
+                        <select id="visibility" value={String(settings.is_public)}
+                            onChange={(event) => setSettings({ ...settings, is_public: event.target.value === "true" })}>
+                            <option value="true">{t("common:game.visibility.public")}</option>
+                            <option value="false">{t("common:game.visibility.private")}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label htmlFor="token-stake">{t("create.playerStake")}</label>
+                        <select id="token-stake" value={settings.token_stake}
+                            onChange={(event) => setSettings({ ...settings, token_stake: Number(event.target.value) })}>
+                            {TOKEN_STAKES.map((amount) => <option key={amount} value={amount}
+                                disabled={availableTokens != null && amount > availableTokens}>{formatTokenAmount(amount, t)}</option>)}
+                        </select>
+                    </div>
+                    <div>
+                        <label htmlFor="scoring">{t("create.bankDistribution")}</label>
+                        <select id="scoring" value={settings.scoring}
+                            onChange={(event) => setSettings({ ...settings, scoring: event.target.value })}>
+                            {SCORING_SYSTEMS.map((scoring) => <option key={scoring} value={scoring}>{t(`create.scoring.${scoring}`)}</option>)}
+                        </select>
+                    </div>
+                    <fieldset className="game-mode-options">
+                        <legend>{t("create.modes")}</legend>
+                        <label><input id="gunboat" type="checkbox" checked={settings.gunboat}
+                            onChange={(event) => setSettings({ ...settings, gunboat: event.target.checked })} /> {t("create.gunboat")}</label>
+                        <label><input id="country-draft" type="checkbox" checked={settings.country_draft}
+                            onChange={(event) => setSettings({ ...settings, country_draft: event.target.checked })} /> {t("create.draft")}</label>
+                        <small>{t("create.draftHelp", { players: selectedMap.max_players ?? "" })}</small>
+                    </fieldset>
+                    <p className="token-form-help">{t("create.stakeHelp")}</p>
+                    {durationFields.map(([field, label, values]) => <div key={field}>
+                        <label htmlFor={field}>{t(label)}</label>{" "}
+                        <select id={field} value={settings[field]}
+                            onChange={(event) => setSettings({ ...settings, [field]: Number(event.target.value) })}>
+                            {values.map((minutes) => <option key={minutes} value={minutes}>{t("common:duration.shortHours", { hours: minutes / 60 })}</option>)}
+                        </select>
+                    </div>)}
 
-                {availableTokens != null && settings.token_stake > availableTokens && <p role="status">{t("create.insufficientStake")}</p>}
-                <button type="submit" disabled={creating || availableTokens == null || settings.token_stake > availableTokens}>
-                    {t(creating ? "create.submitting" : "create.submit")}
-                </button>
-            </form>
-
-                </details>
-                <details className="home-action-panel" ref={invitePanel}>
-                    <summary>{t("join.byInvite")}</summary>
-            <form onSubmit={handleJoinByCode}>
-                <p className="token-form-help">{t("join.inviteHelp")}</p>
-                <label htmlFor="invite-code">{t("join.inviteCode")}</label>{" "}
-                <input id="invite-code" value={inviteCode} required
-                    onChange={(event) => setInviteCode(event.target.value)} />{" "}
-                <button type="submit">{t("join.submit")}</button>
-            </form>
-
-                </details>
-                <details className="home-action-panel">
-                    <summary>{t("notifications.title")}</summary>
-                    <NotificationSettings key={user?.username} />
-                    <AccountLogin key={`account-${user?.username}`} />
-                </details>
-                {user?.premium_test_price_czk > 0 && <PremiumCheckout key={`premium-${user.username}`}
-                    accountType={user.account_type} price={user.premium_test_price_czk}
-                    outcome={new URLSearchParams(location.search).get("premium")} />}
-            </div>
-                </aside>
-                <section className="dashboard-owned" aria-label={t("gamesOverview")}>
-            {!loaded ? <p role="status">{t("loadingGames")}</p> : <>
-                {tabs.map((tab) => <section key={tab.id} className="dashboard-view-panel" role="region"
-                    id={`home-panel-${tab.id}`} aria-labelledby={`home-nav-${tab.id}`} hidden={selectedTab !== tab.id} tabIndex={0}>
-                    {tab.id === "ranking" ? selectedTab === "ranking" && <Leaderboard username={user?.username} />
-                        : tab.games.length ? <div className="game-card-grid">
-                        {tab.games.map((game) => <HomeGameCard key={game.id} game={game} variant={tab.id === "public" ? "join" : tab.id}
-                            currentUsername={user?.username} availableTokens={availableTokens} onJoin={handleJoinGame} />)}
-                    </div> : <p className="home-empty-state">{t(`views.${tab.id}.empty`)}</p>}
-                </section>)}
-            </>}
-                </section>
-
-            </div>
+                    {availableTokens != null && settings.token_stake > availableTokens && <p role="status">{t("create.insufficientStake")}</p>}
+                    {formError?.panel === "create" && formFeedback}
+                    <button type="submit" disabled={creating || availableTokens == null || settings.token_stake > availableTokens}>
+                        {t(creating ? "create.submitting" : "create.submit")}
+                    </button>
+                </form>
+            </DashboardDialog>
+            <DashboardDialog ref={invitePanel} title={t("menu.join")}>
+                <form onSubmit={handleJoinByCode}>
+                    <p className="token-form-help">{t("join.inviteHelp")}</p>
+                    <label htmlFor="invite-code">{t("join.inviteCode")}</label>{" "}
+                    <input id="invite-code" value={inviteCode} required
+                        onChange={(event) => setInviteCode(event.target.value)} />{" "}
+                    {formError?.panel === "join" && formFeedback}
+                    <button type="submit">{t("join.submit")}</button>
+                </form>
+            </DashboardDialog>
+            {hasPremiumCheckout && <DashboardDialog ref={premiumPanel} title={t("common:accountTypes.premium")}>
+                <PremiumCheckout key={user.username} accountType={user.account_type}
+                    price={user.premium_test_price_czk} outcome={premiumOutcome} />
+            </DashboardDialog>}
+            <section className="dashboard-owned" aria-label={t("gamesOverview")}>
+                {!loaded ? <p role="status">{t("loadingGames")}</p> : tabs.map(tab =>
+                    <section key={tab.id} className="dashboard-view-panel" role="region" id={`home-panel-${tab.id}`}
+                        aria-labelledby={`home-nav-${tab.id}`} hidden={selectedTab !== tab.id} tabIndex={0}>
+                        {renderGames(tab)}
+                    </section>
+                )}
+            </section>
         </main>
         </DashboardShell>
     );

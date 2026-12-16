@@ -10,6 +10,25 @@
     "refresh": "Refresh status",
     "error": "Checkout could not open. Please try again."
   },
+  "menu": {
+    "games": "My games",
+    "create": "Create game",
+    "join": "Join by code",
+    "filter": "Only games missing orders",
+    "noPending": "No games are waiting for your orders.",
+    "pending": "Waiting for your orders",
+    "done": "No outstanding orders",
+    "deadline": "Due {{date}}",
+    "phase": "Phase",
+    "stake": "Stake",
+    "details": "More details",
+    "order": "Enter orders",
+    "open": "Open game",
+    "expand": "Expand navigation",
+    "collapse": "Collapse navigation",
+    "close": "Close",
+    "profile": "Profile of {{username}}"
+  },
   "navigation": {
     "brandLink": "Diplomacy – active games",
     "label": "Headquarters",
