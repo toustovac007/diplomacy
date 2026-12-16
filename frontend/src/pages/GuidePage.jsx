@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import Markdown from "react-markdown";
 import { Link } from "react-router-dom";
 import DashboardShell from "../components/DashboardShell";
+import PublicLayout from "../components/PublicLayout";
 import { useAuth } from "../context/AuthContext";
 import useTokenWallet from "../hooks/useTokenWallet";
 import { useTranslation } from "../i18n";
@@ -26,9 +27,14 @@ const markdownComponents = {
     },
 };
 
+function SignedInGuide({ kind, user, logout, children }) {
+    const { wallet, walletError } = useTokenWallet();
+    return <DashboardShell username={user.username} accountType={user.account_type} onLogout={logout}
+        headquarters activeView={kind} wallet={wallet} walletError={walletError}>{children}</DashboardShell>;
+}
+
 export default function GuidePage({ kind }) {
     const { user, logout } = useAuth();
-    const { wallet, walletError } = useTokenWallet();
     const { t, i18n } = useTranslation("dashboard");
     const sections = (guides[i18n.resolvedLanguage] ?? guides.cs)[kind];
     const heading = useRef(null);
@@ -39,9 +45,7 @@ export default function GuidePage({ kind }) {
         else heading.current?.focus();
     }, [kind]);
 
-    return <DashboardShell username={user.username} accountType={user.account_type} onLogout={logout}
-        headquarters activeView={kind} wallet={wallet} walletError={walletError}>
-        <main className="guide-page">
+    const content = <main className="guide-page">
             <header className="guide-page__heading">
                 <h1 ref={heading} tabIndex={-1}>{t(`guides.${kind}.title`)}</h1>
                 <p>{t(`guides.${kind}.intro`)}</p>
@@ -60,6 +64,8 @@ export default function GuidePage({ kind }) {
                     </section>)}
                 </article>
             </div>
-        </main>
-    </DashboardShell>;
+        </main>;
+
+    return user ? <SignedInGuide kind={kind} user={user} logout={logout}>{content}</SignedInGuide>
+        : <PublicLayout>{content}</PublicLayout>;
 }

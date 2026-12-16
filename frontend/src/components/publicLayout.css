@@ -1,0 +1,73 @@
+#root:has(> .public-shell) { width: 100%; border: 0; }
+
+.public-shell {
+  flex: 1;
+  min-width: 0;
+  background: #101923;
+  color: #f8f2e5;
+  color-scheme: dark;
+  text-align: start;
+}
+
+.public-bar {
+  background: #18232f;
+  border-bottom: 1px solid #aa895273;
+}
+
+.public-bar__inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 10px clamp(16px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.public-bar a { color: inherit; text-decoration: none; }
+.public-bar a:hover, .public-bar a[aria-current="page"] { color: #f5d399; }
+.public-bar a:focus-visible, .public-bar__toggle:focus-visible { outline: 2px solid #ebc78a; outline-offset: 3px; }
+
+.public-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 clamp(1.05rem, 3vw, 1.4rem)/1.2 Georgia, serif;
+}
+.public-bar__brand img { width: 38px; height: auto; }
+.public-bar__nav, .public-bar__actions { display: flex; align-items: center; gap: clamp(8px, 1.4vw, 20px); }
+.public-bar__nav { font-size: .86rem; }
+.public-bar__nav a { padding-block: 9px; }
+.public-bar__actions {
+  --language-trigger-bg: #202e3d;
+  --language-trigger-color: #f8f2e5;
+  --language-trigger-hover: #293d51;
+}
+.public-bar__actions .language-switcher__options { inset-inline: auto 0; }
+.public-bar__login, .public-bar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 5px 10px;
+  border: 1px solid var(--app-gold);
+  border-radius: 6px;
+  font: 600 .82rem/1.2 var(--sans);
+  white-space: nowrap;
+}
+.public-bar__toggle { display: none; color: inherit; background: transparent; cursor: pointer; }
+
+@media (max-width: 800px) {
+  .public-bar__inner { gap: 6px 12px; }
+  .public-bar__toggle { display: inline-flex; }
+  .public-bar__nav { order: 2; flex: 1 0 100%; flex-wrap: wrap; column-gap: 18px; border-top: 1px solid #aa895273; }
+  .public-bar__nav[data-expanded="false"] { display: none; }
+}
+
+@media (max-width: 510px) {
+  .public-bar__actions { flex: 1 0 100%; justify-content: space-between; }
+  .public-bar__brand img { width: 32px; }
+  .public-bar__actions .language-switcher__options { inset-inline: 0 auto; }
+}

@@ -8,58 +8,43 @@ import GameDetail from "./pages/gameDetail";
 import OAuthCallback from "./pages/OAuthCallback";
 import VerifyEmail from "./pages/VerifyEmail";
 import Ranking from "./pages/Ranking";
+import Landing from "./pages/Landing";
 
 import { useAuth } from "./context/AuthContext";
 import { useTranslation } from "./i18n";
 
 const GuidePage = lazy(() => import("./pages/GuidePage"));
 
-function AuthenticatedApp() {
+function SignIn() {
+    const [showRegister, setShowRegister] = useState(false);
+    return showRegister
+        ? <Register onBackToLogin={() => setShowRegister(false)} />
+        : <Login onRegisterClick={() => setShowRegister(true)} />;
+}
+
+function MainRoutes() {
     const { user, loading } = useAuth();
     const { t } = useTranslation("common");
-
-    const [showRegister, setShowRegister] = useState(false);
-
 
     if (loading) {
         return <p>{t("loading")}</p>;
     }
 
 
-    if (!user) {
-        if (showRegister) {
-            return (
-                <Register
-                    onBackToLogin={() =>
-                        setShowRegister(false)
-                    }
-                />
-            );
-        }
-
-        return (
-            <Login
-                onRegisterClick={() =>
-                    setShowRegister(true)
-                }
-            />
-        );
-    }
-
-
     return (
         <Routes>
-            <Route path="/ranking" element={<Ranking />} />
+            <Route path="/login" element={user ? <Navigate to="/" replace /> : <SignIn />} />
+            <Route path="/ranking" element={user ? <Ranking /> : <SignIn />} />
             <Route path="/controls" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="controls" /></Suspense>} />
             <Route path="/rules" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="rules" /></Suspense>} />
             <Route
                 path="/"
-                element={<Home />}
+                element={user ? <Home /> : <Landing />}
             />
 
             <Route
                 path="/games/:gameId"
-                element={<GameDetail />}
+                element={user ? <GameDetail /> : <SignIn />}
             />
 
             <Route
@@ -80,6 +65,6 @@ export default function App() {
     return <Routes>
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/oauth/callback" element={<OAuthCallback />} />
-        <Route path="*" element={<AuthenticatedApp />} />
+        <Route path="*" element={<MainRoutes />} />
     </Routes>;
 }

@@ -84,6 +84,7 @@ export {default as Account} from '../../src/components/AccountLogin.jsx';`);
         assert.ok(navigations.at(-1).endsWith('users/oauth/github/start/'));
         const routes = React.createElement(Routes, null,
             React.createElement(Route, { path: '/oauth/callback', element: React.createElement(Callback) }),
+            React.createElement(Route, { path: '/ranking', element: React.createElement('p', { id: 'ranking' }, 'Ranking') }),
             React.createElement(Route, { path: '/', element: React.createElement('p', { id: 'home' }, 'Home') }));
         await render(routes, '/oauth/callback?ticket=one-use');
         assert.equal(calls.filter((c) => c.url === 'users/oauth/exchange/').length, 1);
@@ -126,6 +127,12 @@ export {default as Account} from '../../src/components/AccountLogin.jsx';`);
             assert.equal(window.location.search, '');
             assert.ok(!document.body.textContent.includes('untrusted-secret'));
         }
+        enabled = { google: true, github: false };
+        await render(React.createElement(Login), '/ranking');
+        await click(button('Pokračovat přes Google'));
+        await render(routes, '/oauth/callback?ticket=ranking');
+        assert.equal(window.location.pathname, '/ranking');
+        assert.ok(document.getElementById('ranking'));
         failExchange = true;
         await render(routes, '/oauth/callback?ticket=expired');
         assert.match(document.body.textContent, /Přihlášení se nezdařilo/);

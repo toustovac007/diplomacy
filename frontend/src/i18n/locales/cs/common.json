@@ -1,6 +1,20 @@
 {
   "appName": "Diplomacie",
   "pageTitle": "Diplomacie – online strategická hra",
+  "publicSite": {
+    "menu": "Menu",
+    "navigation": "Hlavní navigace",
+    "about": "O hře",
+    "intro": "Veď jednu zemi, vyjednávej s ostatními hráči a zadávej rozkazy. Každý tah má termín, takže nemusíte být online současně.",
+    "start": "Začít hrát",
+    "learn": "Jak se hraje",
+    "turn": {
+      "title": "Jak probíhá tah",
+      "negotiate": { "title": "Domluv se s ostatními", "description": "Navrhni spojenectví nebo se dohodni se sousedem na podpoře." },
+      "orders": { "title": "Zadej rozkazy", "description": "Před termínem tahu urči, kam se jednotky přesunou a koho podpoří." },
+      "resolve": { "title": "Podívej se na výsledek", "description": "Hra vyhodnotí rozkazy všech hráčů najednou a otevře další fázi." }
+    }
+  },
   "language": {
     "label": "Jazyk",
     "cs": "Čeština",

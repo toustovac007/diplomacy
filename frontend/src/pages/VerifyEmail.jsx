@@ -48,7 +48,7 @@ export default function VerifyEmail() {
                 {error && <p className="login-error" role="alert">{t(error)}</p>}
                 {(!token || status === "invalid") && <VerificationRequest />}
             </>}
-            <p className="login-register"><a href="/">{t("backToLogin")}</a></p>
+            <p className="login-register"><a href="/login">{t("backToLogin")}</a></p>
         </section>
     </main>;
 }

@@ -169,6 +169,13 @@ test('the production build changes language live and keeps the choice across rel
         assert.deepEqual(hourLabels(), ['1 hodina', '2 hodiny', '5 hodin']);
         assert.equal(document.title, csTitle);
         await mount(application);
+        assert.ok(document.querySelector('.landing-hero img'));
+        assert.deepEqual([...document.querySelectorAll('.public-bar__nav a')].map((link) => link.getAttribute('href')),
+            ['https://en.wikipedia.org/wiki/Diplomacy_(game)', '/controls', '/rules', '/ranking']);
+        await click(button('Menu'));
+        assert.equal(button('Menu').getAttribute('aria-expanded'), 'true');
+        await click(document.querySelector('.landing-hero__play'));
+        assert.equal(window.location.pathname, '/login');
         const username = await input('login-username', player.username);
         const password = await input('login-password', 'test-password');
         assert.equal(languageTrigger().textContent.trim(), 'Čeština');
@@ -278,7 +285,7 @@ test('the production build changes language live and keeps the choice across rel
         assert.ok(!document.querySelector('.language-switcher__status'));
         assert.ok(!requests.slice(newSessionStart).some(({ endpoint }) => endpoint === 'patch users/me/'));
         await click(button('Sign out'));
-        assert.ok(button('Sign in'));
+        assert.equal(document.querySelector('.landing-hero__play').textContent, 'Start playing');
         assert.equal(storage.getItem(storageKey), 'en');
 
         await cp(resolve(directory, 'production'), resolve(directory, 'reload'), { recursive: true });
@@ -303,7 +310,7 @@ test('the production build changes language live and keeps the choice across rel
             configurable: true, get() { throw new window.DOMException('Storage disabled', 'SecurityError'); },
         });
         const withoutStorage = await importApp(resolve(directory, 'blocked', entryFile));
-        await mount(withoutStorage);
+        await mount(withoutStorage, '/login');
         assert.ok(button('Přihlásit'));
         await switchLanguage('en');
         assert.ok(button('Sign in'));

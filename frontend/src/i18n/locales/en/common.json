@@ -1,6 +1,20 @@
 {
   "appName": "Diplomacy",
   "pageTitle": "Diplomacy – online strategy game",
+  "publicSite": {
+    "menu": "Menu",
+    "navigation": "Main navigation",
+    "about": "About the game",
+    "intro": "Lead a country, negotiate with other players, and give orders. Each turn has a deadline, so you don’t have to be online at the same time.",
+    "start": "Start playing",
+    "learn": "How to play",
+    "turn": {
+      "title": "How a turn works",
+      "negotiate": { "title": "Negotiate", "description": "Propose an alliance or ask a neighbor to support your next move." },
+      "orders": { "title": "Give orders", "description": "Decide where your units move and whom they support before the deadline." },
+      "resolve": { "title": "See the results", "description": "The game resolves everyone’s orders together and opens the next phase." }
+    }
+  },
   "language": {
     "label": "Language",
     "cs": "Čeština",
