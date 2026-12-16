@@ -66,8 +66,24 @@
   .public-bar__nav[data-expanded="false"] { display: none; }
 }
 
-@media (max-width: 510px) {
-  .public-bar__actions { flex: 1 0 100%; justify-content: space-between; }
+@media (max-width: 540px) {
+  .public-bar__inner { gap: 8px; padding-block: 8px; }
+  .public-bar__brand { min-height: 44px; }
   .public-bar__brand img { width: 32px; }
-  .public-bar__actions .language-switcher__options { inset-inline: 0 auto; }
+  .public-bar__toggle, .public-bar__login { min-height: 44px; padding-inline: 8px; }
+  .public-bar__nav { flex-direction: column; align-items: stretch; gap: 0; padding-block: 6px; }
+  .public-bar__nav a { display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 8px; }
+  .public-bar__actions .language-switcher__trigger { min-height: 44px; padding-inline: 7px; gap: 5px; }
+  .public-bar__actions .language-switcher__trigger span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 420px) {
+  .public-bar__brand { min-width: 44px; }
+  .public-bar__brand span { position: absolute; clip-path: inset(50%); }
+  .public-bar__actions { margin-inline-start: auto; }
 }

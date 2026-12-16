@@ -20,7 +20,7 @@ export default function PublicLayout({ children }) {
             <div className="public-bar__inner">
                 <Link className="public-bar__brand" to="/" onClick={closeNavigation}>
                     <img src="/diplomacie-mark.svg" width="40" height="40" alt="" />
-                    {t("appName")}
+                    <span>{t("appName")}</span>
                 </Link>
                 <button className="public-bar__toggle" ref={trigger} type="button" aria-expanded={expanded}
                     aria-controls={navigationId} onClick={() => setExpanded((open) => !open)}>{t("publicSite.menu")}</button>

@@ -490,7 +490,15 @@
   .hq .hq-avatar span { width: 32px; height: 32px; font-size: 13px; }
   .hq .dashboard-brand { font-size: 20px; gap: 6px; }
   .hq .dashboard-brand img { width: 32px; height: 32px; }
-  .hq .dashboard-navigation { position: relative; width: min(230px, 90vw); background: var(--navy); }
+  .hq .dashboard-navigation {
+    position: relative;
+    width: min(300px, 80vw);
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+    gap: 10px;
+    background: var(--navy);
+    box-shadow: 10px 0 30px #0004;
+  }
+  .hq .dashboard-navigation :is(a, button) { min-height: 52px; }
   .hq-sidebar[data-mobile="false"] nav, .hq .dashboard-navigation .hq-toggle { display: none; }
   .hq button.hq-scrim {
     display: block;
@@ -505,21 +513,43 @@
   .hq-tabs a { padding-inline: 9px; font-size: 14px; }
   .hq .dashboard-view-panel { scroll-margin-top: var(--bar); }
 }
+@media (max-width: 640px) {
+  .hq .home-header { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 14px; }
+  .hq .home-header h1 { font-size: 29px; }
+  .hq-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+  .hq .hq-actions button { min-height: 46px; padding-inline: 6px; gap: 6px; font-size: 14px; }
+  .hq-actions svg { width: 16px; flex: none; }
+  .hq-tabs { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 14px; }
+  .hq-tabs nav { display: grid; grid-template-columns: repeat(3, auto); }
+  .hq-tabs a {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    padding: 6px 3px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hq-tabs label { min-height: 44px; gap: 12px; }
+  .hq-tabs input { width: 21px; height: 21px; }
+  .hq-workspace { gap: 18px; }
+  .hq-list { max-height: max(150px, 34dvh); }
+  .hq-list button { min-height: 70px; padding-inline: 13px; gap: 12px; }
+  .hq-row-title { gap: 3px; }
+  .hq-detail-body { padding: 16px; }
+  .hq .hq-detail .home-game-card__action :is(a, button) { width: 100%; min-height: 48px; }
+}
 @media (max-width: 540px) {
   .hq .dashboard-brand span, .hq .hq-avatar svg { display: none; }
   .hq .token-amount { grid-template-columns: 18px auto; column-gap: 3px; }
   .hq .token-amount img { width: 18px; height: 18px; }
   .hq .token-amount strong { font-size: 13px; }
   .hq .token-amount > span { font-size: 10px; }
-  .hq .home-page { padding: 14px 10px 36px; }
-  .hq-actions { gap: 8px; }
-  .hq .hq-actions button { padding-inline: 8px; gap: 5px; font-size: 13px; }
-  .hq-actions svg { width: 15px; }
-  .hq .hq-detail .home-game-card__action :is(a, button) { width: 100%; }
+  .hq .home-page { padding: 20px 14px calc(36px + env(safe-area-inset-bottom)); }
   .hq .hq-detail { font-size: 15px; }
   .hq-detail header { padding: 16px; }
-  .hq-tabs { gap: 2px; }
-  .hq-tabs nav { max-width: 100%; overflow-x: auto; }
-  .hq-tabs a { white-space: nowrap; }
-  .hq-tabs a { padding-inline: 7px; }
+}
+@media (max-width: 359px) {
+  .hq-actions { grid-template-columns: 1fr; }
+  .hq .dashboard-user, .hq .token-wallet { gap: 6px; }
+  .hq .dashboard-brand img { width: 26px; height: 26px; }
 }
