@@ -19,9 +19,10 @@
       "description": "All orders resolve simultaneously. Who you persuade to take your side can decide the outcome."
     },
     "maps": {
-      "title": "{{maps}} maps for up to {{max}} players",
+      "title": "From antiquity to the Cold War",
       "description": "Go head to head in Cold War or lead one of fifteen nations in Known World 901."
     },
+    "capacity": "Choose from {{maps}} detailed maps and play with up to {{others}} other players.",
     "games": "Active games",
     "online": "Players online",
     "recent": "Signed-in players who viewed the site in the last 5 minutes"

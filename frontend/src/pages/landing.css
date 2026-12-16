@@ -117,6 +117,13 @@
 .landing-features img { flex: none; }
 .landing h2 { font-size: clamp(18px, 1.45vw, 22px); margin: 2px 0 9px; }
 .landing-features p { font-size: 14px; line-height: 1.42; }
+.landing-capacity {
+  padding: 0 18px 14px;
+  background: #1a2632;
+  color: #e7c582;
+  text-align: center;
+  text-wrap: balance;
+}
 .landing-stats {
   display: flex;
   align-items: center;

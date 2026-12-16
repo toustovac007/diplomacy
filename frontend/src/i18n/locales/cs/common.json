@@ -19,9 +19,10 @@
       "description": "Všechny rozkazy se vyhodnotí současně. O výsledku rozhodne i to, koho získáš na svou stranu."
     },
     "maps": {
-      "title": "{{maps}} map až pro {{max}} hráčů",
+      "title": "Od antiky po studenou válku",
       "description": "Zkus souboj dvou velmocí ve Studené válce nebo veď jeden z patnácti národů v Known World 901."
     },
+    "capacity": "Vyber si ze {{maps}} propracovaných map a hraj až se {{others}} dalšími hráči.",
     "games": "Aktivní hry",
     "online": "Hráči online",
     "recent": "Přihlášení hráči s otevřenou stránkou v posledních 5 minutách"

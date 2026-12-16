@@ -67,6 +67,9 @@ export default function Landing() {
                 <div><dt>{t("publicSite.games")}</dt><dd>{number(stats?.games)}</dd></div>
                 <div title={t("publicSite.recent")}><dt>{t("publicSite.online")}</dt><dd>{number(stats?.online)}</dd></div>
             </dl>
+            <p className="landing-capacity">
+                {t("publicSite.capacity", { maps: capacity.maps, others: capacity.max - 1 })}
+            </p>
         </main>
     </PublicLayout>;
 }

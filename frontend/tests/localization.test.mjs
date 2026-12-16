@@ -175,7 +175,8 @@ test('the production build changes language live and keeps the choice across rel
         assert.ok(document.querySelector('.landing-hero img'));
         assert.deepEqual([...document.querySelectorAll('.landing-stats dd')].map(el => el.textContent), ['12', '0']);
         assert.equal(document.querySelectorAll('.landing-features img').length, 3);
-        assert.match(document.querySelector('.landing-features').textContent, /6 map až pro 15 hráčů/);
+        assert.equal(document.querySelector('.landing-capacity').textContent,
+            'Vyber si ze 6 propracovaných map a hraj až se 14 dalšími hráči.');
         assert.equal(document.querySelector('.landing-hero__play').getAttribute('href'), '/login');
         assert.deepEqual([...document.querySelectorAll('.public-bar__nav a')].map((link) => link.getAttribute('href')),
             ['https://en.wikipedia.org/wiki/Diplomacy_(game)', '/controls', '/rules', '/ranking']);
