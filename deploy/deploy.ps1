@@ -101,9 +101,22 @@ Invoke-Kube delete job diplomacy-migrate --ignore-not-found --wait=true
 Apply-Manifest 'migrate.yaml'
 Invoke-Kube wait --for=condition=complete job/diplomacy-migrate --timeout=330s
 Apply-Manifest 'app.yaml'
-# ConfigMap files mounted with subPath refresh when the Pod is recreated.
-if ($existingApp) { Invoke-Kube rollout restart deployment/diplomacy }
-Invoke-Kube rollout status deployment/diplomacy --timeout=300s
+# Scaling back up after migrations creates a fresh Pod with the current ConfigMap.
+try {
+    Invoke-Kube rollout status deployment/diplomacy --timeout=300s
+} catch {
+    try {
+        Invoke-Kube get pods -l app=diplomacy -o wide
+        $appPods = Invoke-Kube get pods -l app=diplomacy -o name
+        foreach ($appPod in $appPods) {
+            $podName = $appPod -replace '^pod/', ''
+            Invoke-Kube get events --field-selector "involvedObject.kind=Pod,involvedObject.name=$podName"
+        }
+    } catch {
+        Write-Warning "Could not read rollout diagnostics: $_"
+    }
+    throw
+}
 Apply-Manifest 'deadlines.yaml'
 Apply-Manifest 'token-refills.yaml'
 foreach ($cronName in $existingCrons) {
