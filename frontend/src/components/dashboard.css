@@ -57,6 +57,9 @@
 .token-ranking th { text-align: left; color: #e2c794; }
 .token-ranking td:nth-child(n+3), .token-ranking th:nth-child(n+3) { text-align: right; }
 .token-ranking .ranking-current { background: #293b48; }
+.public-ranking { max-width: 1100px; margin-inline: auto; }
+.public-ranking .home-header h1 { color: var(--app-surface); font-family: Georgia, serif; }
+.public-ranking .home-header p { color: #c9c7c0; }
 .dashboard-user { grid-column: 3; justify-self: end; justify-content: flex-end; gap: 12px; max-width: 100%; flex-wrap: wrap; }
 .dashboard-username { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dashboard-account-type { padding: 2px 7px; border: 1px solid var(--app-gold); border-radius: 5px; color: #e2c794; font-size: .7rem; }

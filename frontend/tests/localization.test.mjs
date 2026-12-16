@@ -63,6 +63,7 @@ test('the production build changes language live and keeps the choice across rel
         ['get users/oauth/providers/', { google: true }],
         ['post token/', { access: 'test-access', refresh: 'test-refresh' }],
         ['get users/tokens/', { available: 1000, frozen: 100, total: 1100, minimum: 300 }],
+        ['get users/ranking/', [{ rank: 1, username: player.username, available: 1000, frozen: 100, total: 1100 }]],
         ['get games/', [game]],
         ['get games/public/', []],
         ['get games/2/', { ...game, id: 2, status: 'waiting', current_phase: null, country_draft: true,
@@ -170,11 +171,19 @@ test('the production build changes language live and keeps the choice across rel
         assert.equal(document.title, csTitle);
         await mount(application);
         assert.ok(document.querySelector('.landing-hero img'));
+        assert.equal(document.querySelector('.landing-hero__play').getAttribute('href'), '/login');
         assert.deepEqual([...document.querySelectorAll('.public-bar__nav a')].map((link) => link.getAttribute('href')),
             ['https://en.wikipedia.org/wiki/Diplomacy_(game)', '/controls', '/rules', '/ranking']);
         await click(button('Menu'));
         assert.equal(button('Menu').getAttribute('aria-expanded'), 'true');
-        await click(document.querySelector('.landing-hero__play'));
+        const beforePublicRanking = requests.length;
+        await click(document.querySelector('.public-bar__nav a[href="/ranking"]'));
+        assert.equal(window.location.pathname, '/ranking');
+        assert.ok(document.querySelector('.public-shell .public-ranking .token-ranking'));
+        assert.equal(document.querySelector('.token-ranking .ranking-current'), null);
+        assert.deepEqual([...new Set(requests.slice(beforePublicRanking).map(({ endpoint }) => endpoint))],
+            ['get users/ranking/']);
+        await click(document.querySelector('.public-bar__login'));
         assert.equal(window.location.pathname, '/login');
         const username = await input('login-username', player.username);
         const password = await input('login-password', 'test-password');
@@ -284,8 +293,11 @@ test('the production build changes language live and keeps the choice across rel
         assert.equal(document.querySelector('h1').textContent, 'Active games');
         assert.ok(!document.querySelector('.language-switcher__status'));
         assert.ok(!requests.slice(newSessionStart).some(({ endpoint }) => endpoint === 'patch users/me/'));
+        await click(document.querySelector('.dashboard-navigation a[href="/ranking"]'));
+        assert.ok(document.querySelector('.dashboard-shell .token-ranking .ranking-current'));
         await click(button('Sign out'));
-        assert.equal(document.querySelector('.landing-hero__play').textContent, 'Start playing');
+        assert.ok(document.querySelector('.public-shell .public-ranking .token-ranking'));
+        assert.equal(document.querySelector('.token-ranking .ranking-current'), null);
         assert.equal(storage.getItem(storageKey), 'en');
 
         await cp(resolve(directory, 'production'), resolve(directory, 'reload'), { recursive: true });

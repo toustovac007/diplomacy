@@ -35,7 +35,7 @@ export function startSession({ access, refresh }) {
     sessionStorage.setItem("refresh_token", refresh);
 }
 
-const publicAuth = (url) => ["token/", "token/refresh/", "users/register/",
+const isPublicRequest = (url) => ["token/", "token/refresh/", "users/register/", "users/ranking/",
     "users/email/verification/request/", "users/email/verification/confirm/",
     "users/oauth/providers/", "users/oauth/exchange/", "users/oauth/google/start/", "users/oauth/github/start/"].includes(url);
 api.interceptors.request.use((config) => {
@@ -44,7 +44,7 @@ api.interceptors.request.use((config) => {
     }
     config._sessionVersion = sessionVersion;
     const token = sessionStorage.getItem("access_token");
-    if (token && !publicAuth(config.url)) config.headers.Authorization = `Bearer ${token}`;
+    if (token && !isPublicRequest(config.url)) config.headers.Authorization = `Bearer ${token}`;
     else delete config.headers.Authorization;
     return config;
 });
@@ -75,7 +75,7 @@ api.interceptors.response.use((response) => {
     return response;
 }, async (error) => {
     const request = error.config;
-    if (!request || error.response?.status !== 401 || request._retry || publicAuth(request.url)
+    if (!request || error.response?.status !== 401 || request._retry || isPublicRequest(request.url)
         || request._sessionVersion !== sessionVersion) throw error;
     request._retry = true;
     // A late 401 from the old access token can reuse an already completed refresh.

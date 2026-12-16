@@ -34,7 +34,7 @@ function MainRoutes() {
     return (
         <Routes>
             <Route path="/login" element={user ? <Navigate to="/" replace /> : <SignIn />} />
-            <Route path="/ranking" element={user ? <Ranking /> : <SignIn />} />
+            <Route path="/ranking" element={<Ranking />} />
             <Route path="/controls" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="controls" /></Suspense>} />
             <Route path="/rules" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="rules" /></Suspense>} />
             <Route

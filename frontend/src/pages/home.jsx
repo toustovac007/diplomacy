@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/api";
 import DashboardShell from "../components/DashboardShell";
+import PublicLayout from "../components/PublicLayout";
 import HomeGameCard from "../components/game/HomeGameCard";
 import { compareActiveGames, compareLobbyOccupancy, readGameVisits } from "../components/game/dashboardGameOrder";
 import NotificationSettings from "../components/NotificationSettings";
@@ -50,11 +51,21 @@ function formatError({ data, key }, t) {
 }
 
 
-function Home() {
+function HomeHeading({ view, headquarters = false }) {
+    const { t } = useTranslation("dashboard");
+    return <header className="home-header">
+        <div>
+            {headquarters && <p className="dashboard-eyebrow">{t("navigation.eyebrow")}</p>}
+            <h1>{t(`views.${view}.title`)}</h1>
+            <p>{t(`views.${view}.subtitle`)}</p>
+        </div>
+    </header>;
+}
+
+function SignedInHome({ user, logout }) {
     const { t } = useTranslation("dashboard");
     const location = useLocation();
     const notice = location.state?.noticeKey ? t(location.state.noticeKey) : location.state?.notice;
-    const { user, logout } = useAuth();
     const { wallet, walletError, refreshWallet } = useTokenWallet();
     const availableTokens = walletError ? null : wallet?.available;
 
@@ -258,10 +269,7 @@ function Home() {
     return (
         <DashboardShell username={user?.username} accountType={user?.account_type} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
         <main className="home-page">
-            <header className="home-header">
-                <div><p className="dashboard-eyebrow">{t("navigation.eyebrow")}</p><h1>{t(`views.${selectedTab}.title`)}</h1>
-                    <p>{t(`views.${selectedTab}.subtitle`)}</p></div>
-            </header>
+            <HomeHeading view={selectedTab} headquarters />
             <div className="home-feedback">
                 {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>{t("common:retry")}</button></p>}
                 {error && <p role="alert">{formatError(error, t)}</p>}
@@ -403,4 +411,12 @@ function Home() {
     );
 }
 
-export default Home;
+export default function Home() {
+    const { user, logout } = useAuth();
+    return user ? <SignedInHome user={user} logout={logout} /> : <PublicLayout>
+        <main className="home-page public-ranking">
+            <HomeHeading view="ranking" />
+            <Leaderboard />
+        </main>
+    </PublicLayout>;
+}

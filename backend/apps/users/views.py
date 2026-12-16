@@ -94,7 +94,8 @@ class TokensView(APIView):
 
 
 class RankingView(APIView):
-    permission_classes = [IsAuthenticated]
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
     def get(self, request):
         from django.db.models import F

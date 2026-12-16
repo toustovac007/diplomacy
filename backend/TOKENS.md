@@ -73,8 +73,8 @@ migrations, then resumes them on the deployed image. Refills need no SMTP/OAuth.
 
 ## UI and API
 
-Verified authenticated users read their own `GET /api/users/tokens/` and the
-top ten at `GET /api/users/ranking/`. Ranking includes active verified accounts,
+Verified authenticated users read their own `GET /api/users/tokens/`.
+The top ten at `GET /api/users/ranking/` is public. Ranking includes active verified accounts,
 ordered by available + frozen descending, then account PK ascending. It exposes
 usernames/counts, never email addresses. Responses use no-store.
 

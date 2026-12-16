@@ -281,21 +281,24 @@ class TokenTests(TestCase):
         client = self.client_for(users[0])
         response = client.get("/api/users/ranking/")
         self.assertEqual(response.status_code, 200)
+        public_response = APIClient().get("/api/users/ranking/")
+        self.assertEqual(public_response.status_code, 200)
+        self.assertEqual(public_response.data, response.data)
         self.assertEqual(len(response.data), 10)
         self.assertEqual([row["username"] for row in response.data], [u.username for u in reversed(users[2:])])
         self.assertEqual(response.data[0]["total"], 1011)
         self.assertEqual(response.data[0]["frozen"], 800)
-        self.assertNotIn("email", response.data[0])
+        self.assertEqual(set(public_response.data[0]), {"rank", "username", "available", "frozen", "total"})
         self.assertEqual(client.get("/api/users/tokens/").data["total"], 1000)
 
-    def test_anonymous_and_unverified_accounts_cannot_read_wallet_or_ranking(self):
+    def test_public_ranking_is_independent_of_wallet_authentication(self):
         from rest_framework_simplejwt.tokens import RefreshToken
         unverified = User.objects.create_user(username="pendingmail", email="pendingmail@example.test")
         client = APIClient()
         client.credentials(HTTP_AUTHORIZATION="Bearer " + str(RefreshToken.for_user(unverified).access_token))
-        for url in ("/api/users/tokens/", "/api/users/ranking/"):
-            self.assertEqual(APIClient().get(url).status_code, 401)
-            self.assertEqual(client.get(url).status_code, 401)
+        self.assertEqual(APIClient().get("/api/users/tokens/").status_code, 401)
+        self.assertEqual(client.get("/api/users/tokens/").status_code, 401)
+        self.assertEqual(client.get("/api/users/ranking/").status_code, 200)
 
     def test_ledger_reconciles_accounts_and_settled_pot(self):
         game, players = self.game(stake=1000)
