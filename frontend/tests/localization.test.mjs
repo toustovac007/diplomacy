@@ -60,6 +60,8 @@ test('the production build changes language live and keeps the choice across rel
         current_phase: { id: 2, year: 1901, season: 'fall', season_name: 'Podzim', phase_type: 'movement', phase_type_name: 'Pohyby' },
     };
     const endpoints = new Map([
+        ['get users/public-stats/', { games: 12, online: 0, maps: 6, max_players: 15 }],
+        ['post users/presence/', {}],
         ['get users/oauth/providers/', { google: true }],
         ['post token/', { access: 'test-access', refresh: 'test-refresh' }],
         ['get users/tokens/', { available: 1000, frozen: 100, total: 1100, minimum: 300 }],
@@ -171,6 +173,9 @@ test('the production build changes language live and keeps the choice across rel
         assert.equal(document.title, csTitle);
         await mount(application);
         assert.ok(document.querySelector('.landing-hero img'));
+        assert.deepEqual([...document.querySelectorAll('.landing-stats dd')].map(el => el.textContent), ['12', '0']);
+        assert.equal(document.querySelectorAll('.landing-features img').length, 3);
+        assert.match(document.querySelector('.landing-features').textContent, /6 map až pro 15 hráčů/);
         assert.equal(document.querySelector('.landing-hero__play').getAttribute('href'), '/login');
         assert.deepEqual([...document.querySelectorAll('.public-bar__nav a')].map((link) => link.getAttribute('href')),
             ['https://en.wikipedia.org/wiki/Diplomacy_(game)', '/controls', '/rules', '/ranking']);
@@ -232,6 +237,7 @@ test('the production build changes language live and keeps the choice across rel
         await input('login-username', player.username);
         await input('login-password', 'test-password');
         await click(button('Přihlásit'));
+        assert.ok(requests.some(({ endpoint }) => endpoint === 'post users/presence/'));
         assert.equal(document.querySelector('h1').textContent, 'Aktivní hry');
         assert.equal(languageTrigger().closest('.dashboard-brand-area').querySelector('a').textContent.trim(), 'Diplomacie');
 

@@ -5,15 +5,26 @@
     "menu": "Menu",
     "navigation": "Main navigation",
     "about": "About the game",
-    "intro": "Lead a country, negotiate with other players, and give orders. Each turn has a deadline, so you don’t have to be online at the same time.",
+    "intro": "A multiplayer correspondence strategy game based on the board game Diplomacy.",
+    "motto": "Build alliances. Negotiate in secret.\nTake control of Europe.",
+    "copy": "Who can you trust as the deadline approaches? Secure support, submit your secret orders and find out who kept their word.",
     "start": "Start playing",
     "learn": "How to play",
-    "turn": {
-      "title": "How a turn works",
-      "negotiate": { "title": "Negotiate", "description": "Propose an alliance or ask a neighbor to support your next move." },
-      "orders": { "title": "Give orders", "description": "Decide where your units move and whom they support before the deadline." },
-      "resolve": { "title": "See the results", "description": "The game resolves everyone’s orders together and opens the next phase." }
-    }
+    "timing": {
+      "title": "Play at your own pace",
+      "description": "Turns can last hours or days. Play several games at once without everyone being online together."
+    },
+    "negotiation": {
+      "title": "Diplomacy and negotiation",
+      "description": "All orders resolve simultaneously. Who you persuade to take your side can decide the outcome."
+    },
+    "maps": {
+      "title": "{{maps}} maps for up to {{max}} players",
+      "description": "Go head to head in Cold War or lead one of fifteen nations in Known World 901."
+    },
+    "games": "Active games",
+    "online": "Players online",
+    "recent": "Signed-in players who viewed the site in the last 5 minutes"
   },
   "language": {
     "label": "Language",

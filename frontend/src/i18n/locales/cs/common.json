@@ -5,15 +5,26 @@
     "menu": "Menu",
     "navigation": "Hlavní navigace",
     "about": "O hře",
-    "intro": "Veď jednu zemi, vyjednávej s ostatními hráči a zadávej rozkazy. Každý tah má termín, takže nemusíte být online současně.",
+    "intro": "Korespondenční strategie pro více hráčů na motivy deskové hry Diplomacy.",
+    "motto": "Uzavírej aliance. Vyjednávej v tajnosti.\nOvládni Evropu.",
+    "copy": "Komu můžeš věřit, když se blíží konec tahu? Domluv si podporu, zadej tajné rozkazy a sleduj, kdo dodržel slovo.",
     "start": "Začít hrát",
     "learn": "Jak se hraje",
-    "turn": {
-      "title": "Jak probíhá tah",
-      "negotiate": { "title": "Domluv se s ostatními", "description": "Navrhni spojenectví nebo se dohodni se sousedem na podpoře." },
-      "orders": { "title": "Zadej rozkazy", "description": "Před termínem tahu urči, kam se jednotky přesunou a koho podpoří." },
-      "resolve": { "title": "Podívej se na výsledek", "description": "Hra vyhodnotí rozkazy všech hráčů najednou a otevře další fázi." }
-    }
+    "timing": {
+      "title": "Každý svým tempem",
+      "description": "Na tah máš hodiny i dny. Hraj více partií najednou, i když ostatní zrovna nejsou online."
+    },
+    "negotiation": {
+      "title": "Diplomacie a vyjednávání",
+      "description": "Všechny rozkazy se vyhodnotí současně. O výsledku rozhodne i to, koho získáš na svou stranu."
+    },
+    "maps": {
+      "title": "{{maps}} map až pro {{max}} hráčů",
+      "description": "Zkus souboj dvou velmocí ve Studené válce nebo veď jeden z patnácti národů v Known World 901."
+    },
+    "games": "Aktivní hry",
+    "online": "Hráči online",
+    "recent": "Přihlášení hráči s otevřenou stránkou v posledních 5 minutách"
   },
   "language": {
     "label": "Jazyk",

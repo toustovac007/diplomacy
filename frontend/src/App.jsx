@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import api from "./services/api";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import Login from "./pages/login";
@@ -25,6 +26,25 @@ function SignIn() {
 function MainRoutes() {
     const { user, loading } = useAuth();
     const { t } = useTranslation("common");
+    const username = user?.username;
+    useEffect(() => {
+        if (!username) return;
+        const controller = new AbortController();
+        const report = () => {
+            if (document.visibilityState === "visible") {
+                api.post("users/presence/", null, { signal: controller.signal, timeout: 10000 })
+                    .catch(() => { /* Retry on the next visible interval. */ });
+            }
+        };
+        report();
+        const timer = window.setInterval(report, 120000);
+        document.addEventListener("visibilitychange", report);
+        return () => {
+            controller.abort();
+            window.clearInterval(timer);
+            document.removeEventListener("visibilitychange", report);
+        };
+    }, [username]);
 
     if (loading) {
         return <p>{t("loading")}</p>;

@@ -1,4 +1,8 @@
+from datetime import timedelta
+
 from django.conf import settings
+from django.utils import timezone
+from django.db.models import Q
 from django.utils.translation import gettext
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -91,6 +95,40 @@ class TokensView(APIView):
     def get(self, request):
         from .tokens import wallet_snapshot
         return Response(wallet_snapshot(request.user.pk), headers={"Cache-Control": "no-store"})
+
+
+class PresenceView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        from .models import User
+
+        now = timezone.now()
+        # Multiple tabs share one timestamp. Avoid a write on every tab switch.
+        User.objects.filter(pk=request.user.pk).filter(
+            Q(last_seen_at__isnull=True) | Q(last_seen_at__lt=now - timedelta(seconds=45))
+        ).update(last_seen_at=now)
+        return Response(status=204)
+
+
+class PublicStatsView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        from apps.games.models import Game
+        from apps.maps.definitions.catalog import available_maps
+        from .models import User
+
+        maps = available_maps()
+        return Response({
+            "games": Game.objects.exclude(status="finished").count(),
+            "online": User.objects.filter(
+                is_active=True, last_seen_at__gte=timezone.now() - timedelta(minutes=5)
+            ).count(),
+            "maps": len(maps),
+            "max_players": max(len(board.countries) for board in maps),
+        }, headers={"Cache-Control": "public, max-age=30"})
 
 
 class RankingView(APIView):
