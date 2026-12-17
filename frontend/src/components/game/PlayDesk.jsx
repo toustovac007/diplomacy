@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "../../i18n";
 import historicalOrderLabel from "./historicalOrderLabel";
 
+const ship = "M3 13h18l-3 5H6z M8 13V9h8v4 M12 9V7 M2 21q2.5-2 5 0t5 0 5 0 5 0";
 const paths = {
+    convoy: ship,
+    viaConvoy: ship + " M3 8Q10 -3 21 6 M20 1l1 5-5 .5",
+    transform: "M3 7h18l-4-4 M21 17H3l4 4",
     game: "M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 12h8 M8 16h6",
     diplomacy: "M2 5h20v14H2z M2 6l10 8L22 6",
     overview: "M3 21v-7h4v7z M10 21V9h4v12z M17 21V3h4v18z",
@@ -42,7 +46,7 @@ export function TurnClock({ deadline }) {
     </div>;
 }
 
-export function UnitOrders({ units, allUnits, transformUnits, orders, selected, locked, saving, onPick, onType }) {
+export function UnitOrders({ units, allUnits, transformUnits, orders, selected, locked, saving, onPick, onCollapse, onType }) {
     const { t } = useTranslation("game");
     const [pendingOnly, setPendingOnly] = useState(false);
     const saved = new Map(orders.map(order => [order.saved_unit_id, order]));
@@ -66,7 +70,7 @@ export function UnitOrders({ units, allUnits, transformUnits, orders, selected, 
             const order = saved.get(unit.id);
             const open = selected?.id === unit.id && !locked;
             return <div key={unit.id} className="desk-unit" data-open={open}>
-                <button disabled={saving} onClick={() => onPick(unit)} aria-expanded={open}>
+                <button disabled={saving} onClick={() => open ? onCollapse() : onPick(unit)} aria-expanded={open}>
                     <b>{unit.unit_type === "army" ? "A" : "F"}</b>
                     <span>{unit.province_name || unit.province_code}{unit.coast && " / " + unit.coast.toUpperCase()}
                         {order && <small>{historicalOrderLabel({ ...order, unit_type: unit.unit_type,
@@ -81,11 +85,14 @@ export function UnitOrders({ units, allUnits, transformUnits, orders, selected, 
                     {["hold", "move", "support"].map(type => <button key={type} disabled={saving}
                         onClick={() => onType(type)}><DeskIcon name={type} />{t("desk." + type)}</button>)}
                     {unit.unit_type === "fleet" && unit.province_type === "sea" &&
-                        <button disabled={saving} onClick={() => onType("convoy")}>{t("desk.convoy")}</button>}
+                        <button disabled={saving} onClick={() => onType("convoy")}><DeskIcon name="convoy" />{t("desk.convoy")}</button>}
                     {unit.unit_type === "army" && unit.province_type === "coastal" &&
-                        <button disabled={saving} onClick={() => onType("move-convoy")}>{t("desk.viaConvoy")}</button>}
+                        <button disabled={saving} onClick={() => onType("move-convoy")}>
+                            <DeskIcon name="viaConvoy" />
+                            <span className="desk-via-convoy">{t("desk.viaConvoy")}</span>
+                        </button>}
                     {transformUnits && unit.province_type === "coastal" && unit.is_supply_center &&
-                        <button disabled={saving} onClick={() => onType("transform")}>{t("desk.transform")}</button>}
+                        <button disabled={saving} onClick={() => onType("transform")}><DeskIcon name="transform" />{t("desk.transform")}</button>}
                 </div>}
             </div>;
         })}

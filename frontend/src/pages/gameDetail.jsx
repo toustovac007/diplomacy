@@ -955,7 +955,7 @@ function GameDetail() {
                             : <UnitOrders key={game.current_phase.id} units={myUnits} orders={orders}
                                 allUnits={game.units} transformUnits={game.map_info?.transform_units}
                                 selected={selectedUnit} locked={ordersLocked} saving={mapSaving}
-                                onPick={pickUnit} onType={type => {
+                                onPick={pickUnit} onCollapse={cancelDraft} onType={type => {
                                     handleMapOrderType(type);
                                     if (floating) selectTab("map");
                                 }} />)}

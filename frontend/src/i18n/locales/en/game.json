@@ -23,7 +23,7 @@
     "remaining": "Time left",
     "vote": "Vote in progress",
     "convoy": "Convoy",
-    "viaConvoy": "Via convoy",
+    "viaConvoy": "Move\nvia convoy",
     "transform": "Transform",
     "dismiss": "Dismiss notification"
   },

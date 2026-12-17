@@ -442,7 +442,16 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.match(document.querySelector('.desk-unit').textContent, /Botnický záliv/);
         await click(document.querySelector('.desk-next'));
         assert.equal(slider.value, '160');
-        assert.ok(document.querySelector('.desk-types'));
+        const fleetHeader = document.querySelector('.desk-unit > button');
+        assert.equal(document.querySelectorAll('.desk-types button svg').length, 4);
+        await click(document.querySelector('.desk-types button:last-child'));
+        assert.match(draft().textContent, /Klikni na armádu/);
+        await click(fleetHeader);
+        assert.equal(fleetHeader.getAttribute('aria-expanded'), 'false');
+        assert.equal(document.querySelector('.desk-types'), null);
+        assert.equal(draft(), null);
+        await click(fleetHeader.querySelector('span'));
+        assert.equal(fleetHeader.getAttribute('aria-expanded'), 'true');
         await click(document.getElementById('game-tab-overview'));
         assert.ok(!document.getElementById('game-panel-overview').hidden);
         await click(document.getElementById('game-tab-game'));
@@ -450,6 +459,14 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await click(draft().querySelector('[aria-keyshortcuts=Escape]'));
         await click(button('Celá mapa'));
         await click(document.querySelector('.desk-filter button'));
+        const savedHeader = document.querySelector('.desk-unit > button');
+        const savedLabel = savedHeader.querySelector('small').textContent;
+        const callsBeforeCollapse = calls.length;
+        await click(savedHeader);
+        await click(savedHeader);
+        assert.equal(savedHeader.getAttribute('aria-expanded'), 'false');
+        assert.equal(savedHeader.querySelector('small').textContent, savedLabel);
+        assert.equal(calls.length, callsBeforeCollapse);
         // Real SVG wheels: a rejected split-coast move or support must not trap later clicks.
         const arrows = document.querySelector('#ReactOrderLayer').innerHTML;
         const chooseNorth = () => click([...document.querySelectorAll('#ReactCoastSelector [role=button]')]
@@ -516,6 +533,17 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.focus-mode'), null);
         assert.equal(orderPosts().length, beforeCancel);
         assert.equal(document.querySelector('#ReactOrderLayer').innerHTML, arrows);
+        extraUnits = [{ ...unit, id: 3, province_code: 'BRE', province_name: 'Brest', province_type: 'coastal' }];
+        phaseId++;
+        await poll();
+        await click(document.querySelector('.desk-next'));
+        const viaConvoy = document.querySelector('.desk-via-convoy');
+        assert.equal(viaConvoy.textContent, 'Pohyb\npřes konvoj');
+        assert.ok(viaConvoy.parentElement.querySelector('svg'));
+        await click(viaConvoy);
+        assert.ok(draft());
+        await click(document.querySelector('.desk-unit[data-open=true] > button'));
+        assert.equal(draft(), null);
         extraUnits = [];
         previousGets = countGets();
         lastReady = true;
