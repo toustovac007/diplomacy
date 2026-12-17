@@ -144,11 +144,34 @@ class GuestTests(APITestCase):
 
     def recover(self, other, words, remember=False):
         result = other.post("/api/users/guest/recover/", {
-            "code": self.guest.guest_code, "words": words, "remember": remember,
+            "words": words, "remember": remember,
         }, format="json", HTTP_X_REQUESTED_WITH="XMLHttpRequest")
         if result.status_code == 200:
             other.credentials(HTTP_AUTHORIZATION="Bearer " + result.data["access"])
         return result
+
+    def test_number_only_and_old_words_only(self):
+        from .guest import phrase_digest
+        url = "/api/users/guest/recover/"
+        other = APIClient()
+        def restore(**fields):
+            return other.post(url, fields, format="json", HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        code = self.guest.guest_code
+        self.assertEqual(restore().status_code, 400)
+        self.assertEqual(restore(code=code).status_code, 200)
+        words = "vlak dům pole kolo"
+        self.guest.guest_recovery_digest = phrase_digest(code, words)
+        self.guest.save(update_fields=["guest_recovery_digest"])
+        self.assertEqual(restore(words="vlak dum pole kolo").status_code, 200)
+        self.guest.refresh_from_db()
+        self.assertTrue(self.guest.guest_recovery_digest.startswith("v2:"))
+        replacement = self.client.post("/api/users/guest/words/").data
+        self.assertEqual(restore(code=code).status_code, 400)
+        self.assertEqual(restore(words=words).status_code, 400)
+        self.assertEqual(restore(code=replacement["guest_code"]).status_code, 200)
+        self.assertEqual(restore(words=replacement["words"]).status_code, 200)
+        self.assertEqual(self.client.patch("/api/users/me/", {"preferred_language": "en"}).status_code, 200)
+        self.assertEqual(self.client.get("/api/users/me/").data["preferred_language"], "en")
 
     def test_device_recovery_without_signing_out_home(self):
         self.assertGreaterEqual(len(set(map(normalize, WORDS))), 512)

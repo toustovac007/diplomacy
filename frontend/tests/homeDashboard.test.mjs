@@ -543,8 +543,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const profile = document.querySelector('#hq-profile-menu');
             assert.equal(profile.hidden, false);
             assert.equal(profile.querySelector('strong').textContent, '123456789');
-            assert.equal(profile.querySelectorAll('button, details, a').length, 4);
-            assert.equal(profile.querySelector('.notification-settings, .language-switcher, .account-login'), null);
+            assert.ok(profile.querySelector('.language-switcher__trigger'));
+            assert.equal(profile.querySelector('.notification-settings, .account-login'), null);
             assert.ok(profile.querySelector('.hq-logout'));
             assert.equal(calls.some(([,url]) => ['games/maps/', 'notifications/preferences/', 'users/oauth/identities/'].includes(url)), false);
             own = [waiting];
@@ -595,11 +595,10 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(document.querySelector('.guest-dialog'), null);
 
             const restore = await openAction('.guest-recover');
-            restore.elements.code.value = '123456789';
-            restore.elements.words.value = words;
+            restore.elements.credential.value = words;
             assert.equal(restore.querySelector('[type=checkbox]').checked, false);
             await submit(restore);
-            assert.deepEqual(recovery, { code: '123456789', words, remember: false });
+            assert.deepEqual(recovery, { words, remember: false });
 
             const form = await openAction('.guest-recover + button');
             const email = 'player@example.org';

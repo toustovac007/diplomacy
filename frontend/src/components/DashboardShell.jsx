@@ -108,8 +108,8 @@ function Profile({ username, accountType, guestCode, onLogout }) {
                         setShowNotifications(true);
                         notifications.current.showModal();
                     }}>{t("notifications.title")}</button>
-                    <LanguageSwitcher />
                 </>}
+                <LanguageSwitcher />
                 <button className="hq-logout" onClick={onLogout}>{t("navigation.logout")}</button>
             </div>
         </div>

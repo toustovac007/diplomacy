@@ -1,4 +1,4 @@
-"""Anonymous browser binding. The display number is never a credential."""
+"""Anonymous browser binding. Either private recovery code grants access."""
 import hashlib
 import secrets
 from datetime import timedelta
@@ -32,6 +32,10 @@ def digest(secret):
     return hashlib.sha256(secret.encode()).hexdigest()
 
 
+def new_number():
+    return str(100_000_000 + secrets.randbelow(900_000_000))
+
+
 def create_guest(secret):
     for _ in range(5):
         try:
@@ -39,7 +43,7 @@ def create_guest(secret):
                 # Keep the public alias independent of the private profile number.
                 guest = User(
                     username=f"Host-{secrets.token_hex(4)}",
-                    guest_code=str(100_000_000 + secrets.randbelow(900_000_000)),
+                    guest_code=new_number(),
                     guest_resume_digest=digest(secret),
                     preferred_language=get_language(),
                     tokens_available=INITIAL_TOKENS,
@@ -103,6 +107,35 @@ def phrase_digest(guest_code, phrase):
     return salted_hmac("guest-recovery", f"{guest_code}:{normalize(phrase)}", algorithm="sha256").hexdigest()
 
 
+def words_key(words):
+    return "v2:" + salted_hmac("guest-words", normalize(words), algorithm="sha256").hexdigest()
+
+
+def legacy_matches(words):
+    # Old hashes included each guest's number. Only unconverted rows need checking.
+    old = User.objects.filter(guest_recovery_digest__isnull=False, guest_code__isnull=False).exclude(
+        guest_recovery_digest__startswith="v2:",
+    ).values_list("pk", "guest_code", "guest_recovery_digest")
+    return [pk for pk, code, key in old.iterator() if secrets.compare_digest(phrase_digest(code, words), key)]
+
+
+def locked_guest_by_words(words):
+    key = words_key(words)
+    guests = User.objects.select_for_update().filter(guest_code__isnull=False, is_active=True)
+    user = guests.filter(guest_recovery_digest=key).first()
+    if user:
+        return user
+    matches = legacy_matches(words)
+    if len(matches) != 1:
+        return None
+    user = guests.filter(pk=matches[0]).first()
+    if not user or user.guest_recovery_digest != phrase_digest(user.guest_code, words):
+        return None
+    user.guest_recovery_digest = key
+    user.save(update_fields=["guest_recovery_digest"])
+    return user
+
+
 def locked_guest(request):
     user = User.objects.select_for_update().get(pk=request.user.pk)
     if not user.is_guest or not user.is_active:
@@ -115,8 +148,24 @@ class RecoveryWordsView(APIView):
     @transaction.atomic
     def post(self, request):
         user = locked_guest(request)
-        words = generate_phrase()
-        user.guest_recovery_digest = phrase_digest(user.guest_code, words)
+        previous = user.guest_code
+        replacing = bool(user.guest_recovery_digest)
+        for _ in range(5):
+            words = generate_phrase()
+            key = words_key(words)
+            number = new_number() if replacing else previous
+            if (replacing and number == previous) or key == user.guest_recovery_digest or legacy_matches(words):
+                continue
+            try:
+                with transaction.atomic():
+                    user.guest_code = number
+                    user.guest_recovery_digest = key
+                    user.save(update_fields=["guest_code", "guest_recovery_digest"])
+                break
+            except IntegrityError:
+                continue
+        else:
+            raise APIException()
         # Replacing a lost phrase also disconnects other devices.
         device_id = request.auth.get("guest_device")
         others = user.guest_devices.all()
@@ -124,14 +173,21 @@ class RecoveryWordsView(APIView):
             others = others.exclude(pk=device_id)
             user.guest_resume_digest = None
         others.delete()
-        user.save(update_fields=["guest_recovery_digest", "guest_resume_digest"])
-        return Response({"words": words}, headers={"Cache-Control": "no-store"})
+        user.save(update_fields=["guest_resume_digest"])
+        return Response({"words": words, "guest_code": user.guest_code}, headers={"Cache-Control": "no-store"})
 
 
 class RecoveryInput(serializers.Serializer):
-    code = serializers.RegexField(r"^[1-9][0-9]{8}$")
-    words = serializers.CharField(max_length=128, write_only=True)
+    code = serializers.RegexField(r"^[1-9][0-9]{8}$", required=False, write_only=True)
+    words = serializers.CharField(max_length=128, write_only=True, required=False)
     remember = serializers.BooleanField(default=False)
+
+    def validate(self, attrs):
+        if ("code" in attrs) == ("words" in attrs):
+            raise serializers.ValidationError("invalid_recovery")
+        if "words" in attrs and len(normalize(attrs["words"]).split()) != 4:
+            raise serializers.ValidationError("invalid_recovery")
+        return attrs
 
 
 class RecoverGuestView(APIView):
@@ -145,15 +201,20 @@ class RecoverGuestView(APIView):
             return Response(status=403)
         data = RecoveryInput(data=request.data)
         data.is_valid(raise_exception=True)
-        code, words, remember = (data.validated_data[key] for key in ("code", "words", "remember"))
-        if not allow_request(GuestLoginThrottle().get_ident(request), "recover_ip", 60):
+        code = data.validated_data.get("code")
+        words = data.validated_data.get("words")
+        remember = data.validated_data["remember"]
+        ip = GuestLoginThrottle().get_ident(request)
+        if not allow_request(ip, "recover_ip", 30):
             raise Throttled()
-        if not allow_request(code, "recover_code", 12):
+        if not allow_request(code or words_key(words), "recover_code", 12):
             raise Throttled()
         with transaction.atomic():
-            user = User.objects.select_for_update().filter(guest_code=code, is_active=True).first()
-            expected = user.guest_recovery_digest if user else None
-            if not secrets.compare_digest(phrase_digest(code, words), expected or "0" * 64) or not expected:
+            if code:
+                user = User.objects.select_for_update().filter(guest_code=code, is_active=True).first()
+            else:
+                user = locked_guest_by_words(words)
+            if not user:
                 return Response({"detail": "invalid_recovery"}, status=400)
             secret = secrets.token_urlsafe(32) if remember else None
             now = timezone.now()

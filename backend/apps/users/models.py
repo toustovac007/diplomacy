@@ -37,7 +37,7 @@ class User(AbstractUser):
     email = models.EmailField(unique=True, null=True)
     # Guest identity is independent of the Basic/Premium subscription.
     guest_code = models.CharField(max_length=9, unique=True, null=True, editable=False)
-    guest_recovery_digest = models.CharField(max_length=64, null=True, editable=False)
+    guest_recovery_digest = models.CharField(max_length=67, unique=True, null=True, editable=False)
     guest_resume_digest = models.CharField(max_length=64, unique=True, null=True, editable=False)
     account_type = models.CharField(max_length=7, choices=AccountType.choices, default=AccountType.BASIC)
     preferred_language = models.CharField(max_length=2, choices=Language.choices, null=True, blank=True)

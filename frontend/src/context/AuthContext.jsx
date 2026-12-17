@@ -71,7 +71,7 @@ export function AuthProvider({ children }) {
 
     const issueGuestWords = async () => {
         const response = await api.post("users/guest/words/", {}, { timeout: 15000 });
-        setUser(current => current && { ...current, has_recovery: true });
+        setUser(current => current && { ...current, guest_code: response.data.guest_code, has_recovery: true });
         return response.data.words;
     };
 

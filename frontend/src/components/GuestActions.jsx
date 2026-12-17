@@ -34,7 +34,9 @@ function GuestDialog({ action, onClose }) {
             if (action === "words") {
                 setWords(await issueGuestWords());
             } else if (action === "recover") {
-                await loginAsGuest({ code: fields.code.trim(), words: fields.words, remember });
+                const value = fields.credential.trim();
+                const digits = value.replace(/\s/g, "");
+                await loginAsGuest(/^\d+$/.test(digits) ? { code: digits, remember } : { words: value, remember });
                 onClose();
             } else if (!email) {
                 await api.post("users/guest/email/", { email: fields.email }, { timeout: 20000 });
@@ -83,12 +85,9 @@ function GuestDialog({ action, onClose }) {
             </>}
             {action === "recover" && <>
                 <p>{t("guest.recoverHelp")}</p>
-                <label>{t("dashboard:guest.code")}
-                    <input name="code" inputMode="numeric" pattern="[0-9]{9}" maxLength={9}
-                        autoComplete="off" placeholder="123456789" required />
-                </label>
-                <label>{t("guest.words")}
-                    <input name="words" type="password" maxLength={128} autoComplete="off" required />
+                <label>{t("guest.credential")}
+                    <input name="credential" type="password" maxLength={128} autoComplete="off"
+                        autoCapitalize="none" spellCheck={false} required />
                 </label>
                 <label className="guest-check">
                     <input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} />
