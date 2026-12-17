@@ -272,7 +272,7 @@ function drawSupportCount(layer, point, color, names, interactive) {
     layer.appendChild(badge);
 }
 
-function drawHold(layer, position, color = "#111827", radius = 31) {
+function drawHold(layer, position, color = "#111827", radius = 31, width = 5) {
     const ring = createSvgElement("circle");
 
     ring.setAttribute("cx", String(position.x));
@@ -280,7 +280,7 @@ function drawHold(layer, position, color = "#111827", radius = 31) {
     ring.setAttribute("r", String(radius));
     ring.setAttribute("fill", "none");
     ring.setAttribute("stroke", color);
-    ring.setAttribute("stroke-width", "5");
+    ring.setAttribute("stroke-width", String(width));
 
     layer.appendChild(ring);
 }
@@ -876,7 +876,9 @@ function GameMap({
                 const direction = mixed && names === bad ? -1 : 1;
                 let point;
                 if (holding) {
-                    drawHold(orderLayer, target, ink[kind], direction === 1 ? 39 : 47);
+                    // The unit border ends at 24.5 and the HOLD ring starts at 28.5.
+                    const radius = mixed ? 26.5 - direction : 26.5;
+                    drawHold(orderLayer, target, ink[kind], radius, mixed ? 1.5 : 3);
                     point = { x: target.x + 36 * direction, y: target.y - 36 };
                 } else {
                     point = drawArrow(orderLayer, source, target, {

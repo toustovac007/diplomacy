@@ -70,6 +70,8 @@ test('Gulf of Lyon SVG aliases use canonical LYO throughout the real map', async
             await render({ orders: historicalOrders.slice(0, 2).map(o => ({ ...o, support_target_code: 'SPA' })) });
             const hold = document.querySelector('#ReactOrderLayer');
             assert.equal(hold.querySelectorAll('circle').length, 1);
+            assert.equal(hold.querySelector('circle').getAttribute('r'), '26.5');
+            assert.equal(hold.querySelector('circle').getAttribute('stroke-width'), '3');
             assert.equal(hold.querySelector('text').textContent, '×2');
             assert.equal(hold.querySelectorAll('line[marker-end]').length, 2);
         });
