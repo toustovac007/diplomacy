@@ -12,6 +12,7 @@ from apps.maps.models import (
 )
 
 class Order(models.Model):
+    SIGNAL = "gunboat_signal"
     ORDER_TYPE_CHOICES = [
         ("hold", gettext_lazy("Držet pozici")),
         ("move", gettext_lazy("Pohyb")),

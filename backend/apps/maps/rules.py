@@ -115,3 +115,34 @@ def can_unit_support_to(
         return query.exists()
 
     return False
+
+def map_geography(map_key, phase):
+    """Public board metadata only. Never include another player's orders."""
+    from .models import Province
+
+    provinces = {
+        code: {"name": name, "type": kind, "army": [], "fleet": []}
+        for code, name, kind in Province.objects.filter(map_key=map_key).values_list(
+            "code", "name", "province_type")
+    }
+    edges = ProvinceAdjacency.objects.filter(
+        from_province__map_key=map_key, to_province__map_key=map_key,
+    ).values_list("from_province__code", "to_province__code", "army_allowed",
+                  "fleet_allowed", "from_coast__code", "to_coast__code")
+    for origin, target, army, fleet, start, end in edges:
+        if army:
+            provinces[origin]["army"].append(target)
+        if fleet:
+            provinces[origin]["fleet"].append([target, start, end])
+    blocked = {}
+    if phase and phase["phase_type"] == "retreat":
+        from apps.games.models import GamePhase
+        from apps.orders.services.retreat import get_previous_movement_phase, get_standoff_province_ids
+        current = GamePhase.objects.get(pk=phase["id"])
+        previous = get_previous_movement_phase(current)
+        excluded = set(current.game.units.filter(is_dislodged=False).values_list("province__code", flat=True))
+        if previous:
+            excluded.update(Province.objects.filter(pk__in=get_standoff_province_ids(previous)).values_list("code", flat=True))
+        for pk, origin in current.game.units.filter(is_dislodged=True).values_list("id", "dislodged_by_origin__code"):
+            blocked[pk] = sorted(excluded | ({origin} if origin else set()))
+    return {"provinces": provinces, "blocked": blocked}

@@ -237,7 +237,7 @@ code {
 .game-map-canvas[data-map-overview] > svg {
   filter: drop-shadow(0 3px 4px #1e130db3);
 }
-.game-map-canvas[data-zoomed] { touch-action: none; }
+.game-map-canvas { touch-action: none; }
 .game-map-canvas[data-panning], .game-map-canvas[data-panning] svg * { cursor: grabbing !important; }
 .game-map-canvas svg [role="button"]:focus { outline: none; }
 .game-map-canvas svg path[role="button"]:focus-visible { stroke: #ae631d; stroke-width: 3px; }

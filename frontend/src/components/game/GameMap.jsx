@@ -1,6 +1,7 @@
 import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COUNTRY_COLORS } from "./countryColors";
+import { orderTargets } from "./orderTargets";
 import useMapViewport from "./useMapViewport";
 import { addMapSheet } from "./mapSheet";
 
@@ -188,6 +189,7 @@ function drawArrow(
     from,
     to,
     {
+        bend = false,
         dash = "",
         markerId,
         innerStroke = "#111827",
@@ -196,12 +198,28 @@ function drawArrow(
 ) {
     const line = shortenLine(from, to);
 
-    const outer = createSvgElement("line");
+    function segment() {
+        const { x1, y1, x2, y2 } = line;
+        if (!bend) {
+            const node = createSvgElement("line");
+            for (const [key, value] of Object.entries({ x1, y1, x2, y2 })) {
+                node.setAttribute(key, String(value));
+            }
+            return node;
+        }
+        // Keep support visible alongside the supported move.
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const offset = Math.min(0.38, 64 / (Math.hypot(dx, dy) || 1));
+        const cx = (x1 + x2) / 2 - dy * offset;
+        const cy = (y1 + y2) / 2 + dx * offset;
+        const path = createSvgElement("path");
+        path.setAttribute("d", `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`);
+        path.setAttribute("fill", "none");
+        return path;
+    }
 
-    outer.setAttribute("x1", String(line.x1));
-    outer.setAttribute("y1", String(line.y1));
-    outer.setAttribute("x2", String(line.x2));
-    outer.setAttribute("y2", String(line.y2));
+    const outer = segment();
     outer.setAttribute("stroke", outerStroke);
     outer.setAttribute("stroke-width", "8");
     outer.setAttribute("stroke-linecap", "round");
@@ -211,20 +229,11 @@ function drawArrow(
         outer.setAttribute("stroke-dasharray", dash);
     }
 
-    const inner = createSvgElement("line");
-
-    inner.setAttribute("x1", String(line.x1));
-    inner.setAttribute("y1", String(line.y1));
-    inner.setAttribute("x2", String(line.x2));
-    inner.setAttribute("y2", String(line.y2));
+    const inner = segment();
     inner.setAttribute("stroke", innerStroke);
     inner.setAttribute("stroke-width", "4");
     inner.setAttribute("stroke-linecap", "round");
-    inner.setAttribute(
-        "marker-end",
-        `url(#${markerId})`
-    );
-
+    if (markerId) inner.setAttribute("marker-end", `url(#${markerId})`);
     if (dash) {
         inner.setAttribute("stroke-dasharray", dash);
     }
@@ -357,6 +366,7 @@ function GameMap({
     mapInfo,
     focusMode = false,
     locate,
+    geography,
     toolbarActions,
     phaseType = "movement",
     buildableCenters = EMPTY_LIST,
@@ -661,8 +671,9 @@ function GameMap({
         uiLayer.appendChild(defs);
 
         const markerId = (kind) => `${kind}-arrow-${markerPrefix}`;
-        for (const kind of ["move", "support", "convoy", "failed"]) {
-            addArrowMarker(defs, markerId(kind), kind === "failed" ? "#dc2626" : "#111827");
+        const ink = { move: "#111827", support: "#166534", convoy: "#075985", failed: "#dc2626" };
+        for (const kind of Object.keys(ink)) {
+            addArrowMarker(defs, markerId(kind), ink[kind]);
         }
 
         const orderLayer =
@@ -708,8 +719,8 @@ function GameMap({
          * visually above them.
          */
         for (const order of (showHistoricalOrders ? historicalOrders : orders)) {
-            const failed = showHistoricalOrders && order.result === "failed";
-            const color = failed ? "#dc2626" : "#111827";
+            const failed = order.result === "failed";
+            const color = failed ? ink.failed : ink[order.via_convoy ? "convoy" : order.order_type] ?? ink.move;
             const orderedUnit = order.saved_unit_id == null ? null
                 : units.find((unit) => unit.id === order.saved_unit_id);
             const origin = (!showHistoricalOrders && order.order_type === "retreat" && positionForUnit(orderedUnit))
@@ -781,11 +792,17 @@ function GameMap({
                     continue;
                 }
 
+                const source = locationOf(unitPositions, order.supported_origin, order.supported_origin_coast_code);
+                if (source && order.supported_origin !== targetCode) {
+                    // Show which unit is being assisted, even if several attack the same target.
+                    drawArrow(orderLayer, origin, source, { dash: "3 8", innerStroke: color });
+                }
                 drawArrow(
                     orderLayer,
-                    origin,
+                    source && order.supported_origin !== targetCode ? source : origin,
                     target,
                     {
+                        bend: Boolean(source && order.supported_origin !== targetCode),
                         dash: "3 8",
                         markerId: markerId(failed ? "failed" : "support"),
                         innerStroke: color,
@@ -805,6 +822,8 @@ function GameMap({
                     continue;
                 }
 
+                const passenger = locationOf(unitPositions, order.convoyed_origin);
+                if (passenger) drawArrow(orderLayer, passenger, origin, { dash: "14 6 3 6", innerStroke: color });
                 drawArrow(
                     orderLayer,
                     origin,
@@ -927,12 +946,13 @@ function GameMap({
             }
 
             group.appendChild(circle);
+            const unitTitle = createSvgElement("title");
+            unitTitle.textContent = geography?.provinces?.[provinceCode]?.name ?? unit.province_name ?? provinceCode;
+            group.prepend(unitTitle);
 
             if ((phaseType === "retreat" || showHistoricalOrders) && unit.is_dislodged) {
                 circle.setAttribute("stroke-dasharray", "5 4");
-                const title = createSvgElement("title");
-                title.textContent = t("orders.dislodged");
-                group.appendChild(title);
+                unitTitle.textContent += " · " + t("orders.dislodged");
             }
 
             if (interactive && (variant || phaseType === "retreat")) {
@@ -1681,6 +1701,12 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
                 filter;
         };
 
+        if (interactive && !coastSelection) {
+            for (const code of orderTargets(geography, draftOrderType, selectedUnit, supportedUnit, convoyedUnit, units)) {
+                highlightProvince(code, "#059669", "5", "brightness(1.09)");
+            }
+        }
+
         highlightProvince(
             showHistoricalOrders ? null : selectedUnit?.province_code,
             "#f59e0b",
@@ -1711,6 +1737,14 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         const mouseLayer = svg.querySelector(variant ? "#ProvinceLayer" : "#MouseLayer");
         const hitShapes = mouseLayer?.querySelectorAll(variant ? "[data-province]" : "path, polygon, rect, circle, ellipse, g");
         for (const shape of hitShapes ?? []) {
+            const code = variant ? shape.dataset.province : normalizeSvgProvinceId(shape.id);
+            const name = geography?.provinces?.[code]?.name;
+            if (name) {
+                const title = shape.querySelector(":scope > title") ?? createSvgElement("title");
+                if (!title.parentNode) shape.prepend(title);
+                if (title.textContent !== name) title.textContent = name;
+                shape.setAttribute("aria-label", name);
+            }
             shape.style.pointerEvents = "all";
             shape.style.cursor = interactive ? "pointer" : "default";
             if (variant) {
@@ -1748,6 +1782,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         };
     }, [
         variant,
+        geography,
         transformUnits,
         powerColors,
         markerPrefix,

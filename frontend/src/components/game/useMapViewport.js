@@ -76,7 +76,36 @@ export default function useMapViewport(containerRef, svgMarkup) {
 
         }
 
+        const fingers = new Map();
+        let pinch = null;
+        function gesture() {
+            const [a, b] = fingers.values();
+            const rect = svg.getBoundingClientRect();
+            return {
+                x: (a.x + b.x - rect.left * 2 - rect.width) / 2,
+                y: (a.y + b.y - rect.top * 2 - rect.height) / 2,
+                distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+            };
+        }
+
         function pointerDown(event) {
+            if (event.pointerType === "touch") {
+                if (fingers.size >= 2) return;
+                fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+                if (fingers.size === 2) {
+                    const { view } = activeCamera;
+                    const pixels = pixelsPerUnit(view, svg.getBoundingClientRect());
+                    if (!pixels) return;
+                    const start = gesture();
+                    const center = centerOf(view);
+                    pinch = { scale: view.scale, distance: start.distance, pixels,
+                        x: center.x + start.x / pixels, y: center.y + start.y / pixels };
+                    drag = null;
+                    suppressClick = true;
+                    for (const id of fingers.keys()) container.setPointerCapture(id);
+                    return;
+                }
+            }
             suppressClick = false;
             const { view } = camera.current;
             const touch = event.pointerType === "touch";
@@ -89,6 +118,19 @@ export default function useMapViewport(containerRef, svgMarkup) {
         }
 
         function pointerMove(event) {
+            if (fingers.has(event.pointerId)) {
+                fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+                if (pinch) {
+                    // Anchor the map point under the moving midpoint, including diagonal pans.
+                    const current = gesture();
+                    const scale = clamp(pinch.scale * current.distance / pinch.distance, MIN_ZOOM, MAX_ZOOM);
+                    const pixels = pinch.pixels * scale / pinch.scale;
+                    showView(scale, scale === MIN_ZOOM ? centerOf(bounds) : {
+                        x: pinch.x - current.x / pixels, y: pinch.y - current.y / pixels,
+                    });
+                    return;
+                }
+            }
             if (drag?.id !== event.pointerId) return;
             if (!drag.touch && !(event.buttons & 2)) {
                 endDrag(event);
@@ -123,6 +165,19 @@ export default function useMapViewport(containerRef, svgMarkup) {
         }
 
         function endDrag(event) {
+            // Moving implicit touch capture from an SVG child to the canvas
+            // also bubbles a lostpointercapture event from that child.
+            if (event.type === "lostpointercapture" && event.target !== container) return;
+            if (fingers.delete(event.pointerId) && pinch) {
+                pinch = null;
+                container.removeAttribute("data-panning");
+                const { view } = activeCamera;
+                const pixels = pixelsPerUnit(view, svg.getBoundingClientRect());
+                if (fingers.size && pixels && view.scale > MIN_ZOOM) {
+                    const [[id, point]] = fingers;
+                    drag = { id, ...point, pixels, view, touch: true };
+                }
+            }
             if (drag?.id !== event.pointerId) return;
             if (!drag.touch) suppressClick = false;
             drag = null;
@@ -130,8 +185,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
         }
 
         function stopDragClick(event) {
-            if (!suppressClick) return;
-            suppressClick = false;
+            if (!suppressClick || event.detail === 0) return;
             event.stopPropagation();
         }
 

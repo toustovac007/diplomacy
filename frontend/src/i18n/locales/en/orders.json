@@ -1,4 +1,6 @@
 {
+  "remove": "Remove order",
+  "signal": "Out-of-range signal · The unit will hold.",
   "form": {
     "chooseFleetCoast": "Choose a coast for the new fleet.",
     "targetCodeRequired": "Enter the target province code.",

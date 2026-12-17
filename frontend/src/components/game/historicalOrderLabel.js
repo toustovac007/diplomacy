@@ -28,6 +28,7 @@ export default function historicalOrderLabel(order, t) {
 }
 
 export function historicalOrderReason(order, t, locale) {
+    if (order.result_reason === "gunboat_signal") return t("orders:signal");
     if (order.result !== "failed" || !order.result_reason) return "";
     return locale === "en"
         ? t(`orders:resultReasons.${order.result_reason}`, { defaultValue: order.result_reason })

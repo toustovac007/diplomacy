@@ -6,7 +6,7 @@ import historicalOrderLabel, { historicalOrderReason } from "./historicalOrderLa
 import formatCountryName from "./formatCountryName";
 import formatPhaseLabel from "./formatPhaseLabel";
 
-function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
+function HistoryPhase({ gameId, phaseId, mapKey, geography, mapInfo }) {
     const { t, i18n } = useTranslation("game");
     const locale = i18n.resolvedLanguage;
     const [data, setData] = useState(null);
@@ -27,7 +27,7 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
     if (!data) return <p>{t("history.loadingPhase")}</p>;
     return <>
         {data.state_available
-            ? <GameMap mapKey={mapKey} mapInfo={mapInfo} phaseType="finished" units={data.state.units}
+            ? <GameMap mapKey={mapKey} mapInfo={mapInfo} geography={geography} phaseType="finished" units={data.state.units}
                 supplyCenters={data.state.supply_centers} showHistoricalOrders
                 historicalOrders={data.orders ?? []} />
             : <p>{t("history.mapUnavailable")}</p>}
@@ -47,7 +47,7 @@ function HistoryPhase({ gameId, phaseId, mapKey, mapInfo }) {
     </>;
 }
 
-function HistoryBrowser({ gameId, mapKey, mapInfo, timeline }) {
+function HistoryBrowser({ gameId, mapKey, geography, mapInfo, timeline }) {
     const { t } = useTranslation("game");
     const [phases, setPhases] = useState(null);
     const [selectedId, setSelectedId] = useState(null);
@@ -82,18 +82,18 @@ function HistoryBrowser({ gameId, mapKey, mapInfo, timeline }) {
                 aria-label={t("history.phaseField")} aria-valuetext={formatPhaseLabel(phases[index], t)}
                 onChange={event => setSelectedId(phases[Number(event.target.value)].id)} />}
         </div>
-        <HistoryPhase key={selectedId} gameId={gameId} phaseId={selectedId} mapKey={mapKey} mapInfo={mapInfo} />
+        <HistoryPhase key={selectedId} gameId={gameId} phaseId={selectedId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} />
     </>;
 }
 
-export default function GameHistory({ gameId, mapKey, mapInfo, embedded = false, timeline = false }) {
+export default function GameHistory({ gameId, mapKey, geography, mapInfo, embedded = false, timeline = false }) {
     const { t } = useTranslation("game");
     const [open, setOpen] = useState(false);
-    if (embedded) return <section aria-label={t("history.title")}><HistoryBrowser timeline={timeline} gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} /></section>;
+    if (embedded) return <section aria-label={t("history.title")}><HistoryBrowser timeline={timeline} gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} /></section>;
     return <section aria-label={t("history.title")}>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? t("history.hide") : t("history.title")}
         </button>
-        {open && <HistoryBrowser gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} />}
+        {open && <HistoryBrowser gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} />}
     </section>;
 }

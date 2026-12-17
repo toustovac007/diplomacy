@@ -16,6 +16,10 @@ export async function submitAdjustmentOrder(gameId, data) {
     return (await api.post(`orders/games/${gameId}/adjustments/`, data)).data;
 }
 
+export async function cancelMovementOrder(gameId, orderId) {
+    await api.delete(`orders/games/${gameId}/${orderId}/`);
+}
+
 export async function cancelAdjustmentOrder(gameId, orderId) {
     await api.delete(`orders/games/${gameId}/adjustments/${orderId}/`);
 }

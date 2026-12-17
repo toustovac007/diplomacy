@@ -27,6 +27,7 @@ import {
     getAdjustmentStatus,
     submitAdjustmentOrder,
     cancelAdjustmentOrder,
+    cancelMovementOrder,
 } from "../services/orders";
 
 import GameMap from "../components/game/GameBoard";
@@ -432,14 +433,15 @@ function GameDetail() {
             const savedOrder = await submit(gameId, data);
             if (phaseKey !== gameRefresh.current.phaseKey) return;
 
-            clearDraft(null, target ? { code: target, accepted: true } : null);
+            const signal = savedOrder?.result_reason === "gunboat_signal";
+            clearDraft(null, target ? { code: target, accepted: !signal } : null);
             if (isRetreat && savedOrder.phase_resolved === true) {
                 setOrders([]);
                 await loadGame();
                 setMapOrderMessage({ key: "orders:feedback.lastRetreatSaved" });
             } else {
                 await loadOrders();
-                if (phaseKey === gameRefresh.current.phaseKey) setMapOrderMessage({ key: "orders:feedback.saved" });
+                if (phaseKey === gameRefresh.current.phaseKey) setMapOrderMessage({ key: signal ? "orders:signal" : "orders:feedback.saved" });
             }
         } catch (error) {
             if (phaseKey !== gameRefresh.current.phaseKey) return;
@@ -451,14 +453,15 @@ function GameDetail() {
         }
     };
 
-    const handleCancelAdjustment = async (orderId) => {
+    const handleCancelOrder = async (orderId) => {
         if (ordersLocked) return;
         if (mapSaving) return;
         setMapSaving(true);
         setMapOrderError("");
         setMapOrderMessage("");
         try {
-            await cancelAdjustmentOrder(gameId, orderId);
+            const cancel = isAdjustment ? cancelAdjustmentOrder : cancelMovementOrder;
+            await cancel(gameId, orderId);
             clearDraft();
             await loadOrders();
             setMapOrderMessage({ key: "orders:feedback.cancelled" });
@@ -853,7 +856,7 @@ function GameDetail() {
             ← {t("desk.live")}
         </button>}
         {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status}
-            gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded timeline={live} />}
+            gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} geography={game.geography} embedded timeline={live} />}
     </section>;
 
     if (live) {
@@ -924,13 +927,14 @@ function GameDetail() {
                         mapKey={game.map_key}
                         mapInfo={game.map_info}
                         focusMode={focusMode}
+                        geography={game.geography}
                         locate={locate}
                         toolbarActions={previousOrdersButton}
                         ordersLocked={ordersLocked}
                         showHistoricalOrders={showPreviousOrders}
                         historicalOrders={history?.data?.orders ?? []}
                         onBuildTypeSelect={handleBuild}
-                        onCancelBuild={mapSaving ? undefined : handleCancelAdjustment}
+                        onCancelBuild={mapSaving ? undefined : handleCancelOrder}
                         buildableCenters={buildableCenters}
                         phaseType={game.current_phase.phase_type}
                         units={game.units}
@@ -962,7 +966,7 @@ function GameDetail() {
                             : <UnitOrders key={game.current_phase.id} units={myUnits} orders={orders}
                                 allUnits={game.units} transformUnits={game.map_info?.transform_units}
                                 selected={selectedUnit} locked={ordersLocked} saving={mapSaving}
-                                compact={narrowFocus} onPick={pickUnit} onCollapse={cancelDraft} onType={type => {
+                                compact={narrowFocus} onPick={pickUnit} onCancelOrder={handleCancelOrder} onCollapse={cancelDraft} onType={type => {
                                     handleMapOrderType(type);
                                     if (floating) selectTab("map");
                                 }} />)}
@@ -997,7 +1001,7 @@ function GameDetail() {
                                         : t("orders:notation.disband", {
                                             unit: unit?.unit_type === "army" ? "A" : "F", origin: unit?.province_code ?? "?",
                                         });
-                                    return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || mapSaving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
+                                    return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || mapSaving} onClick={() => handleCancelOrder(order.id)}>{t("orders:cancel")}</button></li>;
                                 })}</ul>
                                 <p>{t("orders:winter.changeSaved")}</p>
                             </section>
@@ -1154,7 +1158,7 @@ function GameDetail() {
                     {surrendered && <section className="game-card"><h2>{t("common:game.status.surrendered")}</h2>
                         <p>{t("surrender.result")}</p></section>}
                     <section className="final-map-section" aria-label={game.status === "finished" ? t("result.finalMap") : t("mapLabel")}>
-                        <GameMap mapKey={game.map_key} mapInfo={game.map_info} toolbarActions={previousOrdersButton}
+                        <GameMap mapKey={game.map_key} mapInfo={game.map_info} geography={game.geography} toolbarActions={previousOrdersButton}
                             showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []}
                             phaseType="finished" units={game.units ?? []} supplyCenters={game.supply_centers ?? []} />
                         {previousOrdersPanel}

@@ -13,6 +13,7 @@ const paths = {
     history: "M3 10a9 9 0 1 1 1 7 M3 4v6h6 M12 7v6l4 2",
     enter: "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6",
     exit: "M9 3v6H3 M15 3v6h6 M15 21v-6h6 M9 21v-6H3",
+    trash: "M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
     hold: "M12 2l8 3v6q0 7-8 11Q4 18 4 11V5z",
     move: "M2 12h19 M14 5l7 7-7 7",
     support: "M3 18L15 6 M8 6h7v7 M10 20L21 9 M17 9h4v4",
@@ -46,7 +47,7 @@ export function TurnClock({ deadline }) {
     </div>;
 }
 
-export function UnitOrders({ units, allUnits, transformUnits, orders, selected, locked, saving, compact, onPick, onCollapse, onType }) {
+export function UnitOrders({ units, allUnits, transformUnits, orders, selected, locked, saving, compact, onPick, onCancelOrder, onCollapse, onType }) {
     const { t } = useTranslation("game");
     const [pendingOnly, setPendingOnly] = useState(false);
     const saved = new Map(orders.map(order => [order.saved_unit_id, order]));
@@ -69,7 +70,7 @@ export function UnitOrders({ units, allUnits, transformUnits, orders, selected, 
         {(showPending ? pending : units).map(unit => {
             const order = saved.get(unit.id);
             const open = selected?.id === unit.id && !locked;
-            return <div key={unit.id} className="desk-unit" data-open={open}>
+            return <div key={unit.id} className="desk-unit" data-open={open} data-signal={order?.result_reason === "gunboat_signal"}>
                 <button disabled={saving} onClick={() => open ? onCollapse() : onPick(unit)} aria-expanded={open}>
                     <b>{unit.unit_type === "army" ? "A" : "F"}</b>
                     <span>{unit.province_name || unit.province_code}{unit.coast && " / " + unit.coast.toUpperCase()}
@@ -77,10 +78,16 @@ export function UnitOrders({ units, allUnits, transformUnits, orders, selected, 
                             origin: unit.province_code, origin_coast_code: unit.coast,
                             supported_unit_type: order.supported_unit_type ?? allUnits.find(other =>
                                 other.province_code === order.supported_origin)?.unit_type }, t)}</small>}
+                        {order?.result_reason === "gunboat_signal" && <small>{t("orders:signal")}</small>}
                     </span>
                     <i data-saved={!!order} aria-label={order ? t("desk.saved") : t("desk.missing")}>{order ? "✓" : "○"}</i>
                     {open ? "⌄" : "›"}
                 </button>
+                {order && !locked && <button className="desk-remove" disabled={saving}
+                    title={t("orders:remove")} aria-label={t("orders:remove") + " · " + unit.province_name}
+                    onClick={() => onCancelOrder(order.id)}>
+                    <DeskIcon name="trash" />
+                </button>}
                 {open && <div className="desk-types">
                     {["hold", "move", "support"].map(type => <button key={type} disabled={saving}
                         onClick={() => onType(type)}><DeskIcon name={type} />{t("desk." + type)}</button>)}

@@ -1,4 +1,6 @@
 {
+  "remove": "Odstranit rozkaz",
+  "signal": "Signál mimo dosah · Jednotka bude držet pozici.",
   "form": {
     "chooseFleetCoast": "Vyber pobřeží pro novou flotilu.",
     "targetCodeRequired": "Zadej kód cílové provincie.",

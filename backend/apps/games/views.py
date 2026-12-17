@@ -145,6 +145,14 @@ class JoinByCodeView(JoinGameView):
 
 
 class GameDetailView(generics.RetrieveDestroyAPIView):
+    def retrieve(self, request, *args, **kwargs):
+        response = super().retrieve(request, *args, **kwargs)
+        data = response.data
+        if data.get("status") in ("active", "finished"):
+            from apps.maps.rules import map_geography
+            data["geography"] = map_geography(data["map_key"], data.get("current_phase"))
+        return response
+
     serializer_class = GameSerializer
     permission_classes = [IsAuthenticated]
 

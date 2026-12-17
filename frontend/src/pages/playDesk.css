@@ -310,3 +310,8 @@
   .play-desk .game-map-feedback:not(:empty) { grid-area: 1 / 1; }
   .play-desk [data-pane=map] .game-map-feedback:not(:empty) { grid-column: 1 / -1; }
 }
+
+.desk-unit:has(.desk-remove) { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
+.desk-unit .desk-types { grid-column: 1 / -1; }
+.desk-unit > button.desk-remove { justify-content: center; padding: 0; color: var(--accent); border-left: 1px solid var(--border); min-height: 44px; }
+.desk-unit[data-signal=true] :is(small, i[data-saved]) { color: #b91c1c; }

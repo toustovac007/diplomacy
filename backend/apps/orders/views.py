@@ -124,6 +124,23 @@ class OrderListCreateView(EditableOrdersMixin, generics.ListCreateAPIView):
 
         return context
 
+class MovementOrderCancelView(OrderListCreateView):
+    http_method_names = ["delete", "options"]
+
+    @phase_transaction
+    def delete(self, request, game_id, order_id):
+        game = lock_game(game_id)
+        phase = get_object_or_404(
+            GamePhase.objects.select_for_update(), pk=self.get_phase().pk,
+            phase_type="movement", status="open", deadline__gt=timezone.now(),
+        )
+        player = get_object_or_404(GamePlayer, game=game, user=request.user)
+        ensure_player_orders_editable(phase, player)
+        order = get_object_or_404(Order, pk=order_id, phase=phase, unit__owner=player)
+        order.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
 class RetreatOrderListCreateView(generics.ListCreateAPIView):
     serializer_class = RetreatOrderSerializer
     permission_classes = [IsAuthenticated]

@@ -35,9 +35,12 @@ test('Gulf of Lyon SVG aliases use canonical LYO throughout the real map', async
                 fixture = alias === 'gol' ? svg : svg.replace('id="gol"', 'id="lyo"').replace('id="_gol"', 'id="_lyo"');
                 let target;
                 await render({ selectedUnit: fleet, draftOrderType: 'move',
+                    geography: { provinces: { MAR: { fleet: [['LYO', null, null]] }, LYO: { name: 'Gulf of Lyon' } } },
                     onProvinceClick: (code) => { target = code; } }, alias);
                 const province = document.querySelector(`#MouseLayer #${alias}`);
                 assert.ok(province);
+                assert.equal(province.querySelector('title').textContent, 'Gulf of Lyon');
+                assert.equal(document.querySelector(`#_${alias}`).style.stroke, '#059669');
                 await act(async () => province.dispatchEvent(new window.MouseEvent('click', { bubbles: true })));
                 assert.equal(target, 'LYO');
                 await render({ selectedTarget: target }, alias);
@@ -45,7 +48,16 @@ test('Gulf of Lyon SVG aliases use canonical LYO throughout the real map', async
             });
         }
         fixture = svg;
+        await t.test('support curves away from the supported move', async () => {
+            await render({ orders: [
+                { origin: 'MAR', order_type: 'support', supported_origin: 'SPA', support_target_code: 'LYO' },
+                { origin: 'SPA', order_type: 'move', target_code: 'LYO' },
+            ] });
+            assert.ok(document.querySelector('#ReactOrderLayer path[marker-end]'));
+            assert.ok(document.querySelector('#ReactOrderLayer line[marker-end]'));
+        });
         const cases = [
+            ['Gunboat signal', { order_type: 'move', result: 'failed', result_reason: 'gunboat_signal', target_code: 'LYO' }, {}, 'failed'],
             ['saved MOVE', { order_type: 'move', target_code: 'LYO' }, {}, 'move'],
             ['historical MOVE', { order_type: 'move', target_code: 'LYO', result: 'success' }, { showHistoricalOrders: true }, 'move'],
             ['SUPPORT', { order_type: 'support', support_target_code: 'LYO' }, {}, 'support'],

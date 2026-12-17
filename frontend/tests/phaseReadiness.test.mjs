@@ -102,6 +102,10 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         },
         async delete(url) {
             calls.push(['DELETE', url]);
+            if (url === 'orders/games/1/1/') {
+                savedMovement.length = 0;
+                return;
+            }
             assert.equal(url, 'orders/games/1/adjustments/2/');
             savedWinter.length = 0;
         },
@@ -271,6 +275,20 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await click(document.querySelector('.focus-toolbar .language-switcher__option[lang="cs"]'));
         assert.equal(document.documentElement.lang, 'cs');
         assert.equal(calls.length, callsBeforeLanguageChange);
+        await click(button('Celá mapa'));
+        const finger = (type, id, x) => {
+            const event = new window.MouseEvent(type, {clientX: x, clientY: 210, bubbles: true});
+            Object.assign(event, {isPrimary: id === 1, pointerId: id, pointerType: 'touch'});
+            canvas.dispatchEvent(event);
+        };
+        await act(async () => {
+            finger('pointerdown', 1, 200);
+            finger('pointerdown', 2, 300);
+            finger('pointermove', 2, 400);
+            finger('pointerup', 2, 400);
+            finger('pointerup', 1, 200);
+        });
+        assert.equal(slider.value, '200');
         await click(button('Celá mapa'));
         const assertStableMap = () => {
             assert.equal(document.querySelector('.game-map'), originalMap);
@@ -558,6 +576,10 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.ok(draft());
         await click(document.querySelector('.desk-unit[data-open=true] > button'));
         assert.equal(draft(), null);
+        await click(document.querySelector('.desk-remove'));
+        assert.ok(calls.some(([method, url]) => method === 'DELETE' && url === 'orders/games/1/1/'));
+        assert.equal(document.querySelector('.desk-remove'), null);
+        assert.equal(document.querySelector('#ReactOrderLayer line[marker-end]'), null);
         extraUnits = [];
         previousGets = countGets();
         lastReady = true;

@@ -238,6 +238,14 @@ class OrderSerializer(serializers.ModelSerializer):
                 gettext("Tato fáze už není otevřená.")
             )
 
+        # Only relax geography, after ownership and phase checks. References
+        # and the shape of the order must still be valid for this game.
+        def signal_or_reject():
+            if game.gunboat:
+                attrs["_signal"] = True
+                return False
+            return True
+
         if attrs.get("via_convoy") and order_type != "move":
             raise serializers.ValidationError({"via_convoy": gettext("VIA CONVOY lze použít pouze pro MOVE.")})
         if order_type != "convoy" and (attrs.get("convoyed_unit_id") or attrs.get("convoy_target")):
@@ -385,7 +393,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 if attrs.get("via_convoy")
                 else can_unit_move(unit, target_province, target_coast)
             )
-            if not move_allowed:
+            if not move_allowed and signal_or_reject():
                 raise serializers.ValidationError(
                     {
                         "target":
@@ -537,7 +545,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 if not (
                     can_unit_move(supported_unit, support_target_province, support_target_coast)
                     or can_army_convoy(supported_unit, support_target_province, support_target_coast)
-                ):
+                ) and signal_or_reject():
                     raise serializers.ValidationError(
                         {
                             "support_target":
@@ -556,7 +564,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 unit,
                 support_target_province,
                 support_target_coast,
-            ):
+            ) and signal_or_reject():
                 raise serializers.ValidationError(
                     {
                         "support_target":
@@ -608,7 +616,7 @@ class OrderSerializer(serializers.ModelSerializer):
                 destination = Province.objects.get(map_key=game.map_key, code=attrs.get("convoy_target", "").upper())
             except Province.DoesNotExist:
                 raise serializers.ValidationError({"convoy_target": gettext("Cílová provincie neexistuje.")})
-            if not can_army_convoy(army, destination):
+            if army.unit_type != "army" or (not can_army_convoy(army, destination) and signal_or_reject()):
                 raise serializers.ValidationError({
                     "convoy_target": gettext("Konvoj musí přepravovat armádu mezi dvěma různými pobřežními provinciemi."),
                 })
@@ -624,6 +632,7 @@ class OrderSerializer(serializers.ModelSerializer):
         )
 
     def create(self, validated_data):
+        signal = validated_data.pop("_signal", False)
         convoyed_unit = validated_data.pop("_convoyed_unit")
         convoy_target = validated_data.pop("_convoy_target_province")
         unit = validated_data.pop(
@@ -738,11 +747,8 @@ class OrderSerializer(serializers.ModelSerializer):
                     "support_target_coast":
                         support_target_coast,
 
-                    "result":
-                        "pending",
-
-                    "result_reason":
-                        "",
+                    "result": "failed" if signal else "pending",
+                    "result_reason": Order.SIGNAL if signal else "",
 
                     "is_default":
                         False,

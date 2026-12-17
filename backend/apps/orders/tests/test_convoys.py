@@ -45,6 +45,62 @@ class ConvoyTests(APITestCase):
     def support(self, unit, army, target):
         self.post(unit, 'support', supported_unit_id=army.pk, support_target=target)
 
+    def test_signal_is_a_hold_and_preserves_intent(self):
+        army = self.unit("PAR")
+        helper = self.unit("MOS")
+        self.post(army, "move", expected=400, target="LON")
+        self.game.gunboat = True
+        self.game.save(update_fields=["gunboat"])
+        self.post(army, "move", expected=400, target="UNKNOWN")
+        self.move(army, "LON")
+        self.support(helper, army, "LON")
+        self.assertEqual(self.phase.orders.filter(result_reason=Order.SIGNAL).count(), 2)
+        resolve_movement_phase(self.phase)
+        army.refresh_from_db()
+        self.assertEqual(army.province.code, "PAR")
+        self.phase.refresh_from_db()
+        self.assertEqual({o["order_type"] for o in self.phase.resolved_orders_snapshot
+                          if o["result"] == "failed"}, {"move", "support"})
+
+    def test_remote_support_cannot_break_a_tie(self):
+        self.game.gunboat = True
+        self.game.save(update_fields=["gunboat"])
+        attacker = self.unit("PAR")
+        defender = self.unit("BUR", enemy=True)
+        helper = self.unit("MOS")
+        self.move(attacker, "BUR")
+        self.support(helper, attacker, "BUR")
+        resolve_movement_phase(self.phase)
+        attacker.refresh_from_db()
+        defender.refresh_from_db()
+        self.assertEqual(attacker.province.code, "PAR")
+        self.assertFalse(defender.is_dislodged)
+
+    def test_signal_can_be_replaced_and_does_not_leak_before_resolution(self):
+        self.game.gunboat = True
+        self.game.save(update_fields=["gunboat"])
+        army = self.unit("PAR")
+        self.move(army, "MOS")
+        self.client.force_authenticate(self.enemy_user)
+        self.assertEqual(self.client.get(f"/api/orders/games/{self.game.pk}/").data, [])
+        self.move(army, "BUR")
+        resolve_movement_phase(self.phase)
+        army.refresh_from_db()
+        self.assertEqual(army.province.code, "BUR")
+
+    def test_cancel_only_own_movement_order_and_board_metadata(self):
+        army = self.unit("PAR")
+        order = self.post(army, "hold").data
+        board = self.client.get(f"/api/games/{self.game.pk}/").data["geography"]["provinces"]
+        self.assertIn("BUR", board["PAR"]["army"])
+        self.assertNotIn("LON", board["PAR"]["army"])
+        url = f"/api/orders/games/{self.game.pk}/{order['id']}/"
+        self.client.force_authenticate(self.enemy_user)
+        self.assertEqual(self.client.delete(url).status_code, 404)
+        self.client.force_authenticate(self.user)
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        self.assertFalse(self.phase.orders.exists())
+
     def setup_route(self, target='BEL', seas=('ENG',)):
         army = self.unit('LON')
         fleets = [self.unit(sea, 'fleet') for sea in seas]

@@ -561,6 +561,12 @@ def resolve_movement_phase(phase):
         )
     )
 
+    # Resolve signals as ordinary holds (including defensive support).
+    # Persist the original intent for the public post-phase snapshot.
+    signals = {order.pk: order.order_type for order in orders if order.result_reason == Order.SIGNAL}
+    for order in orders:
+        if order.pk in signals:
+            order.order_type = "hold"
     successful_moves, dislodged_by = _resolve_convoys(units, orders)
     attacked = {order.target_province_id for order in orders if order.order_type == "move"
                 and (not order.via_convoy or order.result_reason not in {"no_convoy_route", "convoy_disrupted", "convoy_paradox"})}
@@ -573,6 +579,10 @@ def resolve_movement_phase(phase):
         else:
             order.result, order.result_reason = "success", "transform"
             transformed_units.append(order)
+    for order in orders:
+        if order.pk in signals:
+            order.order_type = signals[order.pk]
+            order.result, order.result_reason = "failed", Order.SIGNAL
     save_snapshot(phase, [order_snapshot(order) for order in orders])
 
     Order.objects.bulk_update(
