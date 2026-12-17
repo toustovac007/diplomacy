@@ -289,6 +289,16 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             finger('pointerup', 1, 200);
         });
         assert.equal(slider.value, '200');
+        const unitScale = () => Number(canvas.style.getPropertyValue('--map-unit-scale'));
+        assert.equal(unitScale(), 1);
+        assert.match(document.querySelector('#ReactUnitLayer > g').style.transform, /--map-unit-scale/);
+        for (const [percent, factor] of [[300, 1 - 50 / 199], [399, 0.5], [400, 0.4], [175, 1]]) {
+            await act(async () => {
+                Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(slider, String(percent));
+                slider.dispatchEvent(new window.Event('input', { bubbles: true }));
+            });
+            assert.equal(unitScale(), factor);
+        }
         await click(button('Celá mapa'));
         const assertStableMap = () => {
             assert.equal(document.querySelector('.game-map'), originalMap);

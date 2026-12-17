@@ -24,6 +24,10 @@ function drawView(camera, scale, center) {
     // Keep a 46-unit action circle about 36 CSS pixels in every viewport.
     const actionScale = svg.clientWidth ? (36 * width) / (46 * svg.clientWidth) : 1 / scale;
     container.style.setProperty("--map-action-scale", actionScale);
+    // Reserve the compact size for the actual zoom limit, even during a pinch.
+    const percent = Math.min(399, scale * 100);
+    const unitScale = scale === MAX_ZOOM ? 0.4 : 1 - 0.5 * Math.max(0, percent - 200) / 199;
+    container.style.setProperty("--map-unit-scale", String(unitScale));
     container.toggleAttribute("data-map-overview", scale === MIN_ZOOM);
     container.toggleAttribute("data-zoomed", scale > INITIAL_ZOOM);
 }
@@ -217,6 +221,7 @@ export default function useMapViewport(containerRef, svgMarkup) {
             container.removeAttribute("data-zoomed");
             container.removeAttribute("data-panning");
             container.style.removeProperty("--map-action-scale");
+            container.style.removeProperty("--map-unit-scale");
             camera.current = null;
         };
     }, [containerRef, showView, svgMarkup]);
@@ -228,5 +233,6 @@ export default function useMapViewport(containerRef, svgMarkup) {
         showView(percent / 100, percent === 100 ? center : position ?? center);
     }
 
-    return { zoom: Math.round(zoom * 100), setSliderZoom };
+    const displayedZoom = zoom === MAX_ZOOM ? 400 : Math.min(399, Math.round(zoom * 100));
+    return { zoom: displayedZoom, setSliderZoom };
 }

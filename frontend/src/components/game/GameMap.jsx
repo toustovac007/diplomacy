@@ -281,6 +281,8 @@ function drawHold(layer, position, color = "#111827", radius = 31, width = 5) {
     ring.setAttribute("fill", "none");
     ring.setAttribute("stroke", color);
     ring.setAttribute("stroke-width", String(width));
+    ring.style.transformOrigin = `${position.x}px ${position.y}px`;
+    ring.style.transform = "scale(var(--map-unit-scale, 1))";
 
     layer.appendChild(ring);
 }
@@ -938,10 +940,7 @@ function GameMap({
             const group =
                 createSvgElement("g");
 
-            group.setAttribute(
-                "transform",
-                `translate(${position.x} ${position.y})`
-            );
+            group.style.transform = `translate(${position.x}px, ${position.y}px) scale(var(--map-unit-scale, 1))`;
 
             group.dataset.unitId = unit.id;
             group.dataset.province = provinceCode;
