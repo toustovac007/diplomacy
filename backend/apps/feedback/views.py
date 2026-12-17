@@ -12,6 +12,7 @@ from rest_framework.views import APIView
 
 from apps.users.email_verification import allow_request
 from apps.users.models import User
+from . import github
 from .models import Entry, Screenshot, Ticket
 from .serializers import NewTicket, Reply, Review, Selection, clean_image
 
@@ -37,6 +38,7 @@ def detail(ticket, staff):
                 entries=list(ticket.entries.values("id", "staff", "message", "state", "created")))
     if staff:
         data["notes"] = ticket.notes
+        data["github"] = github.metadata(ticket)
     return data
 
 
@@ -123,9 +125,18 @@ class Thread(PrivateView):
     def get(self, request, pk):
         return Response(detail(get_object_or_404(self.tickets(), pk=pk), self.staff))
 
-    @transaction.atomic
     def post(self, request, pk):
-        ticket = get_object_or_404(self.tickets().select_for_update(), pk=pk)
+        with transaction.atomic():
+            ticket = get_object_or_404(self.tickets().select_for_update(), pk=pk)
+            old_priority = ticket.priority
+            conflict = self.update_ticket(request, ticket)
+            if conflict is not None:
+                return conflict
+        if self.staff and old_priority != ticket.priority:
+            github.push_priority(ticket)
+        return Response(detail(ticket, self.staff))
+
+    def update_ticket(self, request, ticket):
         data = (Review if self.staff else Reply)(data=request.data)
         data.is_valid(raise_exception=True)
         fields = data.validated_data
@@ -148,7 +159,6 @@ class Thread(PrivateView):
         if message or state:
             Entry.objects.create(ticket=ticket, writer=request.user, staff=self.staff, message=message, state=state)
         ticket.save()
-        return Response(detail(ticket, self.staff))
 
 
 class MarkRead(PrivateView):

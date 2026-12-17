@@ -21,6 +21,11 @@ class Ticket(models.Model):
     priority = models.CharField(max_length=12, default="normal")
     version = models.CharField(max_length=60, blank=True)
     notes = models.TextField(blank=True)
+    github_number = models.PositiveIntegerField(null=True, db_index=True)
+    github_duplicate = models.BooleanField(default=False)
+    github_pending_since = models.DateTimeField(null=True)
+    github_sync_error = models.BooleanField(default=False)
+    github_changed_at = models.DateTimeField(null=True)
     author_unread = models.BooleanField(default=False)
     staff_unread = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True)
@@ -28,6 +33,10 @@ class Ticket(models.Model):
 
     class Meta:
         ordering = ["-updated", "-pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["github_number"], condition=models.Q(github_duplicate=False),
+                                    name="one_primary_ticket_per_issue"),
+        ]
         indexes = [models.Index(fields=["author", "created"])]
 
     def __str__(self):

@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import api from "../services/api";
 import { useTranslation } from "../i18n";
 import { changed, failure, priorities, states } from "./fields";
+import GitHubPanel from "./GitHubPanel";
 import { Diagnostics } from "./ReportForm";
 
 function Attachment({ url, number }) {
@@ -34,6 +35,8 @@ function Ticket({ staff, endpoint }) {
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
+    const [githubBusy, setGithubBusy] = useState(false);
+    const [dirty, setDirty] = useState(false);
     const [saved, setSaved] = useState(false);
     const date = value => new Date(value).toLocaleString(i18n.resolvedLanguage);
     useEffect(() => {
@@ -52,16 +55,17 @@ function Ticket({ staff, endpoint }) {
 
     async function submit(event) {
         event.preventDefault();
-        if (busy) return;
+        if (busy || githubBusy) return;
         const data = Object.fromEntries(new window.FormData(event.currentTarget));
         if (staff) data.updated = ticket.updated;
         setBusy(true);
         setError("");
         setSaved(false);
         try {
-            const response = await api.post(endpoint, data, { timeout: 15000 });
+            const response = await api.post(endpoint, data, { timeout: ticket.github?.number ? 55000 : 15000 });
             setTicket(response.data);
             setSaved(true);
+            setDirty(false);
             setMessage("");
             changed();
         } catch (reason) { setError(failure(reason)); }
@@ -84,6 +88,8 @@ function Ticket({ staff, endpoint }) {
             <div className="fb-images">{ticket.screenshots.map((id, index) =>
                 <Attachment key={id} url={endpoint + "images/" + id + "/"} number={index + 1} />)}</div>
             <Diagnostics info={ticket.diagnostics} />
+            {staff && ticket.github && <GitHubPanel ticket={ticket} endpoint={endpoint} onChange={setTicket}
+                dirty={dirty} saving={busy} busy={githubBusy} setBusy={setGithubBusy} />}
         </article>
         <section className="fb-card">
             <h2>{t("discussion")}</h2>
@@ -93,10 +99,10 @@ function Ticket({ staff, endpoint }) {
                 {entry.state && <strong>{t("state")} · {t("states." + entry.state)}</strong>}
                 {entry.message && <p className="fb-text">{entry.message}</p>}
             </div>)}
-            <form className="fb-form" onSubmit={submit} onChange={() => setSaved(false)}>
+            <form className="fb-form" onSubmit={submit} onChange={() => { setSaved(false); setDirty(true); }}>
                 {staff && <>
                     <div className="fb-pair">
-                        <label>{t("state")}<select name="state" defaultValue={ticket.state}>
+                        <label>{t("state")}<select key={ticket.state} name="state" disabled={githubBusy} defaultValue={ticket.state}>
                             {states.map(key => <option key={key} value={key}>{t("states." + key)}</option>)}
                         </select></label>
                         <label>{t("priority")}<select name="priority" defaultValue={ticket.priority}>
@@ -114,7 +120,7 @@ function Ticket({ staff, endpoint }) {
                 </label>
                 {error && <p role="alert">{t(error)}</p>}
                 {saved && <p role="status" className="fb-success">{t("saved")}</p>}
-                <button className="fb-primary" disabled={busy || (!staff && !message.trim())}>
+                <button className="fb-primary" disabled={githubBusy || busy || (!staff && !message.trim())}>
                     {t(busy ? "sending" : staff ? "save" : "replySend")}
                 </button>
             </form>

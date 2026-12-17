@@ -583,14 +583,20 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const data = {id: 7, title: 'Map', kind: 'bug', category: 'map', state: 'new', priority: 'normal',
                 description: 'Map issue', screenshots: [], entries: [], diagnostics: {}, updated: new Date().toISOString()};
             api.get = async url => {
-                if (url === 'feedback/7/' || url === 'feedback/admin/7/') return {data};
+                if (url === 'feedback/7/') return {data};
+                if (url === 'feedback/admin/7/') return {data: {...data, author: 'secretname', notes: 'secretmemo',
+                    github: {configured: true, repository: 'toustovac007/diplomacy', labels: ['bug']}}};
                 if (url === 'feedback/admin/') return {data: {items:[data], more:false}};
                 return original.get(url);
             };
-            let sent, review;
+            let sent, review, published;
             api.post = async (url, body) => {
                 if (url === 'feedback/') sent = body;
                 if (url === 'feedback/admin/7/') review = body;
+                if (url === 'feedback/admin/7/github/') {
+                    published = body;
+                    return {data: {...data, github: {configured: true, repository: 'toustovac007/diplomacy', number: 31}}};
+                }
                 return {data};
             };
             await render('/feedback/admin');
@@ -607,10 +613,22 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(sent.has('guest_code'), false);
             assert.ok(document.querySelector('.fb-thread'));
             assert.equal(document.querySelector('[name=notes]'), null);
+            assert.equal(document.querySelector('.fb-github'), null);
             globalThis.__homeTest.user = {username:'moderator', account_type:'basic', is_staff:true};
             await render('/feedback/admin');
             assert.equal(tab('moderation').getAttribute('aria-current'), 'page');
             await click(document.querySelector('.fb-row a'));
+            await click(document.querySelector('.fb-gh-actions button'));
+            const preview = document.querySelector('.fb-github form');
+            assert.equal(preview.querySelector('button').disabled, true);
+            assert.match(preview.querySelector('textarea').value, /Map issue/);
+            await click(preview.querySelector('[type=checkbox]'));
+            assert.equal(preview.querySelector('button').disabled, false);
+            await submit(preview);
+            assert.equal(published.approved, true);
+            assert.equal(published.action, 'create');
+            assert.doesNotMatch(JSON.stringify(published), /secretname|secretmemo/);
+            assert.equal(document.querySelector('.fb-github a').href, 'https://github.com/toustovac007/diplomacy/issues/31');
             const editor = document.querySelector('.fb-form');
             editor.elements.notes.value = 'private';
             editor.elements.state.value = 'planned';

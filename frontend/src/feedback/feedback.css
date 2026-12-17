@@ -103,3 +103,15 @@
   .fb-filter-toggle[aria-expanded=false] + .fb-filters { display: none; }
   .fb-filter-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
 }
+
+.fb-github { display: grid; gap: 12px; margin-top: 20px; }
+.fb-github h3, .fb-github p, .fb-github .fb-form { margin: 0; }
+.fb-github a { color: #295170; font-weight: 600; }
+.fb-gh-actions, .fb-gh-labels { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-github .fb-gh-actions button, .fb-github > button {
+  flex: 1 1 auto; background: #192c3b; color: white; border: 1px solid #192c3b; font-size: 15px;
+}
+.fb-github .fb-gh-actions button[aria-pressed=true] { background: #354c5f; box-shadow: inset 0 -3px #efc579; }
+.fb-gh-labels span { padding: 3px 8px; border-radius: 6px; background: #e0e8ec; font-size: 14px; }
+.fb-github label.fb-gh-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.fb-github label.fb-gh-check input { flex: none; min-height: 20px; margin: 2px 0 0; }

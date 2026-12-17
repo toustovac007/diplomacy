@@ -1,8 +1,10 @@
 from django.urls import path
 
-from . import views
+from . import views, github_views
 
 urlpatterns = [
+    path("github/webhook/", github_views.IssueWebhook.as_view()),
+    path("admin/<int:pk>/github/", github_views.IssueAction.as_view()),
     path("counts/", views.Counts.as_view()),
     path("admin/export/", views.Export.as_view()),
 ]

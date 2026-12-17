@@ -49,6 +49,9 @@ spec:
                 name: diplomacy-google-oauth
                 optional: true
             - secretRef:
+                name: diplomacy-issues
+                optional: true
+            - secretRef:
                 name: diplomacy-email
                 optional: true
           volumeMounts:

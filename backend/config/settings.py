@@ -280,3 +280,8 @@ LOGGING = {
         "django.request": {"handlers": ["oauth_safe_console"], "propagate": False},
     },
 }
+
+# Separate credentials from the user sign-in OAuth app.
+ISSUES_APP_ID = os.environ.get("ISSUES_APP_ID", "").strip()
+ISSUES_PRIVATE_KEY = os.environ.get("ISSUES_PRIVATE_KEY", "")
+ISSUES_WEBHOOK_SECRET = os.environ.get("ISSUES_WEBHOOK_SECRET", "")
