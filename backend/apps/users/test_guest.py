@@ -1,3 +1,8 @@
+from datetime import timedelta
+import re
+from unittest.mock import patch
+
+from django.core import mail
 from django.core.cache import cache
 from django.core.management import call_command
 from django.test import override_settings
@@ -7,7 +12,8 @@ from rest_framework.test import APIClient, APITestCase
 from apps.games.models import Game, GamePlayer
 from apps.games.services.tokens import settle_game
 from .guest import COOKIE
-from .models import TokenEntry, User
+from .guest_words import WORDS, normalize
+from .models import EmailVerification, TokenEntry, User
 from .tokens import process_token_refills, reserve_stake, wallet_snapshot
 
 
@@ -135,3 +141,130 @@ class GuestTests(APITestCase):
         self.client.force_authenticate(self.owner)
         self.assertEqual(self.client.get(f"/api/games/{game.pk}/").status_code, 200)
         self.assertEqual(wallet_snapshot(self.owner.pk)["available"], 1500)
+
+    def recover(self, other, words, remember=False):
+        result = other.post("/api/users/guest/recover/", {
+            "code": self.guest.guest_code, "words": words, "remember": remember,
+        }, format="json", HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        if result.status_code == 200:
+            other.credentials(HTTP_AUTHORIZATION="Bearer " + result.data["access"])
+        return result
+
+    def test_device_recovery_without_signing_out_home(self):
+        self.assertGreaterEqual(len(set(map(normalize, WORDS))), 512)
+        self.assertEqual(self.join(self.game()).status_code, 200)
+        words = self.client.post("/api/users/guest/words/").data["words"]
+        self.assertEqual(len(words.split()), 4)
+        self.assertNotIn(words, str(self.client.get("/api/users/me/").data))
+        other = APIClient()
+        self.assertEqual(self.recover(other, "wrong wrong wrong wrong").status_code, 400)
+        temporary = self.recover(other, "  " + normalize(words).upper() + "  ")
+        self.assertEqual(temporary.status_code, 200)
+        self.assertNotIn(COOKIE, temporary.cookies)
+        self.assertEqual(other.get("/api/users/tokens/").data["available"], 300)
+        self.assertEqual(len(other.get("/api/games/").data), 1)
+        self.assertEqual(other.post("/api/users/logout/").status_code, 204)
+        self.assertEqual(other.get("/api/users/me/").status_code, 401)
+        self.assertEqual(self.client.get("/api/users/me/").status_code, 200)
+        remembered = self.recover(other, words, remember=True)
+        self.assertTrue(remembered.cookies[COOKIE]["httponly"])
+        other.credentials()
+        enter(other)
+        self.assertEqual(other.get("/api/users/me/").data["guest_code"], self.guest.guest_code)
+        self.assertEqual(self.client.post("/api/users/logout/").status_code, 204)
+        self.assertEqual(other.get("/api/users/me/").status_code, 200)
+        self.assertEqual(User.objects.filter(guest_code__isnull=False).count(), 1)
+
+    def test_temporary_switch_preserves_previously_saved_guest(self):
+        words = self.client.post("/api/users/guest/words/").data["words"]
+        shared = APIClient()
+        enter(shared)
+        previous = shared.get("/api/users/me/").data["guest_code"]
+        self.assertNotEqual(previous, self.guest.guest_code)
+        self.assertEqual(self.recover(shared, words).status_code, 200)
+        self.assertEqual(shared.get("/api/users/me/").data["guest_code"], self.guest.guest_code)
+        self.assertEqual(shared.post("/api/users/logout/").status_code, 204)
+        enter(shared)
+        self.assertEqual(shared.get("/api/users/me/").data["guest_code"], previous)
+
+    def test_new_guest_budget_survives_cache_restart_but_allows_resume(self):
+        for _ in range(19):
+            enter(APIClient())
+        cache.clear()
+        result = APIClient().post("/api/users/guest/", HTTP_X_REQUESTED_WITH="XMLHttpRequest")
+        self.assertEqual(result.status_code, 429)
+        enter(self.client)
+        self.assertEqual(self.client.get("/api/users/me/").data["guest_code"], self.guest.guest_code)
+
+    def test_rotation_and_expiry_revoke_access_and_refresh(self):
+        words = self.client.post("/api/users/guest/words/").data["words"]
+        other = APIClient()
+        old = self.recover(other, words, True)
+        new_words = self.client.post("/api/users/guest/words/").data["words"]
+        self.assertEqual(other.get("/api/users/me/").status_code, 401)
+        self.assertEqual(other.post("/api/token/refresh/", {"refresh": old.data["refresh"]}).status_code, 401)
+        self.assertEqual(self.recover(other, words).status_code, 400)
+        self.assertEqual(self.recover(other, new_words).status_code, 200)
+        self.guest.guest_devices.update(expires_at=timezone.now()-timedelta(seconds=1))
+        self.assertEqual(other.get("/api/users/me/").status_code, 401)
+        self.assertEqual(self.client.get("/api/users/me/").status_code, 200)
+
+    def test_recovery_budget_survives_cache_restart(self):
+        other = APIClient()
+        for _ in range(12):
+            self.assertEqual(self.recover(other, "x x x x").status_code, 400)
+        cache.clear()
+        self.assertEqual(self.recover(other, "x x x x").status_code, 429)
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_verified_upgrade_preserves_games_and_balance_and_closes_guest_devices(self):
+        game = self.game()
+        self.assertEqual(self.join(game).status_code, 200)
+        member = game.players.get(user=self.guest)
+        words = self.client.post("/api/users/guest/words/").data["words"]
+        other = APIClient()
+        self.assertEqual(self.recover(other, words, True).status_code, 200)
+        url = "/api/users/guest/register/"
+        data = {"email": "new@example.test", "username": "admiral", "password": "Strong!46CoastTree"}
+        self.assertEqual(self.client.post("/api/users/guest/email/", {"email": data["email"]}).status_code, 204)
+        pin = re.search(r"\b[0-9]{8}\b", mail.outbox[0].body)[0]
+        self.assertEqual(self.client.post(url, {**data, "pin": f"{(int(pin)+1)%100000000:08d}"}).status_code, 400)
+        self.assertEqual(self.client.post(url, {**data, "pin": pin, "email": "other@example.test"}).status_code, 400)
+        self.assertEqual(self.client.post(url, {**data, "pin": pin, "username": "owner"}).status_code, 400)
+        self.assertEqual(self.client.post(url, {**data, "pin": pin, "password": "bad"}).status_code, 400)
+        self.assertTrue(self.client.get("/api/users/me/").data["has_recovery"])
+        result = self.client.post(url, {**data, "pin": pin, "account_type": "premium"})
+        self.assertEqual(result.status_code, 200, result.data)
+        self.guest.refresh_from_db()
+        self.assertTrue(self.guest.is_email_verified)
+        self.assertFalse(self.guest.is_guest or self.guest.is_premium)
+        self.assertEqual(game.players.get(user=self.guest).pk, member.pk)
+        self.assertEqual(wallet_snapshot(self.guest.pk)["available"], 300)
+        self.assertEqual(wallet_snapshot(self.guest.pk)["frozen"], 200)
+        self.assertEqual(other.get("/api/users/me/").status_code, 401)
+        self.assertEqual(self.client.get("/api/users/me/").status_code, 401)
+        self.assertEqual(self.client.post("/api/token/refresh/", {"refresh": self.login.data["refresh"]}).status_code, 401)
+        self.client.credentials(HTTP_AUTHORIZATION="Bearer " + result.data["access"])
+        self.assertEqual(self.client.get("/api/users/me/").data["username"], "admiral")
+        self.assertEqual(self.client.post("/api/users/guest/words/").status_code, 403)
+        self.assertEqual(self.client.post("/api/token/", data).status_code, 200)
+        self.assertFalse(EmailVerification.objects.filter(user=self.guest).exists())
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+    def test_existing_address_disclosed_only_to_email_owner(self):
+        url = "/api/users/guest/email/"
+        email = self.owner.email.upper()
+        self.assertEqual(self.client.post(url, {"email": email}).status_code, 204)
+        pin = re.search(r"\b[0-9]{8}\b", mail.outbox[0].body)[0]
+        self.assertEqual(self.client.post("/api/users/guest/register/", {
+            "email": email, "username": "admiral", "password": "Strong!46CoastTree", "pin": pin,
+        }).status_code, 409)
+        self.assertEqual(self.client.get("/api/users/me/").data["account_type"], "guest")
+        self.client.force_authenticate(self.owner)
+        self.assertEqual(self.client.post(url, {"email": email}).status_code, 403)
+
+    def test_failed_delivery_keeps_guest(self):
+        url = "/api/users/guest/email/"
+        with patch("apps.users.guest_registration.send_mail", side_effect=RuntimeError):
+            self.assertEqual(self.client.post(url, {"email": "guest@example.test"}).status_code, 503)
+        self.assertEqual(self.client.get("/api/users/me/").data["account_type"], "guest")

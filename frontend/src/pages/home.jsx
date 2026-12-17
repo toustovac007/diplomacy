@@ -450,7 +450,7 @@ function SignedInHome({ user, logout }) {
 
 export default function Home() {
     const { user, logout } = useAuth();
-    return user ? <SignedInHome user={user} logout={logout} /> : <PublicLayout>
+    return user ? <SignedInHome key={user.username} user={user} logout={logout} /> : <PublicLayout>
         <main className="home-page public-ranking">
             <HomeHeading view="ranking" />
             <Leaderboard />

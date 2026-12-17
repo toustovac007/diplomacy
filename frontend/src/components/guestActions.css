@@ -1,0 +1,53 @@
+.login-page .social-login .guest-recover {
+  background: transparent;
+  border: none;
+  color: var(--login-burgundy);
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-bottom: 4px;
+}
+.guest-dialog {
+  box-sizing: border-box;
+  width: min(440px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid #c9b17d;
+  border-top: 4px solid #d6ae65;
+  border-radius: 12px;
+  padding: clamp(16px, 4vw, 26px);
+  background: #fffcf6;
+  color: #202e3d;
+  color-scheme: light;
+  box-shadow: 0 16px 70px #0005;
+  text-align: left;
+  font: 400 15px/1.5 var(--sans);
+  letter-spacing: normal;
+}
+.guest-dialog::backdrop { background: #07101cc9; }
+.guest-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.guest-dialog h2 { font: bold 24px/1.2 Georgia, serif; margin: 0; color: inherit; }
+.guest-dialog form, .guest-dialog label { display: grid; gap: 14px; }
+.guest-dialog label { font-weight: 600; gap: 4px; }
+.guest-dialog p { margin: 0; overflow-wrap: anywhere; }
+.guest-dialog input, .guest-dialog button {
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid #ac9f8c;
+  background: white;
+  padding: 8px 10px;
+  color: inherit;
+  font: 400 16px/1.35 var(--sans);
+}
+.guest-dialog button { background: #7a2430; color: white; border: 0; font-weight: 600; cursor: pointer; }
+.guest-dialog button:hover { filter: brightness(.92); }
+.guest-dialog button:disabled { opacity: .6; cursor: wait; }
+.guest-dialog header button, .guest-dialog .guest-change { background: #f3eadc; color: #762233; }
+.guest-dialog header button { font-size: 24px; padding: 0; flex: 0 0 44px; }
+.guest-dialog .guest-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.guest-dialog input[type="checkbox"] { margin: 0; width: 20px; min-height: 20px; accent-color: #7a2430; }
+.guest-number strong { letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.guest-words { padding: 15px; background: #152431; color: #f7d89e; border-radius: 8px; font-size: 19px; font-weight: bold; user-select: all; }
+.guest-warning, .guest-dialog [role="alert"] { color: #882331; font-weight: 600; }

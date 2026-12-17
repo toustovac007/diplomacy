@@ -13,6 +13,8 @@ test('OAuth UI uses existing JWT session, single exchange under StrictMode, safe
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://127.0.0.1:5173/' });
     Object.assign(globalThis, { window: dom.window, document: dom.window.document, Event: dom.window.Event,
         sessionStorage: dom.window.sessionStorage, localStorage: dom.window.localStorage, IS_REACT_ACT_ENVIRONMENT: true });
+    dom.window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+    dom.window.HTMLDialogElement.prototype.close ??= function () { this.open = false; };
     const { createRoot } = await import('react-dom/client');
     const { BrowserRouter, Routes, Route } = await import('react-router-dom');
     const previous = axios.defaults.adapter;
@@ -28,7 +30,7 @@ test('OAuth UI uses existing JWT session, single exchange under StrictMode, safe
         else if (config.url === 'users/oauth/exchange/' || config.url === 'token/') {
             if (failExchange) throw new Error('secret provider detail');
             data = { access: 'google-access', refresh: 'google-refresh' };
-        } else if (config.url === 'users/guest/') data = { access: 'guest-access', refresh: 'guest-refresh' };
+        } else if (['users/guest/', 'users/guest/recover/'].includes(config.url)) data = { access: 'guest-access', refresh: 'guest-refresh' };
         else if (config.url === 'users/me/' && config.headers.Authorization === 'Bearer guest-access') {
             data = { username: 'Host-Test', account_type: 'guest', guest_code: '123456789' };
         } else if (config.url === 'users/me/') data = { username: 'france', email: 'france@example.com' };
@@ -94,6 +96,20 @@ export {default as Account} from '../../src/components/AccountLogin.jsx';`);
         assert.equal(auth.user, null);
         assert.equal(calls.find(c => c.url === 'users/me/').headers.Authorization, 'Bearer guest-access');
         assert.equal(calls.at(-1).url, 'users/logout/');
+        await click(button('Obnovit hosta'));
+        const restore = document.querySelector('.guest-dialog form');
+        restore.elements.code.value = '123456789';
+        restore.elements.words.value = 'vlak strom auto kosa';
+        await click(restore.querySelector('[type=checkbox]'));
+        await act(async () => restore.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
+        const recovery = calls.find(c => c.url === 'users/guest/recover/');
+        assert.equal(recovery.withCredentials, true);
+        assert.equal(recovery.headers.get('X-Requested-With'), 'XMLHttpRequest');
+        assert.equal(recovery.headers.Authorization, undefined);
+        assert.deepEqual(JSON.parse(recovery.data), { code: '123456789', words: 'vlak strom auto kosa', remember: true });
+        assert.equal(auth.user.guest_code, '123456789');
+        assert.equal(document.querySelector('.guest-dialog'), null);
+        await act(async () => auth.logout());
         calls.length = 0;
         enabled = { google: false, github: true };
         await render(React.createElement(Login));

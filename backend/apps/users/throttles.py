@@ -21,6 +21,15 @@ class GuestLoginThrottle(AuthIPThrottle):
 class GuestCreationThrottle(AuthIPThrottle):
     scope = "guest_creation"
 
+    def allow_request(self, request, view):
+        from .email_verification import allow_request
+        return super().allow_request(request, view) and allow_request(
+            self.get_ident(request), "guest_creation", self.num_requests,
+        )
+
+    def wait(self):
+        return 3600
+
 
 class RefreshThrottle(AuthIPThrottle):
     scope = "refresh"

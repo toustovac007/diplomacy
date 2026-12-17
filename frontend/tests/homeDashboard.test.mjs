@@ -54,6 +54,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         },
         async post(url, payload) {
             calls.push(['POST', url, payload]);
+            if (url === 'users/guest/email/') return { data: {} };
             if (url === 'users/premium/checkout/') return { data: { url: 'https://other.example/checkout' } };
             if (url === 'games/5/join/') { own = [...own, { ...publicGame, players: [player] }]; joinable = []; }
             else if (url === 'games/join-by-code/') own = [...own, make(6, 'waiting', { is_public: false, invite_code: payload.invite_code })];
@@ -76,7 +77,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         const bundle = await build({ logLevel: 'silent', plugins: [{ name: 'home-boundaries', enforce: 'pre', load(id) {
             const path = id.replaceAll('\\', '/');
             if (path.endsWith('/services/api.js')) return 'export default globalThis.__homeTest.api; export const getSessionVersion = () => 1;';
-            if (path.endsWith('/context/AuthContext.jsx')) return 'export const useAuth = () => ({user: globalThis.__homeTest.user, logout: globalThis.__homeTest.logout});';
+            if (path.endsWith('/context/AuthContext.jsx')) return 'export const useAuth = () => globalThis.__homeTest;';
         } }], build: { write: false, minify: false, lib: { entry, formats: ['es'] },
             rolldownOptions: { external: (id) => /^(react|react-dom|react-router-dom)(\/|$)/.test(id) } } });
         const file = resolve(dir, 'home.mjs');
@@ -519,7 +520,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(checkout().querySelector('[role=status]').textContent, /Premium je aktivní/);
             assert.equal(checkout().querySelector('button'), null);
         });
-        await t.test('Guest has one open-games view, no creation or archive, and a number-only profile', async () => {
+        await t.test('Guest has one open-games view, no creation or archive, and a guest-only profile', async () => {
             globalThis.__homeTest.user = { username: 'france', account_type: 'guest', guest_code: '123456789' };
             wallet = { available: 300, frozen: 200, total: 500, minimum: 0 };
             own = [waiting, solo, active];
@@ -542,7 +543,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const profile = document.querySelector('#hq-profile-menu');
             assert.equal(profile.hidden, false);
             assert.equal(profile.querySelector('strong').textContent, '123456789');
-            assert.equal(profile.querySelectorAll('button, details, a').length, 1);
+            assert.equal(profile.querySelectorAll('button, details, a').length, 4);
+            assert.equal(profile.querySelector('.notification-settings, .language-switcher, .account-login'), null);
             assert.ok(profile.querySelector('.hq-logout'));
             assert.equal(calls.some(([,url]) => ['games/maps/', 'notifications/preferences/', 'users/oauth/identities/'].includes(url)), false);
             own = [waiting];
@@ -558,6 +560,54 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(panel('public').querySelector('.home-game-card__action button').disabled, false);
             await click(tab('games'));
             assert.equal(panel('games').hidden, false);
+        });
+
+        await t.test('Guest words, temporary switch and verified registration', async () => {
+            const words = 'vlak strom auto kosa';
+            let recovery, registration;
+            Object.assign(globalThis.__homeTest, {
+                issueGuestWords: async () => words,
+                loginAsGuest: async data => { recovery = data; },
+                registerGuest: async data => { registration = data; },
+            });
+            await render();
+            const openAction = async selector => {
+                const menu = document.querySelector('#hq-profile-menu');
+                if (menu.hidden) await click(document.querySelector('.hq-avatar'));
+                await click(menu.querySelector(selector));
+                return document.querySelector('.guest-dialog form');
+            };
+            const phrase = await openAction('.hq-guest-code + button');
+            assert.equal(phrase.querySelector('output'), null);
+            await submit(phrase);
+            assert.equal(phrase.querySelector('output').textContent, words);
+            await click(document.querySelector('.guest-dialog header button'));
+            assert.equal(document.querySelector('.guest-dialog'), null);
+
+            const restore = await openAction('.guest-recover');
+            restore.elements.code.value = '123456789';
+            restore.elements.words.value = words;
+            assert.equal(restore.querySelector('[type=checkbox]').checked, false);
+            await submit(restore);
+            assert.deepEqual(recovery, { code: '123456789', words, remember: false });
+
+            const form = await openAction('.guest-recover + button');
+            const email = 'player@example.org';
+            form.elements.email.value = email;
+            await submit(form);
+            assert.deepEqual(calls.at(-1), ['POST', 'users/guest/email/', { email }]);
+            assert.ok(form.textContent.includes(email));
+            form.elements.pin.value = '12345678';
+            form.elements.username.id = 'registration-name';
+            await input('registration-name', 'player');
+            form.elements.password.value = 'one strong password';
+            await submit(form);
+            assert.ok(form.querySelector('[role=alert]'));
+            assert.equal(registration, undefined);
+            form.elements.repeat.value = form.elements.password.value;
+            await submit(form);
+            assert.deepEqual(registration, { email, username: 'player', password: 'one strong password', pin: '12345678' });
+            assert.equal(document.querySelector('.guest-dialog'), null);
         });
     } finally {
         console.error = originalError;

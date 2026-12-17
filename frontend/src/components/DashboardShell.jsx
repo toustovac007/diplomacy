@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { WalletBalance } from "./tokens/WalletBalance";
 import LanguageSwitcher from "./LanguageSwitcher";
 import DashboardIcon from "./DashboardIcon";
+import GuestActions from "./GuestActions";
 import DashboardDialog from "./DashboardDialog";
 import NotificationSettings from "./NotificationSettings";
 import AccountLogin from "./AccountLogin";
@@ -91,9 +92,12 @@ function Profile({ username, accountType, guestCode, onLogout }) {
                 <span>{initials}</span><DashboardIcon name="down" size={16} />
             </button>
             <div id="hq-profile-menu" hidden={!open}>
-                {accountType === "guest" ? <div className="hq-guest-code">
-                    {t("guest.code")}<strong>{guestCode}</strong>
-                </div> : <>
+                {accountType === "guest" ? <>
+                    <div className="hq-guest-code">
+                        {t("guest.code")}<strong>{guestCode}</strong>
+                    </div>
+                    <GuestActions profile />
+                </> : <>
                     <strong>{username}</strong>
                     <span className="dashboard-account-type" title={t("navigation.accountMinimum", { minimum: accountType === "premium" ? 500 : 300 })}>
                         {t(accountType === "premium" ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>

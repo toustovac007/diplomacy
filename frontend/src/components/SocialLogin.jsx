@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import GuestActions from "./GuestActions";
 import { providerNames, startOAuth } from "../services/oauth";
 import { useTranslation } from "../i18n";
 
@@ -44,6 +45,7 @@ export default function SocialLogin({ onGuest }) {
         </button>)}
         <button type="button" className="guest-login" onClick={enterGuest} disabled={busy}
             aria-describedby="guest-description">{t("guest.play")}</button>
+        <GuestActions disabled={busy} />
         <p id="guest-description">{t("guest.description")}</p>
         {error && <p role="alert">{t(error)}</p>}
     </section>;

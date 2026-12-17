@@ -60,12 +60,23 @@ export function AuthProvider({ children }) {
         return finishLogin(response.data);
     };
 
-    const loginAsGuest = async () => {
-        const response = await api.post("users/guest/", {}, {
+    const loginAsGuest = async (recovery) => {
+        const response = await api.post(recovery ? "users/guest/recover/" : "users/guest/", recovery ?? {}, {
             withCredentials: true,
             headers: { "X-Requested-With": "XMLHttpRequest" },
             timeout: 15000,
         });
+        return finishLogin(response.data);
+    };
+
+    const issueGuestWords = async () => {
+        const response = await api.post("users/guest/words/", {}, { timeout: 15000 });
+        setUser(current => current && { ...current, has_recovery: true });
+        return response.data.words;
+    };
+
+    const registerGuest = async (fields) => {
+        const response = await api.post("users/guest/register/", fields, { timeout: 15000 });
         return finishLogin(response.data);
     };
 
@@ -109,7 +120,7 @@ export function AuthProvider({ children }) {
 
     const logout = async () => {
         if (user?.account_type === "guest") {
-            if (!window.confirm(i18n.t("auth:guest.confirmLogout"))) return;
+            if (!window.confirm(i18n.t(user.has_recovery ? "auth:guest.logoutDevice" : "auth:guest.confirmLogout"))) return;
             // Do not report a local-only logout while the browser can still resume this guest.
             try {
                 await api.post("users/logout/", {}, { timeout: 15000 });
@@ -149,7 +160,8 @@ export function AuthProvider({ children }) {
 
     return (
         <AuthContext.Provider
-            value={{ user, login, loginAsGuest, completeOAuthLogin, register, logout, loading, chooseLanguage, languageSaveFailed }}
+            value={{ user, login, loginAsGuest, issueGuestWords, registerGuest, completeOAuthLogin,
+                register, logout, loading, chooseLanguage, languageSaveFailed }}
         >
             {children}
         </AuthContext.Provider>

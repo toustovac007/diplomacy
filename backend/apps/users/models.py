@@ -37,6 +37,7 @@ class User(AbstractUser):
     email = models.EmailField(unique=True, null=True)
     # Guest identity is independent of the Basic/Premium subscription.
     guest_code = models.CharField(max_length=9, unique=True, null=True, editable=False)
+    guest_recovery_digest = models.CharField(max_length=64, null=True, editable=False)
     guest_resume_digest = models.CharField(max_length=64, unique=True, null=True, editable=False)
     account_type = models.CharField(max_length=7, choices=AccountType.choices, default=AccountType.BASIC)
     preferred_language = models.CharField(max_length=2, choices=Language.choices, null=True, blank=True)
@@ -93,6 +94,13 @@ class User(AbstractUser):
                     EmailVerification.objects.filter(user_id=self.pk).update(token_digest=None, consumed_at=timezone.now())
                 return super().save(*args, **kwargs)
         return super().save(*args, **kwargs)
+
+
+class GuestDevice(models.Model):
+    """Additional devices. The original browser retains its pre-existing binding on User."""
+    user = models.ForeignKey(User, related_name="guest_devices", on_delete=models.CASCADE)
+    resume_digest = models.CharField(max_length=64, unique=True, null=True)
+    expires_at = models.DateTimeField(db_index=True)
 
 
 class EmailVerification(models.Model):

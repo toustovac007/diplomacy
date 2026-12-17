@@ -36,7 +36,7 @@ export function startSession({ access, refresh }) {
 }
 
 const isPublicRequest = (url) => ["token/", "token/refresh/", "users/register/", "users/ranking/",
-    "users/public-stats/", "users/guest/",
+    "users/public-stats/", "users/guest/", "users/guest/recover/",
     "users/email/verification/request/", "users/email/verification/confirm/",
     "users/oauth/providers/", "users/oauth/exchange/", "users/oauth/google/start/", "users/oauth/github/start/"].includes(url);
 api.interceptors.request.use((config) => {

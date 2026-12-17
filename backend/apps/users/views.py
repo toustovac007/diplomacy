@@ -56,9 +56,12 @@ class LogoutView(APIView):
 
     def post(self, request):
         if request.user.is_guest:
-            # Invalidate the browser binding and all JWTs for this guest.
-            request.user.guest_resume_digest = None
-            request.user.save(update_fields=["guest_resume_digest"])
+            device = request.auth.get("guest_device")
+            if device is None:
+                request.user.guest_resume_digest = None
+                request.user.save(update_fields=["guest_resume_digest"])
+            else:
+                request.user.guest_devices.filter(pk=device).delete()
             return Response(status=204)
         data = LogoutInput(data=request.data)
         data.is_valid(raise_exception=True)
@@ -81,7 +84,8 @@ class MeView(APIView):
             "username": request.user.username,
             "email": request.user.email,
             "account_type": "guest" if request.user.is_guest else request.user.account_type,
-            **({"guest_code": request.user.guest_code} if request.user.is_guest else {}),
+            **({"guest_code": request.user.guest_code,
+                "has_recovery": bool(request.user.guest_recovery_digest)} if request.user.is_guest else {}),
             "preferred_language": request.user.preferred_language,
             **({"premium_test_price_czk": settings.STRIPE_TEST_PREMIUM_CZK}
                if settings.STRIPE_TEST_CHECKOUT_ENABLED and request.user.is_email_verified else {}),

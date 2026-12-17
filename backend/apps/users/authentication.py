@@ -4,6 +4,7 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, Toke
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.settings import api_settings
 from django.contrib.auth import get_user_model
+from django.utils import timezone
 from django.contrib.auth.models import update_last_login
 
 
@@ -14,7 +15,11 @@ def require_verified(user):
 
 def require_session(user, token):
     if user.is_guest:
-        if not user.guest_resume_digest or token.get("guest") is not True:
+        device = token.get("guest_device")
+        valid = user.guest_resume_digest if device is None else user.guest_devices.filter(
+            pk=device, expires_at__gt=timezone.now(),
+        ).exists()
+        if not valid or token.get("guest") is not True:
             raise AuthenticationFailed("no_active_account")
     elif token.get("guest"):
         raise AuthenticationFailed("no_active_account")

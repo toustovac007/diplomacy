@@ -928,3 +928,12 @@ msgstr "Select the verification button on that page. The link is valid for 24 ho
 #: apps/notifications/services.py:38
 msgid "d. m. Y H:i T"
 msgstr "j M Y, H:i T"
+
+#: apps/users/guest_registration.py
+msgid "[Diplomacie] Registrace hosta"
+msgstr "[Diplomacy] Guest registration"
+
+#: apps/users/guest_registration.py
+#, python-format
+msgid "Potvrď registraci hosta kódem %(pin)s. Platí 15 minut. Kód nikomu nesděluj. Pokud jsi o registraci nežádal, zprávu ignoruj."
+msgstr "Confirm your guest registration with code %(pin)s. It expires in 15 minutes. Do not share the code. If you did not request registration, ignore this message."
