@@ -1,3 +1,4 @@
+import { PlayerFlag } from "./GameFacts";
 import { formatFeedback, useTranslation } from "../../i18n";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { createConversation, getConversations, getMessages, markConversationRead, sendMessage } from "../../services/chat";
@@ -260,6 +261,7 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
                 {!loading && !conversations.length && <p>{t("chat.noConversations")}</p>}
                 <ul>{conversations.map((conversation) => <li key={conversation.id}>
                     <button type="button" aria-pressed={selected === conversation.id} onClick={() => setSelected(conversation.id)}>
+                        {conversation.participants.length === 2 && <PlayerFlag player={conversation.participants.find(p => p.id !== currentPlayer.id)} />}
                         <strong>{conversationName(conversation, currentPlayer.id, t, locale)}</strong>
                         {conversation.unread_count > 0 && <span className="chat-unread">{t("chat.unread", { unreadCount: conversation.unread_count ?? "" })}</span>}
                         {conversation.last_message && <span className="chat-preview">{conversation.last_message.text}</span>}

@@ -66,7 +66,7 @@ export default function DrawProposalPanel({ gameId, currentPlayer, onGameFinishe
     const ballot = proposal?.voters.find(({ player }) => player.id === currentPlayer.id);
     const validSelected = selected.filter((id) => survivors.some((player) => player.id === id));
 
-    return <section className="draw-panel" aria-labelledby="draw-title">
+    return <section className="draw-panel" data-vote={!!proposal} aria-labelledby="draw-title">
         <h2 id="draw-title">{t("draw.title")}</h2>
         {error && <p role="alert">{formatFeedback(error, t)}</p>}
         {message && <p role="status">{formatFeedback(message, t)}</p>}

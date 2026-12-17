@@ -182,25 +182,6 @@
 }
 .game-detail-page:not(.focus-mode) .order-draft-bar { align-self: start; }
 
-/* Overlay both toolbars. The SVG always spans the same rows, even during a draft. */
-@media (min-width: 851px) {
-  .game-detail-page.focus-mode {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-  .game-detail-page.focus-mode .focus-toolbar { position: static; grid-area: 1 / 1; }
-  .focus-mode .focus-map-area:not([hidden]) { display: contents; }
-  .focus-mode .game-map--focus { grid-area: 1 / 1 / 4; overflow: hidden; }
-  .focus-mode.gunboat-game .game-map--focus { grid-row-end: 3; }
-  .focus-mode .order-draft-bar { position: static; grid-area: 2 / 1; align-self: start; }
-  .game-detail-page.focus-mode #game-panel-diplomacy { grid-row: 1 / 3; }
-  .game-detail-page.focus-mode .focus-status-panel { grid-row: 3; }
-}
-
-@media (max-width: 850px) {
-  .focus-mode .focus-map-area { position: relative; }
-  .focus-mode .order-draft-bar { position: absolute; inset: 0 0 auto; }
-}
-
 .game-detail-page:not(.focus-mode) .game-map {
   overflow: hidden;
   border: 1px solid var(--border);

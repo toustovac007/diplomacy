@@ -39,7 +39,10 @@ import boardCounts from "../components/game/boardCounts";
 import GameChat from "../components/game/GameChat";
 import DrawProposalPanel from "../components/game/DrawProposalPanel";
 import SurrenderPanel from "../components/game/SurrenderPanel";
+import { DeskIcon, PanelTools, TurnClock, UnitOrders } from "../components/game/PlayDesk";
+import { PlayerFlag } from "../components/game/GameFacts";
 import "./gameDetail.css";
+import "./playDesk.css";
 
 const MULTI_COASTS = {
     SPA: ["nc", "sc"],
@@ -133,13 +136,25 @@ function GameDetail() {
 
     const [focusGameId, setFocusGameId] = useState(null);
     const [focusPaneSelection, setFocusPane] = useState("map");
-    const focusPane = game?.gunboat ? "map" : focusPaneSelection;
+    const focusPane = game?.gunboat && focusPaneSelection === "diplomacy" ? "map" : focusPaneSelection;
+    const [expanded, setExpanded] = useState(false);
+    const [locate, setLocate] = useState(null);
+    const menuRef = useRef(null);
+    const panelRef = useRef(null);
+    const live = activeGameId != null && Boolean(game.current_phase);
     const [narrowFocus, setNarrowFocus] = useState(() => window.matchMedia?.("(max-width: 850px)").matches ?? false);
     const focusMode = focusGameId === gameId && String(game?.id) === gameId
         && activeGameId != null && Boolean(game.current_phase);
     const pageRef = useRef(null);
     const focusEntryRef = useRef(null);
-    const focusExitRef = useRef(null);
+    useEffect(() => {
+        function closeMenu(event) {
+            const menu = menuRef.current;
+            if (menu?.open && !menu.contains(event.target) && !document.querySelector("dialog[open]")) menu.open = false;
+        }
+        document.addEventListener("pointerdown", closeMenu);
+        return () => document.removeEventListener("pointerdown", closeMenu);
+    }, []);
     useEffect(() => {
         const media = window.matchMedia?.("(max-width: 850px)");
         const update = (event) => setNarrowFocus(event.matches);
@@ -154,7 +169,7 @@ function GameDetail() {
         const page = pageRef.current;
         document.body.style.overflow = "hidden";
         document.documentElement.style.overflow = "hidden";
-        focusExitRef.current?.focus();
+        entry?.focus();
         const keydown = (event) => {
             if (event.key === "Tab") {
                 const controls = [...pageRef.current.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex="0"]')]
@@ -196,17 +211,26 @@ function GameDetail() {
     const [unreadCount, setUnreadCount] = useState(0);
     const tabScope = gameId + ":" + game?.status;
     const activeTab = tabSelection?.scope === tabScope && !((game?.gunboat || surrendered) && tabSelection.tab === "diplomacy") ? tabSelection.tab : "game";
-    const chatVisible = !game?.gunboat && (focusMode ? (!narrowFocus || focusPane === "chat") : activeTab === "diplomacy");
+    const floating = focusMode || (live && narrowFocus);
+    const pane = focusMode ? focusPane : activeTab === "map" && !floating ? "game" : activeTab;
+    const chatVisible = !game?.gunboat && pane === "diplomacy";
     const historyVisited = tabSelection?.scope === tabScope && tabSelection.historyVisited;
-    const selectTab = (tab) => setTabSelection({
+    const selectNormalTab = (tab) => setTabSelection({
         scope: tabScope, tab, historyVisited: historyVisited || tab === "history",
     });
+    const selectTab = tab => {
+        setExpanded(false);
+        if (!focusMode) return selectNormalTab(tab);
+        setFocusPane(tab);
+        if (tab === "history") selectNormalTab(tab);
+    };
     const [previousHistory, setPreviousHistory] = useState(null);
     // Cache is scoped to the game and current phase; stale requests cannot replace it.
     const historyKey = `${gameId}:${game?.status}:${game?.current_phase?.id ?? "none"}`;
     const history = previousHistory?.key === historyKey ? previousHistory : null;
     const showPreviousOrders = history?.show === true;
     const togglePreviousOrders = async () => {
+        if (live && !history?.show) selectTab("game");
         if (history?.show || history?.data || history?.loading) {
             setPreviousHistory({ ...history, show: !history.show });
             return;
@@ -234,7 +258,7 @@ function GameDetail() {
         useState(false);
     const gameRefresh = useRef({ request: 0, phaseKey: null });
 
-    const mapVisible = focusMode ? !narrowFocus || focusPane === "map" : activeTab === "game";
+    const mapVisible = pane !== "history" && !(narrowFocus && pane === "diplomacy");
     const editingDraft = activeGameId != null && game?.current_phase && mapVisible && !showPreviousOrders
         && !ordersLocked && Boolean(selectedUnit || coastSelection || (isAdjustment && mapTarget));
 
@@ -275,12 +299,18 @@ function GameDetail() {
     const handleEscape = useEffectEvent(event => {
         if (event.key !== "Escape" || event.isComposing || event.defaultPrevented || event.repeat) return;
         if (event.target.closest?.("dialog, [role=alertdialog]")) return;
+        if (menuRef.current?.open) {
+            menuRef.current.open = false;
+            return;
+        }
         if (editingDraft) {
             if (event.target.closest?.("input:not([type=range]), textarea, select, [contenteditable=true]")) return;
             event.preventDefault();
             cancelDraft();
         } else if (focusMode) {
             event.preventDefault();
+            setExpanded(false);
+            selectNormalTab(pane === "map" ? "game" : pane);
             setFocusGameId(null);
         }
     });
@@ -760,15 +790,16 @@ function GameDetail() {
         <summary>{t("settings.about")}</summary>
         {gameInfo}
     </details>;
-    const tabs = [{ id: "game", label: game.status === "finished" || surrendered ? t("tabs.result") : t("tabs.game") },
-        ...(currentPlayer && !surrendered ? [{ id: "diplomacy", label: t("tabs.diplomacy"), disabled: game.gunboat }] : []),
+    const tabs = [{ id: "game", label: game.status === "finished" || surrendered ? t("tabs.result") : live ? t("desk.orders") : t("tabs.game") },
+        ...(currentPlayer && !surrendered ? [{ id: "diplomacy", label: live ? t("desk.messages") : t("tabs.diplomacy"), disabled: game.gunboat }] : []),
+        ...(live ? [{ id: "overview", label: t("desk.overview") }] : []),
         ...(currentPlayer ? [{ id: "history", label: t("tabs.history") }] : [])];
     const tabKeyDown = (event, index) => {
         const enabled = tabs.map((tab, position) => ({ ...tab, position })).filter((tab) => !tab.disabled);
         const current = enabled.findIndex((tab) => tab.position === index);
         let next;
-        if (event.key === "ArrowRight") next = (current + 1) % enabled.length;
-        else if (event.key === "ArrowLeft") next = (current + enabled.length - 1) % enabled.length;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % enabled.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current + enabled.length - 1) % enabled.length;
         else if (event.key === "Home") next = 0;
         else if (event.key === "End") next = enabled.length - 1;
         else return;
@@ -791,49 +822,326 @@ function GameDetail() {
         )}
     </>;
 
-    return (
-        <div ref={pageRef} className={`game-detail-page${focusMode ? " focus-mode" : ""}${game.gunboat ? " gunboat-game" : ""}`}
-            role={focusMode ? "dialog" : undefined} aria-modal={focusMode ? true : undefined}
-            aria-label={focusMode ? t("focus.label") : undefined} tabIndex={focusMode ? undefined : -1}>
-            <div className="focus-toolbar" hidden={!focusMode}>
-                <div><div className="focus-title"><strong title={game.name}>{game.name}</strong>{currentPlayer && <span>{countryName(currentPlayer)}</span>}</div>
-                    {game.current_phase && <span>{formatPhaseLabel(game.current_phase, t)}
-                        {game.current_phase.deadline && t("focus.deadline", { date: new Date(game.current_phase.deadline).toLocaleString(locale) })}</span>}
-                    {readiness?.phase?.id === game.current_phase?.id && readiness?.readiness_supported &&
-                        <span className="focus-ready">{t("focus.readiness", { ready: readiness.ready_count ?? "", required: readiness.required_count ?? "" })}{readiness.is_ready && t("focus.ready")}</span>}
-                </div>
-                <div className="focus-mobile-switch" hidden={!narrowFocus || game.gunboat} aria-label={t("focus.panes")}>
-                    <button type="button" aria-pressed={focusPane === "map"} onClick={() => setFocusPane("map")}>{t("dashboard:create.map")}</button>
-                    <button type="button" aria-pressed={focusPane === "chat"} onClick={() => setFocusPane("chat")}>{t("focus.chat")}{unreadCount > 0 && ` (${unreadCount})`}</button>
-                </div>
-                <LanguageSwitcher />
-                <button type="button" ref={focusExitRef} onClick={() => setFocusGameId(null)}>{t("focus.exit")}</button>
-            </div>
-            <header className="game-header" hidden={focusMode}>
-                <Link className="game-back-link" to="/">{t("navigation.backToGames")}</Link>
-                <div className="game-header-main">
-                    <h1>{game.name}</h1>
-                    <LanguageSwitcher />
-                    <GameReport game={game} />
-                    {activeGameId != null && game.current_phase &&
-                        <button className="game-expand-map" type="button" ref={focusEntryRef}
-                            onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>
-                            {t("focus.enter")}
-                        </button>}
-                </div>
-                {hasTabs && <div className="game-tabs" role="tablist" aria-label={t("tabs.label")}>
-                    {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab"
-                        disabled={tab.disabled} title={tab.disabled ? t("tabs.gunboat") : undefined}
-                        className="game-tab" id={"game-tab-" + tab.id} aria-controls={tab.disabled ? undefined : "game-panel-" + tab.id}
-                        aria-selected={activeTab === tab.id} tabIndex={activeTab === tab.id ? 0 : -1}
-                        onKeyDown={(event) => tabKeyDown(event, index)} onClick={() => selectTab(tab.id)}>
-                        {tab.label}{tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge" aria-label={t("chat.unreadMessages", { unreadCount })}>{unreadCount}</span>}
-                    </button>)}
-                </div>}
-            </header>
+    const navigation = <div className="game-tabs" role="tablist" aria-label={t("tabs.label")}>
+        {tabs.map((tab, index) => <button key={tab.id} type="button" role="tab"
+            disabled={tab.disabled} title={tab.disabled ? t("tabs.gunboat") : tab.label}
+            className="game-tab" id={"game-tab-" + tab.id} aria-controls={tab.disabled ? undefined : "game-panel-" + tab.id}
+            aria-selected={pane === tab.id} tabIndex={pane === tab.id || (pane === "map" && !index) ? 0 : -1}
+            onKeyDown={(event) => tabKeyDown(event, index)}
+            onClick={() => selectTab(floating && pane === tab.id ? "map" : tab.id)}>
+            {live && <DeskIcon name={tab.id} />}{tab.label}
+            {tab.id === "diplomacy" && unreadCount > 0 && <span className="tab-badge"
+                aria-label={t("chat.unreadMessages", { unreadCount })}>{unreadCount}</span>}
+        </button>)}
+    </div>;
+    const chatPanel = currentPlayer && !surrendered && !game.gunboat &&
+        <section key="messages" className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
+            aria-labelledby="game-tab-diplomacy" hidden={!chatVisible} tabIndex={0}>
+            <GameChat key={"chat:" + game.id + ":" + currentPlayer.id} game={game} currentPlayer={currentPlayer}
+                visible={chatVisible} onUnreadCountChange={setUnreadCount} />
+        </section>;
+    const historyPanel = currentPlayer && <section className="game-tab-panel" role="tabpanel" id="game-panel-history"
+        aria-labelledby="game-tab-history" hidden={pane !== "history"} tabIndex={0}>
+        {live && <button className="desk-return" onClick={() => selectTab(floating ? "map" : "game")}>
+            ← {t("desk.live")}
+        </button>}
+        {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status}
+            gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded timeline={live} />}
+    </section>;
 
-            {hasTabs && <section className="game-tab-panel" role="tabpanel" id="game-panel-game"
-                aria-labelledby={focusMode ? undefined : "game-tab-game"} hidden={activeTab !== "game"} tabIndex={focusMode ? -1 : 0}>
+    if (live) {
+        const pickUnit = unit => {
+            if (mapSaving || showPreviousOrders) return;
+            selectMapUnit(unit);
+            setLocate({ unit });
+            if (floating) selectTab("map");
+        };
+        const toggleFocus = () => {
+            setExpanded(false);
+            if (focusMode) {
+                selectNormalTab(pane === "map" ? "game" : pane);
+                setFocusGameId(null);
+            } else {
+                setFocusPane(activeTab === "game" ? "map" : activeTab);
+                setFocusGameId(gameId);
+            }
+        };
+        const closePanel = () => selectTab(floating ? "map" : "game");
+        const showPanel = pane !== "map" && pane !== "history";
+        const title = tabs.find(tab => tab.id === pane)?.label;
+        return <div ref={pageRef} className={`game-detail-page play-desk${focusMode ? " focus-mode" : ""}${game.gunboat ? " gunboat-game" : ""}`}
+            role={focusMode ? "dialog" : undefined} aria-modal={focusMode || undefined}
+            aria-label={focusMode ? t("focus.label") : undefined} tabIndex={-1}>
+            <header className="game-header focus-toolbar">
+                <Link to="/" title={t("navigation.backToGames")}><span>{t("navigation.backToGames")}</span></Link>
+                <div className="focus-title">
+                    <strong title={game.name}>{game.name}</strong>
+                    {currentPlayer && <span><PlayerFlag player={currentPlayer} />{countryName(currentPlayer)}</span>}
+                </div>
+                <span className="desk-phase">{formatPhaseLabel(game.current_phase, t)}</span>
+                <TurnClock deadline={game.current_phase.deadline} />
+                <button className="desk-full" type="button" ref={focusEntryRef} onClick={toggleFocus}
+                    title={t(focusMode ? "focus.exit" : "focus.enter")}>
+                    <DeskIcon name={focusMode ? "exit" : "enter"} />
+                    <span>{t(focusMode ? "focus.exit" : "focus.enter")}</span>
+                </button>
+                <details className="desk-menu" ref={menuRef}>
+                    <summary aria-label={t("desk.more")} title={t("desk.more")}>•••<span>{t("desk.vote")}</span></summary>
+                    <div className="desk-options">
+                        <LanguageSwitcher />
+                        <GameReport game={game} />
+                        <button onClick={() => {
+                            menuRef.current.open = false;
+                            selectTab("overview");
+                            const info = pageRef.current.querySelector(".game-info-details");
+                            info.open = true;
+                            requestAnimationFrame(() => info.scrollIntoView({ block: "nearest" }));
+                        }}>{t("settings.about")}</button>
+                        <Link to="/controls" target="_blank" rel="noreferrer">{t("desk.controls")} ↗</Link>
+                        <Link to="/rules" target="_blank" rel="noreferrer">{t("desk.rules")} ↗</Link>
+                        {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
+                            gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
+                        {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
+                            onSurrendered={() => navigate(isGuest ? "/" : "/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
+                    </div>
+                </details>
+            </header>
+            <div key="stage" className="desk-stage" data-floating={floating} data-pane={pane} data-wide={expanded}>
+                {navigation}
+                <div className="focus-map-area" hidden={!mapVisible}>
+                    {editingDraft && <OrderDraftBar
+                        unit={selectedUnit} type={draftOrderType} target={mapTarget}
+                        supported={supportedUnit} convoyed={convoyedUnit} coast={coastSelection}
+                        saving={mapSaving} onBack={stepBack} onCancel={cancelDraft} />}
+                    <GameMap
+                        mapKey={game.map_key}
+                        mapInfo={game.map_info}
+                        focusMode={focusMode}
+                        locate={locate}
+                        toolbarActions={previousOrdersButton}
+                        ordersLocked={ordersLocked}
+                        showHistoricalOrders={showPreviousOrders}
+                        historicalOrders={history?.data?.orders ?? []}
+                        onBuildTypeSelect={handleBuild}
+                        onCancelBuild={mapSaving ? undefined : handleCancelAdjustment}
+                        buildableCenters={buildableCenters}
+                        phaseType={game.current_phase.phase_type}
+                        units={game.units}
+                        myUnits={orderableUnits}
+                        orders={orders}
+                        supplyCenters={game.supply_centers ?? []}
+                        selectedUnit={selectedUnit}
+                        supportedUnit={supportedUnit}
+                        convoyedUnit={convoyedUnit}
+                        selectedTarget={mapTarget}
+                        targetFeedback={targetFeedback}
+                        draftOrderType={draftOrderType}
+                        coastSelection={coastSelection}
+                        onSelectUnit={selectMapUnit}
+                        onOrderTypeSelect={handleMapOrderType}
+                        onSupportModeSelect={handleSupportModeSelect}
+                        onProvinceClick={handleMapProvinceClick}
+                        onCoastSelect={handleCoastSelect}
+                    />
+                </div>
+                <aside key="tools" className="desk-panel" ref={panelRef} hidden={!showPanel} aria-label={t("phase.sidebar")}>
+                    {(floating || pane !== "game") && <PanelTools title={title} panelRef={panelRef}
+                        floating={floating && !narrowFocus && !expanded} expanded={expanded}
+                        onExpand={() => setExpanded(!expanded)} onClose={closePanel} />}
+                    <section role="tabpanel" id="game-panel-game" aria-labelledby="game-tab-game" hidden={pane !== "game"}>
+                        {previousOrdersPanel}
+                        {game.current_phase.phase_type === "movement" && !showPreviousOrders && (ordersLoading
+                            ? <p>{t("orders:loading")}</p>
+                            : <UnitOrders key={game.current_phase.id} units={myUnits} orders={orders}
+                                allUnits={game.units} transformUnits={game.map_info?.transform_units}
+                                selected={selectedUnit} locked={ordersLocked} saving={mapSaving}
+                                onPick={pickUnit} onType={type => {
+                                    handleMapOrderType(type);
+                                    if (floating) selectTab("map");
+                                }} />)}
+                        {isAdjustment && (
+                            <section className="game-card game-special-orders">
+                                <h3>{t("dashboard:create.winterAdjustments")}</h3>
+                                {ordersLoading && <p>{t("orders:winter.loading")}</p>}
+                                {adjustmentStatus && <>
+                                    <p>{t("orders:winter.centersAndUnits", { centers: adjustmentStatus.supply_center_count ?? "", units: adjustmentStatus.unit_count ?? "" })}</p>
+                                    {adjustmentStatus.delta > 0 && <>
+                                        <p>{t("orders:winter.buildCount", { allowed: adjustmentStatus.build_count ?? "", remaining: adjustmentStatus.builds_remaining ?? "" })}</p>
+                                        <p>{t("orders:winter.chooseCenter")}</p>
+                                        {buildableCenters.map((center) => <button type="button" key={center.code} disabled={ordersLocked || mapSaving} onClick={() => handleMapProvinceClick(center.code)}>{center.name} ({center.code})</button>)}
+                                        {buildableCenters.length === 0 && <p>{t("orders:winter.noCenters")}</p>}
+                                    </>}
+                                    {adjustmentStatus.delta < 0 && <>
+                                        <p>{t("orders:winter.disbandCount", { required: adjustmentStatus.disband_count ?? "", remaining: adjustmentStatus.disbands_remaining ?? "" })}</p>
+                                        <p>{t("orders:winter.chooseDisbandUnit")}</p>
+                                    </>}
+                                    {adjustmentStatus.delta === 0 && <p>{t("orders:winter.none")}</p>}
+                                </>}
+                                <h4>{t("orders:winter.saved")}</h4>
+                                <ul>{orders.map((order) => {
+                                    const unit = game.units.find((item) => item.id === order.saved_unit_id);
+                                    const label = order.order_type === "build"
+                                        ? t("orders:notation.build", {
+                                            unit: order.unit_type === "army" ? "A" : "F",
+                                            origin: order.saved_coast_code
+                                                ? `${order.province_code} (${order.saved_coast_code.toUpperCase()})`
+                                                : String(order.province_code),
+                                        })
+                                        : t("orders:notation.disband", {
+                                            unit: unit?.unit_type === "army" ? "A" : "F", origin: unit?.province_code ?? "?",
+                                        });
+                                    return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || mapSaving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
+                                })}</ul>
+                                <p>{t("orders:winter.changeSaved")}</p>
+                            </section>
+                        )}
+
+                        {isRetreat && (
+                            <section className="game-card game-special-orders">
+                                <h3>{t("orders:retreat.title")}</h3>
+                                <p>{t("orders:retreat.help")}</p>
+                                {ordersLoading && <p>{t("orders:loading")}</p>}
+                                {orderableUnits.length === 0 && <p>{t("orders:retreat.noUnits")}</p>}
+                                <ul>
+                                    {orderableUnits.map((unit) => {
+                                        const order = orders.find((item) => item.saved_unit_id === unit.id);
+                                        return (
+                                            <li key={unit.id}>
+                                                <button type="button" disabled={mapSaving} onClick={() => pickUnit(unit)}>
+                                                    {unit.unit_type === "army" ? "A" : "F"} {unit.province_name}
+                                                    {unit.coast && ` (${unit.coast.toUpperCase()})`}
+                                                </button>
+                                                {" — "}{order
+                                                    ? order.order_type === "disband"
+                                                        ? t("orders:retreat.savedDisband")
+                                                        : t("orders:retreat.savedRetreat", {
+                                                            province: String(order.target_code),
+                                                            coast: order.target_coast ? ` (${order.target_coast.toUpperCase()})` : "",
+                                                        })
+                                                    : t("orders:retreat.pending")}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </section>
+                        )}
+                        {game.current_phase?.phase_type === "movement" && (
+                            <details className="game-secondary-panel game-manual-orders">
+                                <summary>{t("orders:form.manual", { units: myUnits.length })}</summary>
+                                <p>{t("orders:form.manualHelp")}</p>
+
+                                {ordersLoading ? (
+                                    <p>{t("orders:loading")}</p>
+                                ) : (
+                                    myUnits.map((unit) => {
+                                        const existingOrder = orders.find(
+                                            (order) =>
+                                                order.saved_unit_id === unit.id
+                                        );
+
+                                        return (
+                                            <OrderPanel
+                                                mapInfo={game.map_info}
+                                                ordersLocked={ordersLocked}
+                                                key={unit.id}
+                                                gameId={gameId}
+                                                unit={unit}
+                                                allUnits={game.units}
+                                                existingOrder={existingOrder}
+                                                onOrderSaved={handleOrderSaved}
+                                            />
+                                        );
+                                    })
+                                )}
+                            </details>
+                        )}
+                    </section>
+                    {chatPanel}
+                    <section role="tabpanel" id="game-panel-overview" aria-labelledby="game-tab-overview" hidden={pane !== "overview"}>
+                        <section className="game-card game-live-counts">
+                            <h3>{t("statistics.current")}</h3>
+                            <div className="game-live-counts-scroll" role="region" aria-label={t("statistics.current")} tabIndex={0}>
+                                <BoardCountsTable players={game.players}
+                                    counts={boardCounts(game.units ?? [], game.supply_centers ?? [])} label={t("statistics.current")} />
+                            </div>
+                        </section>
+                        <div className="game-secondary-panels">
+                            <details className="game-secondary-panel game-all-units"><summary>{t("units.all")}</summary>
+
+                            <ul>
+                                {game.units.map((unit) => (
+                                    <li key={unit.id}>
+                                        <strong>
+                                            {unit.unit_type === "army"
+                                                ? "A"
+                                                : "F"}
+                                        </strong>
+                                        {" "}
+                                        {unit.province_name}
+
+                                        {unit.coast &&
+                                            ` (${unit.coast.toUpperCase()})`
+                                        }
+
+                                        {" — "}
+                                        {formatUnitCountryName(unit, t, locale) || t("units.neutral")}
+
+                                        {unit.owner_username && ` - ${unit.owner_username}`}
+                                    </li>
+                                ))}
+                            </ul>
+
+
+
+                            </details>
+                            <details className="game-secondary-panel game-unit-details">
+                                <summary>{t("units.mine", { units: myUnits.length })}</summary>
+                                {myUnits.length > 0 ? <ul>
+                                    {myUnits.map((unit) => <li key={unit.id}>
+                                        <strong>{unit.unit_type === "army" ? "A" : "F"}</strong>{" "}
+                                        {unit.province_name}{unit.coast && ` (${unit.coast.toUpperCase()})`}
+                                    </li>)}
+                                </ul> : <p>{t("units.none")}</p>}
+                            </details>
+                            {gameInfoPanel}
+                        </div>
+                        {currentPlayer && <GameTrends key={game.id} game={game} />}
+                    </section>
+                </aside>
+                {historyPanel}
+                <div className="desk-status" hidden={pane === "history" || (narrowFocus && showPanel && pane !== "game")}>
+                    {currentPlayer && <PhaseReadinessPanel
+                        key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
+                        gameId={game.id} phaseId={game.current_phase.id} orders={orders}
+                        surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
+                        onChange={handleReadinessChange} onGameChange={loadGame} />}
+                </div>
+                <div className="game-map-feedback focus-status-panel" aria-live="polite" hidden={!mapVisible}>
+                    {(mapOrderError || mapOrderMessage || error || message) && <button type="button"
+                        aria-label={t("desk.dismiss")} onClick={() => {
+                            setMapOrderError("");
+                            setMapOrderMessage("");
+                            setError("");
+                            setMessage("");
+                        }}>×</button>}
+                    {mapFeedback}{gameNotices}
+                </div>
+            </div>
+        </div>;
+    }
+
+    return <div ref={pageRef} className="game-detail-page" tabIndex={-1}>
+        <header className="game-header">
+            <Link className="game-back-link" to="/">{t("navigation.backToGames")}</Link>
+            <div className="game-header-main">
+                <h1>{game.name}</h1>
+                <LanguageSwitcher />
+                <GameReport game={game} />
+            </div>
+            {hasTabs && navigation}
+        </header>
+        {hasTabs && <section className="game-tab-panel" role="tabpanel" id="game-panel-game"
+            aria-labelledby="game-tab-game" hidden={activeTab !== "game"} tabIndex={0}>
             {(game.status === "finished" || surrendered) && (
                 <section className="victory-screen">
                     {surrendered && <section className="game-card"><h2>{t("common:game.status.surrendered")}</h2>
@@ -850,250 +1158,14 @@ function GameDetail() {
                     </>}
                 </section>
             )}
-
-            {activeGameId != null && (
-                <>
-                    {game.current_phase ? (
-                        <div className="active-game-content">
-                            <div className="game-board-column">
-                            <div className="focus-map-area" hidden={focusMode && narrowFocus && focusPane === "chat"}>
-                                {editingDraft && <OrderDraftBar
-                                    unit={selectedUnit} type={draftOrderType} target={mapTarget}
-                                    supported={supportedUnit} convoyed={convoyedUnit} coast={coastSelection}
-                                    saving={mapSaving} onBack={stepBack} onCancel={cancelDraft} />}
-                                <GameMap
-                                    mapKey={game.map_key}
-                                    mapInfo={game.map_info}
-                                    focusMode={focusMode}
-                                    toolbarActions={!focusMode && previousOrdersButton}
-                                    ordersLocked={ordersLocked}
-                                    showHistoricalOrders={showPreviousOrders}
-                                    historicalOrders={history?.data?.orders ?? []}
-                                    onBuildTypeSelect={handleBuild}
-                                    onCancelBuild={mapSaving ? undefined : handleCancelAdjustment}
-                                    buildableCenters={buildableCenters}
-                                    phaseType={game.current_phase.phase_type}
-                                    units={game.units}
-                                    myUnits={orderableUnits}
-                                    orders={orders}
-                                    supplyCenters={game.supply_centers ?? []}
-                                    selectedUnit={selectedUnit}
-                                    supportedUnit={supportedUnit}
-                                    convoyedUnit={convoyedUnit}
-                                    selectedTarget={mapTarget}
-                                    targetFeedback={targetFeedback}
-                                    draftOrderType={draftOrderType}
-                                    coastSelection={coastSelection}
-                                    onSelectUnit={selectMapUnit}
-                                    onOrderTypeSelect={handleMapOrderType}
-                                    onSupportModeSelect={handleSupportModeSelect}
-                                    onProvinceClick={handleMapProvinceClick}
-                                    onCoastSelect={handleCoastSelect}
-                                />
-                                {!focusMode && <div className="game-map-feedback">{mapFeedback}</div>}
-                                {!focusMode && previousOrdersPanel}
-                            </div>
-                            {isAdjustment && (
-                                <section className="game-card game-special-orders">
-                                    <h3>{t("dashboard:create.winterAdjustments")}</h3>
-                                    {ordersLoading && <p>{t("orders:winter.loading")}</p>}
-                                    {adjustmentStatus && <>
-                                        <p>{t("orders:winter.centersAndUnits", { centers: adjustmentStatus.supply_center_count ?? "", units: adjustmentStatus.unit_count ?? "" })}</p>
-                                        {adjustmentStatus.delta > 0 && <>
-                                            <p>{t("orders:winter.buildCount", { allowed: adjustmentStatus.build_count ?? "", remaining: adjustmentStatus.builds_remaining ?? "" })}</p>
-                                            <p>{t("orders:winter.chooseCenter")}</p>
-                                            {buildableCenters.map((center) => <button type="button" key={center.code} disabled={ordersLocked || mapSaving} onClick={() => handleMapProvinceClick(center.code)}>{center.name} ({center.code})</button>)}
-                                            {buildableCenters.length === 0 && <p>{t("orders:winter.noCenters")}</p>}
-                                        </>}
-                                        {adjustmentStatus.delta < 0 && <>
-                                            <p>{t("orders:winter.disbandCount", { required: adjustmentStatus.disband_count ?? "", remaining: adjustmentStatus.disbands_remaining ?? "" })}</p>
-                                            <p>{t("orders:winter.chooseDisbandUnit")}</p>
-                                        </>}
-                                        {adjustmentStatus.delta === 0 && <p>{t("orders:winter.none")}</p>}
-                                    </>}
-                                    <h4>{t("orders:winter.saved")}</h4>
-                                    <ul>{orders.map((order) => {
-                                        const unit = game.units.find((item) => item.id === order.saved_unit_id);
-                                        const label = order.order_type === "build"
-                                            ? t("orders:notation.build", {
-                                                unit: order.unit_type === "army" ? "A" : "F",
-                                                origin: order.saved_coast_code
-                                                    ? `${order.province_code} (${order.saved_coast_code.toUpperCase()})`
-                                                    : String(order.province_code),
-                                            })
-                                            : t("orders:notation.disband", {
-                                                unit: unit?.unit_type === "army" ? "A" : "F", origin: unit?.province_code ?? "?",
-                                            });
-                                        return <li key={order.id}>{label}{" "}<button type="button" disabled={ordersLocked || mapSaving} onClick={() => handleCancelAdjustment(order.id)}>{t("orders:cancel")}</button></li>;
-                                    })}</ul>
-                                    <p>{t("orders:winter.changeSaved")}</p>
-                                </section>
-                            )}
-
-                            {isRetreat && (
-                                <section className="game-card game-special-orders">
-                                    <h3>{t("orders:retreat.title")}</h3>
-                                    <p>{t("orders:retreat.help")}</p>
-                                    {ordersLoading && <p>{t("orders:loading")}</p>}
-                                    {orderableUnits.length === 0 && <p>{t("orders:retreat.noUnits")}</p>}
-                                    <ul>
-                                        {orderableUnits.map((unit) => {
-                                            const order = orders.find((item) => item.saved_unit_id === unit.id);
-                                            return (
-                                                <li key={unit.id}>
-                                                    <button type="button" disabled={mapSaving} onClick={() => selectMapUnit(unit)}>
-                                                        {unit.unit_type === "army" ? "A" : "F"} {unit.province_name}
-                                                        {unit.coast && ` (${unit.coast.toUpperCase()})`}
-                                                    </button>
-                                                    {" — "}{order
-                                                        ? order.order_type === "disband"
-                                                            ? t("orders:retreat.savedDisband")
-                                                            : t("orders:retreat.savedRetreat", {
-                                                                province: String(order.target_code),
-                                                                coast: order.target_coast ? ` (${order.target_coast.toUpperCase()})` : "",
-                                                            })
-                                                        : t("orders:retreat.pending")}
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
-                                </section>
-                            )}
-
-                            <div className="game-board-panels" hidden={focusMode}>
-                                <section className="game-card game-live-counts">
-                                    <h3>{t("statistics.current")}</h3>
-                                    <div className="game-live-counts-scroll" role="region" aria-label={t("statistics.current")} tabIndex={0}>
-                                        <BoardCountsTable players={game.players}
-                                            counts={boardCounts(game.units ?? [], game.supply_centers ?? [])} label={t("statistics.current")} />
-                                    </div>
-                                </section>
-                            <div className="game-secondary-panels" hidden={focusMode}>
-                            {game.current_phase?.phase_type === "movement" && (
-                                <details className="game-secondary-panel game-manual-orders">
-                                    <summary>{t("orders:form.manual", { units: myUnits.length })}</summary>
-                                    <p>{t("orders:form.manualHelp")}</p>
-
-                                    {ordersLoading ? (
-                                        <p>{t("orders:loading")}</p>
-                                    ) : (
-                                        myUnits.map((unit) => {
-                                            const existingOrder = orders.find(
-                                                (order) =>
-                                                    order.saved_unit_id === unit.id
-                                            );
-
-                                            return (
-                                                <OrderPanel
-                                                    mapInfo={game.map_info}
-                                                    ordersLocked={ordersLocked}
-                                                    key={unit.id}
-                                                    gameId={gameId}
-                                                    unit={unit}
-                                                    allUnits={game.units}
-                                                    existingOrder={existingOrder}
-                                                    onOrderSaved={handleOrderSaved}
-                                                />
-                                            );
-                                        })
-                                    )}
-                                </details>
-                            )}
-
-                                <details className="game-secondary-panel game-all-units"><summary>{t("units.all")}</summary>
-
-                                <ul>
-                                    {game.units.map((unit) => (
-                                        <li key={unit.id}>
-                                            <strong>
-                                                {unit.unit_type === "army"
-                                                    ? "A"
-                                                    : "F"}
-                                            </strong>
-                                            {" "}
-                                            {unit.province_name}
-
-                                            {unit.coast &&
-                                                ` (${unit.coast.toUpperCase()})`
-                                            }
-
-                                            {" — "}
-                                            {formatUnitCountryName(unit, t, locale) || t("units.neutral")}
-
-                                            {unit.owner_username && ` - ${unit.owner_username}`}
-                                        </li>
-                                    ))}
-                                </ul>
-
-
-
-                                </details>
-                                <details className="game-secondary-panel game-unit-details">
-                                    <summary>{t("units.mine", { units: myUnits.length })}</summary>
-                                    {myUnits.length > 0 ? <ul>
-                                        {myUnits.map((unit) => <li key={unit.id}>
-                                            <strong>{unit.unit_type === "army" ? "A" : "F"}</strong>{" "}
-                                            {unit.province_name}{unit.coast && ` (${unit.coast.toUpperCase()})`}
-                                        </li>)}
-                                    </ul> : <p>{t("units.none")}</p>}
-                                </details>
-                                {gameInfoPanel}
-                            </div>
-
-                            </div>
-                            </div>
-                            <aside className="game-sidebar" aria-label={t("phase.sidebar")} hidden={focusMode}>
-                                <section className="game-card game-phase-card">
-                                    <h2>{formatPhaseLabel(game.current_phase, t)}</h2>
-                                    <dl className="game-phase-facts">
-                                        {currentPlayer && <div><dt>{t("labels.yourCountry")}</dt>
-                                            <dd>{countryName(currentPlayer)} ({currentPlayer.country})</dd></div>}
-                                        <div><dt>{t("phase.deadline")}</dt><dd>{game.current_phase.deadline
-                                            ? <time dateTime={game.current_phase.deadline}>
-                                                {new Date(game.current_phase.deadline).toLocaleString(locale)}
-                                            </time> : "—"}</dd></div>
-                                        <div><dt>{t("phase.status")}</dt><dd>{game.current_phase.status === "open" ? t("common:game.status.active")
-                                            : game.current_phase.status === "resolved" ? t("phase.resolvedStatus") : game.current_phase.status}</dd></div>
-                                    </dl>
-                                    {gameNotices}
-                                </section>
-                                {currentPlayer && <PhaseReadinessPanel
-                                    key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
-                                    gameId={game.id} phaseId={game.current_phase.id} orders={orders}
-                                    surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
-                                    onChange={handleReadinessChange} onGameChange={loadGame} />}
-                                {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
-                                    gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
-                                {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
-                                    onSurrendered={() => navigate(isGuest ? "/" : "/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
-                            </aside>
-                        </div>
-                    ) : (
-                        <p>
-                            {t("phase.missing")}
-                        </p>
-                    )}
-                    {currentPlayer && <div className="game-active-trends" hidden={focusMode}>
-                        <GameTrends key={game.id} game={game} />
-                    </div>}
-                </>
-            )}
-            </section>}
-            {focusMode && <aside className={`focus-status-panel${narrowFocus && focusPane === "map" ? " focus-status-overlay" : ""}`} aria-label={t("focus.instructions")}>{mapFeedback}</aside>}
-            {hasTabs && currentPlayer && !surrendered && !game.gunboat && <section className="game-tab-panel" role="tabpanel" id="game-panel-diplomacy"
-                aria-labelledby={focusMode ? undefined : "game-tab-diplomacy"} aria-label={focusMode ? t("tabs.diplomacy") : undefined} hidden={!chatVisible} tabIndex={focusMode ? -1 : 0}>
-                <GameChat key={"chat:" + game.id + ":" + currentPlayer.id} game={game} currentPlayer={currentPlayer}
-                    visible={chatVisible} onUnreadCountChange={setUnreadCount} />
-            </section>}
-            {hasTabs && currentPlayer && <section className="game-tab-panel" role="tabpanel" id="game-panel-history"
-                aria-labelledby="game-tab-history" hidden={activeTab !== "history"} tabIndex={0}>
-                {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status} gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} embedded />}
-            </section>}
-            {(game.status !== "active" || !game.current_phase) && gameNotices}
-            {!hasTabs ? gameInfo : (activeGameId == null || !game.current_phase) && gameInfoPanel}
-        </div>
-    );
+            {activeGameId != null && <p>{t("phase.missing")}</p>}
+        </section>}
+        {/* Keep the conversation mounted when the last phase resolves. */}
+        <div key="stage"><aside key="tools">{hasTabs && chatPanel}</aside></div>
+        {hasTabs && historyPanel}
+        {gameNotices}
+        {hasTabs ? gameInfoPanel : gameInfo}
+    </div>;
 }
-
 
 export default GameDetail;

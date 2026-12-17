@@ -72,7 +72,8 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrender
     // Refresh own missing-order/build counts after an order save or cancellation.
     useEffect(() => { requests.current?.(); }, [orders]);
 
-    return <section className="game-card phase-readiness" aria-label={t("readiness.label")}>
+    return <section className="game-card phase-readiness" data-ready={data?.is_ready}
+        data-complete={!!data && !data.missing_order_count && !data.builds_remaining && !data.disbands_remaining} aria-label={t("readiness.label")}>
         <h3>{t("readiness.title")}</h3>
         {error && <p role="alert">{formatFeedback(error, t)}</p>}
         {!data ? <p>{t("readiness.loading")}</p> : data.phase?.id === phaseId && <>

@@ -148,7 +148,10 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const secondaryPanels = document.querySelector('.game-secondary-panels');
         assert.ok(manualOrders);
         assert.ok(allUnits);
-        assert.deepEqual([...secondaryPanels.children], [manualOrders, allUnits, myUnits, gameInfo]);
+        assert.deepEqual([...secondaryPanels.children], [allUnits, myUnits, gameInfo]);
+        assert.ok(manualOrders.closest('#game-panel-game'));
+        assert.ok(secondaryPanels.closest('#game-panel-overview'));
+        assert.match(document.querySelector('.desk-unit').textContent, /Paříž/);
         assert.ok(manualOrders.classList.contains('game-secondary-panel'));
         assert.ok(allUnits.classList.contains('game-secondary-panel'));
         assert.equal(manualOrders.open, false);
@@ -177,16 +180,15 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const mapArea = document.querySelector('.focus-map-area');
         const mapCanvas = mapArea.querySelector('.game-map-canvas');
         const mapToolbar = mapArea.querySelector('.game-map-toolbar');
-        const sidebar = document.querySelector('.game-sidebar');
-        const boardColumn = mapArea.parentElement;
+        const sidebar = document.querySelector('.desk-panel');
         const boardPanels = secondaryPanels.parentElement;
-        assert.equal(sidebar, boardColumn.nextElementSibling);
-        assert.equal(boardPanels.parentElement, boardColumn);
+        assert.equal(sidebar, mapArea.nextElementSibling);
         assert.equal(boardPanels.firstElementChild, document.querySelector('.game-live-counts'));
-        assert.equal(boardPanels.querySelector('a[href="#game-trends"]'), null);
-        assert.deepEqual([...sidebar.children], ['.game-phase-card', '.phase-readiness', '.draw-panel', '.surrender-panel']
-            .map((selector) => document.querySelector(selector)));
-        const surrenderDialog = sidebar.querySelector('dialog');
+        assert.ok(document.querySelector('.desk-status .phase-readiness'));
+        const menu = document.querySelector('.desk-menu');
+        assert.ok(menu.querySelector('.draw-panel'));
+        await click(menu.querySelector('summary'));
+        const surrenderDialog = menu.querySelector('.surrender-panel dialog');
         surrenderDialog.showModal = () => { surrenderDialog.open = true; };
         surrenderDialog.close = () => { surrenderDialog.open = false; };
         await click(button('Vzdát se'));
@@ -197,10 +199,10 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(calls.length, initialCalls);
         const before = (earlier, later) => Boolean(
             earlier.compareDocumentPosition(later) & window.Node.DOCUMENT_POSITION_FOLLOWING);
-        assert.equal(mapArea.parentElement.firstElementChild, mapArea);
+        assert.ok(mapArea.closest('.desk-stage'));
         assert.ok(before(document.querySelector('.game-tabs'), mapCanvas));
         assert.ok(before(mapCanvas, mapToolbar));
-        assert.ok(before(mapToolbar, document.querySelector('.game-phase-card')));
+        assert.ok(before(mapToolbar, document.querySelector('.phase-readiness')));
         assert.ok(before(mapToolbar, document.querySelector('.game-info-details')));
         assert.equal(document.querySelector('.game-header .game-phase-facts'), null);
         assert.equal(button('Zobrazit poslední rozkazy').closest('.game-map-toolbar'), mapToolbar);
@@ -283,16 +285,16 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assertStableMap();
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
         assert.equal(document.querySelector('.focus-title strong').title, gameName);
-        assert.equal(manualOrders.closest('.game-secondary-panels').hidden, true);
-        assert.equal(allUnits.closest('.game-secondary-panels').hidden, true);
+        assert.ok(manualOrders.closest('.desk-panel').hidden && allUnits.closest('.desk-panel').hidden);
+
         assert.equal(sidebar.hidden, true);
         assert.ok(document.querySelector('#ReactOrderWheel'));
         await click(button('Ukončit herní režim'));
         assert.ok(document.querySelector('#ReactOrderWheel'));
         assert.equal(document.querySelector('.game-map'), originalMap);
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
-        assert.equal(manualOrders.closest('.game-secondary-panels').hidden, false);
-        assert.equal(allUnits.closest('.game-secondary-panels').hidden, false);
+        assert.ok(!manualOrders.closest('.desk-panel').hidden && allUnits.closest('[role=tabpanel]').hidden);
+
         assert.equal(sidebar.hidden, false);
         assert.equal(manualOrders.querySelector('form'), manualForm);
         assert.equal(manualOrders.innerHTML, initialForms);
@@ -329,8 +331,8 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assertStableMap();
         assert.equal(document.querySelector('.game-map svg'), originalSvg);
         await click(button('Ukončit herní režim'));
-        assert.equal(document.querySelector('.focus-status-panel'), null);
-        assert.match(document.querySelector('.focus-map-area').textContent, /Rozkaz byl uložen/);
+        assert.match(document.querySelector('.game-map-feedback').textContent, /Rozkaz byl uložen/);
+
         const savedArrows = document.querySelector('#ReactOrderLayer').innerHTML;
         const centerFill = document.querySelector('#_par').style.fill;
         await click(button('Označit rozkazy'));
@@ -346,14 +348,14 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.game-map'), originalMap);
         // Narrow-screen toggles keep both component owners mounted.
         await act(async () => mediaListener({ matches: true }));
-        assert.ok(document.querySelector('.focus-status-overlay'));
+        assert.equal(sidebar.hidden, true);
         assertStableMap();
-        await click(document.querySelector('.focus-mobile-switch button:last-child'));
-        assert.equal(document.querySelector('.focus-status-overlay'), null);
+        await click(document.getElementById('game-tab-diplomacy'));
+
         assert.equal(document.querySelector('.focus-map-area').hidden, true);
         assert.equal(document.getElementById('game-panel-diplomacy').hidden, false);
         assert.equal(document.querySelector('.game-chat'), chat);
-        await click(document.querySelector('.focus-mobile-switch button:first-child'));
+        await click(document.getElementById('game-tab-diplomacy'));
         assert.equal(document.querySelector('.focus-map-area').hidden, false);
         assert.equal(document.getElementById('game-panel-diplomacy').hidden, true);
         await act(async () => mediaListener({ matches: false }));
@@ -368,7 +370,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         const posts = calls.filter(([method]) => method === 'POST').length;
         await act(async () => document.querySelector('fieldset').closest('form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
         assert.equal(calls.filter(([method]) => method === 'POST').length, posts);
-        await click(button('Diplomacie'));
+        await click(document.getElementById('game-tab-diplomacy'));
         assert.equal(document.querySelector('.game-chat'), chat);
         await click(document.querySelector('.game-chat button[aria-pressed]'));
         const composer = document.querySelector('.chat-compose textarea');
@@ -397,7 +399,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.match(history.textContent, /legacy_reason/);
         await switchHeaderLanguage('cs');
         assert.match(history.querySelector('select option').textContent, /Podzim 1900 — Pohyby/);
-        await click(button('Hra'));
+        await click(document.querySelector('.desk-return'));
         assert.ok(button('Znovu upravovat'));
         await click(button('Znovu upravovat'));
         assert.equal(document.querySelector('fieldset').disabled, false);
@@ -434,6 +436,20 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('.game-chat'), chat);
         await click(button('Ukončit herní režim'));
         assert.ok(countGets() > previousGets);
+        const missing = document.querySelector('.desk-filter button:last-child');
+        await click(missing);
+        assert.equal(document.querySelectorAll('.desk-unit').length, 1);
+        assert.match(document.querySelector('.desk-unit').textContent, /Botnický záliv/);
+        await click(document.querySelector('.desk-next'));
+        assert.equal(slider.value, '160');
+        assert.ok(document.querySelector('.desk-types'));
+        await click(document.getElementById('game-tab-overview'));
+        assert.ok(!document.getElementById('game-panel-overview').hidden);
+        await click(document.getElementById('game-tab-game'));
+        assert.ok(document.querySelector('.game-map') === originalMap);
+        await click(draft().querySelector('[aria-keyshortcuts=Escape]'));
+        await click(button('Celá mapa'));
+        await click(document.querySelector('.desk-filter button'));
         // Real SVG wheels: a rejected split-coast move or support must not trap later clicks.
         const arrows = document.querySelector('#ReactOrderLayer').innerHTML;
         const chooseNorth = () => click([...document.querySelectorAll('#ReactCoastSelector [role=button]')]
@@ -450,7 +466,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         await chooseNorth();
         assert.equal(orderPosts().at(-1)[2].target_coast_code, 'nc');
         assertDraftCleared();
-        assert.match(mapArea.textContent, /Nedostupné pobřeží/);
+        assert.match(document.querySelector(".game-map-feedback").textContent, /Nedostupné pobřeží/);
         assert.equal(stroke('stp'), '#ef4444');
         await mapClick();
         await wheel('SUPPORT');
@@ -466,14 +482,14 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.deepEqual(orderPosts().at(-1)[2], { unit_id: 1, order_type: 'support', supported_unit_id: 2,
             support_target: 'STP', support_target_coast_code: 'nc' });
         assertDraftCleared();
-        assert.match(mapArea.textContent, /Neplatná podpora/);
+        assert.match(document.querySelector(".game-map-feedback").textContent, /Neplatná podpora/);
         assert.equal(stroke('stp'), '#ef4444');
         const beforeCancel = orderPosts().length;
         await mapClick();
         await wheel('SUPPORT');
         await mapClick();
         assertDraftCleared();
-        assert.match(mapArea.textContent, /nemůže podporovat sama sebe/);
+        assert.match(document.querySelector(".game-map-feedback").textContent, /nemůže podporovat sama sebe/);
         assert.equal(stroke('par'), '#ef4444');
         await mapClick('bot');
         await wheel('CONVOY – přeprava armády');
@@ -483,7 +499,7 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.match(draft().textContent, /Klikni na armádu/);
         await mapClick('bur');
         assertDraftCleared();
-        assert.match(mapArea.textContent, /Pro CONVOY klikni na armádu/);
+        assert.match(document.querySelector(".game-map-feedback").textContent, /Pro CONVOY klikni na armádu/);
         assert.equal(stroke('bur'), '#ef4444');
         await mapClick('bot');
         await wheel('MOVE');

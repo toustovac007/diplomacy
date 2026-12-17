@@ -356,6 +356,7 @@ function GameMap({
     mapKey = "standard",
     mapInfo,
     focusMode = false,
+    locate,
     toolbarActions,
     phaseType = "movement",
     buildableCenters = EMPTY_LIST,
@@ -397,6 +398,14 @@ function GameMap({
     const [mapData, setMapData] = useState({ positions: {}, colors: {} });
     const { positions: unitPositions, colors: powerColors } = mapData;
     const { zoom, setSliderZoom } = useMapViewport(containerRef, svgMarkup);
+    const lastLocate = useRef(null);
+    useEffect(() => {
+        if (!locate || locate === lastLocate.current) return;
+        const position = unitPosition(unitPositions, locate.unit, phaseType === "retreat");
+        if (!position) return;
+        lastLocate.current = locate;
+        setSliderZoom(Math.max(160, zoom), position);
+    }, [locate, phaseType, unitPositions, zoom, setSliderZoom]);
     const selectedPosition = showHistoricalOrders ? null
         : locationOf(unitPositions, coastSelection?.provinceCode ?? selectedTarget)
             ?? unitPosition(unitPositions, selectedUnit, phaseType === "retreat");
