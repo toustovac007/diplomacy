@@ -519,6 +519,46 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(checkout().querySelector('[role=status]').textContent, /Premium je aktivní/);
             assert.equal(checkout().querySelector('button'), null);
         });
+        await t.test('Guest has one open-games view, no creation or archive, and a number-only profile', async () => {
+            globalThis.__homeTest.user = { username: 'france', account_type: 'guest', guest_code: '123456789' };
+            wallet = { available: 300, frozen: 200, total: 500, minimum: 0 };
+            own = [waiting, solo, active];
+            joinable = [publicGame];
+            calls.length = 0;
+            await render();
+            assert.equal(tab('games').getAttribute('aria-current'), 'page');
+            assert.equal(document.querySelector('.hq-tabs, .hq-create, .dashboard-create-form, .hq-premium'), null);
+            assert.equal(panel('finished'), null);
+            assert.deepEqual([...panel('games').querySelectorAll('.hq-row-title strong')].map(n => n.textContent),
+                ['Game 1', 'Game 2']);
+            assert.equal(panel('games').querySelector('.hq-order').getAttribute('href'), '/games/1');
+            await selectGame('games', 'Game 2');
+            assert.match(panel('games').querySelector('.hq-detail').textContent, /private-code/);
+            assert.equal(panel('games').querySelector('.hq-order').getAttribute('href'), '/games/2');
+            assert.equal(document.querySelector('.hq-join').disabled, true);
+            await click(tab('public'));
+            assert.equal(panel('public').querySelector('.home-game-card__action button').disabled, true);
+            await click(document.querySelector('.hq-avatar'));
+            const profile = document.querySelector('#hq-profile-menu');
+            assert.equal(profile.hidden, false);
+            assert.equal(profile.querySelector('strong').textContent, '123456789');
+            assert.equal(profile.querySelectorAll('button, details, a').length, 1);
+            assert.ok(profile.querySelector('.hq-logout'));
+            assert.equal(calls.some(([,url]) => ['games/maps/', 'notifications/preferences/', 'users/oauth/identities/'].includes(url)), false);
+            own = [waiting];
+            await render();
+            assert.equal(panel('games').hidden, false);
+            assert.equal(document.querySelector('.hq-join').disabled, false);
+            await render('/?view=finished');
+            assert.equal(panel('games').hidden, false);
+            assert.equal(panel('finished'), null);
+            own = [];
+            await render();
+            assert.equal(panel('public').hidden, false);
+            assert.equal(panel('public').querySelector('.home-game-card__action button').disabled, false);
+            await click(tab('games'));
+            assert.equal(panel('games').hidden, false);
+        });
     } finally {
         console.error = originalError;
         if (root) await act(async () => root.unmount());

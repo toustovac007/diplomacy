@@ -14,7 +14,8 @@ from .serializer import GameSerializer, MyGameListSerializer, PublicGameSerializ
 from apps.chats.models import ChatMessage
 from apps.users.tokens import lock_users, reserve_stake
 from .services.lifecycle import cancel_waiting_game
-from .services.participation import check_game_participation_limit
+from .services.participation import check_game_participation_limit, visible_games
+from apps.users.permissions import RegisteredOnly
 from .services.phase_lock import lock_game, phase_transaction
 from .services.country_draft import assign_drafted_countries
 
@@ -35,6 +36,11 @@ class GameListCreateView(generics.ListCreateAPIView):
     serializer_class = GameSerializer
     permission_classes = [IsAuthenticated]
 
+    def get_permissions(self):
+        if self.request.method == "POST":
+            return [RegisteredOnly()]
+        return super().get_permissions()
+
     def get_serializer_class(self):
         return MyGameListSerializer if self.request.method in ("GET", "HEAD") else GameSerializer
 
@@ -54,9 +60,7 @@ class GameListCreateView(generics.ListCreateAPIView):
             .order_by().values("conversation__game_id").annotate(total=Count("pk")).values("total")
         )
         return (
-            Game.objects
-            .filter(players__user=user)
-            .distinct()
+            visible_games(user).distinct()
             .annotate(unread_count=Coalesce(Subquery(unread), 0))
             .prefetch_related("players__user", "players__token_reservation", Prefetch(
                 "phases", queryset=GamePhase.objects.filter(status="open").order_by("-sequence"), to_attr="open_phases",
@@ -70,7 +74,7 @@ class MapCatalogView(APIView):
 
     def get(self, request):
         from apps.maps.definitions.catalog import MAP_CHOICES, map_summary
-        return Response([{**map_summary(key), "can_create": key == "standard" or request.user.is_premium}
+        return Response([{**map_summary(key), "can_create": not request.user.is_guest and (key == "standard" or request.user.is_premium)}
                          for key, _ in MAP_CHOICES])
 
 
@@ -151,8 +155,7 @@ class GameDetailView(generics.RetrieveDestroyAPIView):
 
     def get_queryset(self):
         return (
-            Game.objects
-            .filter(players__user=self.request.user)
+            visible_games(self.request.user)
             .distinct()
             .prefetch_related("players__user", "players__token_reservation")
         )

@@ -14,6 +14,14 @@ class RegisterThrottle(AuthIPThrottle):
     scope = "register"
 
 
+class GuestLoginThrottle(AuthIPThrottle):
+    scope = "guest_login"
+
+
+class GuestCreationThrottle(AuthIPThrottle):
+    scope = "guest_creation"
+
+
 class RefreshThrottle(AuthIPThrottle):
     scope = "refresh"
 

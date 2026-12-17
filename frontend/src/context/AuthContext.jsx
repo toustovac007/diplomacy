@@ -60,6 +60,15 @@ export function AuthProvider({ children }) {
         return finishLogin(response.data);
     };
 
+    const loginAsGuest = async () => {
+        const response = await api.post("users/guest/", {}, {
+            withCredentials: true,
+            headers: { "X-Requested-With": "XMLHttpRequest" },
+            timeout: 15000,
+        });
+        return finishLogin(response.data);
+    };
+
     const completeOAuthLogin = async (ticket) => {
         const response = await api.post("users/oauth/exchange/", { ticket }, { withCredentials: true });
         return finishLogin(response.data);
@@ -99,6 +108,17 @@ export function AuthProvider({ children }) {
     };
 
     const logout = async () => {
+        if (user?.account_type === "guest") {
+            if (!window.confirm(i18n.t("auth:guest.confirmLogout"))) return;
+            // Do not report a local-only logout while the browser can still resume this guest.
+            try {
+                await api.post("users/logout/", {}, { timeout: 15000 });
+                clearSession();
+            } catch {
+                window.alert(i18n.t("auth:guest.logoutFailed"));
+            }
+            return;
+        }
         setUser(null);
         await revokeSession();
     };
@@ -129,7 +149,7 @@ export function AuthProvider({ children }) {
 
     return (
         <AuthContext.Provider
-            value={{ user, login, completeOAuthLogin, register, logout, loading, chooseLanguage, languageSaveFailed }}
+            value={{ user, login, loginAsGuest, completeOAuthLogin, register, logout, loading, chooseLanguage, languageSaveFailed }}
         >
             {children}
         </AuthContext.Provider>

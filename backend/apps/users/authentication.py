@@ -12,10 +12,20 @@ def require_verified(user):
         raise AuthenticationFailed("email_not_verified", code="email_not_verified")
 
 
+def require_session(user, token):
+    if user.is_guest:
+        if not user.guest_resume_digest or token.get("guest") is not True:
+            raise AuthenticationFailed("no_active_account")
+    elif token.get("guest"):
+        raise AuthenticationFailed("no_active_account")
+    else:
+        require_verified(user)
+
+
 class VerifiedJWTAuthentication(JWTAuthentication):
     def get_user(self, validated_token):
         user = super().get_user(validated_token)
-        require_verified(user)
+        require_session(user, validated_token)
         return user
 
 
@@ -35,5 +45,5 @@ class VerifiedTokenRefreshSerializer(TokenRefreshSerializer):
         user = get_user_model().objects.filter(pk=token.get(api_settings.USER_ID_CLAIM)).first()
         if not user or not user.is_active:
             raise AuthenticationFailed("no_active_account")
-        require_verified(user)
+        require_session(user, token)
         return super().validate(attrs)

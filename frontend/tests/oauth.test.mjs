@@ -28,6 +28,9 @@ test('OAuth UI uses existing JWT session, single exchange under StrictMode, safe
         else if (config.url === 'users/oauth/exchange/' || config.url === 'token/') {
             if (failExchange) throw new Error('secret provider detail');
             data = { access: 'google-access', refresh: 'google-refresh' };
+        } else if (config.url === 'users/guest/') data = { access: 'guest-access', refresh: 'guest-refresh' };
+        else if (config.url === 'users/me/' && config.headers.Authorization === 'Bearer guest-access') {
+            data = { username: 'Host-Test', account_type: 'guest', guest_code: '123456789' };
         } else if (config.url === 'users/me/') data = { username: 'france', email: 'france@example.com' };
         else if (config.url === 'users/logout/') data = {};
         else throw new Error(config.url);
@@ -76,8 +79,22 @@ export {default as Account} from '../../src/components/AccountLogin.jsx';`);
         assert.equal(calls.at(-1).withCredentials, true);
         enabled = { google: false, github: false };
         await render(React.createElement(Login));
-        assert.equal(document.querySelector('.social-login'), null);
-        assert.equal(document.querySelector('.login-card__body').children.length, 1);
+        assert.equal(button('Pokračovat přes Google'), undefined);
+        assert.equal(button('Pokračovat přes GitHub'), undefined);
+        await click(button('Hrát jako host'));
+        assert.equal(auth.user.guest_code, '123456789');
+        const guestRequest = calls.find(c => c.url === 'users/guest/');
+        assert.equal(guestRequest.withCredentials, true);
+        assert.equal(guestRequest.headers.get('X-Requested-With'), 'XMLHttpRequest');
+        window.confirm = () => false;
+        await act(async () => auth.logout());
+        assert.equal(auth.user.account_type, 'guest');
+        window.confirm = () => true;
+        await act(async () => auth.logout());
+        assert.equal(auth.user, null);
+        assert.equal(calls.find(c => c.url === 'users/me/').headers.Authorization, 'Bearer guest-access');
+        assert.equal(calls.at(-1).url, 'users/logout/');
+        calls.length = 0;
         enabled = { google: false, github: true };
         await render(React.createElement(Login));
         await click(button('Pokračovat přes GitHub'));

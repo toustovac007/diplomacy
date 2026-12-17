@@ -72,7 +72,7 @@ def resolve_user(flow, identity):
                     user.set_unusable_password()
                     user.save()
                     linked = SocialIdentity.objects.create(user=user, provider=flow.provider, subject=subject)
-                if not user.is_active:
+                if not user.is_active or user.is_guest:
                     raise OAuthFailure()
                 if (not user.is_email_verified and identity.get("email") and
                         identity.get("email_is_authoritative", False) and

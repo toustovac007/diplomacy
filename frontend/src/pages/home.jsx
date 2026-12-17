@@ -65,6 +65,7 @@ function HomeHeading({ view, children }) {
 function SignedInHome({ user, logout }) {
     const { t } = useTranslation("dashboard");
     const location = useLocation();
+    const isGuest = user.account_type === "guest";
     const notice = location.state?.noticeKey ? t(location.state.noticeKey) : location.state?.notice;
     const { wallet, walletError, refreshWallet } = useTokenWallet();
     const availableTokens = walletError ? null : wallet?.available;
@@ -77,7 +78,7 @@ function SignedInHome({ user, logout }) {
     const [pendingOnly, setPendingOnly] = useState(false);
     const premiumPanel = useRef(null);
     const premiumOutcome = new URLSearchParams(location.search).get("premium");
-    const hasPremiumCheckout = user?.premium_test_price_czk > 0;
+    const hasPremiumCheckout = !isGuest && user?.premium_test_price_czk > 0;
     useEffect(() => {
         if (hasPremiumCheckout && ["returned", "cancelled"].includes(premiumOutcome)) {
             premiumPanel.current.showModal();
@@ -86,13 +87,15 @@ function SignedInHome({ user, logout }) {
     const createPanel = useRef(null);
     const invitePanel = useRef(null);
     const surrenderedAt = useCallback(game => game.players?.find(player =>
-        player.username === user?.username)?.surrendered_at, [user?.username]);
+        player.username === user.username)?.surrendered_at, [user.username]);
     const activeGames = games.filter((game) => game.status === "active" && !surrenderedAt(game))
         .sort((a, b) => compareActiveGames(a, b, gameVisits));
     const waitingGames = games.filter((game) => game.status === "waiting").sort(compareLobbyOccupancy);
     const finishedGames = games.filter((game) => game.status === "finished" || surrenderedAt(game))
         .sort((a, b) => (Date.parse(surrenderedAt(b) || b.finished_at) || 0) - (Date.parse(surrenderedAt(a) || a.finished_at) || 0));
-    const ownTabs = [
+    const guestGames = [...activeGames, ...waitingGames];
+    const guestFull = isGuest && guestGames.length >= 2;
+    const ownTabs = isGuest ? [{ id: "games", games: guestGames }] : [
         { id: "active", games: activeGames },
         { id: "waiting", games: waitingGames },
         { id: "finished", games: finishedGames },
@@ -104,18 +107,20 @@ function SignedInHome({ user, logout }) {
     ];
     const requestedView = new URLSearchParams(location.search).get("view");
     const selectedTab = location.pathname.replace(/\/+$/, "") === "/ranking" ? "ranking"
-        : tabs.some((tab) => tab.id !== "ranking" && tab.id === requestedView) ? requestedView : initialTab ?? "active";
+        : isGuest && ["active", "waiting", "finished"].includes(requestedView) ? "games"
+        : tabs.some((tab) => tab.id !== "ranking" && tab.id === requestedView) ? requestedView : initialTab ?? (isGuest ? "games" : "active");
     const [name, setName] = useState("");
     const [settings, setSettings] = useState(defaultSettings);
     const [maps, setMaps] = useState([fallbackMap]);
     const [mapLoadFailed, setMapLoadFailed] = useState(false);
     const selectedMap = maps.find(map => map.key === settings.map_key) ?? maps[0];
     useEffect(() => {
+        if (isGuest) return;
         let current = true;
         api.get("games/maps/").then(({data}) => {if (current) {setMaps(data); setMapLoadFailed(false);}})
             .catch(() => {if (current) setMapLoadFailed(true);});
         return () => {current = false;};
-    }, []);
+    }, [isGuest]);
     const [inviteCode, setInviteCode] = useState("");
 
     const [formError, setFormError] = useState(null);
@@ -156,10 +161,14 @@ function SignedInHome({ user, logout }) {
         let current = true;
         loadAllGames().then(([own = []]) => {
             if (!current) return;
+            if (isGuest) {
+                setInitialTab(own.some(game => ["active", "waiting"].includes(game.status) && !surrenderedAt(game)) ? "games" : "public");
+                return;
+            }
             setInitialTab(own.some(game => game.status === "active" && !surrenderedAt(game)) ? "active" : "public");
         });
         return () => { current = false; };
-    }, [loadAllGames, surrenderedAt]);
+    }, [loadAllGames, surrenderedAt, isGuest]);
 
     useEffect(() => {
         if (!loaded) return;
@@ -272,26 +281,31 @@ function SignedInHome({ user, logout }) {
 
     function renderGames(tab) {
         if (tab.id === "ranking") return selectedTab === "ranking" && <Leaderboard username={user.username} />;
-        if (!tab.games.length) return <p className="home-empty-state">{t(`views.${tab.id}.empty`)}</p>;
+        if (!tab.games.length) return <p className="home-empty-state">
+            {t(tab.id === "games" ? "guest.empty" : `views.${tab.id}.empty`)}
+        </p>;
         return <GameWorkspace games={tab.games} view={tab.id} username={user.username}
-            pendingOnly={tab.id === "active" && pendingOnly} availableTokens={availableTokens} onJoin={handleJoinGame} />;
+            pendingOnly={tab.id === "active" && pendingOnly} availableTokens={availableTokens} onJoin={guestFull ? null : handleJoinGame} />;
     }
 
     return (
         <DashboardShell onPremium={hasPremiumCheckout ? () => premiumPanel.current.showModal() : undefined}
-            username={user?.username} accountType={user?.account_type} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
+            username={user?.username} accountType={user?.account_type} guestCode={user.guest_code} onLogout={logout} headquarters activeView={selectedTab} wallet={wallet} walletError={walletError}>
         <main className="home-page">
             <HomeHeading view={ownView ? "games" : selectedTab}>
                 {selectedTab !== "ranking" && <div className="hq-actions">
-                    <button className="hq-join" onClick={() => showForm(invitePanel)}>
+                    <button className="hq-join" disabled={guestFull} onClick={() => showForm(invitePanel)}>
                         <DashboardIcon name="key" />{t("menu.join")}
                     </button>
-                    <button className="hq-create" onClick={() => showForm(createPanel)}>
+                    {!isGuest && <button className="hq-create" onClick={() => showForm(createPanel)}>
                         <DashboardIcon name="plus" />{t("menu.create")}
-                    </button>
+                    </button>}
                 </div>}
             </HomeHeading>
-            <div className="hq-tabs" hidden={!ownView}>
+            {isGuest && loaded && selectedTab !== "ranking" && <p className="hq-guest-status" role="status">
+                {t("guest.slots", { used: guestGames.length })} {guestFull && t("guest.full")}
+            </p>}
+            {!isGuest && <div className="hq-tabs" hidden={!ownView}>
                 <nav aria-label={t("menu.games")}>
                     {ownTabs.map(({ id, games }, index) => <Link key={id} id={`home-nav-${id}`} to={`/?view=${id}`}
                         aria-current={selectedTab === id ? "page" : undefined}
@@ -310,15 +324,15 @@ function SignedInHome({ user, logout }) {
                     <input type="checkbox" checked={pendingOnly} onChange={event => setPendingOnly(event.target.checked)} />
                     {t("menu.filter")}
                 </label>}
-            </div>
+            </div>}
             <div className="home-feedback">
                 {walletError && <p role="alert">{walletError} <button type="button" onClick={refreshWallet}>{t("common:retry")}</button></p>}
                 {error && <p role="alert">{formatError(error, t)}</p>}
                 {message && <p role="status">{t(message)}</p>}
                 {!message && notice && <p role="status">{notice}</p>}
             </div>
-            <TokenRefillNotice wallet={wallet} />
-            <DashboardDialog ref={createPanel} title={t("menu.create")}>
+            {!isGuest && <TokenRefillNotice wallet={wallet} />}
+            {!isGuest && <DashboardDialog ref={createPanel} title={t("menu.create")}>
                 <form className="dashboard-create-form" onSubmit={handleCreateGame}>
                     <div>
                         <label htmlFor="map-key">{t("create.map")}</label>
@@ -406,7 +420,7 @@ function SignedInHome({ user, logout }) {
                         {t(creating ? "create.submitting" : "create.submit")}
                     </button>
                 </form>
-            </DashboardDialog>
+            </DashboardDialog>}
             <DashboardDialog ref={invitePanel} title={t("menu.join")}>
                 <form onSubmit={handleJoinByCode}>
                     <p className="token-form-help">{t("join.inviteHelp")}</p>
@@ -414,7 +428,7 @@ function SignedInHome({ user, logout }) {
                     <input id="invite-code" value={inviteCode} required
                         onChange={(event) => setInviteCode(event.target.value)} />{" "}
                     {formError?.panel === "join" && formFeedback}
-                    <button type="submit">{t("join.submit")}</button>
+                    <button type="submit" disabled={guestFull}>{t("join.submit")}</button>
                 </form>
             </DashboardDialog>
             {hasPremiumCheckout && <DashboardDialog ref={premiumPanel} title={t("common:accountTypes.premium")}>

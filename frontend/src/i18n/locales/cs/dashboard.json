@@ -1,4 +1,12 @@
 {
+  "guest": {
+    "code": "Kód hosta",
+    "slots": "Host · Hry {{used}} / 2",
+    "full": "Do limitu se počítají i čekárny. Další hru můžeš hrát, až se uvolní místo.",
+    "limit": "Limit 2 her",
+    "empty": "Zatím nemáš žádnou hru. Vyber si z veřejných her nebo použij pozvánku.",
+    "ended": "Tvoje účast ve hře skončila. Hosté nemají archiv dokončených her."
+  },
   "premium": {
     "title": "Premium · testovací nákup",
     "sandbox": "Testovací platba kartou ve Stripe.",
@@ -145,7 +153,7 @@
     "classicBadge": "Classic",
     "draftBadge": "Draft národů",
     "joinStake": "Tvůj vklad: <amount/>",
-    "basicStakeNote": " · Basic účet: dvojnásobný vklad ve variantní hře.",
+    "basicStakeNote": " · Bez Premium platí ve variantní hře dvojnásobný vklad.",
     "country": "Tvůj stát: <name/>",
     "phase": "<season/> — <phaseType/>",
     "season": "{{name}} {{year}}",

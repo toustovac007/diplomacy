@@ -3,7 +3,7 @@ import api from "../services/api";
 import { providerNames, startOAuth } from "../services/oauth";
 import { useTranslation } from "../i18n";
 
-export default function SocialLogin() {
+export default function SocialLogin({ onGuest }) {
     const { t } = useTranslation("auth");
     const [providers, setProviders] = useState({});
     const [busy, setBusy] = useState(false);
@@ -14,7 +14,17 @@ export default function SocialLogin() {
         return () => { active = false; };
     }, []);
     const enabled = Object.keys(providerNames).filter((provider) => providers[provider] === true);
-    if (!enabled.length) return null;
+    async function enterGuest() {
+        setBusy(true);
+        setError("");
+        try {
+            await onGuest();
+        } catch (failure) {
+            setError(failure.response?.status === 429 ? "guest.slowDown" : "guest.failed");
+        } finally {
+            setBusy(false);
+        }
+    }
     async function start(provider) {
         setBusy(true);
         setError("");
@@ -32,6 +42,9 @@ export default function SocialLogin() {
             </svg>}
             {t("oauth.continueWith", { provider: providerNames[provider] })}
         </button>)}
+        <button type="button" className="guest-login" onClick={enterGuest} disabled={busy}
+            aria-describedby="guest-description">{t("guest.play")}</button>
+        <p id="guest-description">{t("guest.description")}</p>
         {error && <p role="alert">{t(error)}</p>}
     </section>;
 }

@@ -60,6 +60,23 @@ class TokenConcurrencyTests(TransactionTestCase):
         self.assertEqual(wallet_snapshot(joining.pk)["frozen"], 800)
         self.assertEqual(GamePlayer.objects.filter(user=joining).count(), 1)
 
+    def test_guest_last_slot_is_shared_by_public_and_invitation_joins(self):
+        from apps.users.guest import create_guest
+
+        guest = create_guest("guest-test")
+        self.game([self.users[0], guest], 100)
+        public = self.game([self.users[1]], 100)
+        private = self.game([self.users[2]], 100)
+        private.is_public = False
+        private.save(update_fields=["is_public"])
+        statuses = self.parallel([
+            lambda: self.post(guest, f"/api/games/{public.pk}/join/"),
+            lambda: self.post(guest, "/api/games/join-by-code/", {"invite_code": str(private.invite_code)}),
+        ])
+        self.assertEqual(sorted(statuses), [200, 409])
+        self.assertEqual(GamePlayer.objects.filter(user=guest).count(), 2)
+        self.assertEqual(wallet_snapshot(guest.pk)["available"], 300)
+
     def test_two_creations_cannot_double_spend(self):
         user = self.users[0]
         statuses = self.parallel([lambda: self.post(user, "/api/games/", {"name": "Create", "token_stake": 800})] * 2)

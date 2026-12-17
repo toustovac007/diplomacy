@@ -30,6 +30,8 @@ def create_game(creator, validated_data):
                 # Acquire SQLite's write lock before reading the quota.
                 get_user_model().objects.filter(pk=creator.pk).update(last_game_created_at=F("last_game_created_at"))
             user = lock_users([creator.pk])[creator.pk]
+            if user.is_guest:
+                raise PermissionDenied()
             from apps.maps.definitions.catalog import get_map
             from apps.maps.installation import install_variant
             key = validated_data.get("map_key", "standard")

@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 from rest_framework.exceptions import PermissionDenied
 
 from apps.games.models import GamePlayer
+from apps.games.services.participation import guest_memberships
 from .models import ChatConversation
 from .serializers import ConversationSerializer, CreateConversationSerializer, MessageSerializer, SendMessageSerializer
 from .services import create_conversation, send_message, mark_read
@@ -22,7 +23,8 @@ class ChatView(APIView):
     permission_classes = [IsAuthenticated]
 
     def player(self, request, game_id):
-        player = get_object_or_404(GamePlayer.objects.select_related("game", "user"), game_id=game_id, user=request.user)
+        memberships = guest_memberships(request.user) if request.user.is_guest else GamePlayer.objects.filter(user=request.user)
+        player = get_object_or_404(memberships.select_related("game", "user"), game_id=game_id)
         if player.surrendered_at is not None:
             raise PermissionDenied(gettext("Po vzdání hry už nemáš přístup k diplomacii."))
         if player.game.gunboat:

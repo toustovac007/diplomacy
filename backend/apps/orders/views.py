@@ -1,3 +1,4 @@
+from apps.games.services.participation import visible_games
 from apps.games.services.phase_lock import lock_game, lock_phase, phase_transaction
 from apps.games.services.readiness import ensure_player_orders_editable
 from .services.adjustments import get_remaining_adjustments
@@ -52,7 +53,7 @@ class PreviousResolvedOrdersView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, game_id):
-        game = get_object_or_404(Game, pk=game_id, players__user=request.user,
+        game = get_object_or_404(visible_games(request.user), pk=game_id,
                                  status__in=["active", "finished"])
         phases = game.phases.filter(status="resolved")
         if game.status == "active":

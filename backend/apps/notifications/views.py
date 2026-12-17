@@ -1,6 +1,6 @@
 from django.utils.translation import gettext
 from rest_framework import generics, serializers
-from rest_framework.permissions import IsAuthenticated
+from apps.users.permissions import RegisteredOnly
 from .models import NotificationPreference
 
 
@@ -16,7 +16,7 @@ class PreferenceSerializer(serializers.ModelSerializer):
 
 
 class PreferenceView(generics.RetrieveUpdateAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [RegisteredOnly]
     serializer_class = PreferenceSerializer
 
     def get_object(self):

@@ -107,9 +107,9 @@ export default function HomeGameCard({ id, game, player, view, availableTokens, 
                     {view === "active" && <GameModes game={game} />}
                     <GameFacts game={game} finished={finished} lobby={lobby} />
                 </details>
-                {joining ? <button type="button" disabled={!affordable} onClick={() => onJoin(game.id)}
-                    title={!affordable ? t("join.unaffordableHint") : undefined}>
-                    {t(availableTokens != null && !affordable ? "join.insufficientTokens" : "join.submit")}
+                {joining ? <button type="button" disabled={!onJoin || !affordable} onClick={() => onJoin(game.id)}
+                    title={!onJoin ? t("guest.full") : !affordable ? t("join.unaffordableHint") : undefined}>
+                    {t(!onJoin ? "guest.limit" : availableTokens != null && !affordable ? "join.insufficientTokens" : "join.submit")}
                     <DashboardIcon name="arrow" size={18} />
                 </button> : <Link to={`/games/${game.id}`} className={pending || lobby ? "hq-order" : "hq-open"}>
                     {t(action)} <DashboardIcon name="arrow" size={18} />

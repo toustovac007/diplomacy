@@ -1,5 +1,6 @@
 from django.urls import path
 
+from .guest import GuestView
 from .views import RegisterView, MeView, LogoutView, TokensView, RankingView, PresenceView, PublicStatsView
 from .oauth_views import ProvidersView, IdentitiesView, StartView, LinkStartView, CallbackView, ExchangeView
 from .verification_views import ResendVerificationView, ConfirmVerificationView
@@ -7,6 +8,7 @@ from .payment_views import PremiumCheckoutView, StripeWebhookView
 
 
 urlpatterns = [
+    path("guest/", GuestView.as_view(), name="guest"),
     path("presence/", PresenceView.as_view()),
     path("public-stats/", PublicStatsView.as_view()),
     path("premium/checkout/", PremiumCheckoutView.as_view(), name="premium-checkout"),

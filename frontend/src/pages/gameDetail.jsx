@@ -84,14 +84,15 @@ function GameDetail() {
 
     const [game, setGame] = useState(null);
     const username = user?.username;
+    const isGuest = user?.account_type === "guest";
     const currentPlayer = game?.players?.find((player) => player.username === username);
     const surrendered = Boolean(currentPlayer?.surrendered_at);
     const activeGameId = game?.status === "active" && !surrendered ? game.id : null;
     useEffect(() => {
-        if (username && activeGameId != null && String(activeGameId) === gameId) {
+        if (!isGuest && username && activeGameId != null && String(activeGameId) === gameId) {
             recordGameVisit(username, activeGameId);
         }
-    }, [username, activeGameId, gameId]);
+    }, [username, activeGameId, gameId, isGuest]);
     const [lobbyRefreshError, setLobbyRefreshError] = useState(null);
     useEffect(() => {
         if (game?.status !== "waiting" || String(game.id) !== gameId || starting || deleting) return;
@@ -311,6 +312,10 @@ function GameDetail() {
             console.error("API request failed", error.response?.status);
 
             if (error.response?.status === 404) {
+                if (isGuest && game?.status === "active") {
+                    navigate("/", { replace: true, state: { noticeKey: "guest.ended" } });
+                    return;
+                }
                 setError(
                     { key: "feedback.unavailable" }
                 );
@@ -1058,7 +1063,7 @@ function GameDetail() {
                                 {currentPlayer && <DrawProposalPanel key={"draw:" + game.id + ":" + currentPlayer.id}
                                     gameId={game.id} currentPlayer={currentPlayer} onGameFinished={loadGame} />}
                                 {canSurrender && <SurrenderPanel key={game.id} gameId={game.id}
-                                    onSurrendered={() => navigate("/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
+                                    onSurrendered={() => navigate(isGuest ? "/" : "/?view=finished", { state: { noticeKey: "game:surrender.completed" } })} />}
                             </aside>
                         </div>
                     ) : (

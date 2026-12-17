@@ -131,6 +131,8 @@
   font-size: 14px;
   font-weight: 600;
 }
+.login-page .social-login .guest-login { background: #faefd9; border-color: #bd9857; }
+.login-page #guest-description { color: var(--login-muted); font-size: 13px; margin: 0; }
 .login-page .social-login button svg { flex: none; }
 .login-page .social-login button:hover:not(:disabled) { background: #f5eee3; border-color: #b5a184; }
 .login-page .login-error, .login-page .social-login [role="alert"] {

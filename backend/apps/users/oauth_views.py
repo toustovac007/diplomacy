@@ -7,6 +7,7 @@ from django.http import HttpResponseRedirect
 from django.utils import timezone
 from django.views.decorators.debug import sensitive_variables
 from rest_framework.permissions import AllowAny
+from .permissions import RegisteredOnly
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from . import oauth, oauth_providers
@@ -37,6 +38,8 @@ class ProvidersView(PublicView):
 
 
 class IdentitiesView(NoStoreView):
+    permission_classes = [RegisteredOnly]
+
     def get(self, request):
         providers = set(request.user.social_identities.values_list("provider", flat=True))
         return Response({p: p in providers for p in oauth_providers.PROVIDERS})
@@ -74,6 +77,7 @@ class StartView(StartMixin, PublicView):
 
 
 class LinkStartView(StartMixin, NoStoreView):
+    permission_classes = [RegisteredOnly]
     intent = "link"
 
 

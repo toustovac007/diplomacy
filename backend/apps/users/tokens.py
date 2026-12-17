@@ -23,6 +23,8 @@ REFILL_COOLDOWN = timedelta(days=2)
 
 
 def token_minimum(user):
+    if user.is_guest:
+        return 0
     return PREMIUM_TOKEN_MINIMUM if user.is_premium else TOKEN_MINIMUM
 
 

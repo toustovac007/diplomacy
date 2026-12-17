@@ -16,7 +16,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("username", "email", "password", "preferred_language")
-        extra_kwargs = {"email": {"validators": []}, "username": {"max_length": User.NEW_USERNAME_MAX_LENGTH}}
+        extra_kwargs = {"email": {"validators": [], "required": True, "allow_null": False}, "username": {"max_length": User.NEW_USERNAME_MAX_LENGTH}}
 
     def validate_email(self, value):
         # Same case-insensitive policy already used by OAuth account lookup.

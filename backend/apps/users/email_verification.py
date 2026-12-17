@@ -102,7 +102,7 @@ def confirm_verification(raw):
         user = User.objects.select_for_update().filter(pk=candidate.user_id).first()
         proof = EmailVerification.objects.select_for_update().filter(pk=candidate.pk).first()
         now = timezone.now()
-        if (not user or not proof or not user.is_active or user.is_email_verified or proof.consumed_at or
+        if (not user or not user.email or not proof or not user.is_active or user.is_email_verified or proof.consumed_at or
                 proof.token_digest != digest(raw) or not proof.expires_at or proof.expires_at <= now or
                 proof.email.strip().lower() != user.email.strip().lower()):
             return False

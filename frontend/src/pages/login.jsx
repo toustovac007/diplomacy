@@ -9,7 +9,7 @@ import rightArtwork from "../assets/auth/login-right.png";
 import "./login.css";
 
 function Login({ onRegisterClick }) {
-    const { login } = useAuth();
+    const { login, loginAsGuest } = useAuth();
     const { t } = useTranslation(["auth", "common"]);
 
     const [username, setUsername] = useState("");
@@ -51,7 +51,7 @@ function Login({ onRegisterClick }) {
                     <p>{t("login.subtitle")}</p>
                 </header>
                 <div className="login-card__body">
-                    <SocialLogin />
+                    <SocialLogin onGuest={loginAsGuest} />
                     <section className="login-card__credentials" aria-labelledby="login-form-title">
                         <h2 id="login-form-title">{t("login.title")}</h2>
                         <form className="login-form" onSubmit={handleLogin}>

@@ -186,7 +186,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "NUM_PROXIES": 0,  # Ignore untrusted X-Forwarded-For for auth throttling.
     "DEFAULT_THROTTLE_RATES": {"login": "10/min", "register": "5/hour", "refresh": "30/min",
-                               "verification_request": "20/hour",
+                               "verification_request": "20/hour", "guest_creation": "20/hour", "guest_login": "30/min",
                                "oauth_start": "20/hour", "oauth_exchange": "30/min",
                                "premium_checkout": "10/min"},
     "DEFAULT_AUTHENTICATION_CLASSES": (
@@ -254,12 +254,16 @@ for provider in ("google", "github"):
                 or uri.path != f"/api/users/oauth/{provider}/callback/"):
             raise ImproperlyConfigured("OAuth redirect URI must be an explicit callback URL (HTTPS in production)")
     OAUTH_PROVIDERS[provider] = config
-# Only transient OAuth binding cookies use credentialed CORS; JWTs stay in sessionStorage.
+# OAuth and guest binding cookies only. JWTs stay in sessionStorage.
 CORS_ALLOW_CREDENTIALS = any(all(config.values()) for config in OAUTH_PROVIDERS.values())
 if CORS_ALLOW_CREDENTIALS:
     uri = urlsplit(OAUTH_FRONTEND_URL)
     if uri.scheme not in ({"http", "https"} if DEBUG else {"https"}) or not uri.netloc or uri.query or uri.fragment or uri.username or uri.path:
         raise ImproperlyConfigured("OAuth FRONTEND_BASE_URL must be an explicit frontend origin")
+
+# The development frontend may use a separate port, even without OAuth.
+if DEBUG:
+    CORS_ALLOW_CREDENTIALS = True
 
 # Authlib debug logs contain protocol secrets. Callback query strings must also
 # never reach Django access logs. Reverse proxy/hosting logs need the same policy.

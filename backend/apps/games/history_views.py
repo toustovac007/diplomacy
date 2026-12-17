@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Game
+from .services.participation import visible_games
 from .serializer import GamePhaseSerializer
 
 
@@ -36,7 +36,7 @@ class GameHistoryView(APIView):
 
     def get(self, request, game_id, phase_id=None):
         game = get_object_or_404(
-            Game, pk=game_id, players__user=request.user,
+            visible_games(request.user), pk=game_id,
             status__in=["active", "finished"],
         )
         phases = game.phases.filter(status="resolved").order_by("sequence")

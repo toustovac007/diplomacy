@@ -64,7 +64,7 @@ function Sidebar({ activeView, onPremium }) {
     </div>;
 }
 
-function Profile({ username, accountType, onLogout }) {
+function Profile({ username, accountType, guestCode, onLogout }) {
     const { t } = useTranslation("dashboard");
     const [open, setOpen] = useState(false);
     const [showNotifications, setShowNotifications] = useState(false);
@@ -91,27 +91,31 @@ function Profile({ username, accountType, onLogout }) {
                 <span>{initials}</span><DashboardIcon name="down" size={16} />
             </button>
             <div id="hq-profile-menu" hidden={!open}>
-                <strong>{username}</strong>
-                <span className="dashboard-account-type" title={t("navigation.accountMinimum", { minimum: accountType === "premium" ? 500 : 300 })}>
-                    {t(accountType === "premium" ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>
-                <AccountLogin />
-                <button onClick={() => {
-                    setOpen(false);
-                    trigger.current.focus();
-                    setShowNotifications(true);
-                    notifications.current.showModal();
-                }}>{t("notifications.title")}</button>
-                <LanguageSwitcher />
+                {accountType === "guest" ? <div className="hq-guest-code">
+                    {t("guest.code")}<strong>{guestCode}</strong>
+                </div> : <>
+                    <strong>{username}</strong>
+                    <span className="dashboard-account-type" title={t("navigation.accountMinimum", { minimum: accountType === "premium" ? 500 : 300 })}>
+                        {t(accountType === "premium" ? "common:accountTypes.premium" : "common:accountTypes.basic")}</span>
+                    <AccountLogin />
+                    <button onClick={() => {
+                        setOpen(false);
+                        trigger.current.focus();
+                        setShowNotifications(true);
+                        notifications.current.showModal();
+                    }}>{t("notifications.title")}</button>
+                    <LanguageSwitcher />
+                </>}
                 <button className="hq-logout" onClick={onLogout}>{t("navigation.logout")}</button>
             </div>
         </div>
-        <DashboardDialog ref={notifications} title={t("notifications.title")}>
+        {accountType !== "guest" && <DashboardDialog ref={notifications} title={t("notifications.title")}>
             {showNotifications && <NotificationSettings key={username} />}
-        </DashboardDialog>
+        </DashboardDialog>}
     </>;
 }
 
-export default function DashboardShell({ username, accountType, onLogout, headquarters = false, activeView = "active",
+export default function DashboardShell({ username, accountType, guestCode, onLogout, headquarters = false, activeView = "active",
     wallet, walletError, onPremium, children }) {
     const { t } = useTranslation("dashboard");
     return <div className={headquarters ? "dashboard-shell hq" : "dashboard-shell"}>
@@ -127,7 +131,7 @@ export default function DashboardShell({ username, accountType, onLogout, headqu
                 <div className="dashboard-user">
                     {headquarters ? <>
                         <WalletBalance wallet={wallet} error={walletError} />
-                        <Profile username={username} accountType={accountType} onLogout={onLogout} />
+                        <Profile username={username} guestCode={guestCode} accountType={accountType} onLogout={onLogout} />
                     </> : <>
                         <span className="dashboard-username" title={username}>{username}</span>
                         <button type="button" onClick={onLogout}>{t("navigation.logout")}</button>

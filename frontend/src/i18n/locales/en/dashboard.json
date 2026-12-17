@@ -1,4 +1,12 @@
 {
+  "guest": {
+    "code": "Guest number",
+    "slots": "Guest · Games {{used}} / 2",
+    "full": "Lobbies count towards the limit. You can join another game when a slot opens.",
+    "limit": "2 game limit",
+    "empty": "No games yet. Choose a public game or use an invitation.",
+    "ended": "Your participation has ended. Guests do not have a finished games archive."
+  },
   "premium": {
     "title": "Premium · test purchase",
     "sandbox": "Test card payment with Stripe.",
@@ -144,7 +152,7 @@
     "classicBadge": "Classic",
     "draftBadge": "Country draft",
     "joinStake": "Your stake: <amount/>",
-    "basicStakeNote": " · Basic account: double stake in variant games.",
+    "basicStakeNote": " · Variant games require a double stake without Premium.",
     "country": "Your country: <name/>",
     "phase": "<season/> — <phaseType/>",
     "season": "{{name}} {{year}}",

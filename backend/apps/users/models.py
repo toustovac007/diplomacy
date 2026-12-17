@@ -34,7 +34,10 @@ class User(AbstractUser):
         ENGLISH = "en", "English"
 
     NEW_USERNAME_MAX_LENGTH = 32
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True, null=True)
+    # Guest identity is independent of the Basic/Premium subscription.
+    guest_code = models.CharField(max_length=9, unique=True, null=True, editable=False)
+    guest_resume_digest = models.CharField(max_length=64, unique=True, null=True, editable=False)
     account_type = models.CharField(max_length=7, choices=AccountType.choices, default=AccountType.BASIC)
     preferred_language = models.CharField(max_length=2, choices=Language.choices, null=True, blank=True)
     last_game_created_at = models.DateTimeField(null=True, blank=True, editable=False)
@@ -49,7 +52,18 @@ class User(AbstractUser):
         constraints = [
             models.CheckConstraint(condition=models.Q(account_type__in=("basic", "premium")),
                                    name="user_account_type_valid"),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(guest_code__isnull=True, guest_resume_digest__isnull=True, email__isnull=False)
+                    | models.Q(guest_code__isnull=False, email__isnull=True, account_type="basic")
+                ),
+                name="user_guest_identity_valid",
+            ),
         ]
+
+    @property
+    def is_guest(self):
+        return self.guest_code is not None
 
     @property
     def is_premium(self):
@@ -72,7 +86,7 @@ class User(AbstractUser):
         if self.pk and (fields is None or "email" in fields):
             with transaction.atomic():
                 previous = type(self).objects.select_for_update().filter(pk=self.pk).first()
-                if previous and previous.email.strip().lower() != self.email.strip().lower():
+                if previous and (previous.email or "").strip().lower() != (self.email or "").strip().lower():
                     self.email_verified_at, self.email_verified_for = None, ""
                     if fields is not None:
                         kwargs["update_fields"] = set(fields) | {"email_verified_at", "email_verified_for"}
@@ -93,7 +107,7 @@ class EmailVerification(models.Model):
 
 
 class TokenEntry(models.Model):
-    """Movements relative to the account's one-time initial balance of 1000."""
+    """Movements relative to the account's one-time initial balance."""
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="token_entries")
     game = models.ForeignKey("games.Game", null=True, on_delete=models.SET_NULL, related_name="token_entries")
     kind = models.CharField(max_length=16, choices=[

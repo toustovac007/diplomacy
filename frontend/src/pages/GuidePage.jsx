@@ -29,7 +29,7 @@ const markdownComponents = {
 
 function SignedInGuide({ kind, user, logout, children }) {
     const { wallet, walletError } = useTokenWallet();
-    return <DashboardShell username={user.username} accountType={user.account_type} onLogout={logout}
+    return <DashboardShell username={user.username} accountType={user.account_type} guestCode={user.guest_code} onLogout={logout}
         headquarters activeView={kind} wallet={wallet} walletError={walletError}>{children}</DashboardShell>;
 }
 

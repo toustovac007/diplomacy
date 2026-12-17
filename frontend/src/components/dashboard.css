@@ -301,6 +301,10 @@
   box-shadow: 0 12px 40px #0006;
   overflow-wrap: anywhere;
 }
+.hq-guest-code { display: grid; gap: 5px; padding: 4px 6px 14px; }
+.hq-guest-code strong { color: var(--gold); font: bold 22px/1.3 monospace; letter-spacing: .12em; user-select: all; }
+.hq-guest-status { margin: 0 0 16px; color: var(--gold); font-size: 15px; }
+.hq-actions:has(> :only-child) { grid-template-columns: 1fr; }
 #hq-profile-menu strong { margin-right: 10px; }
 #hq-profile-menu > button, #hq-profile-menu summary {
   display: block;
