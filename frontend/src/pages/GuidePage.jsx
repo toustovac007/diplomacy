@@ -45,7 +45,7 @@ export default function GuidePage({ kind }) {
         else heading.current?.focus();
     }, [kind]);
 
-    const content = <main className="guide-page">
+    const content = <main className="guide-page" data-guide={kind}>
             <header className="guide-page__heading">
                 <h1 ref={heading} tabIndex={-1}>{t(`guides.${kind}.title`)}</h1>
                 <p>{t(`guides.${kind}.intro`)}</p>
@@ -61,6 +61,9 @@ export default function GuidePage({ kind }) {
                     {sections.map(({ id, title, body }) => <section key={id} aria-labelledby={id}>
                         <h2 id={id}>{title}</h2>
                         <Markdown components={markdownComponents}>{body}</Markdown>
+                        {kind === "controls" && <a className="guide-back" href="#guide-contents-title">
+                            ↑ {t("guides.contents")}
+                        </a>}
                     </section>)}
                 </article>
             </div>

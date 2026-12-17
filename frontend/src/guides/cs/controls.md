@@ -1,71 +1,117 @@
-## Hlavní menu {#menu}
+## První tah krok za krokem {#start}
 
-- **Aktivní** ukazuje rozehrané hry, kterých se účastníš. Karty obsahují aktuální fázi a uzávěrku. Hry, kde je potřeba zadat rozkazy, mají přednost.
-- **Čekající** ukazuje lobby, do kterých už jsi připojený. Tady najdeš hráče a případný draft národů.
-- **Dokončené** ukazuje výsledky tvých dokončených her a her, kterých ses vzdal. Detail obsahuje výslednou mapu a dostupnou historii.
-- **Veřejné hry** ukazují veřejná čekající lobby, do kterých ještě nejsi připojený. Připojit se můžeš, když je volné místo a máš dost tokenů.
-- **Žebříček** porovnává deset hráčů podle součtu jejich dostupných a zmražených tokenů.
+1. Otevři **Moje hry** a na kartě rozehrané hry vyber **Zadat rozkazy** nebo **Otevřít hru**. Pokud ještě nehraješ, začni [výběrem hry](#join).
+2. V horní liště zkontroluj fázi a zbývající čas. V pohybové fázi otevři **Rozkazy** a vyber jednotku bez rozkazu.
+3. Chceš zůstat na místě? Zvol **Držet**. Pro pohyb zvol **Přesun** a na mapě vyber cíl. Počkej, až se u jednotky objeví fajfka a text rozkazu.
+4. Zkontroluj ostatní jednotky. Až budeš chtít tah uzavřít, dole v **Rozkazech** vyber **Označit rozkazy jako hotové**. Poslední potvrzení může fázi ihned ukončit.
 
-Vpravo nahoře vidíš zůstatky, typ účtu a odhlášení. Jazyk změníš u loga. V **Rychlých akcích** vytvoříš hru, použiješ pozvánku a nastavíš e-mailová upozornění nebo možnosti účtu. Na mobilu najdeš rychlé akce při dolním okraji hlavního menu.
+## Moje hry a hlavní menu {#menu}
 
-![Hlavní navigace s pěti pohledy, zůstatkem tokenů a odkazy Ovládání a Pravidla](/guides/controls-cs-menu.webp)
+Postranní navigaci můžeš sbalit na ikony a zase rozbalit. V **Mých hrách** přepínej mezi aktivními, čekajícími a dokončenými hrami. V čekajících najdeš svoje čekárny, v dokončených také partie, kterých ses vzdal.
 
-## Vytvoření hry a pozvánky {#join}
+- **Jen hry bez rozkazů** zúží seznam na hry, kde máš ještě něco zadat. Pokud hru nevidíš, vypni filtr a zkontroluj vybranou záložku.
+- Na kartě sleduj fázi a termín. **Další podrobnosti** rozbalí informace o partii. Počet nepřečtených zpráv tě upozorní na novou komunikaci.
+- **Veřejné hry** slouží k hledání dalších partií. V **Žebříčku** můžeš porovnat zůstatky hráčů. **Ovládání** vysvětluje práci s aplikací, [Pravidla](/rules) vyhodnocování tahů.
 
-V **Rychlých akcích** otevři **Vytvořit hru**. Vyber název, mapu, maximální počet hráčů, viditelnost, vklad, způsob bodování a délku jednotlivých fází. Národy lze přiřadit náhodně nebo podle preferencí. Režim **Gunboat** vypíná herní chat. Po vytvoření se zakladatel rovnou připojí a složí vklad.
+## Profil a hraní jako host {#account}
 
-Do veřejného lobby se připojíš z **Veřejných her**. Máš-li kód od jiného hráče, vlož ho do **Připojit se pomocí pozvánky**. Před potvrzením sleduj částku za připojení. U variant může být pro Basic účet vyšší než základní vklad hry.
+Klikni na iniciály vpravo nahoře. Tady změníš jazyk nebo se odhlásíš. U registrovaného účtu tu nastavíš také přihlašování a e-mailová upozornění.
 
-## Lobby a draft národů {#lobby}
+Host začíná s 500 tokeny a v **Mých hrách** má čekárny i rozehrané hry pohromadě. Má dvě místa celkem. Nemůže zakládat hry a po skončení účasti nemá přístup k archivu.
 
-V lobby zkontroluj seznam hráčů, nastavení hry a vlastní vklad. Tlačítkem **Zkopírovat kód** získáš pozvánku, kterou můžeš předat dalším hráčům.
+**Před odhlášením si ulož kód hosta.** K obnovení na jiném zařízení stačí samotné devítimístné číslo nebo čtyři slova ve správném pořadí. Každý z těchto údajů umožňuje přístup k účtu. Kamarádům posílej jen pozvánku z čekárny. V profilu můžeš přepnout hosta nebo se zaregistrovat a zachovat si hry i tokeny.
 
-Pokud je zapnutý draft, seřaď národy podle preference a pořadí ulož. První volba má nejvyšší prioritu, o stejný národ ale může mít zájem více lidí. Označení u každého hráče ukazuje, jestli už své preference odevzdal.
+## Připojení a založení hry {#join}
 
-Hru spouští zakladatel. Potřebuje alespoň dva hráče a při zapnutém draftu uložené preference všech připojených. Zakladatel může čekající lobby smazat a všem se vrátí vklady. Ke stejnému výsledku dojde, pokud se 48 hodin nepřipojí nový hráč a lobby mezitím nezačne.
+- **Bez pozvánky** otevři **Veřejné hry**. Porovnej volná místa, mapu, délku fází a vklad. Před potvrzením ověř, kolik tokenů skutečně zaplatíš.
+- **S pozvánkou** otevři zaslaný odkaz nebo zvol **Připojit se kódem** a vlož kód čekárny.
+- **Založit hru** otevře nastavení nové partie. Zadej název, vyber mapu, počet hráčů, viditelnost, vklad a bodování. Nastav délku fází a rozhodni, jestli se státy přidělí náhodně, nebo podle preferencí. **Gunboat** vypne chat pro celou partii. Po založení už jsi ve hře a vklad je rezervovaný.
 
-![Čekající lobby se seznamem hráčů, kódem pozvánky a nastavením hry](/guides/controls-cs-lobby.webp)
+## Čekárna a výběr států {#lobby}
 
-## Mapa a zadávání rozkazů {#orders}
+V čekárně uvidíš obsazenost, připojené hráče, nastavení a náhled mapy. Pro další hráče použij **Zkopírovat odkaz** nebo **Zkopírovat kód**.
 
-V záložce **Hra** najdeš mapu, sezónu, fázi a uzávěrku. Mapu přibliž kolečkem nebo posuvníkem **Přiblížení**. Po přiblížení ji na počítači posouvej tažením pravým tlačítkem a na dotykové obrazovce tažením prstem. **Celá mapa** vrátí původní zobrazení. Tlačítko **Mapa na celou obrazovku** zvětší plochu mapy.
+Při výběru podle preferencí přetáhni státy do požadovaného pořadí nebo je posuň šipkami vlevo a vpravo. Na první místo dej stát, za který chceš hrát nejvíc. Klikni na **Uložit preference**. Po každé změně pořadí ho ulož znovu. Ostatní vidí stav odevzdání, tvoje pořadí zůstává soukromé. První volbu nemusíš získat.
 
-Klikni na vlastní jednotku. Písmeno **A** uvnitř jednotky znamená armádu, **F** flotilu. Podle typu jednotky a fáze se nabídnou rozkazy:
+**Spustit hru** může zakladatel, jakmile jsou připojeni alespoň dva hráči a při zapnutých preferencích mají všichni uloženo. Pokud zakladatel čekárnu smaže nebo se 48 hodin nikdo nový nepřipojí a hra nezačne, vklady se vrátí.
 
-- **H — HOLD.** Jednotka zůstane stát.
-- **M — MOVE.** Po výběru rozkazu klikni na cílovou provincii. U flotily případně vyber konkrétní pobřeží.
-- **S — SUPPORT.** Vyber jednotku, které pomáháš. Pak zvol, zda podporuješ držení pozice, nebo její pohyb. U pohybu vyber také jeho cíl.
-- **V — pohyb armády konvojem.** Vyber cílovou pobřežní provincii. Potřebuješ odpovídající rozkazy **C — CONVOY** u flotil na trase. U flotily vyber armádu a stejný cíl.
-- **T — TRANSFORM.** Kde to mapa dovoluje, přemění armádu na flotilu nebo naopak. Pro novou flotilu případně vyber pobřeží.
+## Mapa, mobil a celá obrazovka {#map}
 
-Alternativou je rozbalovací karta **Ruční zadávání rozkazů**, kde rozkaz potvrdíš tlačítkem **Uložit rozkaz**. Po uložení zkontroluj značku na mapě nebo uložený textový rozkaz. Výsledek tahů uvidíš až po vyhodnocení.
+V horní liště najdeš název hry, svůj stát, fázi a čas do uzávěrky. V nabídce **•••** můžeš změnit jazyk, otevřít **Informace o hře**, nápovědu nebo hlášení chyby.
 
-![Nabídka armády na mapě se čtyřmi akcemi H, M, S a V](/guides/controls-orders.webp)
+- **Na počítači** přibliž mapu kolečkem nad místem, které tě zajímá. Podrž pravé tlačítko myši a táhni. Levým tlačítkem vybíráš jednotky a provincie.
+- **Na mobilu** přibliž mapu posuvníkem a posouvej ji jedním prstem. Krátkým klepnutím vybereš jednotku. Když po výběru z panelu zůstane jen mapa, pokračuj přímo u jednotky. Seznam znovu otevřeš přes **Rozkazy**.
+- **Celá mapa** vrátí přiblížení na 100 %. **Mapa na celou obrazovku** zvětší prostor pro hraní. V tomto režimu otevři potřebný panel ikonou, zvětši ho nebo zavři křížkem. Na velké obrazovce můžeš plovoucí panel přetáhnout za záhlaví.
 
-## Ústupy, stavby a uzávěrka {#phase}
+## Rozkazy a jejich oprava {#orders}
 
-- **Ústup.** Vyber vytlačenou jednotku, stiskni **R** a vyber cílovou provincii. **D** jednotku rozpustí. Jakmile jsou zadaná rozhodnutí pro všechny vytlačené jednotky, ústupová fáze skončí automaticky.
-- **Zimní úpravy.** Klikni na zeleně zvýrazněné centrum způsobilé ke stavbě a vyber **A** nebo **F**. Rozestavěnou jednotku poznáš podle bubliny s písmenem. Uloženou stavbu můžeš zrušit červeným křížkem. Při povinném rozpouštění vyber vlastní jednotku a **D**.
-- **Rozkazy hotové.** Po zadání rozkazů klikni na **Označit rozkazy jako hotové**. Vlastní rozkazy se uzamknou. Dokud je fáze otevřená, můžeš kliknout na **Znovu upravovat rozkazy**. Jakmile jsou hotoví všichni hráči, od kterých fáze vyžaduje rozhodnutí, server ji může vyhodnotit před uzávěrkou.
+V pohybové fázi ukazuje **Moje jednotky** počet uložených rozkazů z celkového počtu jednotek. **Bez rozkazu** skryje vyřešené karty. **Další jednotka bez rozkazu** najde další jednotku na mapě. Přes **Všechny** se vrať k už zadaným rozkazům.
 
-Uzávěrka platí i se zavřenou aplikací. Po uplynutí lhůty fázi zpracuje server při nejbližší kontrole. V pohybové fázi jednotky bez rozkazu automaticky drží pozici. Stavby jsou volitelné. Povinná rozpuštění je potřeba zadat před označením připravenosti. Po uzávěrce chybějící povinná rozpuštění vybere server.
+![Rozbalená karta armády v Londýně s filtrem a čtyřmi akcemi](/guides/controls-cs-army.webp)
 
-![Panel s uzávěrkou, počtem připravených hráčů a tlačítkem pro označení rozkazů jako hotové](/guides/controls-cs-phase.webp)
+Klikni na jednotku na mapě nebo na záhlaví její karty. **A** značí armádu, **F** flotilu. Dalším kliknutím na otevřené záhlaví kartu sbalíš. Uložený rozkaz tím zůstane zachovaný.
 
-## Diplomacie, historie a konec hry {#history}
+- **Držet** ponechá jednotku na místě. Další cíl nevybíráš.
+- **Přesun** vyžaduje cílovou provincii. U flotily vyber i pobřeží, pokud se zobrazí nabídka. Například při přesunu do Španělska může záležet na volbě severního nebo jižního pobřeží.
+- **Podpora** začíná u jednotky, která pomáhá. Pak klikni na podporovanou jednotku a vyber podporu držení nebo pohybu. U pohybu vyber ještě cíl, kam má druhá jednotka jít. Samotný přesun musí dostat jako vlastní rozkaz.
+- **Přeměna** se na mapě Known World 901 nabízí ve vhodném pobřežním centru. Změní typ jednotky. Při přeměně na flotilu případně upřesni pobřeží.
 
-V záložce **Diplomacie** založ soukromou nebo skupinovou konverzaci přes **Nový chat**. Bublinka u záložky nebo u karty v hlavním menu značí nepřečtené zprávy. V režimu Gunboat je chat vypnutý.
+### Jak změnit cíl
 
-**Zobrazit poslední rozkazy** ukáže poslední vyhodnocené rozkazy na mapě. V **Historii** vybereš konkrétní vyhodnocenou fázi a prohlédneš si její uložené rozkazy i stav mapy, pokud je k dispozici.
+V plovoucí liště se vrať o krok nebo rozpracovaný výběr zruš. Na počítači ho můžeš zrušit také klávesou **Esc**. Pokud už se rozkaz uložil, vyber stejnou jednotku znovu a zadej nový. Zkontroluj změněný text pod názvem provincie. Fajfka potvrzuje uložení, o úspěchu rozhodne až vyhodnocení.
 
-Tlačítko **Navrhnout sdílené vítězství** zahájí hlasování o dohodě. **Vzdát se** po potvrzení ukončí tvou účast. Vklad zůstane v banku a tvoje jednotky i centra přejdou pod neutrální správu. Pokud zůstane jediný aktivní hráč, hra skončí automaticky. Po deseti vyhodnocených fázích bez odevzdaného rozkazu následuje remíza přeživších.
+Pokud se ti špatně vybírá na mapě, rozbal **Ruční zadávání rozkazů**, vyplň údaje pro vybranou jednotku a zvol **Uložit rozkaz**.
 
-## Tokeny a vyúčtování {#tokens}
+## Konvoj na příkladu {#convoy}
 
-**Dostupné tokeny** můžeš použít jako vklad. Po připojení se vklad přesune mezi **zmražené** a stane se součástí banku hry. Při zrušení čekajícího lobby se vrátí. Variantní hry může zakládat Premium účet. Basic hráč může do varianty vstoupit s dvojnásobným základním vkladem.
+Chceš převézt armádu z Londýna do Belgie přes Severní moře. Potřebuješ dva navazující rozkazy.
 
-- **DSS.** Sólový vítěz získá celý bank. Při sdíleném vítězství se bank rozdělí mezi vybrané vítěze rovným dílem.
-- **SoS.** Sólový vítěz získá celý bank. Při sdíleném vítězství se podíly počítají podle druhých mocnin počtu center. Při 8 a 4 centrech je poměr podílů 64 : 16, tedy 4 : 1.
-- **Unranked.** Běžné vypořádání vrací skutečně složené vklady. V hodnocené hře vklad vyřazeného hráče zůstává v banku. Před vzdáním si přečti potvrzení, kde je uveden dopad vzdání na vklad.
+1. U armády v Londýně vyber **Pohyb přes konvoj** (loď se šipkou). Jako cíl označ Belgii.
+2. U flotily v Severním moři vyber **Konvoj** (loď na vlnách). Klikni na armádu v Londýně a potom na Belgii.
 
-Po dokončení hry může záchytná síť doplnit zůstatek podle typu účtu. Do minima se počítají i tokeny zmražené v jiných hrách. Mezi doplněními je nejméně 48 hodin. Podrobnosti o rozkazech a fungování map najdeš v [Pravidlech](/rules).
+![Karta flotily v Severním moři s tlačítkem Konvoj](/guides/controls-cs-fleet.webp)
+
+Na delší trase musí každá zapojená flotila dostat stejnou armádu a stejný cíl. Pokud flotilu ovládá spoluhráč, zadá její rozkaz on. Tlačítko konvoje hledej u flotily na moři, pohyb přes konvoj u armády na pobřeží.
+
+## Připravenost a uzávěrka {#phase}
+
+**Uložení rozkazu platí pro jednu jednotku. Připravenost potvrzuješ za celý stát.** Dole v panelu **Rozkazy** zkontroluj počet připravených hráčů a upozornění na chybějící rozhodnutí.
+
+![Připraveni jsou dva ze sedmi hráčů. Pod počtem je tlačítko pro potvrzení.](/guides/controls-cs-phase.webp)
+
+- **Označit rozkazy jako hotové** uzamkne tvoje rozkazy. Pokud je fáze stále otevřená, tlačítkem **Znovu upravovat rozkazy** je odemkneš. Po opravě připravenost opět potvrď.
+- Jakmile jsou připraveni všichni, od kterých se čeká rozhodnutí, může fáze skončit předčasně. Jinak server zpracuje uložené rozkazy po uzávěrce i se zavřenou aplikací. V pohybové fázi budou jednotky bez rozkazu držet pozici.
+
+## Ústupy a zimní úpravy {#winter}
+
+- **Ústup** vyřeš u každé vytlačené jednotky. Vyber **R** a cílovou provincii, nebo **D** pro rozpuštění. Po zadání všech rozhodnutí fáze končí automaticky. Tlačítko připravenosti tu nehledej.
+- **Stavba** začíná výběrem dostupného centra ze seznamu nebo na mapě. Vyber **A** pro armádu či **F** pro flotilu a případně pobřeží. Uloženou stavbu můžeš zrušit a vybrat jiné centrum. Nevyužité stavby na konci fáze propadnou.
+- **Povinné rozpuštění** zadáš výběrem vlastní jednotky a **D**. Sleduj zbývající počet. Dokud některé chybí, připravenost nepotvrdíš. Po uzávěrce zbývající jednotky k rozpuštění vybere server.
+
+## Zprávy a dohody {#messages}
+
+Otevři **Zprávy → Nový chat** a vyber jednoho nebo více příjemců. Před odesláním zkontroluj účastníky konverzace. **Enter** odešle zprávu, **Shift + Enter** vloží nový řádek. Ve hře Gunboat jsou zprávy vypnuté.
+
+Přes **•••** můžeš navrhnout sdílené vítězství nebo reagovat na hlasování. Pokud se chceš jen vrátit do menu, použij šipku zpět. **Vzdát se** po potvrzení ukončí tvoji účast, vklad zůstane v banku a jednotky i centra přejdou pod neutrální správu.
+
+## Přehled a historie {#history}
+
+- **Přehled** ukazuje sílu států, jednotky, zásobovací centra, informace o hře a grafy vývoje.
+- **Zobrazit poslední rozkazy** přepne mapu do režimu jen pro čtení. Pro další zadávání použij **Skrýt poslední rozkazy**.
+- V **Historii** vyber vyhodnocenou fázi. Porovnej uložené rozkazy s výsledky a dostupným snímkem mapy. Tlačítkem **Zpět do současnosti** se vrátíš k aktuálnímu tahu.
+
+## Tokeny a výsledek hry {#tokens}
+
+Dostupnými tokeny zaplatíš vklad. Po připojení ho uvidíš mezi zmraženými tokeny. Variantní hry zakládají účty Premium. U účtu Basic počítej při připojení do varianty s dvojnásobným vkladem.
+
+- **DSS** rozdělí bank mezi sdílené vítěze rovnoměrně.
+- **SoS** počítá podíly podle druhých mocnin počtu center. Při osmi a čtyřech centrech je poměr výplat čtyři ku jedné.
+- U obou hodnocených režimů získá sólový vítěz celý bank. **Unranked** při běžném vyúčtování vrací skutečné vklady. Před vzdáním si přečti dopad na svůj vklad v potvrzovacím okně.
+
+Po dokončení hry se může zůstatek registrovaného hráče doplnit do minima podle účtu. Počítají se i zmražené tokeny a mezi doplněními musí uplynout alespoň 48 hodin. Hostům se tokeny nedoplňují.
+
+## Když něco nefunguje {#help}
+
+- **Nejde zadat rozkaz?** Vrať se z historie, skryj poslední rozkazy a ověř, zda už nemáš potvrzenou připravenost. Zkontroluj fázi a to, komu jednotka patří.
+- **Nemůžeš se připojit?** Ověř volná místa, dostupné tokeny a u hosta také obě místa včetně čekáren.
+- **Chyba trvá?** Ve hře ji nahlas přes **•••**. V hlavním menu najdeš **Zpětnou vazbu** i pro vlastní návrhy a odpovědi. Popiš postup, očekávaný výsledek a co se stalo. U potíží s mapou přidej název mapy, fázi, zařízení a přiblížení. Před přiložením snímku zakryj přístupové kódy a soukromé zprávy.

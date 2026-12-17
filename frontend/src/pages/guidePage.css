@@ -75,9 +75,25 @@
   border: 1px solid var(--app-border);
   border-radius: 6px;
 }
-.guide-document img[src$="-phase.webp"] { max-width: min(100%, 430px); }
+.guide-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+}
+.guide-page[data-guide="controls"] .guide-contents h2 { scroll-margin-top: 24px; }
+@media (min-width: 741px) {
+  .guide-page[data-guide="controls"] .guide-contents {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+  }
+  .guide-back { display: none; }
+}
 
 @media (max-width: 740px) {
+  .guide-page[data-guide="controls"] .guide-contents a { min-height: 44px; }
   .guide-page__layout { grid-template-columns: minmax(0, 1fr); }
   .guide-contents ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
 }
