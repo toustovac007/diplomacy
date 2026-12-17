@@ -56,6 +56,23 @@ test('Gulf of Lyon SVG aliases use canonical LYO throughout the real map', async
             assert.ok(document.querySelector('#ReactOrderLayer path[marker-end]'));
             assert.ok(document.querySelector('#ReactOrderLayer line[marker-end]'));
         });
+        await t.test('support counts separate outcomes and retain individual connectors', async () => {
+            const historicalOrders = ['MAR', 'GAS', 'POR'].map((origin, i) => ({
+                origin, unit_type: 'army', order_type: 'support', supported_origin: 'SPA',
+                support_target_code: 'LYO', result: i === 2 ? 'failed' : 'success',
+            }));
+            await render({ historicalOrders, showHistoricalOrders: true });
+            const layer = document.querySelector('#ReactOrderLayer');
+            assert.equal(layer.querySelectorAll('path[marker-end]').length, 2);
+            assert.equal(layer.querySelectorAll('line').length, 6);
+            assert.deepEqual([...layer.querySelectorAll('text')].map(el => el.textContent), ['×2', '×1']);
+            assert.equal(layer.querySelector('title').textContent, 'A MAR\nA GAS');
+            await render({ orders: historicalOrders.slice(0, 2).map(o => ({ ...o, support_target_code: 'SPA' })) });
+            const hold = document.querySelector('#ReactOrderLayer');
+            assert.equal(hold.querySelectorAll('circle').length, 1);
+            assert.equal(hold.querySelector('text').textContent, '×2');
+            assert.equal(hold.querySelectorAll('line[marker-end]').length, 2);
+        });
         const cases = [
             ['Gunboat signal', { order_type: 'move', result: 'failed', result_reason: 'gunboat_signal', target_code: 'LYO' }, {}, 'failed'],
             ['saved MOVE', { order_type: 'move', target_code: 'LYO' }, {}, 'move'],

@@ -198,6 +198,7 @@ function drawArrow(
 ) {
     const line = shortenLine(from, to);
 
+    let midpoint;
     function segment() {
         const { x1, y1, x2, y2 } = line;
         if (!bend) {
@@ -210,9 +211,10 @@ function drawArrow(
         // Keep support visible alongside the supported move.
         const dx = x2 - x1;
         const dy = y2 - y1;
-        const offset = Math.min(0.38, 64 / (Math.hypot(dx, dy) || 1));
+        const offset = bend * Math.min(0.38, 64 / (Math.hypot(dx, dy) || 1));
         const cx = (x1 + x2) / 2 - dy * offset;
         const cy = (y1 + y2) / 2 + dx * offset;
+        midpoint = { x: (x1 + 2 * cx + x2) / 4, y: (y1 + 2 * cy + y2) / 4 };
         const path = createSvgElement("path");
         path.setAttribute("d", `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`);
         path.setAttribute("fill", "none");
@@ -240,14 +242,42 @@ function drawArrow(
 
     layer.appendChild(outer);
     layer.appendChild(inner);
+    return midpoint;
 }
 
-function drawHold(layer, position, color = "#111827") {
+function drawSupportCount(layer, point, color, names, interactive) {
+    const badge = createSvgElement("g");
+    badge.setAttribute("transform", `translate(${point.x} ${point.y})`);
+    badge.setAttribute("pointer-events", interactive ? "all" : "none");
+    const title = createSvgElement("title");
+    title.textContent = names.join("\n");
+    const box = createSvgElement("rect");
+    const width = names.length > 9 ? 50 : 38;
+    box.setAttribute("x", String(-width / 2));
+    box.setAttribute("y", "-14");
+    box.setAttribute("width", String(width));
+    box.setAttribute("height", "28");
+    box.setAttribute("rx", "14");
+    box.setAttribute("fill", color);
+    box.setAttribute("stroke", "white");
+    box.setAttribute("stroke-width", "2");
+    const text = createSvgElement("text");
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("y", "6");
+    text.setAttribute("font-size", "18");
+    text.setAttribute("font-weight", "bold");
+    text.setAttribute("fill", "white");
+    text.textContent = `×${names.length}`;
+    badge.append(title, box, text);
+    layer.appendChild(badge);
+}
+
+function drawHold(layer, position, color = "#111827", radius = 31) {
     const ring = createSvgElement("circle");
 
     ring.setAttribute("cx", String(position.x));
     ring.setAttribute("cy", String(position.y));
-    ring.setAttribute("r", "31");
+    ring.setAttribute("r", String(radius));
     ring.setAttribute("fill", "none");
     ring.setAttribute("stroke", color);
     ring.setAttribute("stroke-width", "5");
@@ -718,6 +748,7 @@ function GameMap({
          * Draw saved orders first so unit markers and the wheel remain
          * visually above them.
          */
+        const supports = new Map();
         for (const order of (showHistoricalOrders ? historicalOrders : orders)) {
             const failed = order.result === "failed";
             const color = failed ? ink.failed : ink[order.via_convoy ? "convoy" : order.order_type] ?? ink.move;
@@ -793,21 +824,20 @@ function GameMap({
                 }
 
                 const source = locationOf(unitPositions, order.supported_origin, order.supported_origin_coast_code);
-                if (source && order.supported_origin !== targetCode) {
-                    // Show which unit is being assisted, even if several attack the same target.
-                    drawArrow(orderLayer, origin, source, { dash: "3 8", innerStroke: color });
-                }
-                drawArrow(
-                    orderLayer,
-                    source && order.supported_origin !== targetCode ? source : origin,
-                    target,
-                    {
-                        bend: Boolean(source && order.supported_origin !== targetCode),
-                        dash: "3 8",
-                        markerId: markerId(failed ? "failed" : "support"),
-                        innerStroke: color,
-                    }
-                );
+                const holding = order.supported_origin?.toUpperCase() === targetCode;
+                drawArrow(orderLayer, origin, source ?? target, {
+                    dash: "3 8", innerStroke: color,
+                    markerId: source && !holding ? undefined : markerId(failed ? "failed" : "support"),
+                });
+                if (!source) continue;
+
+                // Group by both endpoints, including split coasts, within the displayed phase only.
+                const key = [source.x, source.y, target.x, target.y].join(",");
+                if (!supports.has(key)) supports.set(key, { source, target, holding, good: [], bad: [] });
+                const group = supports.get(key);
+                const code = order.origin ?? order.province_code;
+                const name = geography?.provinces?.[code]?.name ?? code;
+                (failed ? group.bad : group.good).push([order.unit_type?.[0]?.toUpperCase(), name].filter(Boolean).join(" "));
 
                 continue;
             }
@@ -836,6 +866,29 @@ function GameMap({
                 );
             }
         }
+
+        const counts = createSvgElement("g");
+        for (const { source, target, holding, good, bad } of supports.values()) {
+            const mixed = good.length && bad.length;
+            for (const names of [good, bad]) {
+                if (!names.length) continue;
+                const kind = names === bad ? "failed" : "support";
+                const direction = mixed && names === bad ? -1 : 1;
+                let point;
+                if (holding) {
+                    drawHold(orderLayer, target, ink[kind], direction === 1 ? 39 : 47);
+                    point = { x: target.x + 36 * direction, y: target.y - 36 };
+                } else {
+                    point = drawArrow(orderLayer, source, target, {
+                        bend: direction, dash: "3 8", markerId: markerId(kind), innerStroke: ink[kind],
+                    });
+                }
+                if (good.length + bad.length > 1) {
+                    drawSupportCount(counts, point, ink[kind], names, !draftOrderType);
+                }
+            }
+        }
+        orderLayer.appendChild(counts);
 
         const unitLayer =
             createSvgElement("g");
