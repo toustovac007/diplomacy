@@ -83,6 +83,7 @@ class MeView(APIView):
         return Response({
             "username": request.user.username,
             "email": request.user.email,
+            "is_staff": request.user.is_staff and not request.user.is_guest,
             "account_type": "guest" if request.user.is_guest else request.user.account_type,
             **({"guest_code": request.user.guest_code,
                 "has_recovery": bool(request.user.guest_recovery_digest)} if request.user.is_guest else {}),

@@ -15,6 +15,7 @@ import Landing from "./pages/Landing";
 import { useAuth } from "./context/AuthContext";
 import { useTranslation } from "./i18n";
 
+const FeedbackPage = lazy(() => import("./feedback/FeedbackPage"));
 const GuidePage = lazy(() => import("./pages/GuidePage"));
 
 function SignIn() {
@@ -56,6 +57,9 @@ function MainRoutes() {
     return (
         <Routes>
             <Route path="/login" element={user ? <Navigate to="/" replace /> : <SignIn />} />
+            <Route path="/feedback/*" element={user
+                ? <Suspense fallback={<p>{t("loading")}</p>}><FeedbackPage key={user.username} /></Suspense>
+                : <SignIn />} />
             <Route path="/ranking" element={<Ranking />} />
             <Route path="/controls" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="controls" /></Suspense>} />
             <Route path="/rules" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="rules" /></Suspense>} />

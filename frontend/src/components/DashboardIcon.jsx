@@ -1,4 +1,8 @@
 const paths = {
+    feedback: "M3 4h18v13H10l-6 4v-4H3Z M7 9h10 M7 13h6",
+    moderation: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6",
+    bug: "M7 9q0-5 5-5t5 5v6a5 5 0 0 1-10 0Z M7 10h10 M12 10v10 M9 5 7 2 M15 5l2-3 M7 10 3 7 M7 14H2 M7 17l-4 3 M17 10l4-3 M17 14h5 M17 17l4 3",
+    idea: "M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z M9 20h6 M11 23h2",
     games: "M8 5V3h13v13h-2 M3 8h13v13H3Z",
     public: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M2 12h20 M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z",
     ranking: "M6 3h12v5a6 6 0 0 1-12 0Z M6 5H2q0 7 6 7 M18 5h4q0 7-6 7 M12 14v5 M8 21h8 M10 19h4",

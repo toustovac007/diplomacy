@@ -557,3 +557,20 @@
   .hq .dashboard-user, .hq .token-wallet { gap: 6px; }
   .hq .dashboard-brand img { width: 26px; height: 26px; }
 }
+
+.dashboard-navigation a:has(.hq-count) { position: relative; }
+.dashboard-navigation .hq-count {
+  margin-left: auto;
+  border-radius: 12px;
+  padding: 1px 5px;
+  min-width: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #172433;
+  background: #f2c578;
+}
+@media (min-width: 761px) {
+  .hq-sidebar[data-expanded="false"] .hq-count { position: absolute; top: 0; right: 0; }
+}
+.hq .dashboard-navigation a:has(.hq-count) { gap: 9px; padding-right: 7px; }
+.hq .dashboard-navigation a:has(.hq-count) span { line-height: 1.15; font-size: 15px; }

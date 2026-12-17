@@ -20,7 +20,7 @@ test('English catalogues cover the frontend and preserve interpolation', async (
         typeof value === 'string' ? [[prefix + key, value]] : flatten(value, `${prefix}${key}.`));
     const baseKey = (key) => key.replace(/_(one|few|many|other)$/, '');
     const slots = (text) => [...text.matchAll(/\{\{\w+\}\}|<\w+\/>|\$t\([^)]+\)/g)].map(([slot]) => slot).sort();
-    for (const namespace of ['auth', 'common', 'dashboard', 'maps', 'game', 'orders']) {
+    for (const namespace of ['auth', 'common', 'dashboard', 'maps', 'game', 'orders', 'feedback']) {
         const cs = new Map(flatten(await load('cs', namespace)));
         const en = new Map(flatten(await load('en', namespace)));
         const sharedEn = (key) => {
@@ -66,6 +66,7 @@ test('the production build changes language live and keeps the choice across rel
         ['post users/presence/', {}],
         ['get users/oauth/providers/', { google: true }],
         ['post token/', { access: 'test-access', refresh: 'test-refresh' }],
+        ['get feedback/counts/', { mine: 0 }],
         ['get users/tokens/', { available: 1000, frozen: 100, total: 1100, minimum: 300 }],
         ['get users/ranking/', [{ rank: 1, username: player.username, available: 1000, frozen: 100, total: 1100 }]],
         ['get games/', [game]],

@@ -20,6 +20,7 @@ from apps.users.views import LoginView, RefreshView
 
 
 urlpatterns = [
+    path("api/feedback/", include("apps.feedback.urls")),
     path("api/notifications/", include("apps.notifications.urls")),
     path("api/games/<int:game_id>/chats/", include("apps.chats.urls")),
     path("admin/", admin.site.urls),

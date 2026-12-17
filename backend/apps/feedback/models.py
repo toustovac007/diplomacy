@@ -1,0 +1,52 @@
+from django.conf import settings
+from django.db import models
+
+
+class Ticket(models.Model):
+    KINDS = ("bug", "idea")
+    CATEGORIES = ("map", "orders", "resolution", "chat", "tokens", "interface", "account",
+                  "performance", "rules", "mobile", "other")
+    STATES = ("new", "review", "question", "planned", "development", "resolved", "rejected", "duplicate")
+    PRIORITIES = ("low", "normal", "high", "critical")
+
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    kind = models.CharField(max_length=8)
+    category = models.CharField(max_length=20)
+    title = models.CharField(max_length=120)
+    description = models.TextField()
+    steps = models.TextField(blank=True)
+    expected = models.TextField(blank=True)
+    diagnostics = models.JSONField(default=dict)
+    state = models.CharField(max_length=16, default="new")
+    priority = models.CharField(max_length=12, default="normal")
+    version = models.CharField(max_length=60, blank=True)
+    notes = models.TextField(blank=True)
+    author_unread = models.BooleanField(default=False)
+    staff_unread = models.BooleanField(default=True)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated", "-pk"]
+        indexes = [models.Index(fields=["author", "created"])]
+
+    def __str__(self):
+        return f"#{self.pk} {self.title}"
+
+
+class Entry(models.Model):
+    ticket = models.ForeignKey(Ticket, related_name="entries", on_delete=models.CASCADE)
+    staff = models.BooleanField()
+    writer = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
+    message = models.TextField(blank=True)
+    state = models.CharField(max_length=16, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["pk"]
+
+
+class Screenshot(models.Model):
+    # Private, transactionally stored. Never served from the public media directory.
+    ticket = models.ForeignKey(Ticket, related_name="screenshots", on_delete=models.CASCADE)
+    content = models.BinaryField()

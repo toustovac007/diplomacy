@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+ARG VITE_BUILD_REVISION=local
 ENV VITE_API_BASE_URL=/api/
 RUN npm run build
 

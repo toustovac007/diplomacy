@@ -1,5 +1,6 @@
 import { formatFeedback, Trans, useTranslation } from "../i18n";
 import WaitingLobby from "../components/game/WaitingLobby";
+import { GameReport } from "../feedback/ReportForm";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import PhaseReadinessPanel from "../components/game/PhaseReadinessPanel";
 import GameHistory from "../components/game/GameHistory";
@@ -813,6 +814,7 @@ function GameDetail() {
                 <div className="game-header-main">
                     <h1>{game.name}</h1>
                     <LanguageSwitcher />
+                    <GameReport game={game} />
                     {activeGameId != null && game.current_phase &&
                         <button className="game-expand-map" type="button" ref={focusEntryRef}
                             onClick={() => { setFocusPane("map"); setFocusGameId(gameId); }}>

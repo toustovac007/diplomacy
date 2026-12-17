@@ -39,6 +39,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
     globalThis.__homeTest = {user: {username:'france', account_type:'basic'}, logout() {}, api: {
         async get(url) {
             calls.push(['GET', url]);
+            if (url === 'feedback/counts/') return { data: { mine: 1 } };
             if (url === 'games/') return { data: [...own] };
             if (url === 'games/maps/') return {data: [{key:'standard', name:'Standard Diplomacy', max_players:7, can_create:true},
                 {key:'cold_war', name:'Cold War', max_players:2, can_create:globalThis.__homeTest.user.account_type === 'premium'},
@@ -73,7 +74,7 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
     const originalError = console.error;
     try {
         const entry = resolve(dir, 'entry.jsx');
-        await writeFile(entry, 'export { default } from "../../src/pages/home.jsx"; export { default as GameStatusBadge } from "../../src/components/game/GameStatusBadge.jsx"; export { default as formatDuration } from "../../src/components/game/formatDuration.js"; export { default as Ranking } from "../../src/pages/Ranking.jsx"; export { refillWait } from "../../src/components/tokens/tokenRules.js";');
+        await writeFile(entry, 'export { default } from "../../src/pages/home.jsx"; export { default as FeedbackPage } from "../../src/feedback/FeedbackPage.jsx"; export { default as GameStatusBadge } from "../../src/components/game/GameStatusBadge.jsx"; export { default as formatDuration } from "../../src/components/game/formatDuration.js"; export { default as Ranking } from "../../src/pages/Ranking.jsx"; export { refillWait } from "../../src/components/tokens/tokenRules.js";');
         const bundle = await build({ logLevel: 'silent', plugins: [{ name: 'home-boundaries', enforce: 'pre', load(id) {
             const path = id.replaceAll('\\', '/');
             if (path.endsWith('/services/api.js')) return 'export default globalThis.__homeTest.api; export const getSessionVersion = () => 1;';
@@ -82,12 +83,13 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             rolldownOptions: { external: (id) => /^(react|react-dom|react-router-dom)(\/|$)/.test(id) } } });
         const file = resolve(dir, 'home.mjs');
         await writeFile(file, (Array.isArray(bundle) ? bundle[0] : bundle).output.find((item) => item.type === 'chunk' && item.isEntry).code);
-        const { default: Home, GameStatusBadge, formatDuration, Ranking, refillWait } = await import(pathToFileURL(file).href);
+        const { default: Home, FeedbackPage, GameStatusBadge, formatDuration, Ranking, refillWait } = await import(pathToFileURL(file).href);
         root = createRoot(document.getElementById('root'));
         let key = 0;
         const render = (entry = '/') => act(async () => root.render(React.createElement(MemoryRouter, { key: ++key, initialEntries: [entry] },
             React.createElement(Routes, null,
                 React.createElement(Route, {path:'/', element:React.createElement(Home)}),
+                React.createElement(Route, {path:'/feedback/*', element:React.createElement(FeedbackPage)}),
                 React.createElement(Route, {path:'/ranking', element:React.createElement(Ranking)})),
             React.createElement(HistoryNavigation))));
         const tab = (id) => document.getElementById(`home-nav-${id}`);
@@ -109,7 +111,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
         await render();
         await t.test('sidebar, profile, game tabs, keyboard navigation and no filter fetches', async () => {
             assert.equal(document.querySelectorAll('[role=tab]').length, 0);
-            assert.deepEqual([...document.querySelectorAll('.dashboard-navigation a')].map(node => node.textContent), ['Moje hry', 'Veřejné hry', 'Žebříček', 'Ovládání', 'Pravidla']);
+            assert.deepEqual([...document.querySelectorAll('.dashboard-navigation a span')].map(node => node.textContent), ['Moje hry', 'Veřejné hry', 'Žebříček', 'Ovládání', 'Pravidla', 'Zpětná vazba']);
+            assert.equal(tab('feedback').querySelector('.hq-count').textContent, '1');
             assert.equal(document.querySelectorAll('.dashboard-navigation [aria-current=page]').length, 1);
             const navbar = document.querySelector('.dashboard-navbar');
             assert.match(navbar.textContent, /Diplomacie/);
@@ -123,6 +126,8 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(sidebar.dataset.expanded, 'true');
             await click(sidebar.querySelector('.hq-toggle'));
             assert.equal(sidebar.dataset.expanded, 'false');
+            assert.equal(tab('feedback').getAttribute('href'), '/feedback');
+            assert.equal(tab('moderation'), null);
             assert.equal(tab('controls').getAttribute('href'), '/controls');
             assert.equal(tab('rules').getAttribute('href'), '/rules');
             await click(navbar.querySelector('.hq-avatar'));
@@ -570,6 +575,51 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(field.closest('dialog').open, true);
             assert.equal(field.value, code);
             assert.equal(calls.some(([method]) => method === 'POST'), false);
+        });
+
+        await t.test('Guest can send private feedback, only staff can open the management tab', async () => {
+            const api = globalThis.__homeTest.api;
+            const original = {...api};
+            const data = {id: 7, title: 'Map', kind: 'bug', category: 'map', state: 'new', priority: 'normal',
+                description: 'Map issue', screenshots: [], entries: [], diagnostics: {}, updated: new Date().toISOString()};
+            api.get = async url => {
+                if (url === 'feedback/7/' || url === 'feedback/admin/7/') return {data};
+                if (url === 'feedback/admin/') return {data: {items:[data], more:false}};
+                return original.get(url);
+            };
+            let sent, review;
+            api.post = async (url, body) => {
+                if (url === 'feedback/') sent = body;
+                if (url === 'feedback/admin/7/') review = body;
+                return {data};
+            };
+            await render('/feedback/admin');
+            assert.equal(tab('moderation'), null);
+            assert.ok(document.querySelector('.fb-options'));
+            await click(document.querySelector('.fb-options button'));
+            const form = document.querySelector('.fb-form');
+            form.elements.namedItem('title').value = data.title;
+            form.elements.category.value = data.category;
+            form.elements.description.value = data.description;
+            await submit(form);
+            assert.equal(sent.get('kind'), 'bug');
+            assert.equal(sent.get('description'), data.description);
+            assert.equal(sent.has('guest_code'), false);
+            assert.ok(document.querySelector('.fb-thread'));
+            assert.equal(document.querySelector('[name=notes]'), null);
+            globalThis.__homeTest.user = {username:'moderator', account_type:'basic', is_staff:true};
+            await render('/feedback/admin');
+            assert.equal(tab('moderation').getAttribute('aria-current'), 'page');
+            await click(document.querySelector('.fb-row a'));
+            const editor = document.querySelector('.fb-form');
+            editor.elements.notes.value = 'private';
+            editor.elements.state.value = 'planned';
+            await submit(editor);
+            assert.equal(review.notes, 'private');
+            assert.equal(review.state, 'planned');
+            assert.equal(review.updated, data.updated);
+            Object.assign(api, original);
+            globalThis.__homeTest.user = { username: 'france', account_type: 'guest', guest_code: '123456789' };
         });
 
         await t.test('Guest words, temporary switch and verified registration', async () => {

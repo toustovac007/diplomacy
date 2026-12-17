@@ -22,6 +22,12 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     let root;
     const dom = new JSDOM('<div id="root"></div>', { url: 'http://localhost/games/1', pretendToBeVisual: true });
     Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
+    dom.window.HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+    dom.window.HTMLDialogElement.prototype.close ??= function () {
+        this.open = false;
+        this.dispatchEvent(new window.Event('close'));
+    };
+    let report;
     const { createRoot } = await import('react-dom/client');
     const { MemoryRouter, Routes, Route, Link } = await import('react-router-dom');
     globalThis.setInterval = (callback, ms) => { timers.set(++timerId, { callback, ms }); return timerId; };
@@ -103,6 +109,10 @@ test('one chat and polling owner survives phase transitions and navigation', asy
             },
             async post(url, payload) {
                 requests.push(url);
+                if (url === 'feedback/') {
+                    report = payload;
+                    return { data: { id: 47 } };
+                }
                 if (url.endsWith('/messages/')) {
                     await new Promise((resolve, reject) => { finishMessage = { resolve, reject }; });
                     return { data: { id: 2, sender: player.id, text: payload.text, created_at: '2026-01-01T12:01:00Z' } };
@@ -154,6 +164,18 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         };
         assert.equal(document.querySelector('.game-lobby-invitation'), null);
         assert.ok(!document.body.textContent.includes(inviteCode));
+        await click('Nahlásit chybu');
+        const reportDialog = document.querySelector('.fb-dialog');
+        assert.equal(reportDialog.open, true);
+        const reportForm = reportDialog.querySelector('form');
+        reportForm.elements.namedItem('title').value = 'Test';
+        reportForm.elements.category.value = 'map';
+        reportForm.elements.description.value = 'Bug';
+        await act(async () => reportForm.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
+        assert.equal(report.get('game_id'), '1');
+        assert.equal(report.has('invite_code'), false);
+        assert.equal(reportDialog.querySelector('a').getAttribute('href'), '/feedback/mine/47');
+        await act(async () => reportDialog.close());
         const counts = [document.querySelectorAll('.game-chat').length];
         const tab = (name) => [...document.querySelectorAll('[role="tab"]')].find((node) => node.textContent.startsWith(name));
         const panel = (name) => document.getElementById(tab(name).getAttribute('aria-controls'));

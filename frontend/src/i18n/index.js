@@ -1,5 +1,7 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
+import feedback from "./locales/cs/feedback.json";
+import englishFeedback from "./locales/en/feedback.json";
 import auth from "./locales/cs/auth.json";
 import common from "./locales/cs/common.json";
 import dashboard from "./locales/cs/dashboard.json";
@@ -25,8 +27,9 @@ export function getStoredLanguage() {
     return null;
 }
 
-const cs = { auth, common, dashboard, game, maps, orders };
+const cs = { feedback, auth, common, dashboard, game, maps, orders };
 const en = {
+    feedback: englishFeedback,
     auth: englishAuth,
     common: englishCommon,
     dashboard: englishDashboard,
@@ -40,7 +43,7 @@ i18next.use(initReactI18next).init({
     fallbackLng: defaultLanguage,
     supportedLngs: supportedLanguages,
     resources: { cs, en },
-    ns: ["common", "auth", "dashboard", "game", "maps", "orders"],
+    ns: ["feedback", "common", "auth", "dashboard", "game", "maps", "orders"],
     defaultNS: "common",
     initAsync: false,
     interpolation: { escapeValue: false },

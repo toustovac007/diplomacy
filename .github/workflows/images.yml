@@ -80,7 +80,7 @@ jobs:
           COMPONENT: ${{ matrix.component }}
         run: |
           image="ghcr.io/${REPOSITORY,,}-${COMPONENT}"
-          docker build --label "org.opencontainers.image.source=https://github.com/${REPOSITORY}" \
+          docker build --build-arg "VITE_BUILD_REVISION=${REVISION}" --label "org.opencontainers.image.source=https://github.com/${REPOSITORY}" \
             --label "org.opencontainers.image.revision=${REVISION}" \
             --tag "${image}:${REVISION}" --tag "${image}:master" "${COMPONENT}"
           docker push "${image}:${REVISION}"

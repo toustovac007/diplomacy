@@ -37,7 +37,7 @@ data:
         server_name diplomacy.kube.sspu-opava.cz;
         root /usr/share/nginx/html;
         index index.html;
-        client_max_body_size 10m;
+        client_max_body_size 16m;
         autoindex off;
         access_log off;
         error_log /dev/stderr crit;

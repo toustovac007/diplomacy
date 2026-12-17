@@ -70,6 +70,7 @@ INSTALLED_APPS = [
     "apps.orders",
     "apps.notifications",
     "apps.chats",
+    "apps.feedback",
 ]
 
 MIDDLEWARE = [

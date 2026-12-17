@@ -1,4 +1,6 @@
 import "./dashboard.css";
+import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { WalletBalance } from "./tokens/WalletBalance";
@@ -16,10 +18,38 @@ const sections = [
     ["ranking", "/ranking", "views.ranking.tab"],
     ["controls", "/controls", "navigation.controls"],
     ["rules", "/rules", "navigation.rules"],
+    ["feedback", "/feedback", "feedback:title"],
+    ["moderation", "/feedback/admin", "feedback:admin"],
 ];
 
 function Sidebar({ activeView, onPremium }) {
     const { t } = useTranslation("dashboard");
+    const { user } = useAuth();
+    const [counts, setCounts] = useState({});
+    const account = user?.username;
+    useEffect(() => {
+        if (!account) return;
+        let controller;
+        const refresh = () => {
+            if (document.hidden) return;
+            controller?.abort();
+            controller = new AbortController();
+            const { signal } = controller;
+            api.get("feedback/counts/", { signal, timeout: 10000 }).then(({ data }) => {
+                if (!signal.aborted) setCounts({ feedback: data.mine, moderation: data.admin });
+            }).catch(() => { /* Keep the last known counts while offline. */ });
+        };
+        refresh();
+        const timer = window.setInterval(refresh, 60000);
+        window.addEventListener("feedback-changed", refresh);
+        document.addEventListener("visibilitychange", refresh);
+        return () => {
+            controller?.abort();
+            window.clearInterval(timer);
+            window.removeEventListener("feedback-changed", refresh);
+            document.removeEventListener("visibilitychange", refresh);
+        };
+    }, [account]);
     const [expanded, setExpanded] = useState(() => {
         try { return window.localStorage.getItem("diplomacie.sidebar") === "open"; }
         catch { return false; }
@@ -52,10 +82,11 @@ function Sidebar({ activeView, onPremium }) {
                 title={t(expanded ? "menu.collapse" : "menu.expand")} aria-label={t(expanded ? "menu.collapse" : "menu.expand")}>
                 <DashboardIcon name="expand" size={18} />
             </button>
-            {sections.map(([key, to, label]) => <Link key={key} id={`home-nav-${key}`} to={to}
-                aria-current={section === key ? "page" : undefined} aria-label={t(label)} title={t(label)}
+            {sections.filter(([key]) => key !== "moderation" || user?.is_staff).map(([key, to, label]) => <Link key={key} id={`home-nav-${key}`} to={to}
+                aria-current={section === key ? "page" : undefined} aria-label={counts[key] ? t("feedback:unreadLabel", { label: t(label), count: counts[key] }) : t(label)} title={t(label)}
                 onClick={() => setMobile(false)}>
                 <DashboardIcon name={key} /><span>{t(label)}</span>
+                {counts[key] > 0 && <b className="hq-count">{counts[key]}</b>}
             </Link>)}
             {onPremium && <button className="hq-premium" title={t("common:accountTypes.premium")}
                 aria-label={t("common:accountTypes.premium")} onClick={() => { setMobile(false); onPremium(); }}>
