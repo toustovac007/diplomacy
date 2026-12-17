@@ -10,6 +10,7 @@
     "hold": "Hold",
     "move": "Move",
     "support": "Support",
+    "nextShort": "Next",
     "next": "Next unit without orders",
     "more": "More options",
     "controls": "Controls",
@@ -187,6 +188,8 @@
     "eliminated": "Eliminated players can view open proposals but cannot submit one."
   },
   "readiness": {
+    "countShort": "Ready {{ready}} / {{required}}",
+    "missingShort": "Missing orders: {{units}} · These units will hold.",
     "updateFailed": "Could not update your readiness.",
     "label": "Player readiness",
     "title": "Orders ready",

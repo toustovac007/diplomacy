@@ -46,7 +46,7 @@ export function TurnClock({ deadline }) {
     </div>;
 }
 
-export function UnitOrders({ units, allUnits, transformUnits, orders, selected, locked, saving, onPick, onCollapse, onType }) {
+export function UnitOrders({ units, allUnits, transformUnits, orders, selected, locked, saving, compact, onPick, onCollapse, onType }) {
     const { t } = useTranslation("game");
     const [pendingOnly, setPendingOnly] = useState(false);
     const saved = new Map(orders.map(order => [order.saved_unit_id, order]));
@@ -63,8 +63,8 @@ export function UnitOrders({ units, allUnits, transformUnits, orders, selected, 
                 {t("desk.missing")} · {pending.length}
             </button>
         </div>
-        {!locked && next && <button className="desk-next" disabled={saving} onClick={() => onPick(next)}>
-            {t("desk.next")} →
+        {!locked && next && <button className="desk-next" aria-label={t("desk.next")} title={t("desk.next")} disabled={saving} onClick={() => onPick(next)}>
+            {t(compact ? "desk.nextShort" : "desk.next")} →
         </button>}
         {(showPending ? pending : units).map(unit => {
             const order = saved.get(unit.id);

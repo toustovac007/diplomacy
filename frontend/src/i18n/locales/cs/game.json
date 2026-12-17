@@ -10,6 +10,7 @@
     "hold": "Držet",
     "move": "Přesun",
     "support": "Podpora",
+    "nextShort": "Další",
     "next": "Další jednotka bez rozkazu",
     "more": "Další možnosti",
     "controls": "Ovládání",
@@ -187,6 +188,8 @@
     "eliminated": "Vyřazení hráči nemohou navrhovat dohodu. Otevřený návrh zde mohou sledovat."
   },
   "readiness": {
+    "countShort": "Připraveno {{ready}} / {{required}}",
+    "missingShort": "Bez rozkazu: {{units}} · Budou držet pozici.",
     "updateFailed": "Připravenost se nepodařilo aktualizovat.",
     "label": "Připravenost hráčů",
     "title": "Rozkazy hotové",

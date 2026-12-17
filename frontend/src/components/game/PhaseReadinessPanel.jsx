@@ -2,7 +2,7 @@ import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import api from "../../services/api";
 
-export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrenderedCount, onChange, onGameChange }) {
+export default function PhaseReadinessPanel({ gameId, phaseId, orders, compact, surrenderedCount, onChange, onGameChange }) {
     const { t } = useTranslation("game");
     const [data, setData] = useState(null);
     const [busy, setBusy] = useState(false);
@@ -78,10 +78,10 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, surrender
         {error && <p role="alert">{formatFeedback(error, t)}</p>}
         {!data ? <p>{t("readiness.loading")}</p> : data.phase?.id === phaseId && <>
             {!data.readiness_supported ? <p>{t("readiness.retreatAuto")}</p> : <>
-                <p>{t("readiness.count", { ready: data.ready_count ?? "", required: data.required_count ?? "" })}</p>
+                <p>{t(compact ? "readiness.countShort" : "readiness.count", { ready: data.ready_count ?? "", required: data.required_count ?? "" })}</p>
                 {!data.is_required ? <p>{t("readiness.noOrders")}</p> : <>
                     {data.is_ready ? <p>{t("readiness.ready")}</p> : <>
-                        {data.missing_order_count > 0 && <p>{t("readiness.missingOrders", { units: data.missing_order_count ?? "" })}</p>}
+                        {data.missing_order_count > 0 && <p>{t(compact ? "readiness.missingShort" : "readiness.missingOrders", { units: data.missing_order_count ?? "" })}</p>}
                         {data.builds_remaining > 0 && <p>{t("readiness.buildsAvailable", { units: data.builds_remaining ?? "" })}</p>}
                         {data.disbands_remaining > 0 && <p>{t("readiness.disbandsRequired")}</p>}
                     </>}

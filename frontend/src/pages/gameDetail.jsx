@@ -44,6 +44,7 @@ import { PlayerFlag } from "../components/game/GameFacts";
 import "./gameDetail.css";
 import "./playDesk.css";
 
+const COMPACT_SCREEN = "(max-width: 850px), (max-width: 1150px) and (max-height: 540px)";
 const MULTI_COASTS = {
     SPA: ["nc", "sc"],
     STP: ["nc", "sc"],
@@ -142,7 +143,13 @@ function GameDetail() {
     const menuRef = useRef(null);
     const panelRef = useRef(null);
     const live = activeGameId != null && Boolean(game.current_phase);
-    const [narrowFocus, setNarrowFocus] = useState(() => window.matchMedia?.("(max-width: 850px)").matches ?? false);
+    const [narrowFocus, setNarrowFocus] = useState(() => window.matchMedia?.(COMPACT_SCREEN).matches ?? false);
+    useEffect(() => {
+        if (!narrowFocus || !mapOrderMessage) return;
+        const timer = setTimeout(() => setMapOrderMessage(""), 2600);
+        return () => clearTimeout(timer);
+    }, [mapOrderMessage, narrowFocus]);
+
     const focusMode = focusGameId === gameId && String(game?.id) === gameId
         && activeGameId != null && Boolean(game.current_phase);
     const pageRef = useRef(null);
@@ -156,7 +163,7 @@ function GameDetail() {
         return () => document.removeEventListener("pointerdown", closeMenu);
     }, []);
     useEffect(() => {
-        const media = window.matchMedia?.("(max-width: 850px)");
+        const media = window.matchMedia?.(COMPACT_SCREEN);
         const update = (event) => setNarrowFocus(event.matches);
         media?.addEventListener("change", update);
         return () => media?.removeEventListener("change", update);
@@ -862,7 +869,7 @@ function GameDetail() {
                 selectNormalTab(pane === "map" ? "game" : pane);
                 setFocusGameId(null);
             } else {
-                setFocusPane(activeTab === "game" ? "map" : activeTab);
+                setFocusPane(narrowFocus || activeTab === "game" ? "map" : activeTab);
                 setFocusGameId(gameId);
             }
         };
@@ -955,7 +962,7 @@ function GameDetail() {
                             : <UnitOrders key={game.current_phase.id} units={myUnits} orders={orders}
                                 allUnits={game.units} transformUnits={game.map_info?.transform_units}
                                 selected={selectedUnit} locked={ordersLocked} saving={mapSaving}
-                                onPick={pickUnit} onCollapse={cancelDraft} onType={type => {
+                                compact={narrowFocus} onPick={pickUnit} onCollapse={cancelDraft} onType={type => {
                                     handleMapOrderType(type);
                                     if (floating) selectTab("map");
                                 }} />)}
@@ -1107,15 +1114,15 @@ function GameDetail() {
                         </div>
                         {currentPlayer && <GameTrends key={game.id} game={game} />}
                     </section>
+                    <div className="desk-status" hidden={pane !== "game"}>
+                        {currentPlayer && <PhaseReadinessPanel
+                            key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
+                            gameId={game.id} phaseId={game.current_phase.id} orders={orders} compact={narrowFocus}
+                            surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
+                            onChange={handleReadinessChange} onGameChange={loadGame} />}
+                    </div>
                 </aside>
                 {historyPanel}
-                <div className="desk-status" hidden={pane === "history" || (narrowFocus && showPanel && pane !== "game")}>
-                    {currentPlayer && <PhaseReadinessPanel
-                        key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
-                        gameId={game.id} phaseId={game.current_phase.id} orders={orders}
-                        surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
-                        onChange={handleReadinessChange} onGameChange={loadGame} />}
-                </div>
                 <div className="game-map-feedback focus-status-panel" aria-live="polite" hidden={!mapVisible}>
                     {(mapOrderError || mapOrderMessage || error || message) && <button type="button"
                         aria-label={t("desk.dismiss")} onClick={() => {

@@ -346,9 +346,23 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(document.querySelector('#ReactOrderWheel'), null);
         assert.equal(document.querySelectorAll('.game-map').length, 1);
         assert.equal(document.querySelector('.game-map'), originalMap);
+        const readyPanel = document.querySelector('.phase-readiness');
+        const readyVisible = () => !readyPanel.closest('[hidden]');
+        assert.ok(sidebar.contains(readyPanel));
+        assert.equal(readyVisible(), false);
+        await click(document.getElementById('game-tab-game'));
+        assert.equal(readyVisible(), true);
+        await click(sidebar.querySelector('.desk-tools button:last-child'));
+        assert.equal(readyVisible(), false);
         // Narrow-screen toggles keep both component owners mounted.
         await act(async () => mediaListener({ matches: true }));
         assert.equal(sidebar.hidden, true);
+        assert.equal(readyVisible(), false);
+        await click(document.getElementById('game-tab-game'));
+        assert.equal(readyVisible(), true);
+        await click(document.getElementById('game-tab-overview'));
+        assert.equal(readyVisible(), false);
+        assert.ok(document.querySelector('.phase-readiness') === readyPanel);
         assertStableMap();
         await click(document.getElementById('game-tab-diplomacy'));
 
