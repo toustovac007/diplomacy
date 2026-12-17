@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { invitationCode } from "../services/invitation";
 import api from "../services/api";
 import DashboardShell from "../components/DashboardShell";
 import PublicLayout from "../components/PublicLayout";
@@ -121,7 +122,15 @@ function SignedInHome({ user, logout }) {
             .catch(() => {if (current) setMapLoadFailed(true);});
         return () => {current = false;};
     }, [isGuest]);
-    const [inviteCode, setInviteCode] = useState("");
+    const navigate = useNavigate();
+    const inviteInput = useRef(null);
+    useEffect(() => {
+        const code = invitationCode(location.hash);
+        if (!loaded || !code) return;
+        inviteInput.current.value = code;
+        invitePanel.current.showModal();
+        navigate(location.pathname + location.search, { replace: true });
+    }, [loaded, location.hash, location.pathname, location.search, navigate]);
 
     const [formError, setFormError] = useState(null);
     const [error, setError] = useState(null);
@@ -262,9 +271,10 @@ function SignedInHome({ user, logout }) {
         setFormError(null);
         setMessage("");
         try {
-            await api.post("games/join-by-code/", { invite_code: inviteCode.trim() });
+            const { data } = await api.post("games/join-by-code/", { invite_code: inviteInput.current.value.trim() });
             invitePanel.current.close();
-            setInviteCode("");
+            inviteInput.current.value = "";
+            if (data?.id) return navigate(`/games/${data.id}`);
             setMessage("feedback.gameJoined");
             await Promise.all([loadAllGames(), refreshWallet()]);
         } catch (error) {
@@ -424,9 +434,9 @@ function SignedInHome({ user, logout }) {
             <DashboardDialog ref={invitePanel} title={t("menu.join")}>
                 <form onSubmit={handleJoinByCode}>
                     <p className="token-form-help">{t("join.inviteHelp")}</p>
+                    {guestFull && <p role="alert">{t("guest.full")}</p>}
                     <label htmlFor="invite-code">{t("join.inviteCode")}</label>{" "}
-                    <input id="invite-code" value={inviteCode} required
-                        onChange={(event) => setInviteCode(event.target.value)} />{" "}
+                    <input id="invite-code" ref={inviteInput} required />{" "}
                     {formError?.panel === "join" && formFeedback}
                     <button type="submit" disabled={guestFull}>{t("join.submit")}</button>
                 </form>

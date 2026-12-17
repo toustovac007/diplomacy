@@ -562,6 +562,16 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(panel('games').hidden, false);
         });
 
+        await t.test('Invitation link prefills the dialog without spending tokens', async () => {
+            const code = '71c8ebae-dbc0-4f43-a5cf-0db0435246da';
+            calls.length = 0;
+            await render('/#invite=' + code);
+            const field = document.getElementById('invite-code');
+            assert.equal(field.closest('dialog').open, true);
+            assert.equal(field.value, code);
+            assert.equal(calls.some(([method]) => method === 'POST'), false);
+        });
+
         await t.test('Guest words, temporary switch and verified registration', async () => {
             const words = 'vlak strom auto kosa';
             let recovery, registration;

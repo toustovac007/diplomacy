@@ -17,21 +17,24 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
     const [copyMessage, setCopyMessage] = useState("");
     const [confirmDelete, setConfirmDelete] = useState(false);
     const draftReady = !game.country_draft || game.players.every((player) => player.preferences_submitted);
-    const copyCode = async () => {
+    const free = Math.max(0, game.max_players - game.players.length);
+    const mapKey = game.map_key || game.map_info?.key || "standard";
+    const mapUrl = mapKey === "standard" ? "/maps/standard.svg" : `/maps/variants/${encodeURIComponent(mapKey)}.svg`;
+    const mapName = game.map_info?.name ?? t("dashboard:create.defaultMap");
+    const inviteUrl = `${window.location.origin}/#invite=${encodeURIComponent(game.invite_code)}`;
+    const copyInvite = async (link) => {
         try {
-            await navigator.clipboard.writeText(game.invite_code);
-            setCopyMessage("lobby.invite.copied");
+            await navigator.clipboard.writeText(link ? inviteUrl : game.invite_code);
+            setCopyMessage(link ? "lobby.invite.linkCopied" : "lobby.invite.copied");
         } catch {
-            setCopyMessage("lobby.invite.copyFailed");
+            setCopyMessage(link ? "lobby.invite.linkFailed" : "lobby.invite.copyFailed");
         }
     };
     const settings = [
         ["labels.creator", game.creator],
-        ["dashboard:create.map", game.map_info?.name ?? t("dashboard:create.defaultMap")],
         ["dashboard:create.visibility", game.is_public ? t("common:game.visibility.public") : t("common:game.visibility.private")],
         ["settings.communication", game.gunboat ? t("dashboard:create.gunboat") : t("settings.chatEnabled")],
         ["lobby.settings.countries", game.country_draft ? t("settings.preferredCountries") : t("settings.randomCountries")],
-        ["lobby.settings.maxPlayers", game.max_players],
         ["common:game.movement", formatDuration(game.movement_duration_minutes)],
         ["common:game.retreat", formatDuration(game.retreat_duration_minutes)],
         ["dashboard:create.winterAdjustments", formatDuration(game.adjustment_duration_minutes)],
@@ -43,18 +46,45 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
         <main className="waiting-lobby">
             <header className="waiting-lobby__header">
                 <Link to="/">{t("navigation.backToGames")}</Link>
-                <p className="waiting-lobby__eyebrow">{t("lobby.title")}</p>
-                <h1>{game.name}</h1>
-                <div className="waiting-lobby__summary"><GameStatusBadge status={game.status} />
-                    <span>{t("lobby.playerCount", { joined: game.players.length ?? "", total: game.max_players ?? "" })}</span></div>
+                <div className="lobby-heading">
+                    <div>
+                        <div className="waiting-lobby__eyebrow">{t("lobby.title")} <GameStatusBadge status={game.status} /></div>
+                        <h1>{game.name}</h1>
+                    </div>
+                    <div className="waiting-lobby__summary" aria-live="polite">
+                        <span>{t("lobby.playerCount", { joined: game.players.length, total: game.max_players })}</span>
+                        <strong>{free ? t("dashboard:menu.vacancies", { count: free }) : t("lobby.full")}</strong>
+                        <div className="lobby-seats" aria-hidden="true">
+                            {Array.from({ length: game.max_players }, (_, index) =>
+                                <i key={index} className={index < game.players.length ? "occupied" : ""} />)}
+                        </div>
+                    </div>
+                </div>
                 {refreshError && <p role="status">{refreshError}</p>}
             </header>
+            {game.invite_code && <section className="game-lobby-invitation" aria-labelledby="lobby-invitation-title">
+                <div>
+                    <h2 id="lobby-invitation-title">{t("dashboard:gameCard.invite")}</h2>
+                    <code className="game-invite-code">{game.invite_code}</code>
+                </div>
+                <div className="lobby-copy">
+                    <button type="button" onClick={() => copyInvite(false)}>{t("lobby.invite.copy")}</button>
+                    <button type="button" onClick={() => copyInvite(true)}>{t("lobby.invite.copyLink")}</button>
+                </div>
+                <div className="lobby-copy-message">
+                    {!copyMessage && t("lobby.invite.help")}
+                    <span role="status">{copyMessage && t(copyMessage)}</span>
+                    {copyMessage === "lobby.invite.linkFailed" && <input readOnly value={inviteUrl}
+                        aria-label={t("lobby.invite.copyLink")} onFocus={event => event.target.select()} />}
+                </div>
+            </section>}
             <div className="waiting-lobby__grid">
                 <div className="waiting-lobby__main">
                 <section className="waiting-lobby__card" aria-labelledby="lobby-players-title">
                     <h2 id="lobby-players-title">{t("dashboard:gameCard.players")}</h2>
                     <ul className="waiting-lobby__players">
-                        {game.players.map((player) => <li key={player.id}>
+                        {game.players.map((player, index) => <li key={player.id}>
+                            <span className="lobby-seat" aria-hidden="true">{index + 1}</span>
                             <strong>{player.username}</strong>
                             <div className="waiting-lobby__player-labels">
                                 {player.username === game.creator && <span>{t("labels.creator")}</span>}
@@ -85,15 +115,16 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
                 </section>}
                 </div>
                 <div className="waiting-lobby__side">
-                    {game.invite_code && <section className="waiting-lobby__card game-lobby-invitation" aria-labelledby="lobby-invitation-title">
-                        <h2 id="lobby-invitation-title">{t("dashboard:gameCard.invite")}</h2>
-                        <p>{t("lobby.invite.help")}</p>
-                        <code className="game-invite-code">{game.invite_code}</code>
-                        <button type="button" onClick={copyCode}>{t("lobby.invite.copy")}</button>
-                        <p role="status" aria-live="polite">{copyMessage && t(copyMessage)}</p>
-                    </section>}
                     <section className="waiting-lobby__card" aria-labelledby="lobby-settings-title">
-                        <h2 id="lobby-settings-title">{t("lobby.settings.title")}</h2>
+                        <div className="lobby-map">
+                            <div>
+                                <h2 id="lobby-settings-title">{t("lobby.settings.title")}</h2>
+                                <strong>{mapName}</strong>
+                            </div>
+                            <a href={mapUrl} target="_blank" rel="noreferrer" aria-label={t("lobby.preview", { map: mapName })}>
+                                <img src={mapUrl} alt="" /><span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
                         {game.map_key && game.map_key !== "standard" && <p>{t("lobby.settings.variantStake")}</p>}
                         <MapRules map={game.map_info} />
                         <dl className="waiting-lobby__settings">

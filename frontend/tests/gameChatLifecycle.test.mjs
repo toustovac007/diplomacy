@@ -369,6 +369,12 @@ test('one chat and polling owner survives phase transitions and navigation', asy
         assert.match(document.querySelector('.waiting-lobby__players').textContent, /Ty/);
         let copied;
         setClipboard({ writeText: async (value) => { copied = value; } });
+        assert.equal(document.querySelectorAll('.lobby-seats i').length, 7);
+        assert.equal(document.querySelectorAll('.lobby-seats .occupied').length, 1);
+        assert.match(document.querySelector('.waiting-lobby__summary').textContent, /6 volných míst/);
+        assert.equal(document.querySelector('.lobby-map img').getAttribute('src'), '/maps/standard.svg');
+        await click('Zkopírovat odkaz');
+        assert.equal(copied, window.location.origin + '/#invite=' + inviteCode);
         await click('Zkopírovat kód');
         assert.equal(copied, inviteCode);
         assert.equal(invitation().querySelector('[role=status]').textContent, 'Kód zkopírován.');

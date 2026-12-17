@@ -16,7 +16,12 @@
     "surrenderedTag": " (vzdal se)"
   },
   "lobby": {
+    "full": "Obsazeno",
+    "preview": "Otevřít mapu {{map}} v nové kartě",
     "invite": {
+      "copyLink": "Zkopírovat odkaz",
+      "linkCopied": "Odkaz zkopírován.",
+      "linkFailed": "Označ odkaz a zkopíruj ho ručně.",
       "copied": "Kód zkopírován.",
       "copyFailed": "Kód se nepodařilo zkopírovat. Označ ho a zkopíruj ručně.",
       "help": "Sdílej tento kód s hráči, které chceš pozvat do hry.",

@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import api from "./services/api";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
+import { invitationCode } from "./services/invitation";
 import Login from "./pages/login";
 import Register from "./pages/register";
 import Home from "./pages/home";
@@ -24,6 +25,7 @@ function SignIn() {
 }
 
 function MainRoutes() {
+    const { hash } = useLocation();
     const { user, loading } = useAuth();
     const { t } = useTranslation("common");
     const username = user?.username;
@@ -59,7 +61,7 @@ function MainRoutes() {
             <Route path="/rules" element={<Suspense fallback={<p>{t("loading")}</p>}><GuidePage kind="rules" /></Suspense>} />
             <Route
                 path="/"
-                element={user ? <Home /> : <Landing />}
+                element={user ? <Home /> : invitationCode(hash) ? <SignIn /> : <Landing />}
             />
 
             <Route

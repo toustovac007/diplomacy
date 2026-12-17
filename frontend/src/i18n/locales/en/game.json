@@ -16,7 +16,12 @@
     "surrenderedTag": " (surrendered)"
   },
   "lobby": {
+    "full": "Full",
+    "preview": "Open {{map}} in a new tab",
     "invite": {
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied.",
+      "linkFailed": "Select the link and copy it manually.",
       "copied": "Invite code copied.",
       "copyFailed": "Could not copy the invite code. Select and copy it manually.",
       "help": "Share this code with players you want to invite.",
