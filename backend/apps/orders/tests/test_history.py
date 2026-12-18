@@ -410,6 +410,21 @@ class ResolvedHistoryTests(APITestCase):
         self.game.save()
         self.assertEqual(self.history().status_code, 404)
 
+    def test_center_summary_compares_only_resolved_snapshots(self):
+        def state(owner):
+            return {"units": [], "supply_centers": [{"province_code": "PAR", "owner_country": owner}]}
+
+        GamePhase.objects.filter(pk=self.phase.pk).update(status="resolved", resolved_state_snapshot=state("FRA"))
+        phase = GamePhase.objects.create(game=self.game, sequence=2, year=1902, season="spring",
+                                         phase_type="movement", status="resolved", deadline=timezone.now(),
+                                         resolved_state_snapshot=state("ENG"))
+        self.client.force_authenticate(self.user)
+        url = f"/api/games/{self.game.pk}/history/"
+        self.assertIsNone(self.client.get(f"{url}{self.phase.pk}/").data["centers"]["before"])
+        summary = self.client.get(f"{url}{phase.pk}/").data["centers"]
+        self.assertEqual(summary["changes"], [{"code": "PAR", "name": None, "before": "FRA", "after": "ENG"}])
+        self.assertEqual(summary["after"]["ENG"]["centers"], 1)
+
     def test_history_counts_from_snapshots_keep_legacy_gaps_and_permissions(self):
         GamePhase.objects.filter(pk=self.phase.pk).update(status="resolved", resolved_state_snapshot={
             "units": [{"country": "ENG"}, {"country": "ENG", "is_dislodged": True}, {"country": None}],

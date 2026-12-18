@@ -1,4 +1,23 @@
 {
+  "resultReasons": {
+    "failed": "Rozkaz neuspěl",
+    "void_support": "Podpora neodpovídala rozkazu podporované jednotky",
+    "support_cut": "Útok přerušil podporu",
+    "dislodged": "Jednotka byla vytlačena",
+    "standoff": "Stejně silné útoky se vzájemně zastavily",
+    "outmatched": "Jiný útok měl větší sílu",
+    "self_dislodge": "Vlastní jednotku nelze vytlačit",
+    "head_to_head": "Protiútok měl stejnou nebo větší sílu",
+    "defended": "Síla útoku nestačila na obranu provincie",
+    "no_convoy_route": "Chyběla souvislá trasa konvoje",
+    "convoy_disrupted": "Konvoj byl přerušen",
+    "convoy_paradox": "Konvoj byl zrušen kvůli paradoxu",
+    "convoy_order_mismatch": "Rozkaz flotily neodpovídal pohybu armády",
+    "transform_attacked": "Útok zabránil přeměně jednotky",
+    "invalid_retreat": "Neplatný ústup",
+    "illegal_retreat": "Do vybrané provincie nelze ustoupit",
+    "retreat_collision": "Do stejné provincie ustupovalo více jednotek"
+  },
   "remove": "Odstranit rozkaz",
   "signal": "Signál mimo dosah · Jednotka bude držet pozici.",
   "form": {

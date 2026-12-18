@@ -3,7 +3,7 @@ import WaitingLobby from "../components/game/WaitingLobby";
 import { GameReport } from "../feedback/ReportForm";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import PhaseReadinessPanel from "../components/game/PhaseReadinessPanel";
-import GameHistory from "../components/game/GameHistory";
+import GameHistory, { PhaseSummary } from "../components/game/GameHistory";
 import historicalOrderLabel, { historicalOrderReason } from "../components/game/historicalOrderLabel";
 import formatCountryName, { formatUnitCountryName } from "../components/game/formatCountryName";
 import formatPhaseLabel from "../components/game/formatPhaseLabel";
@@ -237,13 +237,14 @@ function GameDetail() {
     const historyKey = `${gameId}:${game?.status}:${game?.current_phase?.id ?? "none"}`;
     const history = previousHistory?.key === historyKey ? previousHistory : null;
     const showPreviousOrders = history?.show === true;
-    const togglePreviousOrders = async () => {
-        if (live && !history?.show) selectTab("game");
+    const loadPrevious = async (show) => {
+        if (!show && (history?.loading || history?.data)) return;
+        if (show && live && !history?.show) selectTab("game");
         if (history?.show || history?.data || history?.loading) {
             setPreviousHistory({ ...history, show: !history.show });
             return;
         }
-        setPreviousHistory({ key: historyKey, show: true, loading: true, error: "", data: null });
+        setPreviousHistory({ key: historyKey, show, loading: true, error: "", data: null });
         try {
             const data = await getPreviousResolvedOrders(gameId);
             setPreviousHistory((current) => current?.key === historyKey
@@ -253,6 +254,7 @@ function GameDetail() {
                 ? { ...current, loading: false, error: error.response?.data?.detail || { key: "previousOrders.failed" } } : current);
         }
     };
+    const togglePreviousOrders = () => loadPrevious(true);
     const isRetreat = game?.current_phase?.phase_type === "retreat";
     const isAdjustment = game?.current_phase?.phase_type === "adjustment";
     const [adjustmentStatus, setAdjustmentStatus] = useState(null);
@@ -736,7 +738,9 @@ function GameDetail() {
             {history.data && (!history.data.history_available
                 ? <p>{t("previousOrders.unavailable")}</p>
                 : <>
+                    <button onClick={togglePreviousOrders}>{t("previousOrders.hide")}</button>
                     <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t) })}</h3>
+                    <PhaseSummary data={history.data} country={currentPlayer?.country} />
                     <p>{t("previousOrders.readOnly")}</p>
                     <ul>{history.data.orders.map((order, index) => {
                         const reason = historicalOrderReason(order, t, locale);
@@ -856,7 +860,7 @@ function GameDetail() {
             ← {t("desk.live")}
         </button>}
         {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status}
-            gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} geography={game.geography} embedded timeline={live} />}
+            gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} geography={game.geography} embedded active={pane === "history"} country={currentPlayer.country} />}
     </section>;
 
     if (live) {
@@ -960,6 +964,17 @@ function GameDetail() {
                         floating={floating && !narrowFocus && !expanded} expanded={expanded}
                         onExpand={() => setExpanded(!expanded)} onClose={closePanel} />}
                     <section role="tabpanel" id="game-panel-game" aria-labelledby="game-tab-game" hidden={pane !== "game"}>
+                        {!showPreviousOrders && <details className="desk-summary" key={historyKey}
+                            onToggle={event => { if (event.currentTarget.open) loadPrevious(false); }}>
+                            <summary>{t("history.summary")}</summary>
+                            {history?.loading && <p>{t("previousOrders.loading")}</p>}
+                            {history?.error && <p role="alert">{formatFeedback(history.error, t)}</p>}
+                            {history?.data && (history.data.history_available ? <>
+                                <strong>{formatPhaseLabel(history.data.phase, t)}</strong>
+                                <PhaseSummary data={history.data} country={currentPlayer?.country} />
+                                <button onClick={togglePreviousOrders}>{t("previousOrders.show")}</button>
+                            </> : <p>{t("previousOrders.unavailable")}</p>)}
+                        </details>}
                         {previousOrdersPanel}
                         {game.current_phase.phase_type === "movement" && !showPreviousOrders && (ordersLoading
                             ? <p>{t("orders:loading")}</p>

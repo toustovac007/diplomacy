@@ -409,6 +409,7 @@ function GameMap({
     showHistoricalOrders = false,
     ordersLocked = false,
     supplyCenters = EMPTY_LIST,
+    changedCenters = EMPTY_LIST,
 
     selectedUnit = null,
     supportedUnit = null,
@@ -722,6 +723,17 @@ function GameMap({
         );
 
         uiLayer.appendChild(orderLayer);
+        for (const change of changedCenters) {
+            const shape = getVisibleProvinceElement(svg, change.code, variant);
+            if (!shape) continue;
+            const outline = shape.cloneNode(false);
+            outline.removeAttribute("id");
+            outline.style.fill = "none";
+            outline.style.stroke = "#e69500";
+            outline.style.strokeWidth = "5";
+            outline.style.pointerEvents = "none";
+            orderLayer.appendChild(outline);
+        }
 
         const positionForUnit = (unit) => unitPosition(unitPositions, unit, phaseType === "retreat" || showHistoricalOrders);
         const interactive = !showHistoricalOrders && !ordersLocked && phaseType !== "finished";
@@ -1849,6 +1861,7 @@ if (coastSelection && !showHistoricalOrders && !ordersLocked) {
         unitPositions,
         units,
         supplyCenters,
+        changedCenters,
         supportedUnit,
         convoyedUnit,
         onSupportModeSelect,

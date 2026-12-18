@@ -66,8 +66,12 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             }
             if (url.endsWith('/chats/')) return { data: [{ id: 1, conversation_type: 'public', participants: [player], unread_count: 0 }] };
             if (url.endsWith('/messages/')) return { data: { results: [pastMessage], next: null } };
-            if (url === 'games/1/history/') return { data: { phases: [pastPhase] } };
+            if (url === 'games/1/history/') return { data: { phases: [{ ...pastPhase, id: 49, year: 1899 }, pastPhase] } };
+            if (url === 'games/1/history/49/') return { data: { phase: { ...pastPhase, id: 49, year: 1899 },
+                state_available: false, orders_available: true, orders: [] } };
             if (url === 'games/1/history/50/') return { data: { phase: pastPhase, state_available: false,
+                centers: { before: { FRA: { centers: 3 } }, after: { FRA: { centers: 4 } },
+                    changes: [{ name: 'Berlin', before: 'GER', after: 'FRA' }] },
                 orders_available: true, orders: [pastOrder, { ...pastOrder, id: 3, result_reason: 'legacy_reason' }] } };
             if (url.includes('draw-proposals')) return { data: { game_status: 'active', proposal: null, surviving_players: [] } };
             if (url.endsWith('/adjustment-status/')) return { data: { delta: disbands ? -1 : 2, disband_count: 1, build_count: 2,
@@ -436,11 +440,23 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.equal(calls.length, chatRequests);
         await click(document.getElementById('game-tab-history'));
         const history = document.getElementById('game-panel-history');
-        assert.match(history.querySelector('select option').textContent, /Fall 1900 — Moves/);
+        assert.match(history.querySelector('select').selectedOptions[0].textContent, /Fall 1900 — Moves/);
         assert.match(history.textContent, /France: A PAR → BUR \(Standoff\)/);
         assert.match(history.textContent, /legacy_reason/);
+        assert.match(history.querySelector('.phase-summary').textContent, /3 → 4/);
+        assert.match(history.querySelector('.gain').textContent, /Berlin/);
+        const speed = history.querySelector('select[aria-label="Playback speed"]');
+        await act(async () => {
+            speed.value = '500';
+            speed.dispatchEvent(new window.Event('change', { bubbles: true }));
+        });
+        await click(history.querySelector('.history-play'));
+        assert.equal(history.querySelector('select').value, '49');
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 650)); });
+        assert.equal(history.querySelector('select').value, '50');
+        assert.equal(history.querySelector('.history-play').textContent, 'Play');
         await switchHeaderLanguage('cs');
-        assert.match(history.querySelector('select option').textContent, /Podzim 1900 — Pohyby/);
+        assert.match(history.querySelector('select').selectedOptions[0].textContent, /Podzim 1900 — Pohyby/);
         await click(document.querySelector('.desk-return'));
         assert.ok(button('Znovu upravovat'));
         await click(button('Znovu upravovat'));

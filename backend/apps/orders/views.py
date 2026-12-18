@@ -55,6 +55,8 @@ class PreviousResolvedOrdersView(APIView):
     def get(self, request, game_id):
         game = get_object_or_404(visible_games(request.user), pk=game_id,
                                  status__in=["active", "finished"])
+        from apps.games.history_views import center_summary
+
         phases = game.phases.filter(status="resolved")
         if game.status == "active":
             current = game.phases.filter(status="open").order_by("-sequence").first()
@@ -70,6 +72,7 @@ class PreviousResolvedOrdersView(APIView):
                 "resolved_at": phase.resolved_at,
             },
             "orders": phase.resolved_orders_snapshot, "history_available": True,
+            "centers": center_summary(phase),
         })
 
 

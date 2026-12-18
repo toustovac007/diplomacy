@@ -238,6 +238,14 @@
     "loadFailed": "Vývoj hry se nepodařilo načíst."
   },
   "history": {
+    "play": "Přehrát",
+    "pause": "Pozastavit",
+    "speed": "Rychlost přehrávání",
+    "success": "Tvoje rozkazy uspěly v {{passed}} z {{total}} případů",
+    "centers": "Tvoje centra",
+    "neutral": "Neutrální",
+    "failed": "Rozkaz neuspěl",
+    "summary": "Souhrn poslední fáze",
     "phaseFailed": "Historii fáze se nepodařilo načíst.",
     "loadingPhase": "Načítání fáze…",
     "mapUnavailable": "Historický stav mapy pro tuto fázi není k dispozici.",

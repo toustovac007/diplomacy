@@ -238,6 +238,14 @@
     "loadFailed": "Could not load game progression."
   },
   "history": {
+    "play": "Play",
+    "pause": "Pause",
+    "speed": "Playback speed",
+    "success": "Your orders succeeded: {{passed}} of {{total}}",
+    "centers": "Your centers",
+    "neutral": "Neutral",
+    "failed": "Order failed",
+    "summary": "Last phase summary",
     "phaseFailed": "Could not load this phase.",
     "loadingPhase": "Loading phase…",
     "mapUnavailable": "The map position for this phase is unavailable.",

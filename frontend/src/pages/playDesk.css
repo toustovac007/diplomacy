@@ -315,3 +315,15 @@
 .desk-unit .desk-types { grid-column: 1 / -1; }
 .desk-unit > button.desk-remove { justify-content: center; padding: 0; color: var(--accent); border-left: 1px solid var(--border); min-height: 44px; }
 .desk-unit[data-signal=true] :is(small, i[data-saved]) { color: #b91c1c; }
+
+.phase-summary {
+  margin: 10px 0; padding: 10px 12px; border-left: 3px solid #ba9148;
+  background: #f7eedc; color: #172738; line-height: 1.55; border-radius: 6px;
+}
+.history-results .phase-summary { margin-inline: 14px; }
+.phase-summary .gain { color: #166534; }
+.phase-summary .loss { color: #a32132; }
+.history-switch .history-play { background: #f4cd82; color: #152534; }
+.history-switch input[type="range"] { width: 100%; min-width: 0; }
+.desk-summary { margin-bottom: 10px; }
+.desk-summary summary { cursor: pointer; color: #782738; padding: 8px 0; font-weight: 600; }

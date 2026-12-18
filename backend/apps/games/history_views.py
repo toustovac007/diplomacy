@@ -20,6 +20,25 @@ def board_counts(snapshot):
     }
 
 
+def center_summary(phase):
+    state = phase.resolved_state_snapshot
+    if state is None:
+        return None
+    previous = phase.game.phases.filter(
+        status="resolved", sequence__lt=phase.sequence
+    ).order_by("-sequence").values_list("resolved_state_snapshot", flat=True).first()
+    changes = []
+    if previous is not None:
+        owners = {c.get("province_code"): c.get("owner_country") for c in previous["supply_centers"]}
+        for center in state["supply_centers"]:
+            code = center.get("province_code")
+            owner = center.get("owner_country")
+            if code and code in owners and owners[code] != owner:
+                changes.append({"code": code, "name": center.get("province_name"),
+                                "before": owners[code], "after": owner})
+    return {"before": board_counts(previous), "after": board_counts(state), "changes": changes}
+
+
 def history_phase(phase, *, include_counts=False):
     data = {
         **GamePhaseSerializer(phase).data,
@@ -48,6 +67,7 @@ class GameHistoryView(APIView):
         phase = get_object_or_404(phases, pk=phase_id)
         return Response({
             "phase": history_phase(phase),
+            "centers": center_summary(phase),
             "orders": phase.resolved_orders_snapshot,
             "state": phase.resolved_state_snapshot,
             "orders_available": phase.resolved_orders_snapshot is not None,
