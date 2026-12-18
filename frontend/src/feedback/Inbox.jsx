@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import api from "../services/api";
 import { useTranslation } from "../i18n";
-import { categories, priorities, states } from "./fields";
+import { categories, changed, priorities, states } from "./fields";
 import DashboardIcon from "../components/DashboardIcon";
 
 function download(tickets, t) {
@@ -36,6 +36,8 @@ export default function Inbox({ staff = false }) {
     const [selected, setSelected] = useState([]);
     const [showFilters, setShowFilters] = useState(false);
     const [exporting, setExporting] = useState(false);
+    const [deleting, setDeleting] = useState(false);
+    const [revision, setRevision] = useState(0);
     const [failed, setFailed] = useState(false);
     const endpoint = staff ? "feedback/admin/" : "feedback/";
     const base = staff ? "/feedback/admin/" : "/feedback/mine/";
@@ -48,7 +50,27 @@ export default function Inbox({ staff = false }) {
             if (!signal.aborted) setResult({ ...data, search });
         }).catch(() => { if (!signal.aborted) setResult({ error: true, search }); });
         return () => controller.abort();
-    }, [endpoint, search]);
+    }, [endpoint, search, revision]);
+
+    async function deleteSelected() {
+        if (!staff || !selected.length || deleting || exporting) return;
+        if (!window.confirm(t("deleteConfirm", { ids: selected.map(id => "#" + id).join(", ") }))) return;
+        setDeleting(true);
+        setFailed(false);
+        try {
+            await api.post("feedback/admin/delete/", { ids: selected }, { timeout: 20000 });
+            setSelected([]);
+            setResult(null);
+            if (offset) {
+                const next = new URLSearchParams(search);
+                next.delete("offset");
+                setParams(next);
+            }
+            setRevision(value => value + 1);
+            changed();
+        } catch { setFailed(true); }
+        finally { setDeleting(false); }
+    }
 
     function filter(event) {
         event.preventDefault();
@@ -93,7 +115,10 @@ export default function Inbox({ staff = false }) {
         </form>
         {staff && selected.length > 0 && <div className="fb-line fb-export">
             <small>{t("exportHelp")}</small>
-            <button disabled={!selected.length || exporting} onClick={exportTickets}>{t("export")} ({selected.length})</button>
+            <button disabled={deleting || exporting} onClick={exportTickets}>{t("export")} ({selected.length})</button>
+            <button className="fb-delete" disabled={deleting || exporting} onClick={deleteSelected}>
+                {t("deleteSelected")} ({selected.length})
+            </button>
         </div>}
         {failed && <p role="alert">{t("failed")}</p>}
         {result?.search !== search ? <p>{t("common:loading")}</p> : result.error ? <p role="alert">{t("failed")}</p> :
@@ -101,7 +126,7 @@ export default function Inbox({ staff = false }) {
                 {!result.items.length && <p>{t("empty")}</p>}
                 {result.items.map(item => <div key={item.id} className="fb-row">
                     {staff && <input type="checkbox" aria-label={t("select") + " #" + item.id}
-                        checked={selected.includes(item.id)} disabled={selected.length >= 50 && !selected.includes(item.id)}
+                        checked={selected.includes(item.id)} disabled={deleting || (selected.length >= 50 && !selected.includes(item.id))}
                         onChange={event => setSelected(event.target.checked ? [...selected, item.id] : selected.filter(id => id !== item.id))} />}
                     <Link to={base + item.id + (search ? "?" + search : "")}>
                         <DashboardIcon name={item.kind} size={25} />

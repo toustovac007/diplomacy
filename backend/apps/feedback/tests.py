@@ -57,6 +57,28 @@ class FeedbackTests(APITestCase):
         self.client.force_authenticate(None)
         self.assertEqual(self.client.get(ROOT).status_code, 401)
 
+    def test_staff_read_and_selected_deletion(self):
+        first = Ticket.objects.create(author=self.player, **PAYLOAD, github_number=17)
+        first.entries.create(staff=False, writer=self.player, message="Details")
+        first.screenshots.create(content=b"test")
+        second = Ticket.objects.create(author=self.other, **PAYLOAD, github_pending_since=timezone.now())
+        keep = Ticket.objects.create(author=self.other, **PAYLOAD)
+        path = ADMIN + f"{first.pk}/"
+        selected = {"ids": [first.pk, second.pk]}
+        self.assertEqual(self.client.post(ADMIN + "delete/", selected, format="json").status_code, 403)
+        self.client.force_authenticate(self.staff)
+        version = self.client.get(path).json()["updated"]
+        self.client.post(path + "read/", {"updated": version}, format="json")
+        self.assertFalse(self.client.get(path).json()["unread"])
+        self.assertEqual(self.client.get(ROOT + "counts/").json()["admin"], 2)
+        self.assertEqual(self.client.post(ADMIN + "delete/", selected, format="json").status_code, 409)
+        self.assertEqual(Ticket.objects.count(), 3)
+        Ticket.objects.filter(pk=second.pk).update(github_pending_since=None)
+        self.assertEqual(self.client.post(ADMIN + "delete/", selected, format="json").status_code, 204)
+        self.assertEqual(Ticket.objects.get().pk, keep.pk)
+        self.assertFalse(Screenshot.objects.exists())
+        self.assertFalse(first.entries.exists())
+
     def test_review_reply_read_and_export(self):
         pk = self.client.post(ROOT, PAYLOAD).data["id"]
         path = f"{pk}/"

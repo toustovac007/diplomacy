@@ -35,12 +35,28 @@ export default function ReportForm({ kind, game, onSent }) {
     }, [game]);
     const selected = game ?? games.find(item => String(item.id) === gameId);
     const phase = selected?.current_phase;
-    const invalid = files.length > 3 || files.some(file => file.size > 5 * 1024 * 1024 ||
-        !["image/jpeg", "image/png", "image/webp"].includes(file.type));
+    function attach(incoming) {
+        if (busy || !incoming.length) return;
+        const next = [...files, ...incoming];
+        if (next.length > 3 || next.some(file => file.size > 5 * 1024 * 1024 ||
+            !["image/jpeg", "image/png", "image/webp"].includes(file.type))) {
+            setError("invalidImage");
+            return;
+        }
+        setFiles(next);
+        setError("");
+    }
+
+    function paste(event) {
+        const images = Array.from(event.clipboardData?.files ?? []).filter(file => file.type.startsWith("image/"));
+        if (!images.length) return;
+        event.preventDefault();
+        attach(images);
+    }
 
     async function submit(event) {
         event.preventDefault();
-        if (busy || invalid) return;
+        if (busy) return;
         const data = new window.FormData(event.currentTarget);
         data.set("kind", kind);
         if (!data.get("title").trim() || !data.get("description").trim()) {
@@ -63,7 +79,7 @@ export default function ReportForm({ kind, game, onSent }) {
         }
     }
 
-    return <form className="fb-form" onSubmit={submit}>
+    return <form className="fb-form" onSubmit={submit} onPaste={paste}>
         <label>{t("titleField")}<input name="title" required maxLength={120} placeholder={t(kind + "Example")} /></label>
         <div className="fb-pair">
             <label>{t("category")}<select name="category" required defaultValue="">
@@ -84,36 +100,45 @@ export default function ReportForm({ kind, game, onSent }) {
             <label>{t("expected")}<textarea name="expected" maxLength={1500} rows={3} placeholder={t("optional")} /></label>
         </div>}
         <label>{t("images")}<input type="file" multiple accept="image/png,image/jpeg,image/webp"
-            onChange={event => { setFiles([...event.target.files]); setError(""); }} /></label>
-        <small>{t("imageHelp")}</small>
+            disabled={busy} onChange={event => { attach(event.target.files); event.target.value = ""; }} /></label>
+        <small>{t("pasteHelp")} {t("imageHelp")}</small>
+        <div aria-live="polite" className="fb-attachments">
+            {files.map((file, index) => <div key={index} className="fb-attachment">
+                <span>{index + 1}. {file.name} ({Math.ceil(file.size / 1024)} KB)</span>
+                <button type="button" disabled={busy} onClick={() => {
+                    setFiles(files.filter((_, i) => i !== index));
+                    setError("");
+                }}>{t("removeImage")}</button>
+            </div>)}
+        </div>
         <Diagnostics info={{ ...info, ...(selected && {game_id: selected.id, map: selected.map_key || "standard"}),
             ...(phase && { year: phase.year, season: phase.season, phase: phase.phase_type }) }} />
         <small>{t("privacy")}</small>
-        {(invalid || error) && <p role="alert">{t(invalid ? "invalidImage" : error)}</p>}
-        <button className="fb-primary" type="submit" disabled={busy || invalid}>{t(busy ? "sending" : "submit")}</button>
+        {error && <p role="alert">{t(error)}</p>}
+        <button className="fb-primary" type="submit" disabled={busy}>{t(busy ? "sending" : "submit")}</button>
     </form>;
 }
 
 export function GameReport({ game }) {
     const { t } = useTranslation("feedback");
     const dialog = useRef(null);
-    const [open, setOpen] = useState(false);
+    const [kind, setKind] = useState(null);
     const [sent, setSent] = useState(null);
     return <>
-        <button className="fb-report" type="button" onClick={() => {
-            setOpen(true);
+        {["bug", "idea"].map(type => <button key={type} className="fb-report" type="button" onClick={() => {
+            setKind(type);
             setSent(null);
             dialog.current.showModal();
-        }}>{t("bug")}</button>
-        {createPortal(<dialog className="fb-dialog fb-card" ref={dialog} aria-label={t("bug")}
-            onClose={() => setOpen(false)} onKeyDown={event => event.stopPropagation()}>
-            <div className="fb-line"><h2>{t("bug")}</h2>
+        }}>{t(type)}</button>)}
+        {createPortal(<dialog className="fb-dialog fb-card" ref={dialog} aria-label={t(kind ?? "bug")}
+            onClose={() => setKind(null)} onKeyDown={event => event.stopPropagation()}>
+            <div className="fb-line"><h2>{t(kind ?? "bug")}</h2>
                 <button type="button" aria-label={t("dashboard:menu.close")} onClick={() => dialog.current.close()}>
                     <DashboardIcon name="close" />
                 </button>
             </div>
             {sent ? <p role="status">{t("sent")} <Link to={"/feedback/mine/" + sent}>#{sent}</Link></p> :
-                open && <ReportForm kind="bug" game={game} onSent={setSent} />}
+                kind && <ReportForm key={kind} kind={kind} game={game} onSent={setSent} />}
         </dialog>, document.body)}
     </>;
 }

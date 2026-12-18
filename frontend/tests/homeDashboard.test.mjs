@@ -596,8 +596,9 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 if (url === 'feedback/admin/') return {data: {items:[data], more:false}};
                 return original.get(url);
             };
-            let sent, review, published, command;
+            let sent, review, published, command, deleted;
             api.post = async (url, body) => {
+                if (url === 'feedback/admin/delete/') deleted = body;
                 if (url === 'feedback/admin/players/42/') command = body;
                 if (url === 'feedback/') sent = body;
                 if (url === 'feedback/admin/7/') review = body;
@@ -644,6 +645,16 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.match(document.querySelector('.admin-record').textContent, /admin-game-result/);
             await render('/feedback/admin');
             assert.equal(tab('moderation').getAttribute('aria-current'), 'page');
+            const confirm = window.confirm;
+            await click(document.querySelector('.fb-row input'));
+            window.confirm = () => false;
+            await click(document.querySelector('.fb-delete'));
+            assert.equal(deleted, undefined);
+            window.confirm = message => message.includes('#7');
+            await click(document.querySelector('.fb-delete'));
+            assert.deepEqual(deleted, {ids: [7]});
+            assert.equal(document.querySelector('.fb-delete'), null);
+            window.confirm = confirm;
             await click(document.querySelector('.fb-row a'));
             await click(document.querySelector('.fb-gh-actions button'));
             const preview = document.querySelector('.fb-github form');

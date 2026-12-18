@@ -177,6 +177,23 @@ class ImageView(PrivateView):
         return HttpResponse(bytes(image.content), content_type="image/jpeg")
 
 
+class DeleteTickets(PrivateView):
+    staff = True
+
+    @transaction.atomic
+    def post(self, request):
+        selection = Selection(data=request.data)
+        selection.is_valid(raise_exception=True)
+        ids = set(selection.validated_data["ids"])
+        tickets = self.tickets().filter(pk__in=ids)
+        pending = list(tickets.select_for_update().order_by("pk").values_list("github_pending_since", flat=True))
+        if len(pending) != len(ids) or any(stamp and stamp > timezone.now() - timedelta(minutes=2) for stamp in pending):
+            return Response(status=409)
+        # Delete only the local discussion and its private attachments.
+        tickets.delete()
+        return Response(status=204)
+
+
 class Export(PrivateView):
     staff = True
 

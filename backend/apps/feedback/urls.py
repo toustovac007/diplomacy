@@ -13,6 +13,7 @@ urlpatterns = [
       for section in ("overview", "players", "games", "audit")],
     path("counts/", views.Counts.as_view()),
     path("admin/export/", views.Export.as_view()),
+    path("admin/delete/", views.DeleteTickets.as_view()),
 ]
 for prefix, staff in (("", False), ("admin/", True)):
     urlpatterns += [

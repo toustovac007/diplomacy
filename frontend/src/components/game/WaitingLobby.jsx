@@ -6,6 +6,7 @@ import formatCountryName from "./formatCountryName";
 import formatDuration from "./formatDuration";
 import ConfirmGameDeletion from "./ConfirmGameDeletion";
 import CountryDraft from "./CountryDraft";
+import { GameReport } from "../../feedback/ReportForm";
 import { formatScoring, formatTokenAmount } from "../tokens/tokenRules";
 import { Trans, useTranslation } from "../../i18n";
 import "./waitingLobby.css";
@@ -45,7 +46,10 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
     return <DashboardShell username={username} onLogout={onLogout}>
         <main className="waiting-lobby">
             <header className="waiting-lobby__header">
-                <Link to="/">{t("navigation.backToGames")}</Link>
+                <div className="fb-line">
+                    <Link to="/">{t("navigation.backToGames")}</Link>
+                    <div className="fb-line"><GameReport game={game} /></div>
+                </div>
                 <div className="lobby-heading">
                     <div>
                         <div className="waiting-lobby__eyebrow">{t("lobby.title")} <GameStatusBadge status={game.status} /></div>
