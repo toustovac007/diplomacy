@@ -34,6 +34,7 @@
     "saveFailed": "Jazyk se nepodařilo uložit k účtu. Volba platí v tomto prohlížeči."
   },
   "loading": "Načítání...",
+  "restoreFailed": "Přihlášení se zatím nepodařilo ověřit. Zkontroluj připojení a zkus to znovu.",
   "sending": "Odesílám...",
   "retry": "Zkusit znovu",
   "accountTypes": {

@@ -34,6 +34,7 @@
     "saveFailed": "Could not save your language to your account. Your choice applies in this browser."
   },
   "loading": "Loading...",
+  "restoreFailed": "We couldn’t verify your session yet. Check your connection and try again.",
   "sending": "Sending...",
   "retry": "Try again",
   "accountTypes": {

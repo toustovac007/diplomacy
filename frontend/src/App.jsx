@@ -27,7 +27,7 @@ function SignIn() {
 
 function MainRoutes() {
     const { hash } = useLocation();
-    const { user, loading } = useAuth();
+    const { user, loading, restoreFailed, retryRestore } = useAuth();
     const { t } = useTranslation("common");
     const username = user?.username;
     useEffect(() => {
@@ -51,6 +51,12 @@ function MainRoutes() {
 
     if (loading) {
         return <p>{t("loading")}</p>;
+    }
+    if (restoreFailed) {
+        return <main>
+            <p role="alert">{t("restoreFailed")}</p>
+            <button type="button" onClick={retryRestore}>{t("retry")}</button>
+        </main>;
     }
 
 

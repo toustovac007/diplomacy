@@ -16,8 +16,12 @@ test('AuthContext loads the same account after initial token rotation and clears
     const { createRoot } = await import('react-dom/client');
     const oldAdapter = axios.defaults.adapter;
     const calls = [];
+    let unavailable = true;
     axios.defaults.adapter = async (config) => {
         calls.push(config);
+        if (unavailable && config.url === 'users/me/') {
+            throw new axios.AxiosError('unavailable', 'ERR_BAD_RESPONSE', config, null, { status: 503, config });
+        }
         if (config.url === 'users/me/' && config.headers.Authorization === 'Bearer expired') {
             throw new axios.AxiosError('expired', 'ERR_BAD_REQUEST', config, null, { status: 401, data: {}, config });
         }
@@ -42,6 +46,12 @@ test('AuthContext loads the same account after initial token rotation and clears
         }
         root = createRoot(document.getElementById('root'));
         await act(async () => root.render(React.createElement(AuthProvider, null, React.createElement(Consumer))));
+        assert.equal(sessionStorage.getItem('refresh_token'), 'refresh1');
+        assert.equal(auth.user, null);
+        assert.equal(auth.restoreFailed, true);
+        unavailable = false;
+        await act(async () => { window.dispatchEvent(new Event('online')); });
+        assert.equal(auth.restoreFailed, false);
         assert.equal(auth.loading, false);
         assert.equal(auth.user.username, 'france');
         assert.equal(sessionStorage.getItem('refresh_token'), 'refresh2');

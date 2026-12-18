@@ -11,10 +11,32 @@ function applyProfileLanguage({ preferred_language }) {
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [restoreFailed, setRestoreFailed] = useState(false);
+    const [restoreAttempt, setRestoreAttempt] = useState(0);
     const [languageSaveFailed, setLanguageSaveFailed] = useState(false);
     const lastLanguageWrite = useRef(null);
 
+    function retryRestore() {
+        setRestoreFailed(false);
+        setLoading(true);
+        setRestoreAttempt(attempt => attempt + 1);
+    }
+
     useEffect(() => {
+        if (!restoreFailed) return;
+        const onVisible = () => {
+            if (document.visibilityState === "visible") retryRestore();
+        };
+        window.addEventListener("online", retryRestore);
+        document.addEventListener("visibilitychange", onVisible);
+        return () => {
+            window.removeEventListener("online", retryRestore);
+            document.removeEventListener("visibilitychange", onVisible);
+        };
+    }, [restoreFailed]);
+
+    useEffect(() => {
+        let active = true;
         const loadUser = async () => {
             const token = sessionStorage.getItem("access_token");
             const version = getSessionVersion();
@@ -25,31 +47,33 @@ export function AuthProvider({ children }) {
             }
 
             try {
-                const response = await api.get("users/me/");
-                if (getSessionVersion() === version) {
+                const response = await api.get("users/me/", { timeout: 15000 });
+                if (active && getSessionVersion() === version) {
                     applyProfileLanguage(response.data);
                     setUser(response.data);
                 }
             } catch (error) {
-                console.error("User lookup failed", error.response?.status);
-
-                if (getSessionVersion() === version) {
-                    clearSession();
-                    setUser(null);
+                if (active && getSessionVersion() === version) {
+                    if ([401, 403].includes(error.response?.status)) clearSession();
+                    else setRestoreFailed(true);
                 }
             } finally {
-                setLoading(false);
+                if (active) setLoading(false);
             }
         };
 
         const onCleared = () => {
+            setRestoreFailed(false);
             setUser(null);
             setLanguageSaveFailed(false);
         };
         window.addEventListener("auth-cleared", onCleared);
         loadUser();
-        return () => window.removeEventListener("auth-cleared", onCleared);
-    }, []);
+        return () => {
+            active = false;
+            window.removeEventListener("auth-cleared", onCleared);
+        };
+    }, [restoreAttempt]);
 
     const login = async (username, password) => {
         const response = await api.post("token/", {
@@ -161,7 +185,7 @@ export function AuthProvider({ children }) {
     return (
         <AuthContext.Provider
             value={{ user, login, loginAsGuest, issueGuestWords, registerGuest, completeOAuthLogin,
-                register, logout, loading, chooseLanguage, languageSaveFailed }}
+                register, logout, loading, restoreFailed, retryRestore, chooseLanguage, languageSaveFailed }}
         >
             {children}
         </AuthContext.Provider>

@@ -20,6 +20,7 @@ test('per-tab auth rotates once, rejects stale sessions, and revokes logout', as
     const calls = [];
     let releaseRefresh;
     let refreshGate;
+    let offline = false;
     axios.defaults.adapter = async (config) => {
         calls.push(config);
         const reply = (data) => ({ data, status: 200, statusText: 'OK', headers: {}, config });
@@ -27,6 +28,7 @@ test('per-tab auth rotates once, rejects stale sessions, and revokes logout', as
             { data: {}, status: 401, headers: {}, config }); };
         if (config.url === 'token/refresh/') {
             if (refreshGate) await refreshGate;
+            if (offline) throw new axios.AxiosError('offline', 'ERR_NETWORK', config);
             if (JSON.parse(config.data).refresh === 'invalid') return unauthorized();
             return reply({ access: 'new-access', refresh: 'new-refresh' });
         }
@@ -84,6 +86,25 @@ test('per-tab auth rotates once, rejects stale sessions, and revokes logout', as
         await rejected;
         assert.equal(sessionStorage.getItem('access_token'), 'england-access');
         assert.equal(sessionStorage.getItem('refresh_token'), 'england-refresh');
+        refreshGate = null;
+        startSession({ access: 'old-access', refresh: 'still-valid' });
+        offline = true;
+        await assert.rejects(api.get('games/'), { code: 'ERR_NETWORK' });
+        assert.equal(sessionStorage.getItem('refresh_token'), 'still-valid');
+        offline = false;
+        await api.get('games/');
+        assert.equal(sessionStorage.getItem('refresh_token'), 'new-refresh');
+
+        startSession({ access: 'old-access', refresh: 'pending-logout' });
+        offline = true;
+        refreshGate = new Promise((resolve) => { releaseRefresh = resolve; });
+        const interrupted = assert.rejects(api.get('games/'));
+        await new Promise((resolve) => setImmediate(resolve));
+        const logout = revokeSession();
+        releaseRefresh();
+        await Promise.all([interrupted, logout]);
+        assert.equal(sessionStorage.getItem('refresh_token'), null);
+        offline = false;
         refreshGate = null;
         startSession({ access: 'old-access', refresh: 'invalid' });
         await assert.rejects(api.get('games/'));

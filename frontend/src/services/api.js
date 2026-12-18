@@ -62,7 +62,8 @@ function refreshSession() {
         sessionStorage.setItem("refresh_token", data.refresh);
         return data.access;
     }).catch((error) => {
-        if (sessionVersion === version) clearSession();
+        // A sleeping tab may wake before its network connection does.
+        if (sessionVersion === version && [400, 401, 403].includes(error.response?.status)) clearSession();
         throw error;
     }).finally(() => {
         if (refreshFlight === flight) refreshFlight = null;
@@ -89,7 +90,7 @@ export async function revokeSession() {
     const version = sessionVersion;
     // Finish any rotation before revoking its replacement token.
     if (refreshFlight?.version === version) {
-        try { await refreshFlight.promise; } catch { return; }
+        try { await refreshFlight.promise; } catch { /* Still clear this session on explicit logout. */ }
     }
     if (version !== sessionVersion) return;
     const refresh = sessionStorage.getItem("refresh_token");
