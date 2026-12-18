@@ -49,6 +49,18 @@ class EditableOrdersMixin:
         return response
 
 
+def previous_order_phase(phase):
+    return {
+        "phase": {
+            "id": phase.pk, "sequence": phase.sequence, "year": phase.year,
+            "season": phase.season, "season_name": phase.get_season_display(),
+            "phase_type": phase.phase_type, "phase_type_name": phase.get_phase_type_display(),
+            "resolved_at": phase.resolved_at,
+        },
+        "orders": phase.resolved_orders_snapshot,
+    }
+
+
 class PreviousResolvedOrdersView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -61,17 +73,23 @@ class PreviousResolvedOrdersView(APIView):
         if game.status == "active":
             current = game.phases.filter(status="open").order_by("-sequence").first()
             phases = phases.filter(sequence__lt=current.sequence) if current else phases.none()
-        phase = phases.order_by("-sequence").first()
+        # A turn contains movement, optional retreats and (in fall) optional winter.
+        recent = list(phases.order_by("-sequence")[:3])
+        phase = recent[0] if recent else None
         if phase is None or phase.resolved_orders_snapshot is None:
             return Response({"phase": None, "orders": [], "history_available": False})
+        season = "fall" if phase.season == "winter" else phase.season
+        earlier = []
+        following = phase
+        for candidate in recent[1:]:
+            if (following.phase_type == "movement" or candidate.year != phase.year
+                    or candidate.season != season or candidate.sequence + 1 != following.sequence):
+                break
+            earlier.append(previous_order_phase(candidate))
+            following = candidate
         return Response({
-            "phase": {
-                "id": phase.pk, "sequence": phase.sequence, "year": phase.year,
-                "season": phase.season, "season_name": phase.get_season_display(),
-                "phase_type": phase.phase_type, "phase_type_name": phase.get_phase_type_display(),
-                "resolved_at": phase.resolved_at,
-            },
-            "orders": phase.resolved_orders_snapshot, "history_available": True,
+            **previous_order_phase(phase), "history_available": True,
+            "earlier_phases": earlier[::-1],
             "centers": center_summary(phase),
         })
 

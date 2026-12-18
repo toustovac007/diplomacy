@@ -203,7 +203,41 @@ class ResolvedHistoryTests(APITestCase):
             origin_province=defender.province, target_province=Province.objects.get(code='HOL'))
         response = self.previous()
         self.assertEqual(response.data['phase']['id'], self.phase.pk)
+        self.assertEqual(response.data['earlier_phases'], [])
         self.assertTrue(all(row['order_type'] != 'retreat' for row in response.data['orders']))
+
+    def test_previous_turn_groups_only_resolved_phases_since_last_movement(self):
+        self.phase.status = 'resolved'
+        self.phase.resolved_orders_snapshot = [{'id': 1}]
+        self.phase.save()
+        def add(sequence, season, kind, status='resolved', year=1901):
+            return GamePhase.objects.create(game=self.game, sequence=sequence, year=year, season=season,
+                phase_type=kind, status=status, deadline=timezone.now(), resolved_orders_snapshot=[{'id': sequence}])
+
+        add(2, 'fall', 'movement')
+        add(3, 'fall', 'retreat')
+        winter = add(4, 'winter', 'adjustment', 'open')
+        data = self.previous().data
+        self.assertEqual(data['orders'], [{'id': 3}])
+        self.assertEqual([item['orders'] for item in data['earlier_phases']], [[{'id': 2}]])
+        winter.status = 'resolved'
+        winter.save()
+        add(5, 'spring', 'movement', 'open', 1902)
+        data = self.previous().data
+        self.assertEqual(data['orders'], [{'id': 4}])
+        self.assertEqual([item['phase']['phase_type'] for item in data['earlier_phases']], ['movement', 'retreat'])
+        self.assertEqual([item['orders'] for item in data['earlier_phases']], [[{'id': 2}], [{'id': 3}]])
+
+    def test_winter_without_retreat_never_includes_spring(self):
+        self.phase.status = 'resolved'
+        self.phase.resolved_orders_snapshot = []
+        self.phase.save()
+        for sequence, season, kind in [(2, 'fall', 'movement'), (3, 'winter', 'adjustment')]:
+            GamePhase.objects.create(game=self.game, sequence=sequence, year=1901, season=season,
+                phase_type=kind, status='resolved', deadline=timezone.now(), resolved_orders_snapshot=[])
+        self.game.status = 'finished'
+        self.game.save()
+        self.assertEqual([item['phase']['sequence'] for item in self.previous().data['earlier_phases']], [2])
 
     def test_skipped_winter_selects_fall_even_with_empty_snapshot(self):
         self.phase.season = 'fall'

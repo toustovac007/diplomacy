@@ -4,10 +4,10 @@ import { GameReport } from "../feedback/ReportForm";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import PhaseReadinessPanel from "../components/game/PhaseReadinessPanel";
 import GameHistory, { PhaseSummary } from "../components/game/GameHistory";
-import historicalOrderLabel, { historicalOrderReason } from "../components/game/historicalOrderLabel";
+import historicalOrderLabel, { historicalOrderReason, phaseColors } from "../components/game/historicalOrderLabel";
 import formatCountryName, { formatUnitCountryName } from "../components/game/formatCountryName";
 import formatPhaseLabel from "../components/game/formatPhaseLabel";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 
 import api from "../services/api";
@@ -237,6 +237,10 @@ function GameDetail() {
     const historyKey = `${gameId}:${game?.status}:${game?.current_phase?.id ?? "none"}`;
     const history = previousHistory?.key === historyKey ? previousHistory : null;
     const showPreviousOrders = history?.show === true;
+    const previousPhases = useMemo(() => history?.data?.history_available
+        ? [...(history.data.earlier_phases ?? []), history.data] : [], [history?.data]);
+    const previousMapOrders = useMemo(() => previousPhases.flatMap(({ phase, orders }) =>
+        (orders ?? []).map(order => ({ ...order, historyPhase: phase.phase_type }))), [previousPhases]);
     const loadPrevious = async (show) => {
         if (!show && (history?.loading || history?.data)) return;
         if (show && live && !history?.show) selectTab("game");
@@ -313,7 +317,10 @@ function GameDetail() {
             menuRef.current.open = false;
             return;
         }
-        if (editingDraft) {
+        if (showPreviousOrders && mapVisible) {
+            event.preventDefault();
+            togglePreviousOrders();
+        } else if (editingDraft) {
             if (event.target.closest?.("input:not([type=range]), textarea, select, [contenteditable=true]")) return;
             event.preventDefault();
             cancelDraft();
@@ -739,16 +746,24 @@ function GameDetail() {
                 ? <p>{t("previousOrders.unavailable")}</p>
                 : <>
                     <button onClick={togglePreviousOrders}>{t("previousOrders.hide")}</button>
-                    <h3>{t("previousOrders.lastPhase", { phase: formatPhaseLabel(history.data.phase, t) })}</h3>
-                    <PhaseSummary data={history.data} country={currentPlayer?.country} />
+                    <h3>{t("previousOrders.label")}</h3>
                     <p>{t("previousOrders.readOnly")}</p>
-                    <ul>{history.data.orders.map((order, index) => {
-                        const reason = historicalOrderReason(order, t, locale);
-                        return <li key={`${order.id}-${index}`} style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
-                            {order.result === "failed" ? "✗" : "✓"} {countryName(order)}: {historicalOrderLabel(order, t)}
-                            {reason && ` — ${reason}`}
-                        </li>;
-                    })}</ul>
+                    <div className="previous-legend">{previousPhases.map(({ phase }) =>
+                        <span key={phase.id} style={{ borderColor: phaseColors[phase.phase_type] }}>
+                            {formatPhaseLabel(phase, t)}
+                        </span>)}</div>
+                    {previousPhases.map(({ phase, orders, centers }) => <details key={phase.id} open>
+                        <summary>{formatPhaseLabel(phase, t)} {orders && `(${orders.length})`}</summary>
+                        <PhaseSummary data={{ orders, centers }} country={currentPlayer?.country} />
+                        {!orders ? <p>{t("previousOrders.unavailable")}</p> :
+                            <ul>{orders.map((order, index) => {
+                                const reason = historicalOrderReason(order, t, locale);
+                                return <li key={`${order.id}-${index}`} style={{ color: order.result === "failed" ? "#dc2626" : undefined }}>
+                                    {order.result === "failed" ? "✗" : "✓"} {countryName(order)}: {historicalOrderLabel(order, t)}
+                                    {reason && ` — ${reason}`}
+                                </li>;
+                            })}</ul>}
+                    </details>)}
                 </>)}
         </section>
     );
@@ -936,7 +951,7 @@ function GameDetail() {
                         toolbarActions={previousOrdersButton}
                         ordersLocked={ordersLocked}
                         showHistoricalOrders={showPreviousOrders}
-                        historicalOrders={history?.data?.orders ?? []}
+                        historicalOrders={previousMapOrders}
                         onBuildTypeSelect={handleBuild}
                         onCancelBuild={mapSaving ? undefined : handleCancelOrder}
                         buildableCenters={buildableCenters}
@@ -985,7 +1000,7 @@ function GameDetail() {
                                     handleMapOrderType(type);
                                     if (floating) selectTab("map");
                                 }} />)}
-                        {isAdjustment && (
+                        {isAdjustment && !showPreviousOrders && (
                             <section className="game-card game-special-orders">
                                 <h3>{t("dashboard:create.winterAdjustments")}</h3>
                                 {ordersLoading && <p>{t("orders:winter.loading")}</p>}
@@ -1022,7 +1037,7 @@ function GameDetail() {
                             </section>
                         )}
 
-                        {isRetreat && (
+                        {isRetreat && !showPreviousOrders && (
                             <section className="game-card game-special-orders">
                                 <h3>{t("orders:retreat.title")}</h3>
                                 <p>{t("orders:retreat.help")}</p>
@@ -1175,7 +1190,7 @@ function GameDetail() {
                         <p>{t("surrender.result")}</p></section>}
                     <section className="final-map-section" aria-label={game.status === "finished" ? t("result.finalMap") : t("mapLabel")}>
                         <GameMap mapKey={game.map_key} mapInfo={game.map_info} geography={game.geography} toolbarActions={previousOrdersButton}
-                            showHistoricalOrders={showPreviousOrders} historicalOrders={history?.data?.orders ?? []}
+                            showHistoricalOrders={showPreviousOrders} historicalOrders={previousMapOrders}
                             phaseType="finished" units={game.units ?? []} supplyCenters={game.supply_centers ?? []} />
                         {previousOrdersPanel}
                     </section>

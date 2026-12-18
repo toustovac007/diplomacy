@@ -1,3 +1,5 @@
+export const phaseColors = { movement: "#111827", retreat: "#b45309", adjustment: "#7e22ce" };
+
 export default function historicalOrderLabel(order, t) {
     const unit = order.unit_type === "army" ? "A" : "F";
     const origin = `${order.origin ?? "?"}${order.origin_coast_code ? `/${order.origin_coast_code}` : ""}`;

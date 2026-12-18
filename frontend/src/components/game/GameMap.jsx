@@ -2,6 +2,7 @@ import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COUNTRY_COLORS } from "./countryColors";
 import { orderTargets } from "./orderTargets";
+import { phaseColors } from "./historicalOrderLabel";
 import useMapViewport from "./useMapViewport";
 import { addMapSheet } from "./mapSheet";
 
@@ -704,7 +705,8 @@ function GameMap({
         uiLayer.appendChild(defs);
 
         const markerId = (kind) => `${kind}-arrow-${markerPrefix}`;
-        const ink = { move: "#111827", support: "#166534", convoy: "#075985", failed: "#dc2626" };
+        const ink = { move: phaseColors.movement, support: "#166534", convoy: "#075985",
+            pastRetreat: phaseColors.retreat, failed: "#dc2626" };
         for (const kind of Object.keys(ink)) {
             addArrowMarker(defs, markerId(kind), ink[kind]);
         }
@@ -765,7 +767,11 @@ function GameMap({
         const supports = new Map();
         for (const order of (showHistoricalOrders ? historicalOrders : orders)) {
             const failed = order.result === "failed";
-            const color = failed ? ink.failed : ink[order.via_convoy ? "convoy" : order.order_type] ?? ink.move;
+            const retreat = order.historyPhase === "retreat";
+            const moveKind = failed ? "failed" : retreat ? "pastRetreat" : order.via_convoy ? "convoy" : "move";
+            const color = failed ? ink.failed : retreat ? ink.pastRetreat
+                : order.historyPhase === "adjustment" ? phaseColors.adjustment
+                : ink[order.via_convoy ? "convoy" : order.order_type] ?? ink.move;
             const orderedUnit = order.saved_unit_id == null ? null
                 : units.find((unit) => unit.id === order.saved_unit_id);
             const origin = (!showHistoricalOrders && order.order_type === "retreat" && positionForUnit(orderedUnit))
@@ -814,9 +820,9 @@ function GameMap({
                     origin,
                     target,
                     {
-                        markerId: markerId(failed ? "failed" : order.via_convoy ? "convoy" : "move"),
+                        markerId: markerId(moveKind),
                         innerStroke: color,
-                        dash: order.via_convoy ? "14 6 3 6" : "",
+                        dash: retreat ? "9 6" : order.via_convoy ? "14 6 3 6" : "",
                     }
                 );
 

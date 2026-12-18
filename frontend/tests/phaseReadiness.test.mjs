@@ -66,6 +66,17 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
             }
             if (url.endsWith('/chats/')) return { data: [{ id: 1, conversation_type: 'public', participants: [player], unread_count: 0 }] };
             if (url.endsWith('/messages/')) return { data: { results: [pastMessage], next: null } };
+            if (url === 'orders/games/1/previous/') return { data: {
+                history_available: true,
+                earlier_phases: [
+                    { phase: pastPhase, orders: [pastOrder] },
+                    { phase: {...pastPhase, id: 51, phase_type: 'retreat'}, orders: [
+                        {id: 3, country: 'FRA', unit_type: 'army', order_type: 'retreat', origin: 'BUR', target_code: 'GAS', result: 'success'},
+                    ] },
+                ],
+                phase: {...pastPhase, id: 52, season: 'winter', phase_type: 'adjustment'},
+                orders: [{id: 2, country: 'FRA', unit_type: 'fleet', origin: 'BRE', order_type: 'build', result: 'success'}],
+            }};
             if (url === 'games/1/history/') return { data: { phases: [{ ...pastPhase, id: 49, year: 1899 }, pastPhase] } };
             if (url === 'games/1/history/49/') return { data: { phase: { ...pastPhase, id: 49, year: 1899 },
                 state_available: false, orders_available: true, orders: [] } };
@@ -218,6 +229,16 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.ok(document.querySelector('#ReactOrderWheel'));
         const originalMap = document.querySelector('.game-map');
         const originalSvg = document.querySelector('.game-map svg');
+        await click(button('Zobrazit poslední rozkazy'));
+        const preview = document.querySelector('#game-previous-orders');
+        assert.equal(preview.querySelectorAll('details').length, 3);
+        assert.ok(originalSvg.querySelector('#ReactOrderLayer line[stroke="#dc2626"]'));
+        assert.ok(originalSvg.querySelector('#ReactOrderLayer line[stroke="#b45309"][stroke-dasharray]'));
+        assert.ok(originalSvg.querySelector('#ReactOrderLayer circle[stroke="#7e22ce"]'));
+        assert.equal(originalSvg.querySelector('#ReactOrderWheel'), null);
+        await click(button('Skrýt poslední rozkazy'));
+        assert.ok(originalSvg.querySelector('#ReactOrderWheel'));
+        assert.equal(originalSvg.querySelector('#ReactOrderLayer circle[stroke="#7e22ce"]'), null);
         // The inline bar must overlay the board even before the page is scrolled.
         const styles = document.createElement('style');
         styles.textContent = await readFile(resolve('src/pages/gameDetail.css'), 'utf8');

@@ -278,7 +278,7 @@
     "label": "Previous orders",
     "loading": "Loading previous orders…",
     "unavailable": "Historical data is unavailable for the previous phase.",
-    "readOnly": "Historical view — the map is read-only.",
+    "readOnly": "This map is read-only. Dashed orange arrows show retreats, purple badges show winter adjustments and red marks failed orders.",
     "lastPhase": "Last resolved phase: {{phase}}"
   },
   "feedback": {

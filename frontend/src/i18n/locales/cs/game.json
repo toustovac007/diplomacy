@@ -278,7 +278,7 @@
     "label": "Poslední rozkazy",
     "loading": "Načítání posledních rozkazů...",
     "unavailable": "Pro předchozí fázi nejsou historická data k dispozici.",
-    "readOnly": "Historický náhled — mapa je pouze ke čtení.",
+    "readOnly": "Mapa je pouze ke čtení. Přerušované oranžové šipky značí ústupy, fialové značky zimní změny a červená neúspěšné rozkazy.",
     "lastPhase": "Poslední vyhodnocená fáze: {{phase}}"
   },
   "feedback": {

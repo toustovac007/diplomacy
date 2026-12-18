@@ -433,6 +433,10 @@
 .game-tab-panel > .victory-screen { padding: 0; }
 .game-special-orders,
 .game-previous-orders { margin-top: 14px; }
+.previous-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.previous-legend span { border-left: 5px solid; padding: 4px 8px; background: #f7f3eb; color: #172433; font-size: .85rem; }
+.game-previous-orders summary { cursor: pointer; font-weight: 700; padding-block: 6px; }
+.game-previous-orders ul { margin: 0 0 10px; padding-left: 18px; overflow-wrap: anywhere; }
 .game-special-orders li { margin-block: 5px; }
 
 .game-detail-page:not(.focus-mode) .active-game-content {
