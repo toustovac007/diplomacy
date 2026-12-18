@@ -496,3 +496,23 @@
   .game-board-panels { grid-template-columns: minmax(0, 1fr); }
   .game-trends-plot .game-trends-year text { font-size: 15px; }
 }
+
+.game-chat .chat-sidebar li { display: grid; grid-template-columns: minmax(0,1fr) 42px; gap: 4px; }
+.game-chat .chat-sidebar li.has-unread > button:first-child { border-left: 4px solid #ae7927; background: #fff3d4; }
+.game-chat .chat-sidebar li .chat-pin { padding: 0; text-align: center; font-size: 22px; color: #825306; min-height: 42px; }
+.game-chat .chat-sidebar li .chat-pin[aria-pressed=true] { background: #ffe6aa; outline: none; }
+.game-chat .chat-compose .chat-draw { grid-column: 1 / -1; justify-self: start; padding: 4px 8px; }
+.game-chat .chat-message .chat-map-link { font-size: inherit; color: #163853; background: #fff6db; border: 1px solid #b59855; padding: 3px 7px; overflow-wrap: anywhere; }
+.game-chat .chat-map-dialog {
+  box-sizing: border-box; width: min(96vw, 1250px); height: 94dvh; max-height: 96dvh;
+  background: #132434; color: white; border: 1px solid #bc975c; border-radius: 12px; padding: 10px;
+}
+.chat-map-dialog::backdrop { background: #081522bb; }
+.game-chat .chat-map-dialog[open] { display: flex; flex-direction: column; gap: 6px; }
+.game-chat .chat-map-dialog :is(header, footer) { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.game-chat .chat-map-dialog header { justify-content: space-between; }
+.game-chat .chat-map-dialog footer div { flex: 1; min-width: 90px; max-height: 10dvh; overflow: auto; }
+.game-chat .chat-map-dialog p { margin: 0; font-size: .85rem; color: #ffe0aa; }
+.game-chat .chat-map-dialog .game-map { position: relative; flex: 1; min-height: 125px; overflow: hidden; }
+.game-chat .chat-map-dialog .game-map-canvas, .game-chat .chat-map-dialog .game-map-canvas > svg { width: 100%; height: 100%; }
+.game-chat .chat-map-dialog .game-map-toolbar { position: absolute; bottom: 6px; right: 6px; }

@@ -118,6 +118,16 @@
     "completed": "Vzdal ses hry a přijal prohru."
   },
   "chat": {
+    "pin": "Připnout v tomto prohlížeči",
+    "unpin": "Odepnout",
+    "plan": "Návrh na mapě",
+    "closeMap": "Zavřít",
+    "drawHint": "Vyber provincii pro odkaz nebo dvě pro šipku. Můžeš zakreslit až 12 šipek. Rozkazy se nezmění.",
+    "previewHint": "Návrh ze zprávy na aktuální mapě. Rozkazy se nezmění.",
+    "undo": "Zpět",
+    "insert": "Vložit do zprávy",
+    "tooLong": "Ve zprávě už není dost místa.",
+    "draw": "Odkaz nebo návrh na mapě",
     "sending": "Odesílám…",
     "requestFailed": "Zprávy se nepodařilo načíst nebo uložit. Zkus to prosím znovu.",
     "thread": "Zprávy konverzace",

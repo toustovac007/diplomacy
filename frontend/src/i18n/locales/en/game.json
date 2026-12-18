@@ -118,6 +118,16 @@
     "completed": "You surrendered and accepted the loss."
   },
   "chat": {
+    "pin": "Pin in this browser",
+    "unpin": "Unpin",
+    "plan": "Map proposal",
+    "closeMap": "Close",
+    "drawHint": "Pick one province for a link or two for an arrow. Draw up to 12 arrows. Your orders stay unchanged.",
+    "previewHint": "Proposal on the current map. Your orders stay unchanged.",
+    "undo": "Undo",
+    "insert": "Insert into message",
+    "tooLong": "Not enough space in the message.",
+    "draw": "Map link or proposal",
     "sending": "Sending…",
     "requestFailed": "Could not load or save messages. Please try again.",
     "thread": "Conversation messages",

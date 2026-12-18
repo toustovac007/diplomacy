@@ -55,6 +55,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
     let finishMessage;
     const requests = [];
     const game = () => ({ id: 1, name: 'Lifecycle regression', creator: 'france', status: waiting ? 'waiting' : finished ? 'finished' : 'active',
+        geography: { provinces: { PAR: { name: 'Paris' }, BUR: { name: 'Burgundy' }, MUN: { name: 'Munich' } } },
         is_public: isPublic, invite_code: inviteCode, players, units, supply_centers: supplyCenters, max_players: 7,
         gunboat, country_draft: countryDraft, country_preferences: countryPreferences,
         current_phase: finished ? null : { id: phase, sequence: phase, year: 1901, season: 'spring', season_name: 'Jaro', phase_type: 'movement', phase_type_name: 'Pohyby', status: 'open' } });
@@ -86,7 +87,7 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                 if (url.endsWith('/readiness/')) return { data: { game_status: finished ? 'finished' : 'active', phase: finished ? null : { id: phase }, readiness_supported: true, is_required: false, is_ready: false, ready_count: 0, required_count: 0 } };
                 if (url.endsWith('/chats/')) return { data: [{ id: 1, conversation_type: 'direct', participants: [player, { id: 2, username: 'england', country_name: 'Anglie' }], unread_count: unread }] };
                 if (url.endsWith('/messages/')) return { data: { results: [{ id: 1, sender: 2, sender_username: 'england',
-                    text: '<script>alert(1)</script>', created_at: '2026-01-01T12:00:00Z' }], next: null } };
+                    text: '<script>alert(1)</script> [[PAR]] [[PAR>BUR,MUN>BUR]] [[BAD]]', created_at: '2026-01-01T12:00:00Z' }], next: null } };
                 if (url.includes('draw-proposals')) return { data: { game_status: finished ? 'finished' : 'active', proposal, surviving_players: [] } };
                 if (url.endsWith('/history/')) {
                     if (config?.params?.include === 'counts') {
@@ -136,7 +137,13 @@ test('one chat and polling owner survives phase transitions and navigation', asy
                 const path = id.replaceAll('\\', '/');
                 if (path.endsWith('/services/api.js')) return 'export default globalThis.__chatTest.api;';
                 if (path.endsWith('/context/AuthContext.jsx')) return 'export const useAuth = () => ({ user: globalThis.__chatTest.user });';
-                if (path.endsWith('/GameMap.jsx')) return 'export default function GameMap() { return null; }';
+                if (path.endsWith('/GameMap.jsx')) return `
+                    export default function GameMap({draftOrderType, onProvinceClick, orders, selectedTarget}) {
+                        if (draftOrderType !== "plan" && !orders?.some(o => o.id === 0) && !selectedTarget) return null;
+                        return <div data-plan={orders?.length} data-point={selectedTarget}>
+                            {["PAR","BUR","MUN"].map(code => <button key={code} onClick={() => onProvinceClick(code)}>Pick {code}</button>)}
+                        </div>;
+                    }`;
                 for (const name of ['GameDetail', 'GameChat']) {
                     if (path.toLowerCase().endsWith(`/${name.toLowerCase()}.jsx`)) {
                         const source = await readFile(id, "utf8");
@@ -195,6 +202,26 @@ test('one chat and polling owner survives phase transitions and navigation', asy
             textarea.dispatchEvent(new window.Event('input', { bubbles: true }));
         });
         const submitMessage = () => act(async () => textarea.form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })));
+        const press = async node => act(async () => node.click());
+        const pin = document.querySelector('.chat-pin');
+        await press(pin);
+        assert.equal(pin.getAttribute('aria-pressed'), 'true');
+        await press(pin);
+        const links = document.querySelectorAll('.chat-map-link');
+        assert.equal(links.length, 2);
+        await press(links[0]);
+        assert.equal(document.querySelector('.chat-map-dialog [data-point]').dataset.point, 'PAR');
+        await press(document.querySelector('.chat-map-dialog header button'));
+        await press(links[1]);
+        assert.equal(document.querySelector('.chat-map-dialog [data-plan]').dataset.plan, '2');
+        await press(document.querySelector('.chat-map-dialog header button'));
+        await typeMessage('Plan');
+        const beforeDraw = requests.length;
+        await press(document.querySelector('.chat-draw'));
+        for (const code of ['PAR', 'BUR', 'MUN', 'BUR']) await click('Pick ' + code);
+        await click('Vložit do zprávy');
+        assert.equal(textarea.value, 'Plan [[PAR>BUR,MUN>BUR]]');
+        assert.equal(requests.length, beforeDraw);
         await typeMessage('First message');
         await submitMessage();
         assert.equal(textarea.value, '');

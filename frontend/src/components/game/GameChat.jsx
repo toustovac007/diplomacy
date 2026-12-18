@@ -1,3 +1,4 @@
+import { ChatMap, ChatText } from "./ChatMap";
 import { PlayerFlag } from "./GameFacts";
 import { formatFeedback, useTranslation } from "../../i18n";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
@@ -7,7 +8,7 @@ import { chatError, conversationName, mergeMessages, nextCursor } from "./chatUt
 import formatCountryName from "./formatCountryName";
 import { phaseLabelParts } from "./formatPhaseLabel";
 
-function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visible }) {
+function ChatThread({ game, gameId, conversation, currentPlayer, active, onRead, visible }) {
     const { t, i18n } = useTranslation("game");
     const locale = i18n.resolvedLanguage;
     const [messages, setMessages] = useState([]);
@@ -15,6 +16,7 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
     const [loading, setLoading] = useState(true);
     const [loadingOlder, setLoadingOlder] = useState(false);
     const [error, setError] = useState("");
+    const [plan, setPlan] = useState(null);
     const [text, setText] = useState("");
     const [sending, setSending] = useState(false);
     const [failedMessages, setFailedMessages] = useState([]);
@@ -146,13 +148,22 @@ function ChatThread({ gameId, conversation, currentPlayer, active, onRead, visib
                 <article className={`chat-message ${message.sender === currentPlayer.id ? "chat-own" : ""}`}
                     style={{ "--chat-country": COUNTRY_COLORS[message.sender_country] || "var(--border)" }}>
                     <strong>{formatCountryName(message.sender_country, message.sender_country_name, t, locale) || t("dashboard:ranking.player")} — {message.sender_username}</strong>
-                    <p className="chat-text">{message.text}</p>
+                    <p className="chat-text"><ChatText text={message.text} provinces={game.geography?.provinces} onView={setPlan} /></p>
                     <time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString(locale)}</time>
                 </article>
             </Fragment>)}
         </div>
+        {plan && visible && <ChatMap game={game} plan={plan} onClose={() => setPlan(null)}
+            remaining={4000 - text.length - (text && !/\s$/.test(text) ? 1 : 0)}
+            onInsert={token => {
+                setText(text + (text && !/\s$/.test(text) ? " " : "") + token);
+                setPlan(null);
+                composer.current?.focus();
+            }} />}
         {active ? <form onSubmit={submit} className="chat-compose">
             <label htmlFor={`chat-text-${conversationId}`}>{t("chat.message")}</label>
+            {game.geography?.provinces && <button className="chat-draw" type="button" disabled={loading}
+                onClick={() => setPlan({ editing: true, arrows: [], point: "" })}>{t("chat.draw")}</button>}
             <textarea id={`chat-text-${conversationId}`} ref={composer} value={text} disabled={loading} rows={3}
                 onChange={(event) => setText(event.target.value)}
                 onKeyDown={(event) => {
@@ -189,6 +200,20 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
     const active = game.status === "active";
     const gameId = game.id;
     const listVersion = useRef(0);
+    const pinKey = `diplomacie:pins:${gameId}:${currentPlayer.id}`;
+    const [pins, setPins] = useState(() => {
+        try {
+            const ids = JSON.parse(window.localStorage.getItem(pinKey));
+            return Array.isArray(ids) ? ids : [];
+        } catch { return []; }
+    });
+    function togglePin(id) {
+        const next = pins.includes(id) ? pins.filter(item => item !== id) : [...pins, id];
+        setPins(next);
+        try { window.localStorage.setItem(pinKey, JSON.stringify(next)); }
+        catch { /* Session-only when browser storage is disabled. */ }
+    }
+    const sorted = [...conversations].sort((a,b) => Number(pins.includes(b.id)) - Number(pins.includes(a.id)));
 
     useEffect(() => {
         let disposed = false;
@@ -216,6 +241,7 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
     }, [gameId]);
 
     const onRead = useCallback((id) => {
+        listVersion.current += 1;
         setConversations((items) => items.map((item) => item.id === id ? { ...item, unread_count: 0 } : item));
     }, []);
 
@@ -259,16 +285,21 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
                 </form>}
                 {loading && <p>{t("chat.loadingConversations")}</p>}
                 {!loading && !conversations.length && <p>{t("chat.noConversations")}</p>}
-                <ul>{conversations.map((conversation) => <li key={conversation.id}>
+                <ul>{sorted.map((conversation) => <li key={conversation.id} className={conversation.unread_count ? "has-unread" : ""}>
                     <button type="button" aria-pressed={selected === conversation.id} onClick={() => setSelected(conversation.id)}>
-                        {conversation.participants.length === 2 && <PlayerFlag player={conversation.participants.find(p => p.id !== currentPlayer.id)} />}
+                        {conversation.participants.filter(p => p.id !== currentPlayer.id).slice(0, 3)
+                            .map(p => <PlayerFlag key={p.id} player={p} />)}
                         <strong>{conversationName(conversation, currentPlayer.id, t, locale)}</strong>
                         {conversation.unread_count > 0 && <span className="chat-unread">{t("chat.unread", { unreadCount: conversation.unread_count ?? "" })}</span>}
                         {conversation.last_message && <span className="chat-preview">{conversation.last_message.text}</span>}
                     </button>
+                    <button className="chat-pin" type="button" aria-pressed={pins.includes(conversation.id)}
+                        title={t(pins.includes(conversation.id) ? "chat.unpin" : "chat.pin")}
+                        aria-label={t(pins.includes(conversation.id) ? "chat.unpin" : "chat.pin") + " · " + conversationName(conversation, currentPlayer.id, t, locale)}
+                        onClick={() => togglePin(conversation.id)}>{pins.includes(conversation.id) ? "★" : "☆"}</button>
                 </li>)}</ul>
             </aside>
-            {selectedConversation ? <ChatThread key={selectedConversation.id} gameId={gameId} conversation={selectedConversation}
+            {selectedConversation ? <ChatThread game={game} key={selectedConversation.id} gameId={gameId} conversation={selectedConversation}
                 currentPlayer={currentPlayer} active={active} onRead={onRead} visible={visible} /> : <p>{t("chat.chooseConversation")}
                 {!active && <>{" "}{t("chat.readOnly")}</>}</p>}
         </div>
