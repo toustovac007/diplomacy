@@ -134,6 +134,26 @@ def open_malacca_strait(labels, width, provinces, lakes):
                 labels[offset] = sea
 
 
+def known_world_red_sea(labels, width, provinces):
+    """Keep Alexandria on both seas and separate Al-Qatta'i from Mecca."""
+    regions = {row[0]: index for index, row in enumerate(provinces, 1)}
+    alexandria = regions["ALEXANDRIA"]
+    # The narrow spur in the reference splits Alexandria into two polygons.
+    # Keep a continuous land bridge between the two distinct seas.
+    for y in range(977, 1008):
+        for x in range(888, 901):
+            if labels[y * width + x] == regions["EGYPTIAN_SEA"]:
+                labels[y * width + x] = alexandria
+
+    # Widen the western arm of the gulf in reference pixels, tapering back
+    # into the existing shoreline before the two arms join.
+    for y in range(1017, 1044):
+        west = 896 + max((1026 - y) // 2, 0, y - 1028)
+        east = 905 + (y - 1017) * 14 // 26
+        for x in range(west, east):
+            labels[y * width + x] = regions["NORTH_RED_SEA"]
+
+
 def province_label(code, name, terrain, label, positions, labels, size, occupied):
     """Place a readable vector label beside the piece's anchor."""
     width, height = size
@@ -235,6 +255,8 @@ def write_svg(key, document, destination, source):
     lakes = join_raster_gaps(labels, width, height, lake_pixels=lake_pixels)
     if key == "cold_war":
         open_malacca_strait(labels, width, provinces, lakes)
+    elif key == "known_world_901":
+        known_world_red_sea(labels, width, provinces)
     paths, borders = province_paths(labels, width, height)
     if not set(range(1, len(provinces) + 1)).issubset(paths):
         raise ValueError(f"{key}: incomplete province geometry")

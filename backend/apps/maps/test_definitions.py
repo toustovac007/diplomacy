@@ -118,6 +118,16 @@ class StandardDefinitionTests(TestCase):
 
 
 class VariantRuleProfileTests(TestCase):
+    def test_known_world_red_sea_coasts(self):
+        board = get_map("known_world_901")
+        for unit in ("army", "fleet"):
+            self.assertFalse(board.can_move(unit, "AL_QATTA_I", "MECCA"))
+            self.assertTrue(board.can_move(unit, "ALEXANDRIA", "MECCA"))
+        for coast in ("ALEXANDRIA", "AL_QATTA_I", "MECCA"):
+            self.assertTrue(board.can_move("fleet", coast, "NORTH_RED_SEA"))
+            self.assertFalse(board.can_move("army", coast, "NORTH_RED_SEA"))
+        self.assertFalse(board.can_move("fleet", "EGYPTIAN_SEA", "NORTH_RED_SEA"))
+
     def test_cold_war_malacca_strait(self):
         board = get_map("cold_war")
         for unit in ("army", "fleet"):

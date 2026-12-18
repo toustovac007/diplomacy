@@ -117,6 +117,19 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 assert.equal(parchment.getAttribute('pointer-events'), 'none');
                 const decoration = svg.querySelector('[data-map-decoration]');
                 if (key === 'known_world_901') {
+                    // The generator traces shared shorelines in both province paths.
+                    const outline = code => svg.querySelector(`#ProvinceLayer [data-province="${code}"]`).getAttribute('d');
+                    const vertices = code => new Set(outline(code).match(/[\d.]+ [\d.]+/g));
+                    const shared = (a, b) => {
+                        const points = vertices(a);
+                        return [...vertices(b)].filter(point => points.has(point)).length;
+                    };
+                    assert.equal(outline('ALEXANDRIA').split('M').length, 2, 'one continuous province');
+                    assert.equal(shared('AL_QATTA_I', 'MECCA'), 0);
+                    assert.equal(shared('EGYPTIAN_SEA', 'NORTH_RED_SEA'), 0);
+                    for (const shore of ['ALEXANDRIA', 'AL_QATTA_I', 'MECCA']) {
+                        assert.ok(shared(shore, 'NORTH_RED_SEA') >= 2, shore);
+                    }
                     assert.equal(decoration.getAttribute('pointer-events'), 'none');
                     assert.ok(decoration.querySelector('[data-compass-rose]'));
                     assert.equal(decoration.querySelector('[data-map-wordmark] text').textContent, 'DIPLOMACY');
