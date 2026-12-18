@@ -115,3 +115,30 @@
 .fb-gh-labels span { padding: 3px 8px; border-radius: 6px; background: #e0e8ec; font-size: 14px; }
 .fb-github label.fb-gh-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
 .fb-github label.fb-gh-check input { flex: none; min-height: 20px; margin: 2px 0 0; }
+
+.admin-tabs { flex-wrap: wrap; }
+.admin-area { color: white; text-align: left; }
+.admin-stats, .admin-records { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+.admin-stats { grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.admin-stats a { background: #152534f5; color: white; border: 1px solid #ffffff40; border-radius: 12px; text-decoration: none; padding: 20px; }
+.admin-stats strong { display: block; color: var(--gold); font: bold 34px Georgia, serif; margin-top: 8px; }
+.admin-stats a:hover, .admin-stats a:focus-visible { border-color: var(--gold); background: #23384a; }
+.admin-stats .late strong { color: #ffada6; }
+.admin-controls, .admin-controls form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.admin-controls { margin: 14px 0; }
+.admin-controls form { flex: 1 1 450px; }
+.admin-controls :is(input, select, button) { padding: 10px 12px; border-radius: 7px; color: #142433; background: #fffaf0; border: 1px solid #c9ab71; min-height: 44px; font: inherit; }
+.admin-controls input { flex: 1 1 270px; min-width: 0; }
+.admin-controls button { cursor: pointer; background: var(--gold); font-weight: bold; }
+.admin-controls button:disabled { opacity: .6; cursor: default; }
+.admin-controls a { color: var(--gold); }
+.admin-record { display: flex; flex-direction: column; gap: 8px; }
+.admin-record p { margin: 0; }
+.admin-record a, .admin-record summary { display: block; color: #782738; font-weight: 600; cursor: pointer; padding: 6px 0; }
+.admin-record summary { display: list-item; }
+.admin-record .late { color: #af1724; }
+@media (max-width: 540px) {
+  .admin-tabs a { flex: 1; text-align: center; padding: 10px 4px; font-size: 14px; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .admin-stats a { padding: 12px; overflow-wrap: anywhere; }
+}

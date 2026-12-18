@@ -583,6 +583,13 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             const data = {id: 7, title: 'Map', kind: 'bug', category: 'map', state: 'new', priority: 'normal',
                 description: 'Map issue', screenshots: [], entries: [], diagnostics: {}, updated: new Date().toISOString()};
             api.get = async url => {
+                if (url === 'feedback/admin/overview/') return {data: {players: 45, overdue: 2}};
+                if (url === 'feedback/admin/players/') return {data: {total: 1, items: [
+                    {id: 42, username: 'admin-search-result', account_type: 'basic', is_active: true, active_games: 1}
+                ]}};
+                if (url === 'feedback/admin/games/') return {data: {total: 1, items: [
+                    {id: 8, name: 'admin-game-result', status: 'active', players: [{id: 42, name: 'admin-search-result'}]}
+                ]}};
                 if (url === 'feedback/7/') return {data};
                 if (url === 'feedback/admin/7/') return {data: {...data, author: 'secretname', notes: 'secretmemo',
                     github: {configured: true, repository: 'toustovac007/diplomacy', labels: ['bug']}}};
@@ -615,6 +622,12 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(document.querySelector('[name=notes]'), null);
             assert.equal(document.querySelector('.fb-github'), null);
             globalThis.__homeTest.user = {username:'moderator', account_type:'basic', is_staff:true};
+            await render('/feedback/admin/overview');
+            assert.equal(document.querySelector('.admin-stats .late strong').textContent, '2');
+            await click(document.querySelector('.admin-stats a'));
+            assert.match(document.querySelector('.admin-record').textContent, /admin-search-result/);
+            await click(document.querySelector('.admin-record a'));
+            assert.match(document.querySelector('.admin-record').textContent, /admin-game-result/);
             await render('/feedback/admin');
             assert.equal(tab('moderation').getAttribute('aria-current'), 'page');
             await click(document.querySelector('.fb-row a'));

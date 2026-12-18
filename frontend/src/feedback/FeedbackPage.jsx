@@ -6,6 +6,7 @@ import DashboardShell from "../components/DashboardShell";
 import DashboardIcon from "../components/DashboardIcon";
 import useTokenWallet from "../hooks/useTokenWallet";
 import ReportForm from "./ReportForm";
+import Administration from "./Administration";
 import Inbox from "./Inbox";
 import Thread from "./Thread";
 
@@ -33,11 +34,20 @@ export default function FeedbackPage() {
     const { t } = useTranslation("feedback");
     const staff = !!useMatch("/feedback/admin/*");
     const mine = !!useMatch("/feedback/mine/*");
-    if (staff && !user.is_staff) return <Navigate to="/feedback" replace />;
+    const adminRoute = useMatch("/feedback/admin/:section");
+    const sections = ["overview", "players", "games"];
+    const current = adminRoute?.params.section;
+    const allowed = user.is_staff && !user.guest_code;
+    if (staff && !allowed) return <Navigate to="/feedback" replace />;
     return <DashboardShell username={user.username} accountType={user.account_type} guestCode={user.guest_code}
         onLogout={logout} headquarters activeView={staff ? "moderation" : "feedback"} wallet={wallet} walletError={walletError}>
         <main className="home-page fb-page">
             <h1>{t(staff ? "admin" : "title")}</h1>
+            {staff && <nav className="fb-tabs admin-tabs">
+                {sections.map(key => <Link key={key} to={"/feedback/admin/" + key}
+                    aria-current={current === key ? "page" : undefined}>{t("manage." + key)}</Link>)}
+                <Link to="/feedback/admin" aria-current={!sections.includes(current) ? "page" : undefined}>{t("manage.reports")}</Link>
+            </nav>}
             {!staff && <nav className="fb-tabs">
                 <Link to="/feedback" aria-current={!mine ? "page" : undefined}>{t("new")}</Link>
                 <Link to="/feedback/mine" aria-current={mine ? "page" : undefined}>{t("mine")}</Link>
@@ -46,7 +56,9 @@ export default function FeedbackPage() {
                 <Route index element={<NewTicket />} />
                 <Route path="mine" element={<Inbox />} />
                 <Route path="mine/:id" element={<Thread />} />
-                {user.is_staff && <>
+                {allowed && <>
+                    {sections.map(section => <Route key={section} path={"admin/" + section}
+                        element={<Administration key={section} section={section} />} />)}
                     <Route path="admin" element={<Inbox staff />} />
                     <Route path="admin/:id" element={<Thread staff />} />
                 </>}

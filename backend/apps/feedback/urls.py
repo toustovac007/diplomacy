@@ -1,10 +1,13 @@
 from django.urls import path
 
 from . import views, github_views
+from .admin_views import Administration
 
 urlpatterns = [
     path("github/webhook/", github_views.IssueWebhook.as_view()),
     path("admin/<int:pk>/github/", github_views.IssueAction.as_view()),
+    *[path(f"admin/{section}/", Administration.as_view(), {"section": section})
+      for section in ("overview", "players", "games")],
     path("counts/", views.Counts.as_view()),
     path("admin/export/", views.Export.as_view()),
 ]

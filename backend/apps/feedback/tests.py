@@ -117,3 +117,33 @@ class FeedbackTests(APITestCase):
             for _ in range(limit):
                 self.assertEqual(self.client.post(ROOT, {**PAYLOAD, "kind": "idea"}).status_code, 201)
             self.assertEqual(self.client.post(ROOT, PAYLOAD).status_code, 429)
+
+    def test_staff_overview_and_directories(self):
+        game = Game.objects.create(name="Europe", creator=self.player, is_public=False)
+        GamePlayer.objects.create(game=game, user=self.player)
+        for section in ("overview", "players", "games"):
+            self.assertEqual(self.client.get(ADMIN + section + "/").status_code, 403)
+        self.client.force_authenticate(self.staff)
+        self.assertEqual(self.client.get(ADMIN + "overview/").data["waiting"], 1)
+        result = self.client.get(ADMIN + "games/", {"player": self.player.pk, "filter": "waiting"})
+        self.assertEqual(result.data["items"][0]["players"][0]["name"], "player")
+        self.assertNotIn("invite_code", result.data["items"][0])
+        result = self.client.get(ADMIN + "players/", {"q": "#" + str(self.player.pk)})
+        self.assertEqual(result.data["total"], 1)
+        self.assertNotIn("guest_code", result.data["items"][0])
+        self.assertNotIn("email", result.data["items"][0])
+        self.assertEqual(self.client.get(ADMIN + "players/", {"page": "-2"}).status_code, 400)
+        self.assertEqual(self.client.post(ADMIN + "players/", {}).status_code, 405)
+
+    def test_overdue_filter_and_guest_access(self):
+        for status, phase_status in [("active", "open"), ("finished", "open"), ("active", "resolved")]:
+            game = Game.objects.create(name=status + phase_status, creator=self.player, status=status)
+            GamePhase.objects.create(game=game, year=1901, sequence=1, phase_type="movement",
+                                     season="spring", status=phase_status, deadline=timezone.now())
+        self.client.force_authenticate(self.staff)
+        self.assertEqual(self.client.get(ADMIN + "overview/").data["overdue"], 1)
+        result = self.client.get(ADMIN + "games/", {"filter": "overdue"})
+        self.assertEqual([row["name"] for row in result.data["items"]], ["activeopen"])
+        guest = User.objects.create(username="guest", guest_code="123456789", is_staff=True)
+        self.client.force_authenticate(guest)
+        self.assertEqual(self.client.get(ADMIN + "overview/").status_code, 403)

@@ -19,7 +19,7 @@ const sections = [
     ["controls", "/controls", "navigation.controls"],
     ["rules", "/rules", "navigation.rules"],
     ["feedback", "/feedback", "feedback:title"],
-    ["moderation", "/feedback/admin", "feedback:admin"],
+    ["moderation", "/feedback/admin/overview", "feedback:admin"],
 ];
 
 function Sidebar({ activeView, onPremium }) {
@@ -82,7 +82,7 @@ function Sidebar({ activeView, onPremium }) {
                 title={t(expanded ? "menu.collapse" : "menu.expand")} aria-label={t(expanded ? "menu.collapse" : "menu.expand")}>
                 <DashboardIcon name="expand" size={18} />
             </button>
-            {sections.filter(([key]) => key !== "moderation" || user?.is_staff).map(([key, to, label]) => <Link key={key} id={`home-nav-${key}`} to={to}
+            {sections.filter(([key]) => key !== "moderation" || (user?.is_staff && !user.guest_code)).map(([key, to, label]) => <Link key={key} id={`home-nav-${key}`} to={to}
                 aria-current={section === key ? "page" : undefined} aria-label={counts[key] ? t("feedback:unreadLabel", { label: t(label), count: counts[key] }) : t(label)} title={t(label)}
                 onClick={() => setMobile(false)}>
                 <DashboardIcon name={key} /><span>{t(label)}</span>
