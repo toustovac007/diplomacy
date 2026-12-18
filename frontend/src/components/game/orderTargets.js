@@ -23,9 +23,22 @@ export function orderTargets(geography, type, unit, supported, passenger, units)
     }
     const active = units.filter(piece => !piece.is_dislodged && piece.id !== unit.id);
     if (type === "convoy-unit") return new Set(active.filter(coastalArmy).map(piece => piece.province_code));
+    if (type !== "support-unit" && type !== "support-target") return new Set();
+    // Only fleets at sea can relay a convoy. The supporter is already committed
+    // to support, and other players' orders are unknown until adjudication.
+    const convoySeas = new Set(active.filter(piece => piece.unit_type === "fleet"
+        && board[piece.province_code]?.type === "sea").map(piece => piece.province_code));
     function supportMoves(piece) {
         const moves = reachable(piece);
-        if (coastalArmy(piece)) for (const code of coastal) moves.add(code);
+        if (coastalArmy(piece) && convoySeas.size) {
+            const frontier = new Set([piece.province_code]);
+            for (const origin of frontier) {
+                for (const [next] of board[origin].fleet) {
+                    if (convoySeas.has(next)) frontier.add(next);
+                    else if (origin !== piece.province_code && board[next]?.type === "coastal") moves.add(next);
+                }
+            }
+        }
         return [...adjacent].filter(code => code !== piece.province_code && moves.has(code));
     }
     if (type === "support-unit") return new Set(active.filter(piece =>

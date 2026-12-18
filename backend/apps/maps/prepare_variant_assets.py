@@ -298,6 +298,20 @@ def write_svg(key, document, destination, source):
         if paths_of_kind:
             lines.append(f'<path data-border="{kind}" stroke-width="{stroke_width}" d="' + "".join(paths_of_kind) + '"/>')
 
+    if key == "ancient_mediterranean":
+        # The Nile is navigable along the western edge of Thebes. Reuse the
+        # actual boundaries so the banks stay aligned with province highlights.
+        regions = {row[0]: i for i, row in enumerate(provinces, 1)}
+        nile = "".join(borders[tuple(sorted((regions["THEBES"], regions[bank])))]
+                       for bank in ("ALEXANDRIA", "MEMPHIS", "BAYUDA"))
+        lines += [
+            '<g data-river="nile" pointer-events="none">',
+            f'<path d="{nile}" stroke="#225977" stroke-width="5.6"/>',
+            f'<path d="{nile}" stroke="#65c6ea" stroke-width="3.5"/>',
+            '<path d="M1045 614Q1040 606 1038 603T1029 590 M1045 614Q1048 602 1043 597L1042 587 '
+            'M1046 605Q1054 598 1056 592" stroke="#2888b6" stroke-width="2.2"/>',
+            '</g>',
+        ]
     lines += ['</g>', '<g id="SupplyCenterLayer" pointer-events="none">']
     for region, (code, _, _, center, _) in enumerate(provinces, 1):
         if not center:

@@ -7,6 +7,9 @@ import React, {act} from 'react';
 import {JSDOM} from 'jsdom';
 import {build} from 'vite';
 
+const unitPosition = marker => marker.style.transform
+    .match(/translate\(([\d.]+)px,\s*([\d.]+)px\)/).slice(1).map(Number);
+
 test('real variant assets, map selection, orders, coast callbacks and fifteen-country draft', async t => {
     const dir = await mkdtemp(resolve('node_modules', '.variant-test-'));
     const dom = new JSDOM('<div id="root"></div>', {url:'http://localhost/', pretendToBeVisual:true});
@@ -67,6 +70,37 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                 assert.deepEqual(new Set(targets.map(node => node.dataset.province)), new Set(map.provinces.map(([code]) => code)));
                 assert.equal(targets.length, map.provinces.length);
                 assert.equal(svg.querySelector('image'), null);
+                if (key === 'ancient_mediterranean') {
+                    svg.getBoundingClientRect = () => ({left: 0, top: 0, width: 1920, height: 945});
+                    const provinces = Object.fromEntries(map.provinces.map(([code, name, type]) =>
+                        [code, {name, type, army: [], fleet: []}]));
+                    for (const [a, b, mode] of map.edges) {
+                        for (const [from, to] of [[a, b], [b, a]]) {
+                            if (mode.includes('A')) provinces[from].army.push(to);
+                            if (mode.includes('F')) provinces[from].fleet.push([to, null, null]);
+                        }
+                    }
+                    const alexandria = units.find(u => u.province_code === 'ALEXANDRIA');
+                    const memphis = units.find(u => u.province_code === 'MEMPHIS');
+                    const green = () => targets.filter(p => p.style.stroke === '#059669').map(p => p.dataset.province).sort();
+                    await render({geography: {provinces}, selectedUnit: alexandria, supportedUnit: memphis,
+                        myUnits: [alexandria], draftOrderType: 'support-target'});
+                    assert.deepEqual(green(), ['CYRENE', 'THEBES']);
+                    const cyrene = {...memphis, province_code: 'CYRENE'};
+                    const convoy = ['LIBYAN_SEA', 'EGYPTIAN_SEA', 'GULF_OF_PELUSIUM'].map((province_code, i) =>
+                        ({...alexandria, id: 100 + i, province_code}));
+                    await render({supportedUnit: cyrene, units: [alexandria, cyrene, ...convoy]});
+                    assert.deepEqual(green(), ['MEMPHIS', 'SINAI', 'THEBES']);
+                    await render({units: [alexandria, cyrene, convoy[0], convoy[2]]});
+                    assert.deepEqual(green(), ['MEMPHIS']);
+                    // A fleet supporting the move cannot simultaneously convoy it.
+                    await render({selectedUnit: convoy[2], myUnits: [convoy[2]], units: [cyrene, ...convoy]});
+                    assert.deepEqual(green(), ['ALEXANDRIA']);
+                    await render({units, myUnits, geography: null, selectedUnit: null, supportedUnit: null, draftOrderType: null});
+                    const nile = svg.querySelector('#BorderLayer [data-river="nile"]');
+                    assert.equal(nile.getAttribute('pointer-events'), 'none');
+                    assert.match(nile.querySelector('path').getAttribute('d'), /1045 614.*1050 637.*1073 777.*1048 835/);
+                }
                 const centers = [...svg.querySelectorAll('#SupplyCenterLayer > [data-center-marker]')];
                 assert.deepEqual(new Set(centers.map(marker => marker.dataset.centerMarker)),
                     new Set(map.provinces.filter(row => row[3]).map(([code]) => code)));
@@ -192,7 +226,7 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                     const diameter = (circle) => 2 * Number(circle.getAttribute('r')) + Number(circle.getAttribute('stroke-width'));
                     const cap = Number(button.style.transform.match(/scale\(min\(var\(--map-action-scale, 1\), ([\d.]+)\)\)/)[1]);
                     assertNear([diameter(button.querySelector('circle')) * cap / diameter(marker.querySelector('circle'))], [1.2]);
-                    const position = marker.getAttribute('transform').match(/translate\((.*)\)/)[1].split(' ').map(Number);
+                    const position = unitPosition(marker);
                     await zoomTo('225');
                     assertNear(viewCenter(), position);
                 }
@@ -271,7 +305,7 @@ test('real variant assets, map selection, orders, coast callbacks and fifteen-co
                             /translate\(([-.\de+]+)px, ([-.\de+]+)px\) scale\(min\(var\(--map-action-scale, 1\), ([\d.]+)\)\)/,
                         ).slice(1).map(Number);
                         const marker = svg.querySelector('[data-unit-id="303"]');
-                        const [mx, my] = translation(marker);
+                        const [mx, my] = unitPosition(marker);
                         assert.ok(Math.hypot(x + dx - mx, y + dy - my) >
                             cap * radius(button.querySelector('circle')) + radius(marker.querySelector('circle')));
                     };
