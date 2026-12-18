@@ -42,6 +42,7 @@ class User(AbstractUser):
     account_type = models.CharField(max_length=7, choices=AccountType.choices, default=AccountType.BASIC)
     preferred_language = models.CharField(max_length=2, choices=Language.choices, null=True, blank=True)
     last_game_created_at = models.DateTimeField(null=True, blank=True, editable=False)
+    suspended_until = models.DateTimeField(null=True, editable=False, db_index=True)
     last_seen_at = models.DateTimeField(null=True, editable=False, db_index=True)
     tokens_available = models.PositiveBigIntegerField(default=1000, editable=False)
     last_token_refill_at = models.DateTimeField(null=True, blank=True, editable=False)
@@ -119,6 +120,7 @@ class TokenEntry(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="token_entries")
     game = models.ForeignKey("games.Game", null=True, on_delete=models.SET_NULL, related_name="token_entries")
     kind = models.CharField(max_length=16, choices=[
+        ("admin", "Administrator adjustment"),
         ("stake", "Stake"), ("forfeit", "Elimination"),
         ("settlement", "Settlement"), ("refill", "Minimum refill"),
         ("refund", "Returned stake"),

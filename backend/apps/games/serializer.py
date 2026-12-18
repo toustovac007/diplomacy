@@ -71,7 +71,7 @@ class GamePhaseSerializer(serializers.ModelSerializer):
             "phase_type",
             "phase_type_name",
             "status",
-            "deadline",
+            "deadline", "paused_at",
             "started_at",
             "resolved_at",
         )

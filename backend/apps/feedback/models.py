@@ -59,3 +59,20 @@ class Screenshot(models.Model):
     # Private, transactionally stored. Never served from the public media directory.
     ticket = models.ForeignKey(Ticket, related_name="screenshots", on_delete=models.CASCADE)
     content = models.BinaryField()
+
+
+class AdminEvent(models.Model):
+    created = models.DateTimeField(auto_now_add=True)
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
+    actor_name = models.CharField(max_length=150)
+    action = models.CharField(max_length=24)
+    target = models.CharField(max_length=12)
+    target_id = models.PositiveBigIntegerField()
+    name = models.CharField(max_length=150)
+    reason = models.CharField(max_length=500)
+    before = models.JSONField()
+    after = models.JSONField()
+    request_id = models.UUIDField(unique=True)
+
+    class Meta:
+        ordering = ["-pk"]

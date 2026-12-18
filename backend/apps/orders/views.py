@@ -155,7 +155,7 @@ class RetreatOrderListCreateView(generics.ListCreateAPIView):
         # resolution. Recheck status after acquiring the phase lock.
         phase = get_object_or_404(
             GamePhase.objects.select_for_update(),
-            pk=self.get_phase().pk,
+            pk=self.get_phase().pk, paused_at__isnull=True,
             status="open",
         )
         context = self.get_serializer_context()

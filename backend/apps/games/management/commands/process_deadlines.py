@@ -15,6 +15,8 @@ class Command(BaseCommand):
     )
 
     def handle(self, *args, **options):
+        from apps.feedback.actions import expire_blocks
+        expire_blocks()
         expired = cleanup_waiting_games()
         self.stdout.write(f"Odstraněná neaktivní lobby: {expired}")
         finished = finish_existing_last_survivor_games()

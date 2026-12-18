@@ -6,6 +6,7 @@ import formatDuration from "./formatDuration";
 
 export function Deadline({ phase }) {
     const { t, i18n } = useTranslation("dashboard");
+    if (phase?.paused_at) return <strong>{t("feedback:manage.paused")}</strong>;
     if (!phase?.deadline) return null;
     const date = new Date(phase.deadline);
     const locale = i18n.resolvedLanguage;

@@ -197,7 +197,7 @@ function GameDetail() {
         };
     }, [focusMode]);
     const [readiness, setReadiness] = useState(null);
-    const ordersLocked = !["retreat", undefined].includes(game?.current_phase?.phase_type)
+    const ordersLocked = Boolean(game?.current_phase?.paused_at) || !["retreat", undefined].includes(game?.current_phase?.phase_type)
         && readiness?.phase?.id === game?.current_phase?.id
         && (readiness.is_ready || readiness.pending || readiness.phase_resolved);
     const clearDraft = (unit = null, feedback = null) => {
@@ -893,7 +893,7 @@ function GameDetail() {
                     {currentPlayer && <span><PlayerFlag player={currentPlayer} />{countryName(currentPlayer)}</span>}
                 </div>
                 <span className="desk-phase">{formatPhaseLabel(game.current_phase, t)}</span>
-                <TurnClock deadline={game.current_phase.deadline} />
+                {game.current_phase.paused_at ? <strong>{t("feedback:manage.paused")}</strong> : <TurnClock deadline={game.current_phase.deadline} />}
                 <button className="desk-full" type="button" ref={focusEntryRef} onClick={toggleFocus}
                     title={t(focusMode ? "focus.exit" : "focus.enter")}>
                     <DeskIcon name={focusMode ? "exit" : "enter"} />
@@ -1137,6 +1137,7 @@ function GameDetail() {
                         {currentPlayer && <PhaseReadinessPanel
                             key={"ready:" + game.id + ":" + game.current_phase.id + ":" + currentPlayer.id}
                             gameId={game.id} phaseId={game.current_phase.id} orders={orders} compact={narrowFocus}
+                            deadline={game.current_phase.deadline} paused={game.current_phase.paused_at}
                             surrenderedCount={game.players.filter((player) => player.surrendered_at).length}
                             onChange={handleReadinessChange} onGameChange={loadGame} />}
                     </div>

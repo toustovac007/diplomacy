@@ -24,7 +24,7 @@ export default function VictorySummary({ game }) {
                     <h2>{game.termination_reason === "surrender" ? t("result.noWinner") : isDraw ? t("result.drawHeadline") : t("result.finished")}</h2>
                     <Link className="victory-return" to="/">{t("navigation.gamesLink")}<span aria-hidden="true">↗</span></Link>
                 </div>
-                {game.termination_reason === "surrender" ? <p>{t("result.lastPlayerSurrendered")}</p> : isDraw ? <div className="victory-result">
+                {game.termination_reason === "admin_cancel" ? <p>{t("feedback:manage.cancelled")}</p> : game.termination_reason === "surrender" ? <p>{t("result.lastPlayerSurrendered")}</p> : isDraw ? <div className="victory-result">
                     <div>
                         <h3>{t("result.sharedVictory")}</h3>
                         <ul className="draw-result">{shared.map((player) => <li key={player.id}>

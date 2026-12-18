@@ -65,6 +65,7 @@ class Game(models.Model):
         max_length=16, blank=True, default="", editable=False,
         choices=[
             ("", gettext_lazy("Normal result")),
+            ("admin_cancel", gettext_lazy("Cancelled by administrator")),
             ("inactivity", gettext_lazy("Ten inactive phases")),
             ("surrender", gettext_lazy("No surviving powers")),
             ("last_survivor", gettext_lazy("Last surviving power")),
@@ -219,6 +220,7 @@ class GamePhase(models.Model):
         default="open",
     )
 
+    paused_at = models.DateTimeField(null=True, editable=False)
     deadline = models.DateTimeField()
 
     started_at = models.DateTimeField(

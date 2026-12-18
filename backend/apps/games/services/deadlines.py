@@ -1,6 +1,9 @@
+from django.db import transaction
+from django.http import Http404
 from django.utils import timezone
 
 from apps.games.models import GamePhase
+from apps.games.services.phase_lock import lock_phase
 
 from apps.orders.services.adjudication import (
     AdjudicationError,
@@ -18,6 +21,16 @@ from apps.orders.services.adjustments import (
 )
 
 
+def resolve_now(phase):
+    if phase.phase_type == "movement":
+        return resolve_movement_phase(phase)
+    if phase.phase_type == "retreat":
+        return resolve_retreat_phase(phase)
+    if phase.phase_type == "adjustment":
+        return resolve_adjustment_phase(phase, allow_automatic_disbands=True)
+    raise AdjudicationError("Unknown phase type")
+
+
 def process_expired_phases(now=None):
     if now is None:
         now = timezone.now()
@@ -26,7 +39,7 @@ def process_expired_phases(now=None):
         GamePhase.objects
         .filter(
             status="open",
-            deadline__lte=now,
+            deadline__lte=now, paused_at__isnull=True,
         )
         .select_related("game")
         .order_by("deadline", "id")
@@ -36,39 +49,11 @@ def process_expired_phases(now=None):
 
     for phase in phases:
         try:
-            if phase.phase_type == "movement":
-                resolve_movement_phase(
-                    phase
-                )
-
-            elif phase.phase_type == "retreat":
-                resolve_retreat_phase(
-                    phase
-                )
-
-
-            elif phase.phase_type == "adjustment":
-
-                resolve_adjustment_phase(
-
-                    phase,
-
-                    allow_automatic_disbands=True,
-
-                )
-
-            else:
-                results.append(
-                    {
-                        "phase_id": phase.id,
-                        "status": "error",
-                        "detail":
-                            f"Neznámý typ fáze: "
-                            f"{phase.phase_type}",
-                    }
-                )
-
-                continue
+            with transaction.atomic():
+                locked = lock_phase(phase)
+                if locked.status != "open" or locked.paused_at or locked.deadline > now:
+                    continue
+                resolve_now(locked)
 
             results.append(
                 {
@@ -80,7 +65,7 @@ def process_expired_phases(now=None):
             )
 
         except (
-            AdjudicationError,
+            Http404, GamePhase.DoesNotExist, AdjudicationError,
             RetreatError,
             AdjustmentError,
         ) as error:

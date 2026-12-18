@@ -25,6 +25,8 @@ def units_missing_orders(phase, player):
 
 
 def pending_player_action(phase, player):
+    if phase.paused_at:
+        return None
     if phase.phase_type != "retreat" and PhaseReadiness.objects.filter(
         phase=phase, player=player, is_ready=True,
     ).exists():
@@ -41,13 +43,15 @@ def pending_player_action(phase, player):
 
 
 def readiness_status(game, phase, player):
-    supported = bool(phase and game.status == "active" and phase.status == "open"
+    supported = bool(phase and not phase.paused_at and game.status == "active" and phase.status == "open"
                      and phase.phase_type in ("movement", "adjustment"))
     required = required_player_ids(phase) if supported else set()
     ready = set(PhaseReadiness.objects.filter(phase=phase, player_id__in=required,
                                              is_ready=True).values_list("player_id", flat=True))
     data = {
         "game_status": game.status,
+        "paused": bool(phase and phase.paused_at),
+        "deadline": phase.deadline if phase else None,
         "surrendered_count": game.players.filter(surrendered_at__isnull=False).count(),
         "phase": {"id": phase.pk, "sequence": phase.sequence, "phase_type": phase.phase_type} if phase else None,
         "readiness_supported": supported, "is_required": player.pk in required,
@@ -66,7 +70,7 @@ def ensure_player_orders_editable(phase, player):
     """Caller holds game/phase locks through validation AND the order write."""
     if player.surrendered_at is not None:
         raise PermissionDenied(gettext("Po vzdání hry už nemůžeš zadávat rozkazy."))
-    if phase.game.status != "active" or phase.status != "open":
+    if phase.paused_at or phase.game.status != "active" or phase.status != "open":
         raise ValidationError({"detail": gettext("Tato fáze již není otevřená.")})
     if phase.phase_type != "retreat" and PhaseReadiness.objects.filter(
         phase=phase, player=player, is_ready=True,

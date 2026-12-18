@@ -2,7 +2,7 @@ import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import api from "../../services/api";
 
-export default function PhaseReadinessPanel({ gameId, phaseId, orders, compact, surrenderedCount, onChange, onGameChange }) {
+export default function PhaseReadinessPanel({ gameId, phaseId, deadline, paused, orders, compact, surrenderedCount, onChange, onGameChange }) {
     const { t } = useTranslation("game");
     const [data, setData] = useState(null);
     const [busy, setBusy] = useState(false);
@@ -10,7 +10,9 @@ export default function PhaseReadinessPanel({ gameId, phaseId, orders, compact, 
     const requests = useRef(null);
     const publish = useEffectEvent((value, pending = false) => onChange({ ...value, pending }));
     const refreshGameIfChanged = useEffectEvent(async (current) => {
-        if (current.phase_resolved || current.phase?.id !== phaseId || current.game_status !== "active"
+        if ((current.paused != null && current.paused !== Boolean(paused))
+            || (current.deadline && deadline && Date.parse(current.deadline) !== Date.parse(deadline))
+            || current.phase_resolved || current.phase?.id !== phaseId || current.game_status !== "active"
             || (current.surrendered_count != null && current.surrendered_count !== surrenderedCount)) {
             await onGameChange();
         }

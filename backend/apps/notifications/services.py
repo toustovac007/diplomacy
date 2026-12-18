@@ -132,7 +132,7 @@ def deadline_reminder_minutes(game, phase_type):
 def process_deadline_reminders(now=None):
     from apps.games.models import GamePhase
     now = now or timezone.now()
-    phases = GamePhase.objects.filter(game__status="active", status="open", deadline__gt=now,
+    phases = GamePhase.objects.filter(game__status="active", status="open", paused_at__isnull=True, deadline__gt=now,
                                      deadline__lte=now + timedelta(minutes=60)).select_related("game")
     sent = 0
     for phase in phases:
@@ -140,7 +140,7 @@ def process_deadline_reminders(now=None):
             continue
         for player in phase.game.players.filter(surrendered_at__isnull=True).select_related("user"):
             # Recheck after prior deliveries in case the phase ended meanwhile.
-            if not GamePhase.objects.filter(pk=phase.pk, status="open", game__status="active", deadline__gt=max(now, timezone.now())).exists():
+            if not GamePhase.objects.filter(pk=phase.pk, status="open", paused_at__isnull=True, game__status="active", deadline__gt=max(now, timezone.now())).exists():
                 break
             sent += bool(send_notification_once(
                 player.user, "deadline_reminder", f"phase:{phase.pk}:deadline", phase.game,

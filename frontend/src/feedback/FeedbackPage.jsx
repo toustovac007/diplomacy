@@ -35,7 +35,7 @@ export default function FeedbackPage() {
     const staff = !!useMatch("/feedback/admin/*");
     const mine = !!useMatch("/feedback/mine/*");
     const adminRoute = useMatch("/feedback/admin/:section");
-    const sections = ["overview", "players", "games"];
+    const sections = ["overview", "players", "games", "audit"];
     const current = adminRoute?.params.section;
     const allowed = user.is_staff && !user.guest_code;
     if (staff && !allowed) return <Navigate to="/feedback" replace />;

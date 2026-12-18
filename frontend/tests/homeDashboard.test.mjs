@@ -596,8 +596,9 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
                 if (url === 'feedback/admin/') return {data: {items:[data], more:false}};
                 return original.get(url);
             };
-            let sent, review, published;
+            let sent, review, published, command;
             api.post = async (url, body) => {
+                if (url === 'feedback/admin/players/42/') command = body;
                 if (url === 'feedback/') sent = body;
                 if (url === 'feedback/admin/7/') review = body;
                 if (url === 'feedback/admin/7/github/') {
@@ -626,6 +627,19 @@ test('Home dashboard categorization, forms, refreshes, results and initial prior
             assert.equal(document.querySelector('.admin-stats .late strong').textContent, '2');
             await click(document.querySelector('.admin-stats a'));
             assert.match(document.querySelector('.admin-record').textContent, /admin-search-result/);
+            const actions = document.querySelector('.admin-action form');
+            const selector = actions.querySelector('select');
+            await act(async () => {
+                selector.value = 'tokens';
+                selector.dispatchEvent(new window.Event('change', { bubbles: true }));
+            });
+            actions.elements.namedItem('amount').value = '50';
+            actions.elements.namedItem('reason').value = 'Correction';
+            actions.querySelector('[type=checkbox]').checked = true;
+            await submit(actions);
+            assert.equal(command.amount, 50);
+            assert.equal(command.reason, 'Correction');
+            assert.ok(command.request_id);
             await click(document.querySelector('.admin-record a'));
             assert.match(document.querySelector('.admin-record').textContent, /admin-game-result/);
             await render('/feedback/admin');
