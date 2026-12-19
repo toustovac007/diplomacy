@@ -76,15 +76,13 @@ def can_unit_support_to(
     target_province,
     target_coast=None,
 ):
-    """
-    Jednotka může podporovat akci v provincii,
-    do které by se sama mohla přesunout.
+    """Support reaches the province, not a particular destination coast.
 
-    Výjimka oproti běžnému MOVE:
-    flotila může podporovat armádu do provincie
-    s více pobřežími, aniž by armáda určovala
-    konkrétní coast.
+    The supporting fleet is restricted by its own starting coast. The
+    supported fleet's actual move is validated separately by can_unit_move.
     """
+    if target_coast is not None and target_coast.province_id != target_province.id:
+        return False
 
     if unit.unit_type == "army":
         return can_army_move(
@@ -102,14 +100,6 @@ def can_unit_support_to(
         if unit.coast is not None:
             query = query.filter(
                 from_coast=unit.coast
-            )
-
-        if target_coast is not None:
-            if target_coast.province_id != target_province.id:
-                return False
-
-            query = query.filter(
-                to_coast=target_coast
             )
 
         return query.exists()

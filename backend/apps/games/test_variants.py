@@ -293,6 +293,44 @@ class VariantGameTests(TestCase):
         resolve_adjustment_phase(winter)
         self.assertEqual(game.units.filter(owner__isnull=True).count(), len(board.neutral_centers))
 
+    def test_cross_coast_support_move_and_hold(self):
+        for key, country, origin, source, target, coast, wrong in [
+            ("cold_war", "NATO", "BALTIC_SEA", "NORWEGIAN_SEA", "LENINGRAD", "nc", "sc"),
+            ("standard", "FRA", "MAR", "GAS", "SPA", "nc", "sc"),
+            ("standard", "TUR", "BLA", "AEG", "BUL", "sc", "ec"),
+        ]:
+            with self.subTest(target=target):
+                game = Game.objects.create(name=target, creator=self.premium, map_key=key, status="active")
+                helper = self.position(game, country, origin, kind="fleet", user=self.premium)
+                # Keep a second power alive so the following phase can test support-hold.
+                opponent = ("USSR", "MOSCOW") if key == "cold_war" else ("RUS", "MOS")
+                self.position(game, *opponent, user=self.basic)
+                mover = Unit.objects.create(game=game, owner=helper.owner, unit_type="fleet",
+                                            province=Province.objects.get(map_key=key, code=source))
+                destination = Province.objects.get(map_key=key, code=target)
+                defender = Unit.objects.create(game=game, unit_type="army", province=destination)
+                phase = self.phase(game)
+                client = self.client_for(self.premium)
+                url = f"/api/orders/games/{game.pk}/"
+                support = {"unit_id": helper.pk, "order_type": "support", "supported_unit_id": mover.pk}
+                move = {"unit_id": mover.pk, "order_type": "move", "target": target}
+                self.assertEqual(client.post(url, {**move, "target_coast_code": wrong}).status_code, 400)
+                self.assertEqual(client.post(url, {**support, "support_target": target,
+                                                    "support_target_coast_code": wrong}).status_code, 400)
+                response = client.post(url, {**support, "support_target": target,
+                                             "support_target_coast_code": coast})
+                self.assertEqual(response.status_code, 201, response.data)
+                self.assertEqual(client.post(url, {**move, "target_coast_code": coast}).status_code, 201)
+                resolve_movement_phase(phase)
+                mover.refresh_from_db()
+                self.assertEqual((mover.province_id, mover.coast.code), (destination.pk, coast))
+                self.assertFalse(game.units.filter(pk=defender.pk).exists())
+                # The helper can defend the fleet there, but the reverse is
+                # impossible from the mover's actual coast.
+                self.assertEqual(client.post(url, support).status_code, 201)
+                reverse = {"unit_id": mover.pk, "order_type": "support", "supported_unit_id": helper.pk}
+                self.assertEqual(client.post(url, reverse).status_code, 400)
+
     def test_cold_war_move_accepts_full_province_code(self):
         game = Game.objects.create(name="Cold War", creator=self.premium, map_key="cold_war", status="active")
         unit = self.position(game, "NATO", "GREECE", user=self.premium)
