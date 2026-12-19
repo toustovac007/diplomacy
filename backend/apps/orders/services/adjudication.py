@@ -19,6 +19,30 @@ class AdjudicationError(Exception):
 
 def _evaluate_battles(units, orders, active_convoys):
     """Evaluate in memory; only the final convoy-consistent result is persisted."""
+    winners, dislodged = _battle_pass(units, orders, active_convoys, set())
+    # A supporter attacked from its target keeps supporting unless displaced.
+    # A displaced counterattack cannot contest its dislodger's origin. Both
+    # corrections affect only entry into an already successful mover's origin,
+    # so they cannot reverse the dislodgement that caused them.
+    ignored = set()
+    for order in orders:
+        attacker = dislodged.get(order.unit_id)
+        if attacker is None:
+            continue
+        if order.order_type == "support":
+            target = order.support_target_province_id
+        elif order.order_type == "move":
+            target = order.target_province_id
+        else:
+            continue
+        if target == attacker.origin_province_id:
+            ignored.add(order.id)
+    if ignored:
+        return _battle_pass(units, orders, active_convoys, ignored)
+    return winners, dislodged
+
+
+def _battle_pass(units, orders, active_convoys, ignored):
     orders = sorted(orders, key=lambda order: order.origin_province.code)
     for order in orders:
         order.result = "pending"
@@ -97,7 +121,7 @@ def _evaluate_battles(units, orders, active_convoys):
     uncut_supports = []
 
     for support in valid_supports:
-        support_cut = False
+        support_cut = support.id in ignored
 
         for attack in move_orders:
             if (
@@ -136,25 +160,22 @@ def _evaluate_battles(units, orders, active_convoys):
     # 4. SÍLA ÚTOKŮ
     # =========================================
 
+    # Full strength blocks rival entries, even if a supporter belongs to
+    # the defender. Only independent support can help displace that defender.
     attack_strength = {}
-
+    dislodge_strength = {}
     for move in move_orders:
-        strength = 1
-
-        for support in uncut_supports:
-            if (
-                support.supported_unit_id
-                == move.unit_id
-                and
-                support.support_target_province_id
-                == move.target_province_id
-                and
-                support.supported_origin_province_id
-                != support.support_target_province_id
-            ):
-                strength += 1
-
-        attack_strength[move.id] = strength
+        helpers = [
+            support for support in uncut_supports
+            if support.supported_unit_id == move.unit_id
+            and support.support_target_province_id == move.target_province_id
+        ]
+        defender = units_by_province.get(move.target_province_id)
+        attack_strength[move.id] = 1 + len(helpers)
+        dislodge_strength[move.id] = 1 + sum(
+            defender is None or support.unit.owner_id != defender.owner_id
+            for support in helpers
+        )
 
     # =========================================
     # 5. SÍLA OBRANY
@@ -192,6 +213,8 @@ def _evaluate_battles(units, orders, active_convoys):
     attacks_by_destination = defaultdict(list)
 
     for move in move_orders:
+        if move.id in ignored:
+            continue
         attacks_by_destination[
             move.target_province_id
         ].append(move)
@@ -227,11 +250,23 @@ def _evaluate_battles(units, orders, active_convoys):
     # 7. VYHODNOCENÍ MOVE
     # =========================================
 
+    def can_overcome(move, defense):
+        strength = dislodge_strength[move.id]
+        return strength > defense and all(
+            strength > attack_strength[rival.id]
+            for rival in attacks_by_destination[move.target_province_id]
+            if rival.id != move.id
+        )
+
     states = {}
     reasons = {}
     dislodged_by = {}
 
     def resolve_move(order):
+        if order.id in ignored:
+            states[order.id] = False
+            reasons[order.id] = "dislodged"
+            return False
         if order.id in states:
             if states[order.id] == "visiting":
                 # Kruhový pohyb 3+ jednotek.
@@ -284,15 +319,11 @@ def _evaluate_battles(units, orders, active_convoys):
             occupant_order.target_province_id
             == order.origin_province_id
         ):
-            our_strength = attack_strength[
-                order.id
-            ]
-
             their_strength = attack_strength[
                 occupant_order.id
             ]
 
-            if our_strength > their_strength:
+            if can_overcome(order, their_strength):
                 # Vlastní jednotku nelze vytlačit.
                 if (
                     occupant.owner_id
@@ -339,15 +370,11 @@ def _evaluate_battles(units, orders, active_convoys):
         # JEDNOTKA ZŮSTÁVÁ
         # ---------------------------------
 
-        our_strength = attack_strength[
-            order.id
-        ]
-
         their_strength = defense_strength[
             occupant.id
         ]
 
-        if our_strength <= their_strength:
+        if not can_overcome(order, their_strength):
             states[order.id] = False
             reasons[order.id] = "defended"
             return False
@@ -618,7 +645,7 @@ def resolve_movement_phase(phase):
         )
 
         unit.dislodged_by_origin = (
-            attack_order.origin_province
+            None if attack_order.via_convoy else attack_order.origin_province
         )
 
         dislodged_units.append(

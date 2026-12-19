@@ -649,3 +649,21 @@ class AdjustmentTestCase(TestCase):
             selected[0].id,
             fleet.id,
         )
+    def test_build_on_other_coast_of_occupied_home_is_forbidden(self):
+        # DATC 6.I.4. The coast choice never creates a second build slot.
+        self.germany.country = "RUS"
+        self.germany.save(update_fields=["country"])
+        stp = self.province("STP")
+        SupplyCenterOwnership.objects.filter(game=self.game, province=stp).update(owner=self.germany)
+        first, second = stp.coasts.order_by("pk")
+        self.assertTrue(can_build_unit(self.germany, stp, "fleet", second))
+        Unit.objects.create(game=self.game, owner=self.france, province=stp,
+                            unit_type="fleet", coast=first)
+        self.assertFalse(can_build_unit(self.germany, stp, "fleet", second))
+        self.assertNotIn(stp, get_buildable_home_centers(self.germany))
+
+    def test_auto_disband_skips_manual_choice_and_breaks_tie_by_name(self):
+        excluded = self.create_army(self.france, "TYR")
+        self.create_army(self.france, "PIC")
+        burgundy = self.create_army(self.france, "BUR")
+        self.assertEqual(get_automatic_disband_units(self.france, 1, {excluded.pk}), [burgundy])

@@ -247,6 +247,18 @@ class ConvoyTests(APITestCase):
         self.reason(first, 'standoff')
         self.reason(second, 'standoff')
 
+    def test_adjacent_convoy_allows_retreat_across_unused_border(self):
+        # DATC 6.H.11, 2023 rules.
+        from apps.orders.services.retreat import can_unit_retreat
+
+        army, _ = self.setup_route("WAL")
+        defender = self.unit("WAL", enemy=True)
+        self.support(self.unit("LVP"), army, "WAL")
+        resolve_movement_phase(self.phase)
+        defender.refresh_from_db()
+        retreat = GamePhase.objects.get(game=self.game, phase_type="retreat")
+        self.assertTrue(can_unit_retreat(defender, retreat, Province.objects.get(code="LON")))
+
     def test_ordinary_head_to_head(self):
         first, second = self.unit('LON'), self.unit('WAL', enemy=True)
         self.move(first, 'WAL')

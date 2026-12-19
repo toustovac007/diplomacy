@@ -72,8 +72,11 @@ class StandardMapIntegrationTests(TestCase):
                 self.assertEqual(game.max_players, 7)
                 self.assertTrue(set(game.players.values_list("country", flat=True))
                                 <= {country for country, _ in STANDARD_MAP.countries})
-                self.assertEqual(game.units.count(), sum(len(STARTING_UNITS[country])
-                    for country in game.players.values_list("country", flat=True)))
+                active = set(game.players.values_list("country", flat=True))
+                for neutral in (False, True):
+                    expected = sum(len(units) for country, units in STARTING_UNITS.items()
+                                   if (country not in active) == neutral)
+                    self.assertEqual(game.units.filter(owner__isnull=neutral).count(), expected)
                 self.assertEqual(game.phases.get().year, 1901)
                 self.assertEqual(game.supply_center_ownerships.count(), 34)
         self.assertEqual(Province.objects.count(), 75)
