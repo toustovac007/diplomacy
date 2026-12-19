@@ -47,7 +47,8 @@ class GameModeConcurrencyTests(TransactionTestCase):
     def test_two_simultaneous_starts_create_one_phase_and_one_set_of_units(self):
         self.assertEqual(sorted(self.parallel(self.start, self.start)), [200, 400])
         self.assertEqual(self.match.phases.count(), 1)
-        self.assertEqual(self.match.units.count(), 6)
+        self.assertEqual(self.match.units.filter(owner__isnull=False).count(), 6)
+        self.assertEqual(self.match.units.count(), len(self.match.map_definition.starting_units))
         self.assertEqual(self.match.players.values("country").distinct().count(), 2)
 
     def test_save_and_start_serialize_on_game_lock_and_use_the_saved_order(self):

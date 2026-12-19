@@ -64,6 +64,7 @@
       "variantStake": "Basic účty platí dvojnásobek základního vkladu. Premium účty platí základní vklad."
     },
     "title": "Lobby",
+    "neutralGarrison": "Pokud při startu zůstanou některé mocnosti bez hráče, jejich jednotky budou neutrální. Budou držet pozici a po vytlačení zaniknou bez ústupu.",
     "playerCount": "Hráči {{joined}} / {{total}}",
     "playerStake": "Vklad: {{amount}} tokenů",
     "preferencesSaved": "Preference uloženy",

@@ -130,6 +130,9 @@ export default function WaitingLobby({ game, username, onLogout, onStart, starti
                             </a>
                         </div>
                         {game.map_key && game.map_key !== "standard" && <p>{t("lobby.settings.variantStake")}</p>}
+                        {game.players.length < game.map_info?.max_players && (
+                            <p>{t("lobby.neutralGarrison")}</p>
+                        )}
                         <MapRules map={game.map_info} />
                         <dl className="waiting-lobby__settings">
                             {settings.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>)}

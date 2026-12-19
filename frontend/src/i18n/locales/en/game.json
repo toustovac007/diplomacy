@@ -64,6 +64,7 @@
       "variantStake": "Basic accounts pay twice the base stake. Premium accounts pay the base stake."
     },
     "title": "Lobby",
+    "neutralGarrison": "If any powers are unclaimed at the start, their units will be neutral. They hold position and disband without retreating when dislodged.",
     "playerCount": "Players {{joined}} / {{total}}",
     "playerStake": "Stake: {{amount}} tokens",
     "preferencesSaved": "Preferences saved",

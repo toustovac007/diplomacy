@@ -113,6 +113,58 @@ class VariantGameTests(TestCase):
                 self.assertTrue(all(order["result"] == "success" for order in phase.resolved_orders_snapshot))
                 self.assertEqual(game.units.count(), len(board.starting_units))
 
+    def test_two_player_starts_keep_every_placement_and_coast_on_each_map(self):
+        for key, _ in MAP_CHOICES:
+            with self.subTest(key=key):
+                board = get_map(key)
+                game = Game.objects.create(name=key, creator=self.premium, map_key=key,
+                                           max_players=len(board.countries))
+                for user in (self.premium, self.basic):
+                    GamePlayer.objects.create(game=game, user=user)
+                countries = [code for code, _ in board.countries][:2]
+                with patch("apps.games.views.random.sample", return_value=countries):
+                    response = self.client_for(self.premium).post(f"/api/games/{game.pk}/start/")
+                self.assertEqual(response.status_code, 200, response.data)
+                self.assertCountEqual(
+                    game.units.values_list("owner__country", "unit_type", "province__code", "coast__code"),
+                    [(country if country in countries else None, kind, code, coast)
+                     for country, kind, code, coast in board.starting_units],
+                )
+                self.assertEqual(game.players.count(), 2)
+                phase = game.phases.get()
+                self.assertEqual(required_player_ids(phase), set(game.players.values_list("pk", flat=True)))
+                resolve_movement_phase(phase)
+                phase.refresh_from_db()
+                neutral = [o for o in phase.resolved_orders_snapshot if o["player_id"] is None]
+                self.assertEqual(len(neutral), game.units.filter(owner__isnull=True).count())
+                self.assertTrue(all(o["order_type"] == "hold" and o["result"] == "success" for o in neutral))
+
+    def test_unplayed_italy_defends_venice_and_disbands_without_retreat(self):
+        game = self.create("standard", max_players=2)
+        self.assertEqual(self.client_for(self.basic).post(f"/api/games/{game.pk}/join/").status_code, 200)
+        with patch("apps.games.views.random.sample", return_value=["AUS", "GER"]):
+            response = self.client_for(self.premium).post(f"/api/games/{game.pk}/start/")
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(game.units.filter(owner=None, province__code__in=["ROM", "VEN", "NAP"]).count(), 3)
+        self.assertEqual(game.supply_center_ownerships.filter(owner=None, province__code__in=["ROM", "VEN", "NAP"]).count(), 3)
+        defender = game.units.get(province__code="VEN")
+        attack = game.units.get(province__code="TRI")
+        support = game.units.get(province__code="MUN")
+        support.province = Province.objects.get(map_key="standard", code="TYR")
+        support.save()
+        for supported in (False, True):
+            phase = game.phases.get(status="open")
+            Order.objects.create(phase=phase, unit=attack, order_type="move",
+                                 origin_province=attack.province, target_province=defender.province)
+            if supported:
+                Order.objects.create(phase=phase, unit=support, order_type="support", origin_province=support.province,
+                                     supported_unit=attack, supported_origin_province=attack.province,
+                                     support_target_province=defender.province)
+            resolve_movement_phase(phase)
+            self.assertEqual(game.units.filter(pk=defender.pk).exists(), not supported)
+        self.assertEqual(game.units.get(province__code="VEN").pk, attack.pk)
+        self.assertFalse(game.phases.filter(phase_type="retreat").exists())
+
     def test_capacity_and_unknown_map_are_validated(self):
         client = self.client_for(self.premium)
         for key, _ in MAP_CHOICES:
