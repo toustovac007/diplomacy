@@ -26,7 +26,6 @@ test('English catalogues cover the frontend and preserve interpolation', async (
         const sharedEn = (key) => {
             if (namespace === 'maps') return !key.startsWith('neutralUnits.') &&
                 (!key.startsWith('countries.') || cs.has(key));
-            if (namespace === 'orders') return !key.startsWith('resultReasons.');
             return true;
         };
         const bases = (catalogue, shared) => [...new Set([...catalogue.keys()].filter(shared).map(baseKey))].sort();
