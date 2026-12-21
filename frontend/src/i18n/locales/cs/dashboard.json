@@ -1,4 +1,11 @@
 {
+  "publicStats": "Dokončené veřejné hry {{games}} · Výhry {{wins}} · Remízy {{draws}} · Vzdání {{surrenders}}",
+  "showProfile": "Zobrazit profil",
+  "claimConfirm": "Převzít {{country}} ve hře {{name}} za {{stake}} tokenů? Původní zprávy nezískáš.",
+  "claimFailed": "Převzetí není dostupné. Zkontroluj zůstatek a obnov stránku.",
+  "openSeats": "Mocnosti k převzetí",
+  "seatInfo": "{{name}} · {{country}} · Jednotky {{units}} · Centra {{centers}} · {{stake}} tokenů",
+  "claim": "Převzít",
   "guest": {
     "code": "Kód hosta",
     "slots": "Host · Hry {{used}} / 2",

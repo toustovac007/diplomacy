@@ -874,7 +874,7 @@ function GameDetail() {
         {live && <button className="desk-return" onClick={() => selectTab(floating ? "map" : "game")}>
             ← {t("desk.live")}
         </button>}
-        {historyVisited && <GameHistory key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status}
+        {historyVisited && <GameHistory game={game} key={"history:" + game.id + ":" + game.current_phase?.id + ":" + game.status}
             gameId={game.id} mapKey={game.map_key} mapInfo={game.map_info} geography={game.geography} embedded active={pane === "history"} country={currentPlayer.country} />}
     </section>;
 

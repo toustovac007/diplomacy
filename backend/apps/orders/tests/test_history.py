@@ -46,6 +46,27 @@ class ResolvedHistoryTests(APITestCase):
         self.client.force_authenticate(user or self.user)
         return self.client.get(f'/api/orders/games/{self.game.pk}/previous/')
 
+    def test_long_timeline_uses_two_queries_with_or_without_counts(self):
+        GamePhase.objects.bulk_create([
+            GamePhase(game=self.game, sequence=i, year=1900 + i, status="resolved",
+                      phase_type="movement", season="spring", deadline=timezone.now(),
+                      resolved_orders_snapshot=[{"detail": "x" * 4096}],
+                      resolved_state_snapshot={"units": [{"country": "FRA"}], "supply_centers": []})
+            for i in range(2, 102)
+        ])
+        self.client.force_authenticate(self.user)
+        for params in ({}, {"include": "counts"}):
+            with self.assertNumQueries(2):
+                response = self.client.get(f"/api/games/{self.game.pk}/history/", params)
+            rows = response.data["phases"]
+            self.assertEqual(len(rows), 100)
+            self.assertTrue(all(row["orders_available"] and row["state_available"] for row in rows))
+            self.assertNotIn(b"xxxxxxxxxx", response.content)
+            if params:
+                self.assertEqual(rows[-1]["counts"]["FRA"]["units"], 1)
+            else:
+                self.assertNotIn("counts", rows[0])
+
     def test_movement_snapshot_all_countries_defaults_and_results(self):
         attacker = self.unit('PIC')
         defender = self.unit('BEL', other=True)

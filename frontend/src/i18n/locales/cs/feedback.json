@@ -1,5 +1,6 @@
 {
   "manage": {
+    "pausedGames": "Pozastavené hry",
     "audit": "Protokol",
     "actions": "Spravovat",
     "select": "Vyber zásah",

@@ -140,3 +140,30 @@ class BattleTests(SimpleTestCase):
                        2 BEL PIC
                        3 HOL BEL
                        3 RUH HOL BEL""", moved="HOL", displaced="BEL")
+
+    def test_d10_direct_self_dislodgement(self):
+        self.battle("""1 PAR BUR
+                       1 BUR
+                       2 PIC PAR BUR""")
+
+    def test_d11_own_unit_returns_after_bounce(self):
+        self.battle("""1 PAR BUR
+                       1 BUR MUN
+                       2 MUN
+                       2 PIC PAR BUR""")
+
+    def test_d15_attack_from_supported_target_does_not_cut(self):
+        self.battle("""1 PAR BUR
+                       1 PIC PAR BUR
+                       2 BUR PIC""", moved="PAR", displaced="BUR")
+
+    def test_e2_friendly_head_to_head(self):
+        self.battle("""1 PAR BUR
+                       1 BUR PAR
+                       2 PIC PAR BUR""")
+
+    def test_large_batch(self):
+        for _ in range(1000):
+            self.battle("""1 PAR BUR
+                           2 BUR PIC
+                           3 PIC PAR""", moved="PAR BUR PIC")

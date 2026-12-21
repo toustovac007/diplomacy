@@ -156,3 +156,23 @@ class RankingView(APIView):
                           "available": user.tokens_available, "frozen": user.tokens_frozen,
                           "total": user.tokens_total}
                          for rank, user in enumerate(leaders, 1)], headers={"Cache-Control": "no-store"})
+
+
+class PublicProfileView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        from django.db.models import Count, F, Q
+        from django.shortcuts import get_object_or_404
+        from .models import User
+        user = get_object_or_404(User, username=request.query_params.get("username", ""),
+                                 is_active=True, guest_code__isnull=True, email_verified_at__isnull=False,
+                                 email__iexact=F("email_verified_for"))
+        stats = user.game_memberships.filter(game__is_public=True, game__status="finished").aggregate(
+            games=Count("pk", distinct=True),
+            wins=Count("pk", filter=Q(game__winner_id=F("pk")), distinct=True),
+            draws=Count("pk", filter=Q(draw_results__id=F("game_id")), distinct=True),
+            surrenders=Count("pk", filter=Q(surrendered_at__isnull=False), distinct=True),
+        )
+        return Response({"username": user.username, **stats}, headers={"Cache-Control": "no-store"})

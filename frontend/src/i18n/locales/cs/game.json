@@ -1,4 +1,10 @@
 {
+  "replayOpen": "Přehrát na celé obrazovce",
+  "replayClose": "Zmenšit",
+  "replayStats": "Vývoj sil ve vybrané fázi",
+  "onlyUnread": "Jen nepřečtené",
+  "allChats": "Všechny konverzace",
+  "nextUnread": "Další nepřečtená",
   "desk": {
     "orders": "Rozkazy",
     "messages": "Zprávy",

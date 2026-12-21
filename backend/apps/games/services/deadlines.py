@@ -41,7 +41,7 @@ def process_expired_phases(now=None):
             status="open",
             deadline__lte=now, paused_at__isnull=True,
         )
-        .select_related("game")
+        .only("id", "game_id", "phase_type")
         .order_by("deadline", "id")
     )
 

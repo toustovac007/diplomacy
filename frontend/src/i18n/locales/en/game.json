@@ -1,4 +1,10 @@
 {
+  "replayOpen": "Full screen replay",
+  "replayClose": "Exit full screen",
+  "replayStats": "Strength at selected phase",
+  "onlyUnread": "Unread only",
+  "allChats": "All conversations",
+  "nextUnread": "Next unread",
   "desk": {
     "orders": "Orders",
     "messages": "Messages",

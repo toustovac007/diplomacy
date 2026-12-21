@@ -197,6 +197,13 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
     const [error, setError] = useState("");
     const unreadCount = conversations.reduce((total, item) => total + (item.unread_count ?? 0), 0);
     useEffect(() => { onUnreadCountChange?.(unreadCount); }, [unreadCount, onUnreadCountChange]);
+    useEffect(() => {
+        if (!unreadCount) return;
+        const original = document.title;
+        const title = "(" + unreadCount + ") " + original;
+        document.title = title;
+        return () => { if (document.title === title) document.title = original; };
+    }, [unreadCount]);
     const active = game.status === "active";
     const gameId = game.id;
     const listVersion = useRef(0);
@@ -213,7 +220,8 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
         try { window.localStorage.setItem(pinKey, JSON.stringify(next)); }
         catch { /* Session-only when browser storage is disabled. */ }
     }
-    const sorted = [...conversations].sort((a,b) => Number(pins.includes(b.id)) - Number(pins.includes(a.id)));
+    const [unreadOnly, setUnreadOnly] = useState(false);
+    const sorted = [...conversations].filter(item => !unreadOnly || item.unread_count || item.id === selected).sort((a,b) => Number(pins.includes(b.id)) - Number(pins.includes(a.id)));
 
     useEffect(() => {
         let disposed = false;
@@ -266,6 +274,16 @@ export default function GameChat({ game, currentPlayer, visible = true, onUnread
 
     return <section className="game-chat" aria-label={t("chat.label")}>
         <h2>{t("chat.title")}</h2>
+        <div className="chat-unread-tools">
+        <span role="status">{t("chat.unreadMessages", { unreadCount })}</span>
+        <label><input type="checkbox" checked={unreadOnly} onChange={event => setUnreadOnly(event.target.checked)} />
+            {t("onlyUnread")}
+        </label>
+        {sorted.some(item => item.unread_count && item.id !== selected) && <button type="button" onClick={() => {
+            const next = sorted.find(item => item.unread_count && item.id !== selected);
+            if (next) { setSelected(next.id); setCreating(false); }
+        }}>{t("nextUnread")}</button>}
+        </div>
         {error && <p role="alert">{formatFeedback(error, t)}</p>}
         <div className="chat-layout">
             <aside className="chat-sidebar" aria-label={t("chat.conversations")}>

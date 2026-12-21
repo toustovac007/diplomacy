@@ -1,5 +1,6 @@
 from collections import Counter
 
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -42,8 +43,8 @@ def center_summary(phase):
 def history_phase(phase, *, include_counts=False):
     data = {
         **GamePhaseSerializer(phase).data,
-        "orders_available": phase.resolved_orders_snapshot is not None,
-        "state_available": phase.resolved_state_snapshot is not None,
+        "orders_available": phase.has_orders if hasattr(phase, "has_orders") else phase.resolved_orders_snapshot is not None,
+        "state_available": phase.has_state if hasattr(phase, "has_state") else phase.resolved_state_snapshot is not None,
     }
     if include_counts:
         data["counts"] = board_counts(phase.resolved_state_snapshot)
@@ -61,6 +62,12 @@ class GameHistoryView(APIView):
         phases = game.phases.filter(status="resolved").order_by("sequence")
         if phase_id is None:
             include_counts = request.query_params.get("include") == "counts"
+            phases = phases.annotate(
+                has_orders=Q(resolved_orders_snapshot__isnull=False),
+                has_state=Q(resolved_state_snapshot__isnull=False),
+            ).defer("resolved_orders_snapshot")
+            if not include_counts:
+                phases = phases.defer("resolved_state_snapshot")
             return Response({
                 "phases": [history_phase(phase, include_counts=include_counts) for phase in phases.iterator()],
             })

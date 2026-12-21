@@ -131,6 +131,7 @@ class GamePlayer(models.Model):
         null=True,
         blank=True,
     )
+    replacement_offer = models.JSONField(null=True, editable=False)
     country_preferences = models.JSONField(null=True, blank=True, default=None)
     surrendered_at = models.DateTimeField(null=True, blank=True, editable=False)
 

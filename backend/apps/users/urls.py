@@ -2,13 +2,14 @@ from django.urls import path
 
 from .guest_registration import GuestEmailView, GuestRegistrationView
 from .guest import GuestView, RecoverGuestView, RecoveryWordsView
-from .views import RegisterView, MeView, LogoutView, TokensView, RankingView, PresenceView, PublicStatsView
+from .views import RegisterView, MeView, LogoutView, TokensView, RankingView, PresenceView, PublicStatsView, PublicProfileView
 from .oauth_views import ProvidersView, IdentitiesView, StartView, LinkStartView, CallbackView, ExchangeView
 from .verification_views import ResendVerificationView, ConfirmVerificationView
 from .payment_views import PremiumCheckoutView, StripeWebhookView
 
 
 urlpatterns = [
+    path("profile/", PublicProfileView.as_view()),
     path("guest/", GuestView.as_view(), name="guest"),
     path("guest/email/", GuestEmailView.as_view()),
     path("guest/register/", GuestRegistrationView.as_view()),

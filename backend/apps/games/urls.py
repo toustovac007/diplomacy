@@ -5,12 +5,14 @@ from .views import MapCatalogView
 from .views import GameListCreateView,PublicGameListView,JoinGameView,StartGameView,GameDetailView,JoinByCodeView
 from .draw_views import CurrentDrawView, CreateDrawView, VoteDrawView, CancelDrawView
 from .history_views import GameHistoryView
-from .surrender_views import SurrenderGameView
+from .surrender_views import SurrenderGameView, ReplacementsView
 
 
 from .readiness_views import PhaseReadinessView
 
 urlpatterns = [
+    path("replacements/", ReplacementsView.as_view(http_method_names=["get"])),
+    path("<int:game_id>/replace/<int:seat_id>/", ReplacementsView.as_view(http_method_names=["post"])),
     path("maps/", MapCatalogView.as_view(), name="game-map-catalog"),
     path("<int:game_id>/country-preferences/", CountryPreferencesView.as_view(), name="country-preferences"),
     path("<int:game_id>/readiness/", PhaseReadinessView.as_view(), name="game-readiness"),

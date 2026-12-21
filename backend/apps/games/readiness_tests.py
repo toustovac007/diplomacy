@@ -315,6 +315,30 @@ class ReadinessTests(APITestCase):
 
 
 class ReadinessRaceTests(TransactionTestCase):
+    def test_two_deadline_workers_advance_only_once(self):
+        from django.db import connection, connections
+        if connection.vendor != "postgresql":
+            self.skipTest("Requires PostgreSQL row locks")
+        game, players, phase = fixture()
+        initialize_supply_centers(game)
+        now = timezone.now()
+        phase.deadline = now - timedelta(seconds=1)
+        phase.save(update_fields=["deadline"])
+        barrier = Barrier(2)
+
+        def worker(_):
+            try:
+                barrier.wait(timeout=10)
+                return process_expired_phases(now=now)
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            batches = list(pool.map(worker, range(2)))
+        self.assertEqual([row["status"] for batch in batches for row in batch], ["resolved"])
+        self.assertEqual(game.phases.filter(sequence=2, status="open").count(), 1)
+
+
     def test_ready_and_order_write_serialize_or_fail_without_late_mutation(self):
         game, players, phase = fixture()
         unit = Unit.objects.create(game=game, owner=players[0], unit_type="army", province=Province.objects.get(code="PAR"))

@@ -32,6 +32,7 @@ class Administration(PrivateView):
                     status: Count("pk", filter=Q(status=status))
                     for status in ("active", "waiting", "finished")
                 }),
+                "pausedGames": Game.objects.filter(status="active", phases__status="open", phases__paused_at__isnull=False).count(),
                 "overdue": Game.objects.filter(overdue).distinct().count(),
                 "reports": Ticket.objects.filter(state="new").count(),
             })
@@ -60,6 +61,7 @@ class Administration(PrivateView):
         else:
             filters = {s: Q(status=s) for s in ("waiting", "active", "finished")}
             filters["overdue"] = overdue
+            filters["pausedGames"] = Q(status="active", phases__status="open", phases__paused_at__isnull=False)
             rows = Game.objects.all()
             if params.get("player"):
                 rows = rows.filter(players__user_id=number(params["player"]))

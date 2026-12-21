@@ -166,6 +166,11 @@ class FeedbackTests(APITestCase):
         self.assertEqual(self.client.get(ADMIN + "overview/").data["overdue"], 1)
         result = self.client.get(ADMIN + "games/", {"filter": "overdue"})
         self.assertEqual([row["name"] for row in result.data["items"]], ["activeopen"])
+        GamePhase.objects.filter(game__name="activeopen").update(paused_at=timezone.now())
+        overview = self.client.get(ADMIN + "overview/").data
+        self.assertEqual((overview["pausedGames"], overview["overdue"]), (1, 0))
+        paused = self.client.get(ADMIN + "games/", {"filter": "pausedGames"})
+        self.assertEqual([row["name"] for row in paused.data["items"]], ["activeopen"])
         guest = User.objects.create(username="guest", guest_code="123456789", is_staff=True)
         self.client.force_authenticate(guest)
         self.assertEqual(self.client.get(ADMIN + "overview/").status_code, 403)

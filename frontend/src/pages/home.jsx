@@ -52,6 +52,40 @@ function formatError({ data, key }, t) {
 }
 
 
+function Replacements() {
+    const { t } = useTranslation("dashboard");
+    const navigate = useNavigate();
+    const [seats, setSeats] = useState([]);
+    const [busy, setBusy] = useState(false);
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+        const controller = new AbortController();
+        api.get("games/replacements/", { signal: controller.signal })
+            .then(({ data }) => setSeats(data))
+            .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+        return () => controller.abort();
+    }, []);
+    async function claim(seat) {
+        if (!window.confirm(t("claimConfirm", seat))) return;
+        setBusy(true);
+        try {
+            await api.post("games/" + seat.game + "/replace/" + seat.id + "/", { stake: seat.stake });
+            navigate("/games/" + seat.game);
+        } catch { setFailed(true); }
+        finally { setBusy(false); }
+    }
+    return <>
+        {failed && <p role="alert">{t("claimFailed")}</p>}
+        {seats.length > 0 && <section className="home-feedback">
+            <h2>{t("openSeats")}</h2>
+            {seats.map(seat => <p key={seat.id}>
+                {t("seatInfo", seat)} · {new Date(seat.deadline).toLocaleString()}{" "}
+                <button disabled={busy} onClick={() => claim(seat)}>{t("claim")}</button>
+            </p>)}
+        </section>}
+    </>;
+}
+
 function HomeHeading({ view, children }) {
     const { t } = useTranslation("dashboard");
     return <header className="home-header">
@@ -449,6 +483,7 @@ function SignedInHome({ user, logout }) {
                 {!loaded ? <p role="status">{t("loadingGames")}</p> : tabs.map(tab =>
                     <section key={tab.id} className="dashboard-view-panel" role="region" id={`home-panel-${tab.id}`}
                         aria-labelledby={`home-nav-${tab.id}`} hidden={selectedTab !== tab.id} tabIndex={0}>
+                        {selectedTab === "public" && tab.id === "public" && !guestFull && <Replacements />}
                         {renderGames(tab)}
                     </section>
                 )}

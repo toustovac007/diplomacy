@@ -1,5 +1,6 @@
 {
   "manage": {
+    "pausedGames": "Paused games",
     "audit": "Audit log",
     "actions": "Manage",
     "select": "Choose action",

@@ -520,3 +520,13 @@
 .game-chat .chat-map-dialog .game-map { position: relative; flex: 1; min-height: 125px; overflow: hidden; }
 .game-chat .chat-map-dialog .game-map-canvas, .game-chat .chat-map-dialog .game-map-canvas > svg { width: 100%; height: 100%; }
 .game-chat .chat-map-dialog .game-map-toolbar { position: absolute; bottom: 6px; right: 6px; }
+
+.replay-inline { display: contents; }
+.replay-expanded { position: fixed; inset: 0; z-index: 1500; overflow: auto; overscroll-behavior: contain; background: #f8f4eb; color: #172534; padding: 8px; }
+.replay-expanded .history-switch { position: sticky; top: 0; background: #f8f4eb; z-index: 10; padding: 6px; }
+.play-desk #game-panel-history .replay-expanded .game-map { height: calc(100dvh - 130px); min-height: 45dvh; }
+.play-desk #game-panel-history .replay-expanded .history-results { overflow: visible; }
+.chat-unread-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .84rem; margin-bottom: .35rem; }
+.chat-unread-tools button { margin-left: auto; }
+.replay-trends { padding: 12px; }
+.replay-trends summary { cursor: pointer; font-weight: 700; }

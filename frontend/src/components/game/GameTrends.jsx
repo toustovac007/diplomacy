@@ -27,13 +27,10 @@ function TrendPlot({ points, yearStarts, players, colors, metric, index, label }
     const x = (n) => points.length === 1 ? (VIEW.left + VIEW.right) / 2
         : VIEW.left + (VIEW.right - VIEW.left) * n / (points.length - 1);
     const y = (value) => VIEW.bottom - (VIEW.bottom - VIEW.top) * value / (4 * step);
-    let lastYearX = -Infinity;
-    const ticks = yearStarts.filter(({ position }) => {
-        const tickX = x(position);
-        if (tickX - lastYearX < 44) return false;
-        lastYearX = tickX;
-        return true;
-    });
+    const ticks = [];
+    for (const tick of yearStarts) {
+        if (!ticks.length || x(tick.position) - x(ticks.at(-1).position) >= 44) ticks.push(tick);
+    }
     return <svg className="game-trends-plot" viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
         role="img" aria-labelledby={titleId}>
         <title id={titleId}>{label}</title>
@@ -69,7 +66,7 @@ function TrendPlot({ points, yearStarts, players, colors, metric, index, label }
     </svg>;
 }
 
-function Trends({ phases, game }) {
+export function Trends({ phases, game, replayIndex, onSeek }) {
     const { t, i18n } = useTranslation("game");
     const [country, setCountry] = useState("");
     const [selectedIndex, setSelectedIndex] = useState(null);
@@ -91,7 +88,7 @@ function Trends({ phases, game }) {
     if (!phases.length && game.current_phase?.season === "spring" && game.current_phase.phase_type === "movement") {
         yearStarts.push({ year: game.current_phase.year, position: 0 });
     }
-    const index = Math.min(selectedIndex ?? points.length - 1, points.length - 1);
+    const index = Math.min(replayIndex ?? selectedIndex ?? points.length - 1, points.length - 1);
     const selected = points[index];
     const visible = country ? players.filter((player) => player.country === country) : players;
     const colors = Object.fromEntries(players.map((player, index) => [player.country, {
@@ -124,8 +121,8 @@ function Trends({ phases, game }) {
             : phases.some((phase) => phase.counts == null) && <p>{t("statistics.gaps")}</p>}
         <div className="game-trends-controls">
             <label>{t("statistics.point")}
-                <select value={index} onChange={(event) => setSelectedIndex(Number(event.target.value))}>
-                    {points.map((point, index) => <option key={point.id} value={index}>{pointLabel(point)}</option>)}
+                <select value={index} onChange={(event) => (onSeek ?? setSelectedIndex)(Number(event.target.value))}>
+                    {(onSeek ? phases : points).map((point, index) => <option key={point.id} value={index}>{pointLabel(point)}</option>)}
                 </select>
             </label>
         </div>

@@ -1,4 +1,11 @@
 {
+  "publicStats": "Finished public games {{games}} · Wins {{wins}} · Draws {{draws}} · Surrenders {{surrenders}}",
+  "showProfile": "Show profile",
+  "claimConfirm": "Take over {{country}} in {{name}} for {{stake}} tokens? Previous messages stay private.",
+  "claimFailed": "Takeover unavailable. Check your balance and refresh.",
+  "openSeats": "Open powers",
+  "seatInfo": "{{name}} · {{country}} · Units {{units}} · Centers {{centers}} · {{stake}} tokens",
+  "claim": "Take over",
   "guest": {
     "code": "Guest number",
     "slots": "Guest · Games {{used}} / 2",

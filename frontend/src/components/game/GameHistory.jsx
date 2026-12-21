@@ -1,6 +1,7 @@
 import { formatFeedback, useTranslation } from "../../i18n";
 import { useEffect, useState } from "react";
 import { getGameHistory, getGameHistoryPhase } from "../../services/history";
+import { Trends } from "./GameTrends";
 import GameMap from "./GameBoard";
 import historicalOrderLabel, { historicalOrderReason } from "./historicalOrderLabel";
 import formatCountryName from "./formatCountryName";
@@ -28,7 +29,7 @@ export function PhaseSummary({ data, country }) {
     </div>;
 }
 
-function HistoryPhase({ country, onReady, onFailure, gameId, phaseId, mapKey, geography, mapInfo }) {
+function HistoryPhase({ children, country, onReady, onFailure, gameId, phaseId, mapKey, geography, mapInfo }) {
     const { t, i18n } = useTranslation("game");
     const locale = i18n.resolvedLanguage;
     const [data, setData] = useState(null);
@@ -57,6 +58,7 @@ function HistoryPhase({ country, onReady, onFailure, gameId, phaseId, mapKey, ge
                 historicalOrders={data.orders ?? []} />
             : <p>{t("history.mapUnavailable")}</p>}
         <div className="history-results">
+            {children}
             <h3>{formatPhaseLabel(data.phase, t)}</h3>
             <p>{t("history.resolvedAt", { date: data.phase.resolved_at ? new Date(data.phase.resolved_at).toLocaleString(locale) : "—" })}</p>
             <PhaseSummary data={data} country={country} />
@@ -73,14 +75,22 @@ function HistoryPhase({ country, onReady, onFailure, gameId, phaseId, mapKey, ge
     </>;
 }
 
-function HistoryBrowser({ gameId, mapKey, geography, mapInfo, active, country }) {
+function HistoryBrowser({ game, gameId, mapKey, geography, mapInfo, active, country }) {
     const { t } = useTranslation("game");
     const [phases, setPhases] = useState(null);
     const [selectedId, setSelectedId] = useState(null);
     const [ready, setReady] = useState(null);
+    const [showStats, setShowStats] = useState(false);
+    const [expanded, setExpanded] = useState(false);
     const [playing, setPlaying] = useState(false);
     const [delay, setDelay] = useState(2000);
     const index = phases?.findIndex(phase => phase.id === selectedId) ?? -1;
+    useEffect(() => {
+        if (!expanded || !active) return;
+        const escape = event => { if (event.key === "Escape") setExpanded(false); };
+        window.addEventListener("keydown", escape);
+        return () => window.removeEventListener("keydown", escape);
+    }, [expanded, active]);
     function select(id) {
         setPlaying(false);
         setSelectedId(id);
@@ -98,7 +108,7 @@ function HistoryBrowser({ gameId, mapKey, geography, mapInfo, active, country })
     const [attempt, setAttempt] = useState(0);
     useEffect(() => {
         const controller = new AbortController();
-        getGameHistory(gameId, controller.signal).then((data) => {
+        getGameHistory(gameId, controller.signal, true).then((data) => {
             if (controller.signal.aborted) return;
             setPhases(data.phases);
             setSelectedId(data.phases.at(-1)?.id ?? null);
@@ -112,8 +122,11 @@ function HistoryBrowser({ gameId, mapKey, geography, mapInfo, active, country })
     if (!phases) return <p>{t("history.loading")}</p>;
     if (!phases.length) return <p>{t("history.noPhases")}</p>;
 
-    return <>
+    return <div className={expanded && active ? "replay-expanded" : "replay-inline"}>
         <div className="history-switch">
+            <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
+                {t(expanded ? "replayClose" : "replayOpen")}
+            </button>
             <label>{t("history.phaseField")}
                 <select value={selectedId} onChange={(event) => select(Number(event.target.value))}>
                     {phases.map((phase) => <option key={phase.id} value={phase.id}>{formatPhaseLabel(phase, t)}</option>)}
@@ -134,18 +147,23 @@ function HistoryBrowser({ gameId, mapKey, geography, mapInfo, active, country })
                 aria-label={t("history.phaseField")} aria-valuetext={formatPhaseLabel(phases[index], t)}
                 onChange={event => select(phases[Number(event.target.value)].id)} /></>}
         </div>
-        <HistoryPhase country={country} onReady={setReady} onFailure={setPlaying} key={selectedId} gameId={gameId} phaseId={selectedId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} />
-    </>;
+        <HistoryPhase country={country} onReady={setReady} onFailure={setPlaying} key={selectedId} gameId={gameId} phaseId={selectedId} mapKey={mapKey} mapInfo={mapInfo} geography={geography}>
+        {game && <details open={showStats} className="replay-trends" onToggle={event => setShowStats(event.currentTarget.open)}>
+            <summary>{t("replayStats")}</summary>
+            {showStats && active && <Trends game={game} phases={phases} replayIndex={index} onSeek={i => select(phases[i].id)} />}
+        </details>}
+        </HistoryPhase>
+    </div>;
 }
 
-export default function GameHistory({ gameId, mapKey, geography, mapInfo, embedded = false, active = true, country }) {
+export default function GameHistory({ game, gameId, mapKey, geography, mapInfo, embedded = false, active = true, country }) {
     const { t } = useTranslation("game");
     const [open, setOpen] = useState(false);
-    if (embedded) return <section aria-label={t("history.title")}><HistoryBrowser active={active} country={country} gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} /></section>;
+    if (embedded) return <section aria-label={t("history.title")}><HistoryBrowser game={game} active={active} country={country} gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} /></section>;
     return <section aria-label={t("history.title")}>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? t("history.hide") : t("history.title")}
         </button>
-        {open && <HistoryBrowser active country={country} gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} />}
+        {open && <HistoryBrowser game={game} active country={country} gameId={gameId} mapKey={mapKey} mapInfo={mapInfo} geography={geography} />}
     </section>;
 }

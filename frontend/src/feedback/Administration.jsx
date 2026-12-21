@@ -4,11 +4,11 @@ import { useTranslation } from "../i18n";
 import api from "../services/api";
 
 const base = "/feedback/admin";
-const filters = { audit: [], players: ["online", "guests", "staff", "disabled"], games: ["active", "waiting", "finished", "overdue"] };
+const filters = { audit: [], players: ["online", "guests", "staff", "disabled"], games: ["active", "waiting", "finished", "pausedGames", "overdue"] };
 
 function Overview({ data, label }) {
     return <div className="admin-stats">
-        {["players", "online", "guests", "active", "waiting", "finished", "overdue", "reports"].map(key => {
+        {["players", "online", "guests", "active", "waiting", "finished", "pausedGames", "overdue", "reports"].map(key => {
             const section = filters.games.includes(key) ? "games" : "players";
             const url = key === "reports" ? base + "?state=new" : base + "/" + section + (key === section ? "" : "?filter=" + key);
             return <Link key={key} to={url} className={key === "overdue" && data[key] ? "late" : ""}>

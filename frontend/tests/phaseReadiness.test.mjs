@@ -466,6 +466,27 @@ test('readiness locks real map/text/Winter controls and keeps chat alive across 
         assert.match(history.textContent, /legacy_reason/);
         assert.match(history.querySelector('.phase-summary').textContent, /3 → 4/);
         assert.match(history.querySelector('.gain').textContent, /Berlin/);
+        const expand = history.querySelector(".history-switch button");
+        await click(expand);
+        assert.ok(history.querySelector(".replay-expanded"));
+        await act(async () => window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" })));
+        assert.equal(history.querySelector(".replay-expanded"), null);
+        const stats = history.querySelector(".replay-trends");
+        await act(async () => {
+            stats.open = true;
+            stats.dispatchEvent(new window.Event("toggle"));
+        });
+        const point = () => history.querySelectorAll(".replay-trends select")[1];
+        assert.equal(point().value, "1");
+        await act(async () => {
+            point().value = "0";
+            point().dispatchEvent(new window.Event("change", { bubbles: true }));
+        });
+        assert.equal(history.querySelector("select").value, "49");
+        await act(async () => {
+            point().value = "1";
+            point().dispatchEvent(new window.Event("change", { bubbles: true }));
+        });
         const speed = history.querySelector('select[aria-label="Playback speed"]');
         await act(async () => {
             speed.value = '500';

@@ -21,6 +21,27 @@ class TokenConcurrencyTests(TransactionTestCase):
     def setUp(self):
         self.users = [User.objects.create_user(username=f"tokenuser{i}", email=f"token{i}@example.test") for i in range(3)]
 
+    def test_only_one_replacement_pays_for_last_seat(self):
+        from .readiness_tests import fixture
+        from .services.supply_centers import initialize_supply_centers
+
+        game, players, phase = fixture()
+        initialize_supply_centers(game)
+        client = APIClient()
+        client.force_authenticate(players[0].user)
+        self.assertEqual(client.post(f"/api/games/{game.pk}/surrender/").status_code, 204)
+
+        def claim(user):
+            client = APIClient()
+            client.force_authenticate(user)
+            return client.post(f"/api/games/{game.pk}/replace/{players[0].pk}/",
+                               {"stake": game.token_stake}, format="json").status_code
+
+        results = self.parallel([lambda: claim(self.users[0]), lambda: claim(self.users[1])])
+        self.assertCountEqual(results, [201, 404])
+        self.assertEqual(game.players.filter(country="FRA").count(), 1)
+        self.assertEqual(GameStake.objects.filter(player__game=game).count(), 1)
+
     def parallel(self, actions):
         barrier = Barrier(len(actions))
         def run(action):
